@@ -1,8 +1,11 @@
 import type { QuoteData } from '../types/quote';
 import { computeFinancials } from './calculations';
+import { ALL_CURRENCIES } from '../data/currencies';
+import { DEFAULT_CURRENCY_CODE } from '../data/countryCurrencies';
 
 const CURRENT_QUOTE_KEY = 'quote_current_draft';
 const HISTORY_LIST_KEY = 'quote_history_list';
+const PREFERRED_CURRENCY_KEY = 'quote_preferred_currency';
 
 export interface SavedDraftSummary {
   id: string;
@@ -13,7 +16,44 @@ export interface SavedDraftSummary {
   lastUpdated: string;
 }
 
-export function createDefaultQuote(): QuoteData {
+export function getPreferredCurrency(): string | null {
+  if (typeof window === 'undefined' || !window.localStorage) return null;
+  try {
+    const raw = localStorage.getItem(PREFERRED_CURRENCY_KEY);
+    if (!raw) return null;
+    const upper = raw.trim().toUpperCase();
+    const exists = ALL_CURRENCIES.some((c) => c.code.toUpperCase() === upper);
+    return exists ? upper : null;
+  } catch {
+    return null;
+  }
+}
+
+export function savePreferredCurrency(currencyCode: string): void {
+  if (typeof window === 'undefined' || !window.localStorage) return;
+  try {
+    const upper = currencyCode.trim().toUpperCase();
+    if (ALL_CURRENCIES.some((c) => c.code.toUpperCase() === upper)) {
+      localStorage.setItem(PREFERRED_CURRENCY_KEY, upper);
+    }
+  } catch (e) {
+    console.warn('Unable to save preferred currency:', e);
+  }
+}
+
+export function hasSavedCurrentQuote(): boolean {
+  if (typeof window === 'undefined' || !window.localStorage) return false;
+  try {
+    const raw = localStorage.getItem(CURRENT_QUOTE_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    return Boolean(parsed && parsed.id && parsed.items);
+  } catch {
+    return false;
+  }
+}
+
+export function createDefaultQuote(currencyCode: string = DEFAULT_CURRENCY_CODE): QuoteData {
   const today = '2026-11-24';
   const validDate = '2026-12-24';
 
@@ -62,7 +102,7 @@ export function createDefaultQuote(): QuoteData {
   return {
     id: 'quote-' + Date.now(),
     lastUpdated: new Date().toISOString(),
-    currency: 'USD',
+    currency: currencyCode || DEFAULT_CURRENCY_CODE,
     language: 'en',
     meta: {
       title: 'QUOTE',

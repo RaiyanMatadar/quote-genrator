@@ -91,9 +91,10 @@ export function computeFinancials(
 export function formatMoney(amount: number, currencyCode: string): string {
   const currency = getCurrency(currencyCode);
   const safeAmount = isNaN(amount) ? 0 : amount;
+  const numberLocale = currency.locale || 'en-US';
 
   try {
-    const formattedNumber = new Intl.NumberFormat('en-US', {
+    const formattedNumber = new Intl.NumberFormat(numberLocale, {
       minimumFractionDigits: currency.decimalPlaces,
       maximumFractionDigits: currency.decimalPlaces
     }).format(safeAmount);

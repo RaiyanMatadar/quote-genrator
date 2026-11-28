@@ -18,11 +18,13 @@ import {
   X
 } from 'lucide-react';
 import { downloadQuotePDF, printQuote } from '../../utils/pdfExporter';
+import { formatMoney } from '../../utils/calculations';
 import {
   saveToHistory,
   getHistoryList,
   loadQuoteFromHistory,
-  deleteQuoteFromHistory
+  deleteQuoteFromHistory,
+  savePreferredCurrency
 } from '../../utils/storage';
 import { ModernModal } from '../ui/ModernModal';
 
@@ -169,7 +171,11 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
           {/* Currency Selector */}
           <select
             value={quote.currency}
-            onChange={(e) => onChange({ ...quote, currency: e.target.value })}
+            onChange={(e) => {
+              const nextCurrency = e.target.value;
+              savePreferredCurrency(nextCurrency);
+              onChange({ ...quote, currency: nextCurrency });
+            }}
             title={ui.currency}
             className={`${controlBase} w-full sm:w-auto font-mono font-medium`}
           >
@@ -356,11 +362,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
                             Total
                           </span>
                           <span className="font-mono font-bold text-xs sm:text-sm text-neutral-950 dark:text-white">
-                            {draft.currency}{' '}
-                            {Number(draft.total || 0).toLocaleString(undefined, {
-                              minimumFractionDigits: 2,
-                              maximumFractionDigits: 2
-                            })}
+                            {formatMoney(Number(draft.total || 0), draft.currency)}
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5">

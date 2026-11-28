@@ -8,8 +8,14 @@ import { MobilePreviewButton } from './MobilePreviewButton';
 import {
   loadCurrentQuote,
   saveCurrentQuote,
-  createDefaultQuote
+  createDefaultQuote,
+  getPreferredCurrency,
+  hasSavedCurrentQuote
 } from '../../utils/storage';
+import {
+  resolveDetectedCurrencySync,
+  resolveDetectedCurrencyAsync
+} from '../../utils/currencyDetector';
 import { getSiteUiTranslation } from '../../data/uiTranslations';
 import { ToastNotification, type ToastMessage } from '../ui/ToastNotification';
 import { Edit3, Eye, CheckCircle2 } from 'lucide-react';
@@ -23,6 +29,8 @@ export const QuoteApp: React.FC = () => {
   const [saveStatus, setSaveStatus] = useState<string>('Ready');
   const [isClient, setIsClient] = useState<boolean>(false);
   const workspaceRef = useRef<HTMLDivElement>(null);
+  const detectedCurrencyRef = useRef<string | null>(null);
+  const manualCurrencyTouchedRef = useRef<boolean>(false);
 
   // Modern Toast notification state
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -53,12 +61,40 @@ export const QuoteApp: React.FC = () => {
   // Hydrate client-side state on mount & synchronize global language
   useEffect(() => {
     setIsClient(true);
+    let cancelled = false;
 
-    // 1. Load active draft
-    const saved = loadCurrentQuote();
-    if (saved) {
+    const preferred = getPreferredCurrency();
+    const syncDetected = resolveDetectedCurrencySync();
+    detectedCurrencyRef.current = syncDetected.currency;
+
+    // 1. Load active draft if present (never overwrite existing quote currency)
+    if (hasSavedCurrentQuote()) {
+      const saved = loadCurrentQuote();
       setQuote(saved);
       setSaveStatus('Loaded from browser');
+      if (!preferred && syncDetected.needsIpFallback) {
+        resolveDetectedCurrencyAsync().then((ipCurrency) => {
+          if (!cancelled) {
+            detectedCurrencyRef.current = ipCurrency;
+          }
+        });
+      }
+    } else {
+      // New quote: use remembered manual preference, else detected country currency
+      const initialCurrency = preferred || syncDetected.currency;
+      setQuote((prev) => ({ ...prev, currency: initialCurrency }));
+
+      if (!preferred && syncDetected.needsIpFallback) {
+        resolveDetectedCurrencyAsync().then((ipCurrency) => {
+          if (cancelled) return;
+          detectedCurrencyRef.current = ipCurrency;
+          if (!manualCurrencyTouchedRef.current && !getPreferredCurrency()) {
+            setQuote((prev) =>
+              prev.currency === ipCurrency ? prev : { ...prev, currency: ipCurrency }
+            );
+          }
+        });
+      }
     }
 
     // 2. Load site UI language
@@ -76,6 +112,7 @@ export const QuoteApp: React.FC = () => {
     };
     window.addEventListener('site-language-changed', handleGlobalLang);
     return () => {
+      cancelled = true;
       window.removeEventListener('site-language-changed', handleGlobalLang);
     };
   }, []);
@@ -120,8 +157,21 @@ export const QuoteApp: React.FC = () => {
     } catch {}
   }, [addToast]);
 
+  const handleQuoteChange = useCallback((updated: QuoteData) => {
+    setQuote((prev) => {
+      if (updated.currency !== prev.currency) {
+        manualCurrencyTouchedRef.current = true;
+      }
+      return updated;
+    });
+  }, []);
+
   const handleReset = useCallback(() => {
-    const fresh = createDefaultQuote();
+    const defaultCurrency =
+      getPreferredCurrency() ||
+      detectedCurrencyRef.current ||
+      resolveDetectedCurrencySync().currency;
+    const fresh = createDefaultQuote(defaultCurrency);
     fresh.id = 'quote-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6);
     const randomNum = Math.floor(100 + Math.random() * 900);
     fresh.meta.quoteNumber = `Q-2026-${randomNum}`;
@@ -143,7 +193,7 @@ export const QuoteApp: React.FC = () => {
         ui={ui}
         siteLanguage={siteLanguage}
         onSiteLanguageChange={handleSiteLanguageChange}
-        onChange={setQuote}
+        onChange={handleQuoteChange}
         onReset={handleReset}
         onNotify={addToast}
       />
