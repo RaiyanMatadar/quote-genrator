@@ -542,16 +542,16 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
   const renderTemplate = () => {
     switch (quote.branding.templateId) {
       case 'corporate':
-        return <CorporateTemplate quote={quote} />;
+        return <CorporateTemplate quote={quote} pdfMode />;
       case 'creative':
-        return <CreativeTemplate quote={quote} />;
+        return <CreativeTemplate quote={quote} pdfMode />;
       case 'nordic':
-        return <NordicTemplate quote={quote} />;
+        return <NordicTemplate quote={quote} pdfMode />;
       case 'compact':
-        return <CompactTemplate quote={quote} />;
+        return <CompactTemplate quote={quote} pdfMode />;
       case 'minimalist':
       default:
-        return <MinimalistTemplate quote={quote} />;
+        return <MinimalistTemplate quote={quote} pdfMode />;
     }
   };
 

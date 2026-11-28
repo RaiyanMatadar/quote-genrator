@@ -64,12 +64,7 @@ export async function downloadQuotePDF(
 ): Promise<void> {
   if (typeof window === 'undefined') return;
 
-  const pdfTarget =
-    elementId === 'quotation-print-target'
-      ? document.getElementById('quotation-pdf-target')
-      : null;
-
-  const targetElement = pdfTarget || document.getElementById(elementId);
+  const targetElement = document.getElementById(elementId);
 
   if (!targetElement) {
     throw new Error(
