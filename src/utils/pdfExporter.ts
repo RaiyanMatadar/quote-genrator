@@ -64,7 +64,12 @@ export async function downloadQuotePDF(
 ): Promise<void> {
   if (typeof window === 'undefined') return;
 
-  const targetElement = document.getElementById(elementId);
+  const pdfTarget =
+    elementId === 'quotation-print-target'
+      ? document.getElementById('quotation-pdf-target')
+      : null;
+
+  const targetElement = pdfTarget || document.getElementById(elementId);
 
   if (!targetElement) {
     throw new Error(
@@ -131,6 +136,7 @@ export async function downloadQuotePDF(
   const clonedTarget = targetElement.cloneNode(true) as HTMLElement;
 
   Object.assign(clonedTarget.style, {
+    display: 'block',
     transform: 'none',
     width: `${A4_WIDTH_PX}px`,
     maxWidth: `${A4_WIDTH_PX}px`,
@@ -447,7 +453,7 @@ export async function downloadQuotePDF(
         } else {
           // Post-table blocks: push any straddling block cleanly onto the next page
           const fullPageCap = PAGE_CONTENT_CSS_PX - CONT_TOP_GAP_CSS_PX - SAFE_BOTTOM_GAP_CSS_PX;
-          let pushedAny = false;
+          const pushedInPass: Array<{ blk: HTMLElement; baseTop: number }> = [];
           for (const blk of postTableBlocks) {
             const br = getRelRect(blk);
             if (
@@ -457,14 +463,14 @@ export async function downloadQuotePDF(
               br.height <= fullPageCap
             ) {
               const prevExtra = addedMargins.get(blk) || 0;
+              pushedInPass.push({ blk, baseTop: br.top - prevExtra });
               setAddedMarginTop(blk, prevExtra + (maxEnd - br.top + 4));
-              pushedAny = true;
             }
           }
-          if (pushedAny) {
+          if (pushedInPass.length > 0) {
             await waitFrame();
           }
-          // Snap pageEnd to just after the last block ending before maxEnd (avoid trailing blank space)
+          // Snap pageEnd to just after the last block ending before maxEnd
           let lastSafeBottom = tRect && tRect.bottom <= maxEnd ? tRect.bottom : currentPos;
           for (const blk of postTableBlocks) {
             const br = getRelRect(blk);
@@ -474,6 +480,20 @@ export async function downloadQuotePDF(
           }
           if (lastSafeBottom > currentPos + 12) {
             pageEnd = Math.min(maxEnd, lastSafeBottom + 2);
+          }
+          // Tighten pushed blocks so they start right after pageEnd (no extra top gap on next page)
+          if (pushedInPass.length > 0) {
+            for (const { blk } of pushedInPass) {
+              clearAddedMarginTop(blk);
+            }
+            await waitFrame();
+            for (const { blk } of pushedInPass) {
+              const naturalTop = getRelRect(blk).top;
+              if (naturalTop < pageEnd + 2) {
+                setAddedMarginTop(blk, pageEnd + 2 - naturalTop);
+              }
+            }
+            await waitFrame();
           }
         }
 

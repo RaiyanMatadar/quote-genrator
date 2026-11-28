@@ -69,19 +69,19 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
     }
   };
 
-  const renderTemplate = () => {
+  const renderTemplate = (pdfMode = false) => {
     switch (quote.branding.templateId) {
       case 'corporate':
-        return <CorporateTemplate quote={quote} />;
+        return <CorporateTemplate quote={quote} pdfMode={pdfMode} />;
       case 'creative':
-        return <CreativeTemplate quote={quote} />;
+        return <CreativeTemplate quote={quote} pdfMode={pdfMode} />;
       case 'nordic':
-        return <NordicTemplate quote={quote} />;
+        return <NordicTemplate quote={quote} pdfMode={pdfMode} />;
       case 'compact':
-        return <CompactTemplate quote={quote} />;
+        return <CompactTemplate quote={quote} pdfMode={pdfMode} />;
       case 'minimalist':
       default:
-        return <MinimalistTemplate quote={quote} />;
+        return <MinimalistTemplate quote={quote} pdfMode={pdfMode} />;
     }
   };
 
@@ -181,7 +181,19 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
               left: 0
             }}
           >
-            {renderTemplate()}
+            {renderTemplate(false)}
+          </div>
+          <div
+            id="quotation-pdf-target"
+            aria-hidden="true"
+            style={{
+              display: 'none',
+              width: `${a4WidthPx}px`,
+              minWidth: `${a4WidthPx}px`,
+              maxWidth: `${a4WidthPx}px`
+            }}
+          >
+            {renderTemplate(true)}
           </div>
         </div>
       </div>
