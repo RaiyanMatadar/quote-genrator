@@ -13,33 +13,20 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote }) => {
   const logoMaxWidth = Math.round(Math.min(88, Math.max(48, (quote.branding.logoWidth || 150) * 0.5)));
 
   return (
-    <div className="text-neutral-900 bg-white font-sans text-xs leading-relaxed p-10 w-[794px] min-w-[794px] max-w-[794px] min-h-[1123px] mx-auto box-border flex flex-col justify-between">
+    <div className="text-neutral-900 bg-white font-sans text-xs leading-relaxed p-9 w-[794px] min-w-[794px] max-w-[794px] min-h-[1123px] mx-auto box-border flex flex-col justify-between">
       <div>
         {/* Document Header */}
-        <div className="flex flex-row justify-between items-start gap-6 pb-4 border-b border-neutral-200">
-          <div className="min-w-0">
-            <h1
-              className="text-2xl font-bold tracking-tight uppercase break-words"
-              style={{ color: accent }}
-            >
-              {quote.meta.title || t.quote}
-            </h1>
-          </div>
-
-          <div className="text-right space-y-0.5 text-[11px] font-mono text-neutral-600 shrink-0">
-            <p><span className="text-neutral-400 font-sans">{t.quoteNumber}:</span> <span className="font-semibold text-neutral-900">{quote.meta.quoteNumber}</span></p>
-            <p><span className="text-neutral-400 font-sans">{t.date}:</span> {quote.meta.issueDate}</p>
-            {quote.meta.validUntil && (
-              <p><span className="text-neutral-400 font-sans">{t.validUntil}:</span> {quote.meta.validUntil}</p>
-            )}
-            {quote.meta.poNumber && (
-              <p><span className="text-neutral-400 font-sans">{t.poNumber}:</span> {quote.meta.poNumber}</p>
-            )}
-          </div>
+        <div data-pdf-block="header" className="pb-3.5 border-b border-neutral-200 text-center">
+          <h1
+            className="text-2xl font-bold tracking-tight uppercase break-words"
+            style={{ color: accent }}
+          >
+            {quote.meta.title || t.quote}
+          </h1>
         </div>
 
         {/* From & Quote To Side by Side */}
-        <div className="grid grid-cols-2 gap-6 py-5 border-b border-neutral-100">
+        <div data-pdf-block="parties" className="grid grid-cols-2 gap-6 py-4 border-b border-neutral-100">
           {/* From */}
           <div className="min-w-0">
             <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">
@@ -101,7 +88,7 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote }) => {
         </div>
 
         {/* Line Items Table */}
-        <div className="py-5">
+        <div className="py-4">
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-neutral-300 text-neutral-400 font-mono text-[10px] uppercase tracking-wider">
@@ -115,18 +102,18 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote }) => {
             <tbody className="divide-y divide-neutral-100">
               {quote.items.map((item, idx) => (
                 <tr key={item.id}>
-                  <td className="py-3 pr-2 font-mono text-[11px] text-neutral-400">{idx + 1}</td>
-                  <td className="py-3 px-2">
+                  <td className="py-2.5 pr-2 font-mono text-[11px] text-neutral-400">{idx + 1}</td>
+                  <td className="py-2.5 px-2">
                     <p className="font-medium text-neutral-900">{item.description || 'Item description'}</p>
                     {item.details && <p className="text-[11px] text-neutral-500 mt-0.5">{item.details}</p>}
                   </td>
-                  <td className="py-3 px-2 text-right font-mono text-neutral-700">
+                  <td className="py-2.5 px-2 text-right font-mono text-neutral-700">
                     {item.quantity} {item.unit && <span className="text-[10px] text-neutral-400">{item.unit}</span>}
                   </td>
-                  <td className="py-3 px-2 text-right font-mono text-neutral-700">
+                  <td className="py-2.5 px-2 text-right font-mono text-neutral-700">
                     {formatMoney(item.rate, quote.currency)}
                   </td>
-                  <td className="py-3 pl-2 text-right font-mono font-medium text-neutral-900">
+                  <td className="py-2.5 pl-2 text-right font-mono font-medium text-neutral-900">
                     {formatMoney(item.amount, quote.currency)}
                   </td>
                 </tr>
@@ -136,11 +123,11 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote }) => {
         </div>
 
         {/* Financials & Calculation Breakdown */}
-        <div className="flex flex-row justify-between items-start gap-8 pt-4 pb-8 border-t border-neutral-200">
+        <div className="flex flex-row justify-between items-start gap-8 pt-4 pb-4 border-t border-neutral-200">
           {/* Notes & Terms on Left */}
-          <div className="w-1/2 space-y-4">
+          <div className="w-1/2 space-y-3">
             {quote.payment.notes && (
-              <div>
+              <div data-pdf-block="notes">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1">
                   {t.notes}
                 </span>
@@ -149,7 +136,7 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote }) => {
             )}
 
             {quote.payment.terms && (
-              <div>
+              <div data-pdf-block="terms">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1">
                   {t.termsAndConditions}
                 </span>
@@ -158,7 +145,7 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote }) => {
             )}
 
             {(quote.payment.bankName || quote.payment.accountNumber || quote.payment.paymentLink) && (
-              <div className="p-3 bg-neutral-50 rounded-md border border-neutral-100 text-[11px] space-y-1">
+              <div data-pdf-block="payment" className="p-3 bg-neutral-50 rounded-md border border-neutral-100 text-[11px] space-y-1">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 block mb-1">
                   {t.paymentInstructions}
                 </span>
@@ -176,7 +163,7 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote }) => {
           </div>
 
           {/* Totals Table on Right */}
-          <div className="w-2/5 space-y-2 text-xs font-mono">
+          <div data-pdf-block="totals" className="w-2/5 space-y-1.5 text-xs font-mono">
             <div className="flex justify-between py-1 text-neutral-600">
               <span className="font-sans">{t.subtotal}</span>
               <span>{formatMoney(quote.financials.subtotal, quote.currency)}</span>
@@ -229,45 +216,61 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote }) => {
         </div>
       </div>
 
-      {/* Signature & Acceptance Block */}
-      {quote.signature.enabled && (
-        <div className="pt-6 border-t border-neutral-200 mt-auto">
-          {quote.signature.declarationText && (
-            <p className="text-[10px] text-neutral-400 italic mb-4 max-w-lg">
-              {quote.signature.declarationText}
-            </p>
-          )}
+      {/* Signature & Document Details Footer */}
+      <div className="mt-auto pt-4 space-y-4">
+        {quote.signature.enabled && (
+          <div data-pdf-block="signature" className="pt-4 border-t border-neutral-200">
+            {quote.signature.declarationText && (
+              <p className="text-[10px] text-neutral-400 italic mb-3 max-w-lg">
+                {quote.signature.declarationText}
+              </p>
+            )}
 
-          <div className="flex justify-between items-end">
-            <div className="space-y-1">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">
-                {t.authorizedSignature}
-              </span>
-              {quote.signature.type === 'drawn' && quote.signature.dataUrl ? (
-                <div className="h-14 flex items-end">
-                  <img src={quote.signature.dataUrl} alt="Signature" className="max-h-12 object-contain" />
-                </div>
-              ) : (
-                <div className="h-10 flex items-end">
-                  <span className="font-serif italic text-lg text-neutral-900">
-                    {quote.signature.typedName || quote.from.name}
-                  </span>
-                </div>
-              )}
-              <div className="w-48 border-b border-neutral-400 pt-1" />
-              <p className="text-[11px] font-medium text-neutral-800">{quote.signature.signerTitle || 'Authorized Representative'}</p>
-            </div>
+            <div className="flex justify-between items-end">
+              <div className="space-y-1">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">
+                  {t.authorizedSignature}
+                </span>
+                {quote.signature.type === 'drawn' && quote.signature.dataUrl ? (
+                  <div className="h-12 flex items-end">
+                    <img src={quote.signature.dataUrl} alt="Signature" className="max-h-11 object-contain" />
+                  </div>
+                ) : (
+                  <div className="h-9 flex items-end">
+                    <span className="font-serif italic text-lg text-neutral-900">
+                      {quote.signature.typedName || quote.from.name}
+                    </span>
+                  </div>
+                )}
+                <div className="w-48 border-b border-neutral-400 pt-1" />
+                <p className="text-[11px] font-medium text-neutral-800">{quote.signature.signerTitle || 'Authorized Representative'}</p>
+              </div>
 
-            <div className="text-right space-y-1">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">
-                {t.signatureDate}
-              </span>
-              <p className="font-mono text-xs text-neutral-800">{quote.signature.signedDate || quote.meta.issueDate}</p>
-              <div className="w-32 border-b border-neutral-400 pt-1" />
+              <div className="text-right space-y-1">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">
+                  {t.signatureDate}
+                </span>
+                <p className="font-mono text-xs text-neutral-800">{quote.signature.signedDate || quote.meta.issueDate}</p>
+                <div className="w-32 border-b border-neutral-400 pt-1" />
+              </div>
             </div>
           </div>
+        )}
+
+        <div
+          data-pdf-block="doc-meta"
+          className="pt-3 border-t border-neutral-200 flex flex-wrap justify-between items-center gap-x-6 gap-y-1 text-[11px] font-mono text-neutral-600"
+        >
+          <p><span className="text-neutral-400 font-sans">{t.quoteNumber}:</span> <span className="font-semibold text-neutral-900">{quote.meta.quoteNumber}</span></p>
+          <p><span className="text-neutral-400 font-sans">{t.date}:</span> {quote.meta.issueDate}</p>
+          {quote.meta.validUntil && (
+            <p><span className="text-neutral-400 font-sans">{t.validUntil}:</span> {quote.meta.validUntil}</p>
+          )}
+          {quote.meta.poNumber && (
+            <p><span className="text-neutral-400 font-sans">{t.poNumber}:</span> {quote.meta.poNumber}</p>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 };

@@ -13,33 +13,20 @@ export const NordicTemplate: React.FC<TemplateProps> = ({ quote }) => {
   const logoMaxWidth = Math.round(Math.min(84, Math.max(48, (quote.branding.logoWidth || 150) * 0.48)));
 
   return (
-    <div className="text-neutral-800 bg-[#fafafa] font-sans text-xs leading-relaxed p-10 w-[794px] min-w-[794px] max-w-[794px] min-h-[1123px] mx-auto box-border flex flex-col justify-between">
+    <div className="text-neutral-800 bg-[#fafafa] font-sans text-xs leading-relaxed p-9 w-[794px] min-w-[794px] max-w-[794px] min-h-[1123px] mx-auto box-border flex flex-col justify-between">
       <div>
         {/* Soft Nordic Header */}
-        <div className="bg-white px-5 py-4 rounded-2xl border border-neutral-200/80 mb-4 flex flex-row justify-between items-center gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <span
-              className="inline-block px-3 py-1 rounded-full text-white text-[10px] font-mono uppercase tracking-widest font-semibold shrink-0"
-              style={{ backgroundColor: accent }}
-            >
-              {quote.meta.title || t.quote}
-            </span>
-            <p className="text-sm font-mono font-bold text-neutral-900 truncate">#{quote.meta.quoteNumber}</p>
-          </div>
-
-          <div className="text-right font-mono text-[11px] text-neutral-500 flex flex-wrap items-center justify-end gap-x-4 gap-y-0.5 shrink-0">
-            <span><span className="font-sans text-neutral-400">{t.date}:</span> {quote.meta.issueDate}</span>
-            {quote.meta.validUntil && (
-              <span><span className="font-sans text-neutral-400">{t.validUntil}:</span> {quote.meta.validUntil}</span>
-            )}
-            {quote.meta.poNumber && (
-              <span><span className="font-sans text-neutral-400">{t.poNumber}:</span> {quote.meta.poNumber}</span>
-            )}
-          </div>
+        <div data-pdf-block="header" className="bg-white px-5 py-3.5 rounded-2xl border border-neutral-200/80 mb-4 flex flex-row justify-center items-center">
+          <span
+            className="inline-block px-4 py-1 rounded-full text-white text-xs font-mono uppercase tracking-widest font-semibold"
+            style={{ backgroundColor: accent }}
+          >
+            {quote.meta.title || t.quote}
+          </span>
         </div>
 
         {/* From & Quote To Side by Side */}
-        <div className="grid grid-cols-2 gap-4 mb-4">
+        <div data-pdf-block="parties" className="grid grid-cols-2 gap-4 mb-4">
           {/* From Card */}
           <div className="min-w-0 bg-white p-4 rounded-2xl border border-neutral-200/80">
             <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">{t.from}</span>
@@ -126,23 +113,37 @@ export const NordicTemplate: React.FC<TemplateProps> = ({ quote }) => {
         </div>
 
         {/* Totals & Notes */}
-        <div className="grid grid-cols-2 gap-6 mb-6">
-          <div className="bg-white p-6 rounded-2xl border border-neutral-200/80 space-y-3">
+        <div className="grid grid-cols-2 gap-5 mb-4 items-start">
+          <div className="space-y-3">
             {quote.payment.notes && (
-              <div>
+              <div data-pdf-block="notes" className="bg-white p-5 rounded-2xl border border-neutral-200/80">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1">{t.notes}</span>
                 <p className="text-neutral-600 text-[11px] whitespace-pre-line">{quote.payment.notes}</p>
               </div>
             )}
             {quote.payment.terms && (
-              <div>
+              <div data-pdf-block="terms" className="bg-white p-5 rounded-2xl border border-neutral-200/80">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1">{t.termsAndConditions}</span>
                 <p className="text-neutral-500 text-[11px] whitespace-pre-line">{quote.payment.terms}</p>
               </div>
             )}
+            {(quote.payment.bankName || quote.payment.accountNumber || quote.payment.paymentLink) && (
+              <div data-pdf-block="payment" className="bg-white p-5 rounded-2xl border border-neutral-200/80 text-[11px] space-y-1">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1">{t.paymentInstructions}</span>
+                {quote.payment.bankName && <p><span className="text-neutral-400">{t.bankName}:</span> {quote.payment.bankName}</p>}
+                {quote.payment.accountNumber && <p><span className="text-neutral-400">{t.accountNumber}:</span> {quote.payment.accountNumber}</p>}
+                {quote.payment.ibanSwift && <p><span className="text-neutral-400">{t.ibanSwift}:</span> {quote.payment.ibanSwift}</p>}
+                {quote.payment.paymentLink && (
+                  <p className="pt-1">
+                    <span className="text-neutral-400">{t.payOnline}:</span>{' '}
+                    <span className="text-blue-600 underline font-mono break-all">{quote.payment.paymentLink}</span>
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
-          <div className="bg-white p-6 rounded-2xl border border-neutral-200/80 space-y-2 text-xs font-mono">
+          <div data-pdf-block="totals" className="bg-white p-5 rounded-2xl border border-neutral-200/80 space-y-2 text-xs font-mono">
             <div className="flex justify-between py-1 text-neutral-500">
               <span className="font-sans">{t.subtotal}</span>
               <span>{formatMoney(quote.financials.subtotal, quote.currency)}</span>
@@ -167,23 +168,49 @@ export const NordicTemplate: React.FC<TemplateProps> = ({ quote }) => {
         </div>
       </div>
 
-      {quote.signature.enabled && (
-        <div className="bg-white p-6 rounded-2xl border border-neutral-200/80 mt-auto flex justify-between items-end">
-          <div>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">{t.authorizedSignature}</span>
-            {quote.signature.type === 'drawn' && quote.signature.dataUrl ? (
-              <img src={quote.signature.dataUrl} alt="Signature" className="h-10 object-contain" />
-            ) : (
-              <p className="font-serif italic text-base text-neutral-900 py-1">{quote.signature.typedName || quote.from.name}</p>
+      <div className="mt-auto space-y-3">
+        {quote.signature.enabled && (
+          <div data-pdf-block="signature" className="bg-white p-5 rounded-2xl border border-neutral-200/80">
+            {quote.signature.declarationText && (
+              <p className="text-[10px] text-neutral-400 italic mb-3 max-w-lg">
+                {quote.signature.declarationText}
+              </p>
             )}
-            <div className="w-40 border-b border-neutral-300 pt-1" />
+            <div className="flex justify-between items-end">
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">{t.authorizedSignature}</span>
+                {quote.signature.type === 'drawn' && quote.signature.dataUrl ? (
+                  <img src={quote.signature.dataUrl} alt="Signature" className="h-10 object-contain" />
+                ) : (
+                  <p className="font-serif italic text-base text-neutral-900 py-1">{quote.signature.typedName || quote.from.name}</p>
+                )}
+                <div className="w-40 border-b border-neutral-300 pt-1" />
+                {quote.signature.signerTitle && (
+                  <p className="text-[11px] font-medium text-neutral-800 mt-1">{quote.signature.signerTitle}</p>
+                )}
+              </div>
+              <div className="text-right">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">{t.signatureDate}</span>
+                <p className="font-mono text-xs">{quote.signature.signedDate}</p>
+              </div>
+            </div>
           </div>
-          <div className="text-right">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">{t.signatureDate}</span>
-            <p className="font-mono text-xs">{quote.signature.signedDate}</p>
-          </div>
+        )}
+
+        <div
+          data-pdf-block="doc-meta"
+          className="bg-white px-5 py-3.5 rounded-2xl border border-neutral-200/80 flex flex-wrap justify-between items-center gap-x-6 gap-y-1 font-mono text-[11px] text-neutral-500"
+        >
+          <span><span className="font-sans text-neutral-400">{t.quoteNumber}:</span> <span className="font-bold text-neutral-900">{quote.meta.quoteNumber}</span></span>
+          <span><span className="font-sans text-neutral-400">{t.date}:</span> {quote.meta.issueDate}</span>
+          {quote.meta.validUntil && (
+            <span><span className="font-sans text-neutral-400">{t.validUntil}:</span> {quote.meta.validUntil}</span>
+          )}
+          {quote.meta.poNumber && (
+            <span><span className="font-sans text-neutral-400">{t.poNumber}:</span> {quote.meta.poNumber}</span>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 };

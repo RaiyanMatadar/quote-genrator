@@ -225,7 +225,347 @@ export async function downloadQuotePDF(
       requestAnimationFrame(() => resolve());
     });
 
-    // Capture full quotation
+    const PAGE_CONTENT_CSS_PX = (CONTENT_HEIGHT_MM / PAGE_WIDTH_MM) * A4_WIDTH_PX;
+    const SAFE_BOTTOM_GAP_CSS_PX = 26;
+    const CONT_TOP_GAP_CSS_PX = 22;
+    const PAGE1_USABLE_CSS_PX = PAGE_CONTENT_CSS_PX - SAFE_BOTTOM_GAP_CSS_PX;
+
+    const templateRoot = clonedTarget.firstElementChild as HTMLElement | null;
+    if (templateRoot) {
+      templateRoot.style.minHeight = '0';
+      templateRoot.style.height = 'auto';
+      templateRoot.style.justifyContent = 'flex-start';
+    }
+
+    const waitFrame = () =>
+      new Promise<void>((resolve) => {
+        requestAnimationFrame(() => resolve());
+      });
+
+    await waitFrame();
+
+    const getRelRect = (el: Element) => {
+      const rootTop = clonedTarget.getBoundingClientRect().top;
+      const r = el.getBoundingClientRect();
+      return {
+        top: r.top - rootTop,
+        bottom: r.bottom - rootTop,
+        height: r.height
+      };
+    };
+
+    const getContentBottomCss = (): number => {
+      const blocks = Array.from(
+        clonedTarget.querySelectorAll('[data-pdf-block], table')
+      );
+      if (blocks.length === 0) {
+        return clonedTarget.getBoundingClientRect().height;
+      }
+      let maxBottom = 0;
+      for (const el of blocks) {
+        const b = getRelRect(el).bottom;
+        if (b > maxBottom) maxBottom = b;
+      }
+      return Math.min(clonedTarget.getBoundingClientRect().height, maxBottom + 4);
+    };
+
+    // Slight spacing tightening pass so near-1-page quotes fit cleanly on page 1
+    const initialBottom = getContentBottomCss();
+    if (initialBottom > PAGE1_USABLE_CSS_PX && initialBottom <= PAGE1_USABLE_CSS_PX * 1.15) {
+      const savedStyles: Array<{ el: HTMLElement; cssText: string }> = [];
+      const saveAndSet = (el: HTMLElement, fn: () => void) => {
+        savedStyles.push({ el, cssText: el.style.cssText });
+        fn();
+      };
+
+      if (templateRoot) {
+        saveAndSet(templateRoot, () => {
+          templateRoot.style.padding = '22px 34px';
+        });
+      }
+      clonedTarget.querySelectorAll('th, td').forEach((cell) => {
+        const htmlCell = cell as HTMLElement;
+        saveAndSet(htmlCell, () => {
+          htmlCell.style.paddingTop = '5px';
+          htmlCell.style.paddingBottom = '5px';
+        });
+      });
+      clonedTarget.querySelectorAll('[data-pdf-block]').forEach((blk) => {
+        const htmlBlk = blk as HTMLElement;
+        const kind = htmlBlk.getAttribute('data-pdf-block');
+        if (kind === 'header') {
+          saveAndSet(htmlBlk, () => {
+            htmlBlk.style.paddingBottom = '8px';
+            htmlBlk.style.marginBottom = '6px';
+          });
+        } else if (kind === 'parties') {
+          saveAndSet(htmlBlk, () => {
+            htmlBlk.style.paddingTop = '10px';
+            htmlBlk.style.paddingBottom = '10px';
+            htmlBlk.style.marginBottom = '6px';
+          });
+        } else if (kind === 'payment' || kind === 'totals') {
+          saveAndSet(htmlBlk, () => {
+            htmlBlk.style.padding = '8px 10px';
+          });
+        } else if (kind === 'signature') {
+          saveAndSet(htmlBlk, () => {
+            htmlBlk.style.paddingTop = '10px';
+          });
+        } else if (kind === 'doc-meta') {
+          saveAndSet(htmlBlk, () => {
+            htmlBlk.style.paddingTop = '8px';
+            htmlBlk.style.marginTop = '6px';
+          });
+        }
+      });
+      // Also tighten vertical padding on direct section wrappers inside templateRoot
+      if (templateRoot) {
+        templateRoot.querySelectorAll(':scope > div > div').forEach((child) => {
+          const htmlChild = child as HTMLElement;
+          if (!htmlChild.hasAttribute('data-pdf-block')) {
+            const pt = parseFloat(window.getComputedStyle(htmlChild).paddingTop) || 0;
+            const pb = parseFloat(window.getComputedStyle(htmlChild).paddingBottom) || 0;
+            if (pt > 10 || pb > 10) {
+              saveAndSet(htmlChild, () => {
+                if (pt > 10) htmlChild.style.paddingTop = '8px';
+                if (pb > 10) htmlChild.style.paddingBottom = '8px';
+              });
+            }
+          }
+        });
+      }
+
+      await waitFrame();
+      if (getContentBottomCss() > PAGE1_USABLE_CSS_PX) {
+        for (const s of savedStyles) {
+          s.el.style.cssText = s.cssText;
+        }
+        await waitFrame();
+      }
+    }
+
+    // Track added marginTop adjustments so we can reset/rebalance cleanly
+    const addedMargins = new Map<HTMLElement, number>();
+    const setAddedMarginTop = (el: HTMLElement, extraPx: number) => {
+      const prevExtra = addedMargins.get(el) || 0;
+      const baseMargin = (parseFloat(window.getComputedStyle(el).marginTop) || 0) - prevExtra;
+      el.style.marginTop = `${Math.max(0, baseMargin + extraPx)}px`;
+      addedMargins.set(el, extraPx);
+    };
+    const clearAddedMarginTop = (el: HTMLElement) => {
+      const prevExtra = addedMargins.get(el);
+      if (prevExtra !== undefined) {
+        const current = parseFloat(window.getComputedStyle(el).marginTop) || 0;
+        el.style.marginTop = `${Math.max(0, current - prevExtra)}px`;
+        addedMargins.delete(el);
+      }
+    };
+
+    interface PageSliceCss {
+      start: number;
+      end: number;
+      maxEnd: number;
+      topPad: number;
+      repeatHeader: boolean;
+    }
+
+    const tableEl = clonedTarget.querySelector('table');
+    const theadEl = tableEl?.querySelector('thead') || null;
+    const notesEl = clonedTarget.querySelector('[data-pdf-block="notes"]') as HTMLElement | null;
+    const termsEl = clonedTarget.querySelector('[data-pdf-block="terms"]') as HTMLElement | null;
+    const paymentEl = clonedTarget.querySelector('[data-pdf-block="payment"]') as HTMLElement | null;
+    const totalsEl = clonedTarget.querySelector('[data-pdf-block="totals"]') as HTMLElement | null;
+    const signatureEl = clonedTarget.querySelector('[data-pdf-block="signature"]') as HTMLElement | null;
+    const docMetaEl = clonedTarget.querySelector('[data-pdf-block="doc-meta"]') as HTMLElement | null;
+
+    const postTableBlocks = [notesEl, termsEl, paymentEl, totalsEl, signatureEl, docMetaEl].filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
+    const contentOnlyPostBlocks = [notesEl, termsEl, paymentEl, totalsEl].filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
+
+    const buildPagesCss = async (forcedEarlyTableBreakRow?: HTMLTableRowElement | null): Promise<PageSliceCss[]> => {
+      await waitFrame();
+      const pagesCss: PageSliceCss[] = [];
+      let currentPos = 0;
+      let pageIndex = 0;
+      const headerH = theadEl ? getRelRect(theadEl).height : 0;
+
+      while (pageIndex < 50) {
+        const totalBottom = getContentBottomCss();
+        if (currentPos >= totalBottom - 1) break;
+
+        const topPad = pageIndex === 0 ? 0 : CONT_TOP_GAP_CSS_PX;
+        const tRect = tableEl ? getRelRect(tableEl) : null;
+        const continuesTable = Boolean(
+          tRect && theadEl && currentPos > tRect.top + headerH + 1 && currentPos < tRect.bottom - 1
+        );
+        const repHeader = continuesTable ? headerH : 0;
+        const capacity = PAGE_CONTENT_CSS_PX - topPad - repHeader - SAFE_BOTTOM_GAP_CSS_PX;
+        const maxEnd = currentPos + capacity;
+
+        if (totalBottom <= maxEnd) {
+          pagesCss.push({
+            start: currentPos,
+            end: totalBottom,
+            maxEnd,
+            topPad,
+            repeatHeader: continuesTable
+          });
+          break;
+        }
+
+        const rowEls = tableEl ? Array.from(tableEl.querySelectorAll('tbody tr')) : [];
+        let pageEnd = maxEnd;
+
+        if (tRect && maxEnd <= tRect.bottom + 2 && rowEls.length > 0) {
+          // Break cleanly between table rows without splitting any row
+          let chosenRow: HTMLTableRowElement | null = null;
+          for (const row of rowEls) {
+            const rr = getRelRect(row);
+            if (rr.bottom > maxEnd) {
+              chosenRow = row;
+              break;
+            }
+          }
+          if (
+            forcedEarlyTableBreakRow &&
+            tRect.bottom <= maxEnd + 200 &&
+            getRelRect(forcedEarlyTableBreakRow).top > currentPos + repHeader + 24 &&
+            getRelRect(forcedEarlyTableBreakRow).top < maxEnd
+          ) {
+            chosenRow = forcedEarlyTableBreakRow;
+          }
+          if (chosenRow) {
+            const cr = getRelRect(chosenRow);
+            if (cr.top > currentPos + repHeader + 20) {
+              pageEnd = cr.top;
+            }
+          }
+        } else {
+          // Post-table blocks: push any straddling block cleanly onto the next page
+          const fullPageCap = PAGE_CONTENT_CSS_PX - CONT_TOP_GAP_CSS_PX - SAFE_BOTTOM_GAP_CSS_PX;
+          let pushedAny = false;
+          for (const blk of postTableBlocks) {
+            const br = getRelRect(blk);
+            if (
+              br.top < maxEnd - 1 &&
+              br.bottom > maxEnd &&
+              br.top > currentPos + 12 &&
+              br.height <= fullPageCap
+            ) {
+              const prevExtra = addedMargins.get(blk) || 0;
+              setAddedMarginTop(blk, prevExtra + (maxEnd - br.top + 4));
+              pushedAny = true;
+            }
+          }
+          if (pushedAny) {
+            await waitFrame();
+          }
+          // Snap pageEnd to just after the last block ending before maxEnd (avoid trailing blank space)
+          let lastSafeBottom = tRect && tRect.bottom <= maxEnd ? tRect.bottom : currentPos;
+          for (const blk of postTableBlocks) {
+            const br = getRelRect(blk);
+            if (br.bottom <= maxEnd + 1 && br.bottom > lastSafeBottom) {
+              lastSafeBottom = br.bottom;
+            }
+          }
+          if (lastSafeBottom > currentPos + 12) {
+            pageEnd = Math.min(maxEnd, lastSafeBottom + 2);
+          }
+        }
+
+        if (pageEnd <= currentPos + 4) {
+          pageEnd = Math.min(totalBottom, maxEnd);
+        }
+
+        pagesCss.push({
+          start: currentPos,
+          end: pageEnd,
+          maxEnd,
+          topPad,
+          repeatHeader: continuesTable
+        });
+        currentPos = pageEnd;
+        pageIndex++;
+      }
+
+      return pagesCss;
+    };
+
+    let pagesCss = await buildPagesCss();
+
+    // Prevent signature / doc-meta from sitting alone or fragmenting on the last page
+    for (let attempt = 0; attempt < 4 && pagesCss.length >= 2; attempt++) {
+      const lastPage = pagesCss[pagesCss.length - 1];
+      const prevPage = pagesCss[pagesCss.length - 2];
+
+      const rowsOnLast = tableEl
+        ? Array.from(tableEl.querySelectorAll('tbody tr')).some((r) => {
+            const rr = getRelRect(r);
+            return rr.top >= lastPage.start - 2 && rr.bottom <= lastPage.end + 2;
+          })
+        : false;
+
+      const contentBlocksOnLast = contentOnlyPostBlocks.some((blk) => {
+        const br = getRelRect(blk);
+        return br.top >= lastPage.start - 2 && br.bottom <= lastPage.end + 2;
+      });
+
+      const sigOnLast = signatureEl ? getRelRect(signatureEl).top >= lastPage.start - 2 : false;
+      const sigOnPrev = signatureEl
+        ? getRelRect(signatureEl).bottom <= prevPage.end + 2 && getRelRect(signatureEl).top >= prevPage.start - 2
+        : false;
+      const metaOnLast = docMetaEl ? getRelRect(docMetaEl).top >= lastPage.start - 2 : false;
+
+      if (sigOnPrev && metaOnLast && !rowsOnLast && !contentBlocksOnLast && signatureEl) {
+        // Doc meta spilled alone after signature: pull signature onto lastPage with doc meta
+        const sr = getRelRect(signatureEl);
+        const prevExtra = addedMargins.get(signatureEl) || 0;
+        setAddedMarginTop(signatureEl, prevExtra + (prevPage.maxEnd - sr.top + 4));
+        pagesCss = await buildPagesCss();
+        continue;
+      }
+
+      if ((sigOnLast || metaOnLast) && !rowsOnLast && !contentBlocksOnLast) {
+        // Signature (and/or doc-meta) is alone on the last page: pull the preceding block with it
+        const blocksOnPrev = contentOnlyPostBlocks
+          .map((blk) => ({ blk, rect: getRelRect(blk) }))
+          .filter(({ rect }) => rect.top >= prevPage.start + 8 && rect.bottom <= prevPage.end + 2)
+          .sort((a, b) => b.rect.bottom - a.rect.bottom);
+
+        if (blocksOnPrev.length > 0) {
+          const pull = blocksOnPrev[0];
+          if (signatureEl) clearAddedMarginTop(signatureEl);
+          if (docMetaEl) clearAddedMarginTop(docMetaEl);
+          const prevExtra = addedMargins.get(pull.blk) || 0;
+          setAddedMarginTop(pull.blk, prevExtra + (prevPage.maxEnd - pull.rect.top + 4));
+          pagesCss = await buildPagesCss();
+          continue;
+        }
+
+        // If prevPage ended with table rows, pull the last 2 rows onto lastPage
+        if (tableEl) {
+          const rowsOnPrev = Array.from(tableEl.querySelectorAll('tbody tr')).filter((r) => {
+            const rr = getRelRect(r);
+            return rr.top >= prevPage.start - 2 && rr.bottom <= prevPage.end + 2;
+          });
+          if (rowsOnPrev.length >= 4) {
+            if (signatureEl) clearAddedMarginTop(signatureEl);
+            if (docMetaEl) clearAddedMarginTop(docMetaEl);
+            const earlyRow = rowsOnPrev[rowsOnPrev.length - 2] as HTMLTableRowElement;
+            pagesCss = await buildPagesCss(earlyRow);
+            continue;
+          }
+        }
+      }
+
+      break;
+    }
+
+    // Capture full quotation after DOM page-break adjustments
     const canvas = await html2canvas(clonedTarget, {
       scale: SCALE,
       useCORS: true,
@@ -244,58 +584,29 @@ export async function downloadQuotePDF(
     });
 
     // =========================================
-    // TABLE HEADER DETECTION
+    // TABLE HEADER EXTRACTION
     // =========================================
 
     const rootRect = clonedTarget.getBoundingClientRect();
+    const canvasScale = canvas.width / A4_WIDTH_PX;
 
-    const table = clonedTarget.querySelector('table');
-
-    let tableTop = -1;
-    let tableBottom = -1;
     let headerTop = -1;
     let headerHeight = 0;
 
-    const canvasScale = canvas.width / A4_WIDTH_PX;
-
-    if (table) {
-      const tableRect = table.getBoundingClientRect();
-
-      tableTop =
-        (tableRect.top - rootRect.top) * canvasScale;
-
-      tableBottom =
-        (tableRect.bottom - rootRect.top) * canvasScale;
-
-      const thead = table.querySelector('thead');
-
-      if (thead) {
-        const headerRect = thead.getBoundingClientRect();
-
-        headerTop =
-          (headerRect.top - rootRect.top) * canvasScale;
-
-        headerHeight =
-          headerRect.height * canvasScale;
-      }
+    if (tableEl && theadEl) {
+      const headerRect = theadEl.getBoundingClientRect();
+      headerTop = (headerRect.top - rootRect.top) * canvasScale;
+      headerHeight = headerRect.height * canvasScale;
     }
 
-    // Extract original table header from full canvas.
-    // This preserves the exact typography and alignment.
     let tableHeaderCanvas: HTMLCanvasElement | null = null;
 
-    if (
-      table &&
-      headerHeight > 0 &&
-      headerTop >= 0
-    ) {
+    if (tableEl && headerHeight > 0 && headerTop >= 0) {
       tableHeaderCanvas = document.createElement('canvas');
-
       tableHeaderCanvas.width = canvas.width;
       tableHeaderCanvas.height = Math.ceil(headerHeight);
 
       const headerCtx = tableHeaderCanvas.getContext('2d');
-
       if (headerCtx) {
         headerCtx.drawImage(
           canvas,
@@ -314,56 +625,26 @@ export async function downloadQuotePDF(
     }
 
     // =========================================
-    // PAGE CALCULATION
+    // PAGE CALCULATION (CANVAS COORDINATES)
     // =========================================
 
-    const contentHeightPx =
-      (CONTENT_HEIGHT_MM / PAGE_WIDTH_MM) * canvas.width;
-
-    const footerHeightPx =
-      (FOOTER_HEIGHT_MM / PAGE_WIDTH_MM) * canvas.width;
-
+    const contentHeightPx = (CONTENT_HEIGHT_MM / PAGE_WIDTH_MM) * canvas.width;
     const totalHeightPx = canvas.height;
 
-    const pages: Array<{
-      start: number;
-      end: number;
-      repeatHeader: boolean;
-    }> = [];
+    const pages = pagesCss.map((p) => ({
+      start: Math.max(0, Math.round(p.start * canvasScale)),
+      end: Math.min(totalHeightPx, Math.round(p.end * canvasScale)),
+      topPad: Math.round(p.topPad * canvasScale),
+      repeatHeader: p.repeatHeader
+    })).filter((p) => p.end > p.start + 4);
 
-    let currentPosition = 0;
-
-    while (currentPosition < totalHeightPx) {
-      // Check whether the current page starts inside the table.
-      const continuesTable =
-        tableHeaderCanvas !== null &&
-        currentPosition > tableTop + headerHeight &&
-        currentPosition < tableBottom;
-
-      // Reserve space for the repeated table heading.
-      const repeatedHeaderHeight = continuesTable
-        ? headerHeight
-        : 0;
-
-      const availableHeight =
-        contentHeightPx - repeatedHeaderHeight;
-
-      const pageEnd = Math.min(
-        currentPosition + availableHeight,
-        totalHeightPx
-      );
-
-      if (pageEnd <= currentPosition) {
-        throw new Error('Unable to calculate PDF page boundaries.');
-      }
-
+    if (pages.length === 0) {
       pages.push({
-        start: currentPosition,
-        end: pageEnd,
-        repeatHeader: continuesTable
+        start: 0,
+        end: totalHeightPx,
+        topPad: 0,
+        repeatHeader: false
       });
-
-      currentPosition = pageEnd;
     }
 
     // =========================================
@@ -376,57 +657,41 @@ export async function downloadQuotePDF(
       }
 
       const page = pages[i];
-
-      const repeatedHeaderHeight =
-        page.repeatHeader ? headerHeight : 0;
-
-      const sourceHeight = page.end - page.start;
+      const repeatedHeaderHeight = page.repeatHeader && tableHeaderCanvas ? headerHeight : 0;
+      const sourceHeight = Math.min(page.end - page.start, totalHeightPx - page.start);
 
       // A4 page canvas with reserved footer area
       const pageCanvas = document.createElement('canvas');
-
       pageCanvas.width = canvas.width;
       pageCanvas.height = Math.ceil(contentHeightPx);
 
       const ctx = pageCanvas.getContext('2d');
-
       if (!ctx) {
         throw new Error('Unable to create PDF page canvas.');
       }
 
       ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
 
-      ctx.fillRect(
-        0,
-        0,
-        pageCanvas.width,
-        pageCanvas.height
-      );
-
-      // Repeat table header on continuing pages.
-      if (
-        page.repeatHeader &&
-        tableHeaderCanvas
-      ) {
-        ctx.drawImage(
-          tableHeaderCanvas,
-          0,
-          0
-        );
+      // Repeat table header on continuing pages below top margin.
+      if (page.repeatHeader && tableHeaderCanvas) {
+        ctx.drawImage(tableHeaderCanvas, 0, page.topPad);
       }
 
-      // Draw page content below repeated table header.
-      ctx.drawImage(
-        canvas,
-        0,
-        Math.round(page.start),
-        canvas.width,
-        Math.ceil(sourceHeight),
-        0,
-        Math.round(repeatedHeaderHeight),
-        canvas.width,
-        Math.ceil(sourceHeight)
-      );
+      // Draw page content below top margin & repeated table header.
+      if (sourceHeight > 0) {
+        ctx.drawImage(
+          canvas,
+          0,
+          page.start,
+          canvas.width,
+          Math.ceil(sourceHeight),
+          0,
+          Math.round(page.topPad + repeatedHeaderHeight),
+          canvas.width,
+          Math.ceil(sourceHeight)
+        );
+      }
 
       // Convert page to image
       const imageData = pageCanvas.toDataURL(

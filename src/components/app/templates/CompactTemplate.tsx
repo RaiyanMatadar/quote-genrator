@@ -16,23 +16,14 @@ export const CompactTemplate: React.FC<TemplateProps> = ({ quote }) => {
     <div className="text-neutral-900 bg-white font-mono text-[11px] leading-tight p-7 w-[794px] min-w-[794px] max-w-[794px] min-h-[1123px] mx-auto box-border flex flex-col justify-between border border-neutral-300">
       <div>
         {/* Compact Spec-Sheet Top Bar */}
-        <div className="border-b border-neutral-300 pb-3 mb-3 flex flex-row justify-between items-end gap-4">
-          <div className="min-w-0">
-            <h1 className="text-xl font-bold uppercase tracking-wider font-sans break-words" style={{ color: accent }}>
-              {quote.meta.title || t.quote}
-            </h1>
-            <p className="text-xs font-bold mt-0.5">DOC ID: {quote.meta.quoteNumber}</p>
-          </div>
-
-          <div className="text-right space-y-0.5 text-[10px] text-neutral-600 shrink-0">
-            <p>DATE: {quote.meta.issueDate}</p>
-            {quote.meta.validUntil && <p>VALID: {quote.meta.validUntil}</p>}
-            {quote.meta.poNumber && <p>PO: {quote.meta.poNumber}</p>}
-          </div>
+        <div data-pdf-block="header" className="border-b border-neutral-300 pb-2.5 mb-3 text-center">
+          <h1 className="text-xl font-bold uppercase tracking-wider font-sans break-words" style={{ color: accent }}>
+            {quote.meta.title || t.quote}
+          </h1>
         </div>
 
         {/* From & Quote To Side by Side */}
-        <div className="grid grid-cols-2 gap-3 mb-3">
+        <div data-pdf-block="parties" className="grid grid-cols-2 gap-3 mb-3">
           <div className="min-w-0 border border-neutral-300 p-2.5 bg-neutral-50/50">
             <span className="text-[9px] uppercase tracking-widest text-neutral-400 block mb-1.5">// {t.from}</span>
             <div className="flex flex-row items-start gap-2.5">
@@ -109,28 +100,32 @@ export const CompactTemplate: React.FC<TemplateProps> = ({ quote }) => {
         </table>
 
         {/* Compact Totals & Banking */}
-        <div className="grid grid-cols-2 gap-4">
-          <div className="border border-neutral-300 p-2.5 space-y-2 text-[10px]">
+        <div className="grid grid-cols-2 gap-3 mb-3 items-start">
+          <div className="space-y-2 text-[10px]">
             {quote.payment.notes && (
-              <div>
+              <div data-pdf-block="notes" className="border border-neutral-300 p-2.5">
                 <span className="text-[9px] uppercase tracking-widest text-neutral-400 block">// NOTES</span>
                 <p className="text-neutral-700 whitespace-pre-line">{quote.payment.notes}</p>
               </div>
             )}
             {quote.payment.terms && (
-              <div>
+              <div data-pdf-block="terms" className="border border-neutral-300 p-2.5">
                 <span className="text-[9px] uppercase tracking-widest text-neutral-400 block">// TERMS</span>
                 <p className="text-neutral-600 whitespace-pre-line">{quote.payment.terms}</p>
               </div>
             )}
-            {quote.payment.accountNumber && (
-              <div className="pt-1 border-t border-neutral-200 text-neutral-700">
-                <span>WIRE: {quote.payment.bankName} | ACC: {quote.payment.accountNumber}</span>
+            {(quote.payment.bankName || quote.payment.accountNumber || quote.payment.paymentLink) && (
+              <div data-pdf-block="payment" className="border border-neutral-300 p-2.5 text-neutral-700 space-y-0.5">
+                <span className="text-[9px] uppercase tracking-widest text-neutral-400 block">// {t.paymentInstructions}</span>
+                {quote.payment.bankName && <p>BANK: {quote.payment.bankName}</p>}
+                {quote.payment.accountNumber && <p>ACC: {quote.payment.accountNumber}</p>}
+                {quote.payment.ibanSwift && <p>IBAN: {quote.payment.ibanSwift}</p>}
+                {quote.payment.paymentLink && <p className="break-all text-blue-600 underline">{quote.payment.paymentLink}</p>}
               </div>
             )}
           </div>
 
-          <div className="border border-neutral-300 p-2.5 space-y-1 text-right">
+          <div data-pdf-block="totals" className="border border-neutral-300 p-2.5 space-y-1 text-right">
             <div className="flex justify-between text-neutral-600">
               <span>SUBTOTAL:</span>
               <span>{formatMoney(quote.financials.subtotal, quote.currency)}</span>
@@ -155,24 +150,44 @@ export const CompactTemplate: React.FC<TemplateProps> = ({ quote }) => {
         </div>
       </div>
 
-      {quote.signature.enabled && (
-        <div className="border-t border-neutral-300 pt-3 mt-auto flex justify-between items-end text-[10px]">
-          <div>
-            <span className="text-neutral-400">// AUTHORIZED SIGNATURE</span>
-            {quote.signature.type === 'drawn' && quote.signature.dataUrl ? (
-              <img src={quote.signature.dataUrl} alt="Signature" className="h-8 object-contain my-1" />
-            ) : (
-              <p className="font-serif italic text-sm my-1">{quote.signature.typedName || quote.from.name}</p>
+      <div className="mt-auto pt-2 space-y-2">
+        {quote.signature.enabled && (
+          <div data-pdf-block="signature" className="border-t border-neutral-300 pt-3 text-[10px]">
+            {quote.signature.declarationText && (
+              <p className="text-[9px] text-neutral-400 italic mb-2">{quote.signature.declarationText}</p>
             )}
-            <div className="w-36 border-b border-neutral-400" />
+            <div className="flex justify-between items-end">
+              <div>
+                <span className="text-neutral-400">// AUTHORIZED SIGNATURE</span>
+                {quote.signature.type === 'drawn' && quote.signature.dataUrl ? (
+                  <img src={quote.signature.dataUrl} alt="Signature" className="h-8 object-contain my-1" />
+                ) : (
+                  <p className="font-serif italic text-sm my-1">{quote.signature.typedName || quote.from.name}</p>
+                )}
+                <div className="w-36 border-b border-neutral-400" />
+                {quote.signature.signerTitle && (
+                  <p className="text-[10px] font-medium text-neutral-800 mt-0.5">{quote.signature.signerTitle}</p>
+                )}
+              </div>
+              <div className="text-right">
+                <span className="text-neutral-400">// DATE</span>
+                <p className="my-1">{quote.signature.signedDate}</p>
+                <div className="w-24 border-b border-neutral-400" />
+              </div>
+            </div>
           </div>
-          <div className="text-right">
-            <span className="text-neutral-400">// DATE</span>
-            <p className="my-1">{quote.signature.signedDate}</p>
-            <div className="w-24 border-b border-neutral-400" />
-          </div>
+        )}
+
+        <div
+          data-pdf-block="doc-meta"
+          className="border border-neutral-300 bg-neutral-50/50 px-3 py-2 flex flex-wrap justify-between items-center gap-x-6 gap-y-1 text-[10px] text-neutral-700"
+        >
+          <span className="font-bold">DOC ID: {quote.meta.quoteNumber}</span>
+          <span>DATE: {quote.meta.issueDate}</span>
+          {quote.meta.validUntil && <span>VALID: {quote.meta.validUntil}</span>}
+          {quote.meta.poNumber && <span>PO: {quote.meta.poNumber}</span>}
         </div>
-      )}
+      </div>
     </div>
   );
 };
