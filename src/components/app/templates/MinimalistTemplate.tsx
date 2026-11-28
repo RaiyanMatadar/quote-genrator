@@ -10,89 +10,98 @@ interface TemplateProps {
 export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote }) => {
   const t = getTranslation(quote.language);
   const accent = quote.branding.accentColor || '#171717';
+  const logoMaxWidth = Math.round(Math.min(88, Math.max(48, (quote.branding.logoWidth || 150) * 0.5)));
 
   return (
-    <div className="text-neutral-900 bg-white font-sans text-xs leading-relaxed p-12 w-[794px] min-w-[794px] max-w-[794px] min-h-[1123px] mx-auto box-border flex flex-col justify-between">
+    <div className="text-neutral-900 bg-white font-sans text-xs leading-relaxed p-10 w-[794px] min-w-[794px] max-w-[794px] min-h-[1123px] mx-auto box-border flex flex-col justify-between">
       <div>
-        {/* Header */}
-        <div className="flex flex-row justify-between items-start gap-6 pb-8 border-b border-neutral-200">
-          <div>
-            {quote.branding.logoUrl ? (
-              <div
-                className={`mb-4 flex ${
-                  quote.branding.logoAlignment === 'center'
-                    ? 'justify-center'
-                    : quote.branding.logoAlignment === 'right'
-                    ? 'justify-end'
-                    : 'justify-start'
-                }`}
-              >
-                <img
-                  src={quote.branding.logoUrl}
-                  alt="Company Logo"
-                  style={{ width: `${quote.branding.logoWidth}px` }}
-                  className="max-h-24 object-contain"
-                />
-              </div>
-            ) : null}
-            <h1 className="text-lg font-semibold tracking-tight text-neutral-950">{quote.from.name || 'Your Company Name'}</h1>
-            <div className="text-neutral-500 text-[11px] space-y-0.5 mt-1">
-              {quote.from.address && <p>{quote.from.address}</p>}
-              {quote.from.cityStateZip && <p>{quote.from.cityStateZip}</p>}
-              {quote.from.email && <p>{quote.from.email}</p>}
-              {quote.from.phone && <p>{quote.from.phone}</p>}
-              {quote.from.taxId && <p className="font-mono text-neutral-600">{t.taxId}: {quote.from.taxId}</p>}
-            </div>
-          </div>
-
-          <div className="text-right">
-            <h2
-              className="text-2xl font-bold tracking-tight mb-2 uppercase"
+        {/* Document Header */}
+        <div className="flex flex-row justify-between items-start gap-6 pb-4 border-b border-neutral-200">
+          <div className="min-w-0">
+            <h1
+              className="text-2xl font-bold tracking-tight uppercase break-words"
               style={{ color: accent }}
             >
               {quote.meta.title || t.quote}
-            </h2>
-            <div className="space-y-1 text-[11px] font-mono text-neutral-600">
-              <p><span className="text-neutral-400 font-sans">{t.quoteNumber}:</span> <span className="font-semibold text-neutral-900">{quote.meta.quoteNumber}</span></p>
-              <p><span className="text-neutral-400 font-sans">{t.date}:</span> {quote.meta.issueDate}</p>
-              {quote.meta.validUntil && (
-                <p><span className="text-neutral-400 font-sans">{t.validUntil}:</span> {quote.meta.validUntil}</p>
-              )}
-              {quote.meta.poNumber && (
-                <p><span className="text-neutral-400 font-sans">{t.poNumber}:</span> {quote.meta.poNumber}</p>
-              )}
-            </div>
+            </h1>
+          </div>
+
+          <div className="text-right space-y-0.5 text-[11px] font-mono text-neutral-600 shrink-0">
+            <p><span className="text-neutral-400 font-sans">{t.quoteNumber}:</span> <span className="font-semibold text-neutral-900">{quote.meta.quoteNumber}</span></p>
+            <p><span className="text-neutral-400 font-sans">{t.date}:</span> {quote.meta.issueDate}</p>
+            {quote.meta.validUntil && (
+              <p><span className="text-neutral-400 font-sans">{t.validUntil}:</span> {quote.meta.validUntil}</p>
+            )}
+            {quote.meta.poNumber && (
+              <p><span className="text-neutral-400 font-sans">{t.poNumber}:</span> {quote.meta.poNumber}</p>
+            )}
           </div>
         </div>
 
-        {/* Bill To & Ship To */}
-        <div className="grid grid-cols-2 gap-8 py-6 border-b border-neutral-100">
-          <div>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1">
-              {t.to}
+        {/* From & Quote To Side by Side */}
+        <div className="grid grid-cols-2 gap-6 py-5 border-b border-neutral-100">
+          {/* From */}
+          <div className="min-w-0">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">
+              {t.from}
             </span>
-            <p className="font-semibold text-sm text-neutral-900">{quote.to.name || 'Client Name'}</p>
-            <div className="text-neutral-500 text-[11px] space-y-0.5 mt-0.5">
-              {quote.to.address && <p>{quote.to.address}</p>}
-              {quote.to.cityStateZip && <p>{quote.to.cityStateZip}</p>}
-              {quote.to.email && <p>{quote.to.email}</p>}
-              {quote.to.phone && <p>{quote.to.phone}</p>}
-              {quote.to.taxId && <p className="font-mono">{t.taxId}: {quote.to.taxId}</p>}
+            <div className="flex flex-row items-start gap-3.5">
+              {quote.branding.logoUrl && (
+                <div className="shrink-0">
+                  <img
+                    src={quote.branding.logoUrl}
+                    alt="Company Logo"
+                    style={{ maxWidth: `${logoMaxWidth}px`, maxHeight: '72px', width: 'auto', height: 'auto' }}
+                    className="block object-contain"
+                  />
+                </div>
+              )}
+              <div className="min-w-0 flex-1">
+                <h2 className="text-sm font-semibold tracking-tight text-neutral-950 break-words">
+                  {quote.from.name || 'Your Company Name'}
+                </h2>
+                <div className="text-neutral-500 text-[11px] space-y-0.5 mt-1 leading-snug">
+                  {quote.from.email && <p className="break-all">{quote.from.email}</p>}
+                  {quote.from.phone && <p className="break-words">{quote.from.phone}</p>}
+                  {quote.from.address && <p className="break-words">{quote.from.address}</p>}
+                  {quote.from.cityStateZip && <p className="break-words">{quote.from.cityStateZip}</p>}
+                  {quote.from.taxId && (
+                    <p className="font-mono text-neutral-600 break-words">{t.taxId}: {quote.from.taxId}</p>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
 
-          {quote.to.hasShippingAddress && quote.to.shipToAddress && (
-            <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1">
-                {t.shipTo}
-              </span>
-              <p className="text-neutral-600 text-[11px] whitespace-pre-line">{quote.to.shipToAddress}</p>
+          {/* Quote To */}
+          <div className="min-w-0">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">
+              {t.to}
+            </span>
+            <p className="font-semibold text-sm text-neutral-950 break-words">{quote.to.name || 'Client Name'}</p>
+            <div className="text-neutral-500 text-[11px] space-y-0.5 mt-1 leading-snug">
+              {quote.to.email && <p className="break-all">{quote.to.email}</p>}
+              {quote.to.phone && <p className="break-words">{quote.to.phone}</p>}
+              {quote.to.address && <p className="break-words">{quote.to.address}</p>}
+              {quote.to.cityStateZip && <p className="break-words">{quote.to.cityStateZip}</p>}
+              {quote.to.taxId && <p className="font-mono text-neutral-600 break-words">{t.taxId}: {quote.to.taxId}</p>}
             </div>
-          )}
+
+            {quote.to.hasShippingAddress && quote.to.shipToAddress && (
+              <div className="mt-2.5 pt-2 border-t border-neutral-100">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-0.5">
+                  {t.shipTo}
+                </span>
+                <p className="text-neutral-600 text-[11px] whitespace-pre-line break-words leading-snug">
+                  {quote.to.shipToAddress}
+                </p>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Line Items Table */}
-        <div className="py-6">
+        <div className="py-5">
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-neutral-300 text-neutral-400 font-mono text-[10px] uppercase tracking-wider">

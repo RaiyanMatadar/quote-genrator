@@ -10,40 +10,33 @@ interface TemplateProps {
 export const CorporateTemplate: React.FC<TemplateProps> = ({ quote }) => {
   const t = getTranslation(quote.language);
   const accent = quote.branding.accentColor || '#171717';
+  const logoMaxWidth = Math.round(Math.min(84, Math.max(48, (quote.branding.logoWidth || 150) * 0.48)));
 
   return (
-    <div className="text-neutral-900 bg-white font-sans text-xs leading-relaxed p-12 w-[794px] min-w-[794px] max-w-[794px] min-h-[1123px] mx-auto box-border flex flex-col justify-between shadow-xs">
+    <div className="text-neutral-900 bg-white font-sans text-xs leading-relaxed p-10 w-[794px] min-w-[794px] max-w-[794px] min-h-[1123px] mx-auto box-border flex flex-col justify-between shadow-xs">
       <div>
         {/* Solid Header Banner */}
         <div
-          className="p-6 rounded-t-md text-white mb-8 flex flex-row justify-between items-center gap-4"
+          className="p-5 rounded-t-md text-white mb-4 flex flex-row justify-between items-center gap-4"
           style={{ backgroundColor: accent }}
         >
-          <div className="flex items-center gap-4">
-            {quote.branding.logoUrl && (
-              <div className="bg-white p-2 rounded max-h-16 flex items-center justify-center">
-                <img
-                  src={quote.branding.logoUrl}
-                  alt="Company Logo"
-                  style={{ width: `${Math.min(quote.branding.logoWidth, 140)}px` }}
-                  className="max-h-12 object-contain"
-                />
-              </div>
+          <div className="min-w-0">
+            <h1 className="text-xl font-bold tracking-tight break-words">{quote.from.name || 'Your Company Name'}</h1>
+            {(quote.from.email || quote.from.phone) && (
+              <p className="text-white/80 text-[11px] break-all">
+                {quote.from.email || quote.from.phone}
+              </p>
             )}
-            <div>
-              <h1 className="text-xl font-bold tracking-tight">{quote.from.name || 'Your Company Name'}</h1>
-              <p className="text-white/80 text-[11px]">{quote.from.email || quote.from.phone}</p>
-            </div>
           </div>
 
-          <div className="text-right">
+          <div className="text-right shrink-0">
             <h2 className="text-2xl font-black uppercase tracking-wider">{quote.meta.title || t.quote}</h2>
             <p className="font-mono text-xs text-white/90 font-medium">#{quote.meta.quoteNumber}</p>
           </div>
         </div>
 
         {/* Meta Bar */}
-        <div className="grid grid-cols-4 gap-4 p-3 bg-neutral-100 rounded-md font-mono text-[11px] mb-8">
+        <div className="grid grid-cols-4 gap-4 p-2.5 bg-neutral-100 rounded-md font-mono text-[11px] mb-5">
           <div>
             <span className="text-neutral-500 font-sans block text-[10px] uppercase">{t.date}</span>
             <span className="font-semibold">{quote.meta.issueDate}</span>
@@ -62,38 +55,68 @@ export const CorporateTemplate: React.FC<TemplateProps> = ({ quote }) => {
           </div>
         </div>
 
-        {/* Two Column Addresses */}
-        <div className="grid grid-cols-2 gap-6 mb-8">
-          <div className="p-4 rounded-md border border-neutral-200 bg-neutral-50/50">
-            <span className="text-[10px] font-mono uppercase font-bold text-neutral-500 block mb-1">
+        {/* Two Column Addresses: From & Quote To */}
+        <div className="grid grid-cols-2 gap-5 mb-5">
+          <div className="min-w-0 p-3.5 rounded-md border border-neutral-200 bg-neutral-50/50">
+            <span className="text-[10px] font-mono uppercase font-bold text-neutral-500 block mb-1.5">
               {t.from}
             </span>
-            <p className="font-bold text-sm text-neutral-900">{quote.from.name}</p>
-            <div className="text-neutral-600 text-[11px] mt-1 space-y-0.5">
-              <p>{quote.from.address}</p>
-              <p>{quote.from.cityStateZip}</p>
-              <p>{quote.from.phone}</p>
-              {quote.from.taxId && <p className="font-mono text-neutral-700">{t.taxId}: {quote.from.taxId}</p>}
+            <div className="flex flex-row items-start gap-3">
+              {quote.branding.logoUrl && (
+                <div className="shrink-0 bg-white p-1 rounded border border-neutral-200/80">
+                  <img
+                    src={quote.branding.logoUrl}
+                    alt="Company Logo"
+                    style={{ maxWidth: `${logoMaxWidth}px`, maxHeight: '64px', width: 'auto', height: 'auto' }}
+                    className="block object-contain"
+                  />
+                </div>
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="font-bold text-sm text-neutral-900 break-words">
+                  {quote.from.name || 'Your Company Name'}
+                </p>
+                <div className="text-neutral-600 text-[11px] mt-1 space-y-0.5 leading-snug">
+                  {quote.from.email && <p className="break-all">{quote.from.email}</p>}
+                  {quote.from.phone && <p className="break-words">{quote.from.phone}</p>}
+                  {quote.from.address && <p className="break-words">{quote.from.address}</p>}
+                  {quote.from.cityStateZip && <p className="break-words">{quote.from.cityStateZip}</p>}
+                  {quote.from.taxId && (
+                    <p className="font-mono text-neutral-700 break-words">{t.taxId}: {quote.from.taxId}</p>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="p-4 rounded-md border border-neutral-200 bg-neutral-50/50">
-            <span className="text-[10px] font-mono uppercase font-bold text-neutral-500 block mb-1">
+          <div className="min-w-0 p-3.5 rounded-md border border-neutral-200 bg-neutral-50/50">
+            <span className="text-[10px] font-mono uppercase font-bold text-neutral-500 block mb-1.5">
               {t.to}
             </span>
-            <p className="font-bold text-sm text-neutral-900">{quote.to.name || 'Client Name'}</p>
-            <div className="text-neutral-600 text-[11px] mt-1 space-y-0.5">
-              <p>{quote.to.address}</p>
-              <p>{quote.to.cityStateZip}</p>
-              <p>{quote.to.email}</p>
-              <p>{quote.to.phone}</p>
-              {quote.to.taxId && <p className="font-mono text-neutral-700">{t.taxId}: {quote.to.taxId}</p>}
+            <p className="font-bold text-sm text-neutral-900 break-words">{quote.to.name || 'Client Name'}</p>
+            <div className="text-neutral-600 text-[11px] mt-1 space-y-0.5 leading-snug">
+              {quote.to.email && <p className="break-all">{quote.to.email}</p>}
+              {quote.to.phone && <p className="break-words">{quote.to.phone}</p>}
+              {quote.to.address && <p className="break-words">{quote.to.address}</p>}
+              {quote.to.cityStateZip && <p className="break-words">{quote.to.cityStateZip}</p>}
+              {quote.to.taxId && <p className="font-mono text-neutral-700 break-words">{t.taxId}: {quote.to.taxId}</p>}
             </div>
+
+            {quote.to.hasShippingAddress && quote.to.shipToAddress && (
+              <div className="mt-2.5 pt-2 border-t border-neutral-200">
+                <span className="text-[10px] font-mono uppercase font-bold text-neutral-500 block mb-0.5">
+                  {t.shipTo}
+                </span>
+                <p className="text-neutral-600 text-[11px] whitespace-pre-line break-words leading-snug">
+                  {quote.to.shipToAddress}
+                </p>
+              </div>
+            )}
           </div>
         </div>
 
         {/* Corporate Styled Table */}
-        <div className="mb-8 border border-neutral-200 rounded-md overflow-hidden">
+        <div className="mb-6 border border-neutral-200 rounded-md overflow-hidden">
           <table className="w-full text-left text-xs">
             <thead className="bg-neutral-800 text-white font-mono text-[11px]">
               <tr>

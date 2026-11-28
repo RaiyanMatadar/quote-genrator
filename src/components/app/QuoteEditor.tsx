@@ -178,40 +178,42 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
         </div>
       </div>
 
-      {/* 2. From & To Details */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {/* 2. From & To Details - Compact Two Column Layout */}
+      <div className="grid grid-cols-2 gap-2 sm:gap-4 items-start">
         {/* From Box */}
-        <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 sm:p-5 shadow-xs space-y-3">
-          <label className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
-            <Building className="w-3.5 h-3.5" /> {ui.fromTitle}
+        <div className="min-w-0 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-2.5 sm:p-4 shadow-xs space-y-2 sm:space-y-3">
+          <label className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
+            <Building className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">{ui.fromTitle}</span>
           </label>
+
           <input
             type="text"
             placeholder={ui.fromNamePlaceholder}
             value={quote.from.name}
             onChange={(e) => updateFrom('name', e.target.value)}
-            className="w-full font-semibold text-sm px-3 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+            className="w-full min-w-0 font-semibold text-xs sm:text-sm px-2 sm:px-3 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
           />
           <input
             type="email"
             placeholder={ui.emailPlaceholder}
             value={quote.from.email}
             onChange={(e) => updateFrom('email', e.target.value)}
-            className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+            className="w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
           />
           <input
             type="tel"
             placeholder={ui.phonePlaceholder}
             value={quote.from.phone}
             onChange={(e) => updateFrom('phone', e.target.value)}
-            className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+            className="w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
           />
           <input
             type="text"
             placeholder={ui.addressPlaceholder}
             value={quote.from.address}
             onChange={(e) => updateFrom('address', e.target.value)}
-            className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+            className="w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input
@@ -219,25 +221,26 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
               placeholder={ui.cityZipPlaceholder}
               value={quote.from.cityStateZip}
               onChange={(e) => updateFrom('cityStateZip', e.target.value)}
-              className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+              className="w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
             />
             <input
               type="text"
               placeholder={ui.taxIdPlaceholder}
               value={quote.from.taxId}
               onChange={(e) => updateFrom('taxId', e.target.value)}
-              className="w-full text-xs font-mono px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+              className="w-full min-w-0 text-xs font-mono px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
             />
           </div>
         </div>
 
-        {/* To Box */}
-        <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 sm:p-5 shadow-xs space-y-3">
-          <div className="flex items-center justify-between">
-            <label className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
-              <User className="w-3.5 h-3.5" /> {ui.toTitle}
+        {/* Quote To Box */}
+        <div className="min-w-0 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-2.5 sm:p-4 shadow-xs space-y-2 sm:space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <label className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5 min-w-0">
+              <User className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{ui.toTitle}</span>
             </label>
-            <label className="flex items-center gap-1 text-[11px] text-neutral-500 dark:text-neutral-400 cursor-pointer">
+            <label className="flex items-center gap-1 text-[9px] sm:text-[11px] text-neutral-500 dark:text-neutral-400 cursor-pointer shrink-0">
               <input
                 type="checkbox"
                 checked={quote.to.hasShippingAddress}
@@ -253,28 +256,28 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
             placeholder={ui.toNamePlaceholder}
             value={quote.to.name}
             onChange={(e) => updateTo('name', e.target.value)}
-            className="w-full font-semibold text-sm px-3 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+            className="w-full min-w-0 font-semibold text-xs sm:text-sm px-2 sm:px-3 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
           />
           <input
             type="email"
             placeholder={ui.emailPlaceholder}
             value={quote.to.email}
             onChange={(e) => updateTo('email', e.target.value)}
-            className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+            className="w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
           />
           <input
             type="tel"
             placeholder={ui.phonePlaceholder}
             value={quote.to.phone}
             onChange={(e) => updateTo('phone', e.target.value)}
-            className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+            className="w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
           />
           <input
             type="text"
             placeholder={ui.addressPlaceholder}
             value={quote.to.address}
             onChange={(e) => updateTo('address', e.target.value)}
-            className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+            className="w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input
@@ -282,14 +285,14 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
               placeholder={ui.cityZipPlaceholder}
               value={quote.to.cityStateZip}
               onChange={(e) => updateTo('cityStateZip', e.target.value)}
-              className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+              className="w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
             />
             <input
               type="text"
               placeholder={ui.taxIdPlaceholder}
               value={quote.to.taxId}
               onChange={(e) => updateTo('taxId', e.target.value)}
-              className="w-full text-xs font-mono px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+              className="w-full min-w-0 text-xs font-mono px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
             />
           </div>
 
@@ -303,7 +306,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
                 placeholder="Specific site or delivery address..."
                 value={quote.to.shipToAddress || ''}
                 onChange={(e) => updateTo('shipToAddress', e.target.value)}
-                className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md"
+                className="w-full min-w-0 text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md"
               />
             </div>
           )}
@@ -337,22 +340,20 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
                   <button
                     type="button"
                     onClick={() => recomputeFinancials({ discountType: 'percentage' })}
-                    className={`px-2 py-0.5 ${
-                      quote.financials.discountType === 'percentage'
+                    className={`px-2 py-0.5 ${quote.financials.discountType === 'percentage'
                         ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 font-semibold'
                         : 'text-neutral-600 dark:text-neutral-400'
-                    }`}
+                      }`}
                   >
                     %
                   </button>
                   <button
                     type="button"
                     onClick={() => recomputeFinancials({ discountType: 'fixed' })}
-                    className={`px-2 py-0.5 ${
-                      quote.financials.discountType === 'fixed'
+                    className={`px-2 py-0.5 ${quote.financials.discountType === 'fixed'
                         ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 font-semibold'
                         : 'text-neutral-600 dark:text-neutral-400'
-                    }`}
+                      }`}
                   >
                     {ui.fixed}
                   </button>
