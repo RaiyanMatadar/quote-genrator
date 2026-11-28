@@ -2,6 +2,7 @@ import React from 'react';
 import type { QuoteData } from '../../../types/quote';
 import { formatMoney } from '../../../utils/calculations';
 import { getTranslation } from '../../../data/translations';
+import { getDocumentType, getPaymentStatus } from '../../../utils/documentMode';
 
 interface TemplateProps {
   quote: QuoteData;
@@ -12,6 +13,22 @@ export const CompactTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fals
   const t = getTranslation(quote.language);
   const accent = quote.branding.accentColor || '#171717';
   const logoMaxWidth = Math.round(Math.min(76, Math.max(44, (quote.branding.logoWidth || 150) * 0.44)));
+  const isInvoice = getDocumentType(quote) === 'invoice';
+  const defaultTitle = isInvoice ? t.invoice : t.quotation;
+  const numberLabel = isInvoice ? t.invoiceNumber : t.quoteNumber;
+  const date2Label = isInvoice ? t.dueDate : t.validUntil;
+  const toLabel = isInvoice ? t.billTo : t.to;
+  const paymentStatus = getPaymentStatus(
+    quote.financials.total,
+    quote.financials.amountPaid,
+    quote.financials.balanceDue
+  );
+  const paymentStatusLabel =
+    paymentStatus === 'paid'
+      ? t.statusPaid
+      : paymentStatus === 'partially_paid'
+      ? t.statusPartiallyPaid
+      : t.statusUnpaid;
 
   if (pdfMode) {
     return (
@@ -20,7 +37,7 @@ export const CompactTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fals
           {/* Compact Spec-Sheet Top Bar */}
           <div data-pdf-block="header" className="border-b border-neutral-300 pb-2.5 mb-3 text-center">
             <h1 className="text-xl font-bold uppercase tracking-wider font-sans break-words" style={{ color: accent }}>
-              {quote.meta.title || t.quote}
+              {quote.meta.title || defaultTitle}
             </h1>
           </div>
   
@@ -53,7 +70,7 @@ export const CompactTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fals
             </div>
   
             <div className="min-w-0 border border-neutral-300 p-2.5 bg-neutral-50/50 text-right">
-              <span className="text-[9px] uppercase tracking-widest text-neutral-400 block mb-1.5">// {t.to}</span>
+              <span className="text-[9px] uppercase tracking-widest text-neutral-400 block mb-1.5">// {toLabel}</span>
               <div className="space-y-0.5">
                 <p className="font-bold text-xs tracking-tight font-sans text-neutral-950 break-words">
                   {quote.to.name || 'Client Name'}
@@ -116,7 +133,7 @@ export const CompactTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fals
                   <p className="text-neutral-600 whitespace-pre-line">{quote.payment.terms}</p>
                 </div>
               )}
-              {(quote.payment.bankName || quote.payment.accountNumber || quote.payment.paymentLink) && (
+              {isInvoice && (quote.payment.bankName || quote.payment.accountNumber || quote.payment.paymentLink) && (
                 <div data-pdf-block="payment" className="border border-neutral-300 p-2.5 text-neutral-700 space-y-0.5">
                   <span className="text-[9px] uppercase tracking-widest text-neutral-400 block">// {t.paymentInstructions}</span>
                   {quote.payment.bankName && <p>BANK: {quote.payment.bankName}</p>}
@@ -145,9 +162,25 @@ export const CompactTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fals
                 </div>
               ))}
               <div className="flex justify-between py-1 border-t border-neutral-300 font-bold text-xs mt-1 text-neutral-950">
-                <span>TOTAL DUE:</span>
+                <span>{t.total.toUpperCase()}:</span>
                 <span style={{ color: accent }}>{formatMoney(quote.financials.total, quote.currency)}</span>
               </div>
+              {isInvoice && (
+                <>
+                  <div className="flex justify-between text-neutral-600 text-[10px]">
+                    <span>{t.amountPaid.toUpperCase()}:</span>
+                    <span>{formatMoney(quote.financials.amountPaid, quote.currency)}</span>
+                  </div>
+                  <div className="flex justify-between font-bold text-neutral-900 border-t border-neutral-200 pt-1 text-[11px]">
+                    <span>{t.balanceDue.toUpperCase()}:</span>
+                    <span>{formatMoney(quote.financials.balanceDue, quote.currency)}</span>
+                  </div>
+                  <div className="flex justify-between text-neutral-600 text-[10px]">
+                    <span>{t.paymentStatus.toUpperCase()}:</span>
+                    <span className="font-bold text-neutral-900">{paymentStatusLabel.toUpperCase()}</span>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -184,10 +217,10 @@ export const CompactTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fals
             data-pdf-block="doc-meta"
             className="border border-neutral-300 bg-neutral-50/50 px-3 py-2 flex flex-wrap justify-between items-center gap-x-6 gap-y-1 text-[10px] text-neutral-700"
           >
-            <span className="font-bold">DOC ID: {quote.meta.quoteNumber}</span>
-            <span>DATE: {quote.meta.issueDate}</span>
-            {quote.meta.validUntil && <span>VALID: {quote.meta.validUntil}</span>}
-            {quote.meta.poNumber && <span>PO: {quote.meta.poNumber}</span>}
+            <span className="font-bold">{numberLabel.toUpperCase()}: {quote.meta.quoteNumber}</span>
+            <span>{t.date.toUpperCase()}: {quote.meta.issueDate}</span>
+            {quote.meta.validUntil && <span>{date2Label.toUpperCase()}: {quote.meta.validUntil}</span>}
+            {quote.meta.poNumber && <span>{t.poNumber.toUpperCase()}: {quote.meta.poNumber}</span>}
           </div>
         </div>
       </div>
@@ -216,18 +249,18 @@ export const CompactTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fals
 
           <div className="text-right space-y-1">
             <h1 className="text-xl font-bold uppercase tracking-wider font-sans" style={{ color: accent }}>
-              {quote.meta.title || t.quote}
+              {quote.meta.title || defaultTitle}
             </h1>
-            <p className="text-xs font-bold">DOC ID: {quote.meta.quoteNumber}</p>
-            <p className="text-[10px] text-neutral-600">DATE: {quote.meta.issueDate}</p>
-            {quote.meta.validUntil && <p className="text-[10px] text-neutral-600">VALID: {quote.meta.validUntil}</p>}
+            <p className="text-xs font-bold">{numberLabel.toUpperCase()}: {quote.meta.quoteNumber}</p>
+            <p className="text-[10px] text-neutral-600">{t.date.toUpperCase()}: {quote.meta.issueDate}</p>
+            {quote.meta.validUntil && <p className="text-[10px] text-neutral-600">{date2Label.toUpperCase()}: {quote.meta.validUntil}</p>}
           </div>
         </div>
 
         {/* Client Spec */}
         <div className="border border-neutral-300 p-2.5 mb-4 grid grid-cols-2 gap-4 bg-neutral-50/50">
           <div>
-            <span className="text-[9px] uppercase tracking-widest text-neutral-400 block">// CLIENT ENTITY</span>
+            <span className="text-[9px] uppercase tracking-widest text-neutral-400 block">// {toLabel.toUpperCase()}</span>
             <p className="font-bold text-xs">{quote.to.name}</p>
             <p className="text-neutral-600 text-[10px]">{quote.to.address}, {quote.to.cityStateZip}</p>
             <p className="text-neutral-600 text-[10px]">{quote.to.email} | {quote.to.phone}</p>
@@ -281,7 +314,7 @@ export const CompactTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fals
                 <p className="text-neutral-600 whitespace-pre-line">{quote.payment.terms}</p>
               </div>
             )}
-            {quote.payment.accountNumber && (
+            {isInvoice && quote.payment.accountNumber && (
               <div className="pt-1 border-t border-neutral-200 text-neutral-700">
                 <span>WIRE: {quote.payment.bankName} | ACC: {quote.payment.accountNumber}</span>
               </div>
@@ -306,9 +339,25 @@ export const CompactTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fals
               </div>
             ))}
             <div className="flex justify-between py-1 border-t border-neutral-300 font-bold text-xs mt-1 text-neutral-950">
-              <span>TOTAL DUE:</span>
+              <span>{t.total.toUpperCase()}:</span>
               <span style={{ color: accent }}>{formatMoney(quote.financials.total, quote.currency)}</span>
             </div>
+            {isInvoice && (
+              <>
+                <div className="flex justify-between text-neutral-600 text-[10px]">
+                  <span>{t.amountPaid.toUpperCase()}:</span>
+                  <span>{formatMoney(quote.financials.amountPaid, quote.currency)}</span>
+                </div>
+                <div className="flex justify-between font-bold text-neutral-900 border-t border-neutral-200 pt-1 text-[11px]">
+                  <span>{t.balanceDue.toUpperCase()}:</span>
+                  <span>{formatMoney(quote.financials.balanceDue, quote.currency)}</span>
+                </div>
+                <div className="flex justify-between text-neutral-600 text-[10px]">
+                  <span>{t.paymentStatus.toUpperCase()}:</span>
+                  <span className="font-bold text-neutral-900">{paymentStatusLabel.toUpperCase()}</span>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </div>

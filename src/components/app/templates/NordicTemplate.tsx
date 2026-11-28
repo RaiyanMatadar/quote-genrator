@@ -2,6 +2,7 @@ import React from 'react';
 import type { QuoteData } from '../../../types/quote';
 import { formatMoney } from '../../../utils/calculations';
 import { getTranslation } from '../../../data/translations';
+import { getDocumentType, getPaymentStatus } from '../../../utils/documentMode';
 
 interface TemplateProps {
   quote: QuoteData;
@@ -12,6 +13,22 @@ export const NordicTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = false
   const t = getTranslation(quote.language);
   const accent = quote.branding.accentColor || '#10b981';
   const logoMaxWidth = Math.round(Math.min(84, Math.max(48, (quote.branding.logoWidth || 150) * 0.48)));
+  const isInvoice = getDocumentType(quote) === 'invoice';
+  const defaultTitle = isInvoice ? t.invoice : t.quotation;
+  const numberLabel = isInvoice ? t.invoiceNumber : t.quoteNumber;
+  const date2Label = isInvoice ? t.dueDate : t.validUntil;
+  const toLabel = isInvoice ? t.billTo : t.to;
+  const paymentStatus = getPaymentStatus(
+    quote.financials.total,
+    quote.financials.amountPaid,
+    quote.financials.balanceDue
+  );
+  const paymentStatusLabel =
+    paymentStatus === 'paid'
+      ? t.statusPaid
+      : paymentStatus === 'partially_paid'
+      ? t.statusPartiallyPaid
+      : t.statusUnpaid;
 
   if (pdfMode) {
     return (
@@ -23,7 +40,7 @@ export const NordicTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = false
               className="inline-block px-4 py-1 rounded-full text-white text-xs font-mono uppercase tracking-widest font-semibold"
               style={{ backgroundColor: accent }}
             >
-              {quote.meta.title || t.quote}
+              {quote.meta.title || defaultTitle}
             </span>
           </div>
   
@@ -60,7 +77,7 @@ export const NordicTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = false
   
             {/* Quote To Card */}
             <div className="min-w-0 bg-white p-4 rounded-2xl border border-neutral-200/80 text-right">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">{t.to}</span>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">{toLabel}</span>
               <p className="text-sm font-bold text-neutral-900 break-words">{quote.to.name || 'Client Name'}</p>
               <div className="text-neutral-500 text-[11px] mt-1 space-y-0.5 leading-snug">
                 {quote.to.email && <p className="break-all">{quote.to.email}</p>}
@@ -129,7 +146,7 @@ export const NordicTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = false
                   <p className="text-neutral-500 text-[11px] whitespace-pre-line">{quote.payment.terms}</p>
                 </div>
               )}
-              {(quote.payment.bankName || quote.payment.accountNumber || quote.payment.paymentLink) && (
+              {isInvoice && (quote.payment.bankName || quote.payment.accountNumber || quote.payment.paymentLink) && (
                 <div data-pdf-block="payment" className="bg-white p-5 rounded-2xl border border-neutral-200/80 text-[11px] space-y-1">
                   <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1">{t.paymentInstructions}</span>
                   {quote.payment.bankName && <p><span className="text-neutral-400">{t.bankName}:</span> {quote.payment.bankName}</p>}
@@ -166,6 +183,22 @@ export const NordicTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = false
                 <span className="font-sans">{t.total}</span>
                 <span style={{ color: accent }}>{formatMoney(quote.financials.total, quote.currency)}</span>
               </div>
+              {isInvoice && (
+                <>
+                  <div className="flex justify-between py-1 text-neutral-500 text-[11px]">
+                    <span className="font-sans">{t.amountPaid}</span>
+                    <span>{formatMoney(quote.financials.amountPaid, quote.currency)}</span>
+                  </div>
+                  <div className="flex justify-between py-1 font-semibold text-neutral-900 border-t border-neutral-100">
+                    <span className="font-sans">{t.balanceDue}</span>
+                    <span>{formatMoney(quote.financials.balanceDue, quote.currency)}</span>
+                  </div>
+                  <div className="flex justify-between py-1 text-[11px] text-neutral-600">
+                    <span className="font-sans">{t.paymentStatus}</span>
+                    <span className="font-sans font-semibold text-neutral-900">{paymentStatusLabel}</span>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -203,10 +236,10 @@ export const NordicTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = false
             data-pdf-block="doc-meta"
             className="bg-white px-5 py-3.5 rounded-2xl border border-neutral-200/80 flex flex-wrap justify-between items-center gap-x-6 gap-y-1 font-mono text-[11px] text-neutral-500"
           >
-            <span><span className="font-sans text-neutral-400">{t.quoteNumber}:</span> <span className="font-bold text-neutral-900">{quote.meta.quoteNumber}</span></span>
+            <span><span className="font-sans text-neutral-400">{numberLabel}:</span> <span className="font-bold text-neutral-900">{quote.meta.quoteNumber}</span></span>
             <span><span className="font-sans text-neutral-400">{t.date}:</span> {quote.meta.issueDate}</span>
             {quote.meta.validUntil && (
-              <span><span className="font-sans text-neutral-400">{t.validUntil}:</span> {quote.meta.validUntil}</span>
+              <span><span className="font-sans text-neutral-400">{date2Label}:</span> {quote.meta.validUntil}</span>
             )}
             {quote.meta.poNumber && (
               <span><span className="font-sans text-neutral-400">{t.poNumber}:</span> {quote.meta.poNumber}</span>
@@ -240,7 +273,7 @@ export const NordicTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = false
               className="inline-block px-3 py-1 rounded-full text-white text-[10px] font-mono uppercase tracking-widest font-semibold mb-2"
               style={{ backgroundColor: accent }}
             >
-              {quote.meta.title || t.quote}
+              {quote.meta.title || defaultTitle}
             </span>
             <p className="text-sm font-mono font-bold text-neutral-900">#{quote.meta.quoteNumber}</p>
             <p className="text-neutral-400 font-mono text-[11px]">{quote.meta.issueDate}</p>
@@ -249,7 +282,7 @@ export const NordicTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = false
 
         {/* Client Box */}
         <div className="bg-white p-6 rounded-2xl border border-neutral-200/80 mb-6">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1">{t.to}</span>
+          <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1">{toLabel}</span>
           <p className="text-base font-bold text-neutral-900">{quote.to.name}</p>
           <div className="text-neutral-500 text-[11px] mt-1 space-y-0.5">
             <p>{quote.to.address}, {quote.to.cityStateZip}</p>
@@ -326,6 +359,22 @@ export const NordicTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = false
               <span className="font-sans">{t.total}</span>
               <span style={{ color: accent }}>{formatMoney(quote.financials.total, quote.currency)}</span>
             </div>
+            {isInvoice && (
+              <>
+                <div className="flex justify-between py-1 text-neutral-500 text-[11px]">
+                  <span className="font-sans">{t.amountPaid}</span>
+                  <span>{formatMoney(quote.financials.amountPaid, quote.currency)}</span>
+                </div>
+                <div className="flex justify-between py-1 font-semibold text-neutral-900 border-t border-neutral-100">
+                  <span className="font-sans">{t.balanceDue}</span>
+                  <span>{formatMoney(quote.financials.balanceDue, quote.currency)}</span>
+                </div>
+                <div className="flex justify-between py-1 text-[11px] text-neutral-600">
+                  <span className="font-sans">{t.paymentStatus}</span>
+                  <span className="font-sans font-semibold text-neutral-900">{paymentStatusLabel}</span>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </div>

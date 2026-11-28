@@ -93,8 +93,11 @@ export interface PaymentDetails {
   terms: string;
 }
 
+export type DocumentType = 'quotation' | 'invoice';
+
 export interface QuoteData {
   id: string;
+  documentType?: DocumentType;
   lastUpdated: string;
   currency: string; // e.g. "USD", "EUR"
   language: string; // e.g. "en", "es"

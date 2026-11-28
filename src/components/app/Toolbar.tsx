@@ -59,11 +59,17 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
   const [showNewQuoteModal, setShowNewQuoteModal] = useState(false);
   const [savedDrafts, setSavedDrafts] = useState(getHistoryList());
 
+  const isInvoice = quote.documentType === 'invoice';
+
   const handleDownload = async () => {
     setIsExporting(true);
     try {
       saveToHistory(quote);
-      await downloadQuotePDF('quotation-print-target', quote.meta.quoteNumber);
+      await downloadQuotePDF(
+        'quotation-print-target',
+        quote.meta.quoteNumber,
+        quote.documentType || 'quotation'
+      );
       if (onNotify) {
         onNotify('PDF downloaded successfully!', 'success');
       }
@@ -219,11 +225,11 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
             <span className="truncate">{ui.btnHistory}</span>
           </button>
 
-          {/* New Quote */}
+          {/* New Document */}
           <button
             type="button"
             onClick={() => setShowNewQuoteModal(true)}
-            title="Start New Quote"
+            title={isInvoice ? ui.createNewInvoiceBtn : ui.createNewQuoteBtn}
             aria-label={ui.btnNew}
             className={ghostBtn}
           >
@@ -254,13 +260,13 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
         </div>
       </div>
 
-      {/* Confirmation Modal for New Quote */}
+      {/* Confirmation Modal for New Document */}
       <ModernModal
         isOpen={showNewQuoteModal}
-        title="Start a new quotation?"
-        description="Your current quotation has been saved to History. Starting a new quote will reset the form fields."
-        confirmLabel="Create New Quote"
-        cancelLabel="Keep Editing"
+        title={isInvoice ? ui.newInvoiceModalTitle : ui.newQuoteModalTitle}
+        description={isInvoice ? ui.newInvoiceModalDesc : ui.newQuoteModalDesc}
+        confirmLabel={isInvoice ? ui.createNewInvoiceBtn : ui.createNewQuoteBtn}
+        cancelLabel={ui.keepEditingBtn}
         onConfirm={confirmNewQuote}
         onCancel={() => setShowNewQuoteModal(false)}
       />
@@ -280,10 +286,10 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
               <div>
                 <h3 className="font-semibold text-base text-neutral-950 dark:text-white flex items-center gap-2">
                   <History className="w-4 h-4 text-neutral-900 dark:text-white" />
-                  {ui.savedDraftsTitle || 'Quotation History'}
+                  {isInvoice ? ui.savedInvoicesTitle : ui.savedDraftsTitle}
                 </h3>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-                  {ui.savedDraftsSubtitle || 'Select any quotation below to load and continue editing.'}
+                  {isInvoice ? ui.savedInvoicesSubtitle : ui.savedDraftsSubtitle}
                 </p>
               </div>
               <button
@@ -367,7 +373,11 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
                         </div>
                         <div className="flex items-center gap-1.5">
                           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 group-hover:bg-neutral-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-neutral-900 transition-all">
-                            {isActive ? 'Current' : ui.openQuote || 'Open Quote'}
+                            {isActive
+                              ? 'Current'
+                              : draft.documentType === 'invoice'
+                              ? ui.openInvoice
+                              : ui.openQuote}
                             <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                           </span>
                           <button

@@ -2,6 +2,7 @@ import React from 'react';
 import type { QuoteData } from '../../../types/quote';
 import { formatMoney } from '../../../utils/calculations';
 import { getTranslation } from '../../../data/translations';
+import { getDocumentType, getPaymentStatus } from '../../../utils/documentMode';
 
 interface TemplateProps {
   quote: QuoteData;
@@ -12,6 +13,22 @@ export const CreativeTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fal
   const t = getTranslation(quote.language);
   const accent = quote.branding.accentColor || '#7928ca';
   const logoMaxWidth = Math.round(Math.min(84, Math.max(48, (quote.branding.logoWidth || 150) * 0.48)));
+  const isInvoice = getDocumentType(quote) === 'invoice';
+  const defaultTitle = isInvoice ? t.invoice : t.quotation;
+  const numberLabel = isInvoice ? t.invoiceNumber : t.quoteNumber;
+  const date2Label = isInvoice ? t.dueDate : t.validUntil;
+  const toLabel = isInvoice ? t.billTo : t.to;
+  const paymentStatus = getPaymentStatus(
+    quote.financials.total,
+    quote.financials.amountPaid,
+    quote.financials.balanceDue
+  );
+  const paymentStatusLabel =
+    paymentStatus === 'paid'
+      ? t.statusPaid
+      : paymentStatus === 'partially_paid'
+      ? t.statusPartiallyPaid
+      : t.statusUnpaid;
 
   if (pdfMode) {
     return (
@@ -30,7 +47,7 @@ export const CreativeTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fal
   
             <div className="text-right bg-neutral-900 text-white px-5 py-3 rounded-xl shrink-0">
               <span className="text-sm font-mono font-black uppercase tracking-wider text-white block">
-                {quote.meta.title || t.quote}
+                {quote.meta.title || defaultTitle}
               </span>
             </div>
           </div>
@@ -66,7 +83,7 @@ export const CreativeTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fal
             </div>
   
             <div className="min-w-0 p-3.5 rounded-xl bg-neutral-50 border border-neutral-100 text-right">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">{t.to}</span>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">{toLabel}</span>
               <p className="font-bold text-sm text-neutral-900 break-words">{quote.to.name || 'Client Name'}</p>
               <div className="text-neutral-500 text-[11px] space-y-0.5 mt-1 leading-snug">
                 {quote.to.email && <p className="break-all">{quote.to.email}</p>}
@@ -137,7 +154,7 @@ export const CreativeTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fal
                   <p className="text-neutral-500 text-[11px] whitespace-pre-line">{quote.payment.terms}</p>
                 </div>
               )}
-              {(quote.payment.bankName || quote.payment.accountNumber || quote.payment.paymentLink) && (
+              {isInvoice && (quote.payment.bankName || quote.payment.accountNumber || quote.payment.paymentLink) && (
                 <div data-pdf-block="payment" className="p-3 bg-neutral-50 rounded-xl border border-neutral-100 text-[11px] space-y-1">
                   <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 block mb-1">
                     {t.paymentInstructions}
@@ -176,6 +193,22 @@ export const CreativeTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fal
                 <span className="font-sans">{t.total}</span>
                 <span style={{ color: accent }}>{formatMoney(quote.financials.total, quote.currency)}</span>
               </div>
+              {isInvoice && (
+                <>
+                  <div className="flex justify-between py-1 text-neutral-500 text-[11px]">
+                    <span className="font-sans">{t.amountPaid}</span>
+                    <span>{formatMoney(quote.financials.amountPaid, quote.currency)}</span>
+                  </div>
+                  <div className="flex justify-between py-1 font-semibold text-neutral-900 border-t border-neutral-200">
+                    <span className="font-sans">{t.balanceDue}</span>
+                    <span>{formatMoney(quote.financials.balanceDue, quote.currency)}</span>
+                  </div>
+                  <div className="flex justify-between py-1 text-[11px] text-neutral-600">
+                    <span className="font-sans">{t.paymentStatus}</span>
+                    <span className="font-sans font-semibold text-neutral-900">{paymentStatusLabel}</span>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -214,10 +247,10 @@ export const CreativeTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fal
             data-pdf-block="doc-meta"
             className="bg-neutral-900 text-white px-4 py-3 rounded-xl font-mono text-[11px] flex flex-wrap justify-between items-center gap-x-6 gap-y-1"
           >
-            <p><span className="text-neutral-400 font-sans">{t.quoteNumber}:</span> <span className="font-bold">{quote.meta.quoteNumber}</span></p>
+            <p><span className="text-neutral-400 font-sans">{numberLabel}:</span> <span className="font-bold">{quote.meta.quoteNumber}</span></p>
             <p><span className="text-neutral-400 font-sans">{t.date}:</span> {quote.meta.issueDate}</p>
             {quote.meta.validUntil && (
-              <p><span className="text-neutral-400 font-sans">{t.validUntil}:</span> {quote.meta.validUntil}</p>
+              <p><span className="text-neutral-400 font-sans">{date2Label}:</span> {quote.meta.validUntil}</p>
             )}
             {quote.meta.poNumber && (
               <p><span className="text-neutral-400 font-sans">{t.poNumber}:</span> {quote.meta.poNumber}</p>
@@ -251,7 +284,7 @@ export const CreativeTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fal
 
           <div className="text-right bg-neutral-900 text-white p-4 rounded-xl min-w-48">
             <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">
-              {quote.meta.title || t.quote}
+              {quote.meta.title || defaultTitle}
             </span>
             <p className="text-lg font-mono font-bold">{quote.meta.quoteNumber}</p>
             <p className="text-[11px] text-neutral-300 font-mono mt-1">{t.date}: {quote.meta.issueDate}</p>
@@ -266,7 +299,7 @@ export const CreativeTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fal
             <p className="text-neutral-500 text-[11px]">{quote.from.address}, {quote.from.cityStateZip}</p>
           </div>
           <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-100">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1">{t.to}</span>
+            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1">{toLabel}</span>
             <p className="font-bold text-neutral-900">{quote.to.name}</p>
             <p className="text-neutral-500 text-[11px]">{quote.to.address}, {quote.to.cityStateZip}</p>
           </div>
@@ -343,6 +376,22 @@ export const CreativeTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fal
               <span className="font-sans">{t.total}</span>
               <span style={{ color: accent }}>{formatMoney(quote.financials.total, quote.currency)}</span>
             </div>
+            {isInvoice && (
+              <>
+                <div className="flex justify-between py-1 text-neutral-500 text-[11px]">
+                  <span className="font-sans">{t.amountPaid}</span>
+                  <span>{formatMoney(quote.financials.amountPaid, quote.currency)}</span>
+                </div>
+                <div className="flex justify-between py-1 font-semibold text-neutral-900 border-t border-neutral-200">
+                  <span className="font-sans">{t.balanceDue}</span>
+                  <span>{formatMoney(quote.financials.balanceDue, quote.currency)}</span>
+                </div>
+                <div className="flex justify-between py-1 text-[11px] text-neutral-600">
+                  <span className="font-sans">{t.paymentStatus}</span>
+                  <span className="font-sans font-semibold text-neutral-900">{paymentStatusLabel}</span>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </div>

@@ -10,6 +10,7 @@ import {
   saveCurrentQuote,
   createDefaultQuote,
   getPreferredCurrency,
+  getPreferredDocumentType,
   hasSavedCurrentQuote
 } from '../../utils/storage';
 import {
@@ -80,9 +81,14 @@ export const QuoteApp: React.FC = () => {
         });
       }
     } else {
-      // New quote: use remembered manual preference, else detected country currency
+      // New quote: use remembered manual preference, else detected country currency + remembered doc type
       const initialCurrency = preferred || syncDetected.currency;
-      setQuote((prev) => ({ ...prev, currency: initialCurrency }));
+      const initialDocType = getPreferredDocumentType() || 'quotation';
+      const freshInitial = createDefaultQuote(initialCurrency, initialDocType);
+      setQuote((prev) => ({
+        ...freshInitial,
+        id: prev.id
+      }));
 
       if (!preferred && syncDetected.needsIpFallback) {
         resolveDetectedCurrencyAsync().then((ipCurrency) => {
@@ -171,16 +177,18 @@ export const QuoteApp: React.FC = () => {
       getPreferredCurrency() ||
       detectedCurrencyRef.current ||
       resolveDetectedCurrencySync().currency;
-    const fresh = createDefaultQuote(defaultCurrency);
+    const defaultDocType = getPreferredDocumentType() || quote.documentType || 'quotation';
+    const fresh = createDefaultQuote(defaultCurrency, defaultDocType);
     fresh.id = 'quote-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6);
     const randomNum = Math.floor(100 + Math.random() * 900);
-    fresh.meta.quoteNumber = `Q-2026-${randomNum}`;
+    fresh.meta.quoteNumber = `${defaultDocType === 'invoice' ? 'INV' : 'QUO'}-2026-${randomNum}`;
     setQuote(fresh);
     saveCurrentQuote(fresh);
     setSaveStatus('Draft reset');
-  }, []);
+  }, [quote.documentType]);
 
   const ui = getSiteUiTranslation(siteLanguage);
+  const isInvoice = quote.documentType === 'invoice';
 
   return (
     <div
@@ -209,7 +217,7 @@ export const QuoteApp: React.FC = () => {
               : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
           }`}
         >
-          <Edit3 className="w-3.5 h-3.5" /> {ui.tabEdit}
+          <Edit3 className="w-3.5 h-3.5" /> {isInvoice ? ui.tabEditInvoice : ui.tabEdit}
         </button>
         <button
           type="button"
@@ -234,7 +242,7 @@ export const QuoteApp: React.FC = () => {
         >
           <div className="flex items-center justify-between no-print px-1">
             <span className="text-[11px] font-mono text-neutral-400 dark:text-neutral-500 uppercase tracking-widest">
-              {ui.formEditorTitle}
+              {isInvoice ? ui.invoiceFormEditorTitle : ui.formEditorTitle}
             </span>
             <span className="text-[11px] font-mono text-neutral-400 dark:text-neutral-500 flex items-center gap-1">
               <CheckCircle2 className="w-3 h-3 text-emerald-500" />{' '}

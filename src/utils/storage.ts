@@ -1,19 +1,44 @@
-import type { QuoteData } from '../types/quote';
+import type { DocumentType, QuoteData } from '../types/quote';
 import { computeFinancials } from './calculations';
 import { ALL_CURRENCIES } from '../data/currencies';
 import { DEFAULT_CURRENCY_CODE } from '../data/countryCurrencies';
+import { TRANSLATIONS } from '../data/translations';
 
 const CURRENT_QUOTE_KEY = 'quote_current_draft';
 const HISTORY_LIST_KEY = 'quote_history_list';
 const PREFERRED_CURRENCY_KEY = 'quote_preferred_currency';
+const PREFERRED_DOC_TYPE_KEY = 'quote_preferred_document_type';
 
 export interface SavedDraftSummary {
   id: string;
+  documentType?: DocumentType;
   quoteNumber: string;
   clientName: string;
   total: number;
   currency: string;
   lastUpdated: string;
+}
+
+export function getPreferredDocumentType(): DocumentType | null {
+  if (typeof window === 'undefined' || !window.localStorage) return null;
+  try {
+    const raw = localStorage.getItem(PREFERRED_DOC_TYPE_KEY);
+    if (raw === 'quotation' || raw === 'invoice') return raw;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function savePreferredDocumentType(docType: DocumentType): void {
+  if (typeof window === 'undefined' || !window.localStorage) return;
+  try {
+    if (docType === 'quotation' || docType === 'invoice') {
+      localStorage.setItem(PREFERRED_DOC_TYPE_KEY, docType);
+    }
+  } catch (e) {
+    console.warn('Unable to save preferred document type:', e);
+  }
 }
 
 export function getPreferredCurrency(): string | null {
@@ -53,9 +78,13 @@ export function hasSavedCurrentQuote(): boolean {
   }
 }
 
-export function createDefaultQuote(currencyCode: string = DEFAULT_CURRENCY_CODE): QuoteData {
+export function createDefaultQuote(
+  currencyCode: string = DEFAULT_CURRENCY_CODE,
+  documentType: DocumentType = 'quotation'
+): QuoteData {
   const today = '2026-11-24';
   const validDate = '2026-12-24';
+  const isInvoice = documentType === 'invoice';
 
   const defaultItems = [
     {
@@ -96,17 +125,18 @@ export function createDefaultQuote(currencyCode: string = DEFAULT_CURRENCY_CODE)
     5,
     [{ id: 'tax-1', name: 'Tax / VAT', rate: 10, amount: 0 }],
     0,
-    1500
+    isInvoice ? 1500 : 0
   );
 
   return {
     id: 'quote-' + Date.now(),
+    documentType,
     lastUpdated: new Date().toISOString(),
     currency: currencyCode || DEFAULT_CURRENCY_CODE,
     language: 'en',
     meta: {
-      title: 'QUOTE',
-      quoteNumber: 'Q-2026-001',
+      title: isInvoice ? 'INVOICE' : 'QUOTATION',
+      quoteNumber: isInvoice ? 'INV-2026-01' : 'QUO-2026-01',
       issueDate: today,
       validUntil: validDate,
       poNumber: 'PO-9842',
@@ -156,7 +186,9 @@ export function createDefaultQuote(currencyCode: string = DEFAULT_CURRENCY_CODE)
       typedName: 'Alex Morgan',
       signedDate: today,
       signerTitle: 'Head of Accounts',
-      declarationText: 'By signing above, the client confirms acceptance of the scope of work, fees, and terms outlined in this quotation.'
+      declarationText: isInvoice
+        ? TRANSLATIONS.en.invoicePaymentNotice
+        : TRANSLATIONS.en.acceptanceNotice
     }
   };
 }
@@ -177,7 +209,10 @@ export function loadCurrentQuote(): QuoteData {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.id && parsed.items) {
-        return parsed;
+        return {
+          ...parsed,
+          documentType: parsed.documentType === 'invoice' ? 'invoice' : 'quotation'
+        };
       }
     }
   } catch (e) {
@@ -192,6 +227,7 @@ export function saveToHistory(quote: QuoteData): void {
     const history = getHistoryList();
     const summary: SavedDraftSummary = {
       id: quote.id,
+      documentType: quote.documentType === 'invoice' ? 'invoice' : 'quotation',
       quoteNumber: quote.meta.quoteNumber || 'Untitled',
       clientName: quote.to.name || 'Unnamed Client',
       total: quote.financials.total,
@@ -213,7 +249,15 @@ export function getHistoryList(): SavedDraftSummary[] {
   if (typeof window === 'undefined' || !window.localStorage) return [];
   try {
     const raw = localStorage.getItem(HISTORY_LIST_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return parsed.map((item) => ({
+          ...item,
+          documentType: item?.documentType === 'invoice' ? 'invoice' : 'quotation'
+        }));
+      }
+    }
   } catch (e) {
     console.warn('Failed to load history list:', e);
   }
@@ -224,7 +268,13 @@ export function loadQuoteFromHistory(id: string): QuoteData | null {
   if (typeof window === 'undefined' || !window.localStorage) return null;
   try {
     const raw = localStorage.getItem(`quote_draft_${id}`);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        ...parsed,
+        documentType: parsed.documentType === 'invoice' ? 'invoice' : 'quotation'
+      };
+    }
   } catch (e) {
     console.warn('Failed to load quote from history:', e);
   }

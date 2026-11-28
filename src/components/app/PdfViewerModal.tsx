@@ -525,7 +525,8 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
     try {
       await downloadQuotePDF(
         'quotation-print-target',
-        quote.meta.quoteNumber
+        quote.meta.quoteNumber,
+        quote.documentType || 'quotation'
       );
 
       onNotify?.('PDF downloaded successfully!', 'success');
@@ -593,7 +594,7 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
               </h2>
 
               <p className="text-[10px] text-neutral-400 font-mono truncate">
-                {quote.meta.title || 'QUOTE'} · {quote.to.name || 'Client Draft'}
+                {quote.meta.title || (quote.documentType === 'invoice' ? 'INVOICE' : 'QUOTATION')} · {quote.to.name || 'Client Draft'}
               </p>
             </div>
           </div>

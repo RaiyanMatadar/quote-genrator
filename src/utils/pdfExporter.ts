@@ -60,7 +60,8 @@ async function loadLogo(): Promise<string | null> {
 
 export async function downloadQuotePDF(
   elementId: string,
-  quoteNumber: string = 'QUOTE'
+  quoteNumber: string = '001',
+  documentType: 'quotation' | 'invoice' = 'quotation'
 ): Promise<void> {
   if (typeof window === 'undefined') return;
 
@@ -848,11 +849,13 @@ export async function downloadQuotePDF(
     // DOWNLOAD PDF
     // =========================================
 
-    const cleanNumber = (quoteNumber || 'Quote')
+    const prefix = documentType === 'invoice' ? 'Invoice' : 'Quotation';
+    const fallbackNum = documentType === 'invoice' ? 'INV-2026-01' : 'QUO-2026-01';
+    const cleanNumber = (quoteNumber || fallbackNum)
       .trim()
       .replace(/[^a-zA-Z0-9_\-\.]/g, '_');
 
-    pdf.save(`${cleanNumber}.pdf`);
+    pdf.save(`${prefix}-${cleanNumber}.pdf`);
 
     // Confetti
     try {

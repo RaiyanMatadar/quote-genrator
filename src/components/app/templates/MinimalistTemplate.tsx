@@ -2,6 +2,7 @@ import React from 'react';
 import type { QuoteData } from '../../../types/quote';
 import { formatMoney } from '../../../utils/calculations';
 import { getTranslation } from '../../../data/translations';
+import { getDocumentType, getPaymentStatus } from '../../../utils/documentMode';
 
 interface TemplateProps {
   quote: QuoteData;
@@ -12,6 +13,22 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = f
   const t = getTranslation(quote.language);
   const accent = quote.branding.accentColor || '#171717';
   const logoMaxWidth = Math.round(Math.min(88, Math.max(48, (quote.branding.logoWidth || 150) * 0.5)));
+  const isInvoice = getDocumentType(quote) === 'invoice';
+  const defaultTitle = isInvoice ? t.invoice : t.quotation;
+  const numberLabel = isInvoice ? t.invoiceNumber : t.quoteNumber;
+  const date2Label = isInvoice ? t.dueDate : t.validUntil;
+  const toLabel = isInvoice ? t.billTo : t.to;
+  const paymentStatus = getPaymentStatus(
+    quote.financials.total,
+    quote.financials.amountPaid,
+    quote.financials.balanceDue
+  );
+  const paymentStatusLabel =
+    paymentStatus === 'paid'
+      ? t.statusPaid
+      : paymentStatus === 'partially_paid'
+      ? t.statusPartiallyPaid
+      : t.statusUnpaid;
 
   if (pdfMode) {
     return (
@@ -23,7 +40,7 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = f
               className="text-2xl font-bold tracking-tight uppercase break-words"
               style={{ color: accent }}
             >
-              {quote.meta.title || t.quote}
+              {quote.meta.title || defaultTitle}
             </h1>
           </div>
   
@@ -65,7 +82,7 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = f
             {/* Quote To */}
             <div className="min-w-0 text-right">
               <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">
-                {t.to}
+                {toLabel}
               </span>
               <p className="font-semibold text-sm text-neutral-950 break-words">{quote.to.name || 'Client Name'}</p>
               <div className="text-neutral-500 text-[11px] space-y-0.5 mt-1 leading-snug">
@@ -146,7 +163,7 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = f
                 </div>
               )}
   
-              {(quote.payment.bankName || quote.payment.accountNumber || quote.payment.paymentLink) && (
+              {isInvoice && (quote.payment.bankName || quote.payment.accountNumber || quote.payment.paymentLink) && (
                 <div data-pdf-block="payment" className="p-3 bg-neutral-50 rounded-md border border-neutral-100 text-[11px] space-y-1">
                   <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 block mb-1">
                     {t.paymentInstructions}
@@ -202,7 +219,7 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = f
                 <span>{formatMoney(quote.financials.total, quote.currency)}</span>
               </div>
   
-              {quote.financials.amountPaid > 0 && (
+              {isInvoice && (
                 <>
                   <div className="flex justify-between py-1 text-neutral-500 text-[11px]">
                     <span className="font-sans">{t.amountPaid}</span>
@@ -211,6 +228,10 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = f
                   <div className="flex justify-between py-1 font-semibold text-neutral-900 border-t border-neutral-100">
                     <span className="font-sans">{t.balanceDue}</span>
                     <span>{formatMoney(quote.financials.balanceDue, quote.currency)}</span>
+                  </div>
+                  <div className="flex justify-between py-1 text-[11px] text-neutral-600">
+                    <span className="font-sans">{t.paymentStatus}</span>
+                    <span className="font-sans font-semibold text-neutral-900">{paymentStatusLabel}</span>
                   </div>
                 </>
               )}
@@ -263,10 +284,10 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = f
             data-pdf-block="doc-meta"
             className="pt-3 border-t border-neutral-200 flex flex-wrap justify-between items-center gap-x-6 gap-y-1 text-[11px] font-mono text-neutral-600"
           >
-            <p><span className="text-neutral-400 font-sans">{t.quoteNumber}:</span> <span className="font-semibold text-neutral-900">{quote.meta.quoteNumber}</span></p>
+            <p><span className="text-neutral-400 font-sans">{numberLabel}:</span> <span className="font-semibold text-neutral-900">{quote.meta.quoteNumber}</span></p>
             <p><span className="text-neutral-400 font-sans">{t.date}:</span> {quote.meta.issueDate}</p>
             {quote.meta.validUntil && (
-              <p><span className="text-neutral-400 font-sans">{t.validUntil}:</span> {quote.meta.validUntil}</p>
+              <p><span className="text-neutral-400 font-sans">{date2Label}:</span> {quote.meta.validUntil}</p>
             )}
             {quote.meta.poNumber && (
               <p><span className="text-neutral-400 font-sans">{t.poNumber}:</span> {quote.meta.poNumber}</p>
@@ -316,13 +337,13 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = f
               className="text-2xl font-bold tracking-tight mb-2 uppercase"
               style={{ color: accent }}
             >
-              {quote.meta.title || t.quote}
+              {quote.meta.title || defaultTitle}
             </h2>
             <div className="space-y-1 text-[11px] font-mono text-neutral-600">
-              <p><span className="text-neutral-400 font-sans">{t.quoteNumber}:</span> <span className="font-semibold text-neutral-900">{quote.meta.quoteNumber}</span></p>
+              <p><span className="text-neutral-400 font-sans">{numberLabel}:</span> <span className="font-semibold text-neutral-900">{quote.meta.quoteNumber}</span></p>
               <p><span className="text-neutral-400 font-sans">{t.date}:</span> {quote.meta.issueDate}</p>
               {quote.meta.validUntil && (
-                <p><span className="text-neutral-400 font-sans">{t.validUntil}:</span> {quote.meta.validUntil}</p>
+                <p><span className="text-neutral-400 font-sans">{date2Label}:</span> {quote.meta.validUntil}</p>
               )}
               {quote.meta.poNumber && (
                 <p><span className="text-neutral-400 font-sans">{t.poNumber}:</span> {quote.meta.poNumber}</p>
@@ -335,7 +356,7 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = f
         <div className="grid grid-cols-2 gap-8 py-6 border-b border-neutral-100">
           <div>
             <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1">
-              {t.to}
+              {toLabel}
             </span>
             <p className="font-semibold text-sm text-neutral-900">{quote.to.name || 'Client Name'}</p>
             <div className="text-neutral-500 text-[11px] space-y-0.5 mt-0.5">
@@ -414,7 +435,7 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = f
               </div>
             )}
 
-            {(quote.payment.bankName || quote.payment.accountNumber || quote.payment.paymentLink) && (
+            {isInvoice && (quote.payment.bankName || quote.payment.accountNumber || quote.payment.paymentLink) && (
               <div className="p-3 bg-neutral-50 rounded-md border border-neutral-100 text-[11px] space-y-1">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 block mb-1">
                   {t.paymentInstructions}
@@ -470,7 +491,7 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = f
               <span>{formatMoney(quote.financials.total, quote.currency)}</span>
             </div>
 
-            {quote.financials.amountPaid > 0 && (
+            {isInvoice && (
               <>
                 <div className="flex justify-between py-1 text-neutral-500 text-[11px]">
                   <span className="font-sans">{t.amountPaid}</span>
@@ -479,6 +500,10 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = f
                 <div className="flex justify-between py-1 font-semibold text-neutral-900 border-t border-neutral-100">
                   <span className="font-sans">{t.balanceDue}</span>
                   <span>{formatMoney(quote.financials.balanceDue, quote.currency)}</span>
+                </div>
+                <div className="flex justify-between py-1 text-[11px] text-neutral-600">
+                  <span className="font-sans">{t.paymentStatus}</span>
+                  <span className="font-sans font-semibold text-neutral-900">{paymentStatusLabel}</span>
                 </div>
               </>
             )}
