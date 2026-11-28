@@ -7,18 +7,16 @@ import { NordicTemplate } from './templates/NordicTemplate';
 import { CompactTemplate } from './templates/CompactTemplate';
 import { ZoomIn, ZoomOut, Maximize2, Expand } from 'lucide-react';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
-import { PdfViewerModal } from './PdfViewerModal';
 
 interface QuotePreviewProps {
   quote: QuoteData;
   ui: SiteUiDictionary;
-  onNotify?: (text: string, type: 'success' | 'error' | 'info') => void;
+  onOpenFullViewer: () => void;
 }
 
-export const QuotePreview: React.FC<QuotePreviewProps> = ({ quote, ui, onNotify }) => {
+export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui, onOpenFullViewer }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [zoomLevel, setZoomLevel] = useState<number>(0.85);
-  const [isFullViewerOpen, setIsFullViewerOpen] = useState<boolean>(false);
   const a4WidthPx = 794; // 210mm at 96 DPI
   const a4HeightPx = 1123; // 297mm
 
@@ -135,7 +133,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = ({ quote, ui, onNotify 
           {/* Dedicated Full-Page Google Drive Style Viewer Button */}
           <button
             type="button"
-            onClick={() => setIsFullViewerOpen(true)}
+            onClick={onOpenFullViewer}
             title="Open Dedicated Full-Screen PDF Viewer"
             className="px-2.5 py-1 text-xs font-semibold text-neutral-800 dark:text-neutral-200 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 rounded-md flex items-center gap-1.5 transition-colors shadow-2xs"
           >
@@ -152,7 +150,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = ({ quote, ui, onNotify 
       >
         {/* Desktop Hover Zoom / Expand Indicator */}
         <div 
-          onClick={() => setIsFullViewerOpen(true)}
+          onClick={onOpenFullViewer}
           className="hidden lg:flex items-center gap-1.5 absolute top-4 right-4 z-20 px-3 py-1.5 rounded-full bg-neutral-900/85 dark:bg-white/90 text-white dark:text-neutral-900 text-[11px] font-mono font-medium opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-md backdrop-blur-xs cursor-pointer hover:scale-105"
         >
           <Expand className="w-3 h-3" />
@@ -161,7 +159,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = ({ quote, ui, onNotify 
 
         {/* Scaled A4 Document Container */}
         <div
-          onClick={() => setIsFullViewerOpen(true)}
+          onClick={onOpenFullViewer}
           style={{
             width: `${effectiveWidth}px`,
             height: `${effectiveHeight}px`,
@@ -187,15 +185,8 @@ export const QuotePreview: React.FC<QuotePreviewProps> = ({ quote, ui, onNotify 
           </div>
         </div>
       </div>
-
-      {/* Google Drive Style Full-Page PDF Viewer Modal */}
-      <PdfViewerModal
-        isOpen={isFullViewerOpen}
-        onClose={() => setIsFullViewerOpen(false)}
-        quote={quote}
-        ui={ui}
-        onNotify={onNotify}
-      />
     </div>
   );
-};
+});
+
+QuotePreview.displayName = 'QuotePreview';

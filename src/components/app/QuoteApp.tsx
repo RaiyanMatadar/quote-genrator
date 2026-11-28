@@ -1,8 +1,10 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import type { QuoteData } from '../../types/quote';
 import { Toolbar } from './Toolbar';
 import { QuoteEditor } from './QuoteEditor';
 import { QuotePreview } from './QuotePreview';
+import { PdfViewerModal } from './PdfViewerModal';
+import { MobilePreviewButton } from './MobilePreviewButton';
 import {
   loadCurrentQuote,
   saveCurrentQuote,
@@ -16,8 +18,11 @@ export const QuoteApp: React.FC = () => {
   // Start with default quote for SSR consistency
   const [quote, setQuote] = useState<QuoteData>(() => createDefaultQuote());
   const [activeTab, setActiveTab] = useState<'editor' | 'preview'>('editor');
+  const [isFullViewerOpen, setIsFullViewerOpen] = useState<boolean>(false);
+  const [isWorkspaceVisible, setIsWorkspaceVisible] = useState<boolean>(true);
   const [saveStatus, setSaveStatus] = useState<string>('Ready');
   const [isClient, setIsClient] = useState<boolean>(false);
+  const workspaceRef = useRef<HTMLDivElement>(null);
 
   // Modern Toast notification state
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -35,6 +40,14 @@ export const QuoteApp: React.FC = () => {
 
   const removeToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  const openFullViewer = useCallback(() => {
+    setIsFullViewerOpen(true);
+  }, []);
+
+  const closeFullViewer = useCallback(() => {
+    setIsFullViewerOpen(false);
   }, []);
 
   // Hydrate client-side state on mount & synchronize global language
@@ -80,17 +93,34 @@ export const QuoteApp: React.FC = () => {
     return () => clearTimeout(timer);
   }, [quote, isClient]);
 
+  // Keep mobile floating preview button visible while user is at or inside the quote workspace
+  useEffect(() => {
+    const el = workspaceRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        setIsWorkspaceVisible(entry.isIntersecting || entry.boundingClientRect.top > 0);
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   // Handle website UI language switch (does NOT modify quotation content)
-  const handleSiteLanguageChange = (newLang: string) => {
+  const handleSiteLanguageChange = useCallback((newLang: string) => {
     setSiteLanguage(newLang);
     try {
       localStorage.setItem('site_language', newLang);
       window.dispatchEvent(new CustomEvent('site-language-changed', { detail: { lang: newLang } }));
       addToast('Website language updated', 'info');
     } catch {}
-  };
+  }, [addToast]);
 
-  const handleReset = () => {
+  const handleReset = useCallback(() => {
     const fresh = createDefaultQuote();
     fresh.id = 'quote-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6);
     const randomNum = Math.floor(100 + Math.random() * 900);
@@ -98,12 +128,15 @@ export const QuoteApp: React.FC = () => {
     setQuote(fresh);
     saveCurrentQuote(fresh);
     setSaveStatus('Draft reset');
-  };
+  }, []);
 
   const ui = getSiteUiTranslation(siteLanguage);
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6">
+    <div
+      ref={workspaceRef}
+      className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6"
+    >
       {/* Top Toolbar */}
       <Toolbar
         quote={quote}
@@ -145,7 +178,7 @@ export const QuoteApp: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start relative">
         {/* Editor Column (7 cols on desktop) */}
         <div
-          className={`lg:col-span-7 space-y-6 editor-pane ${
+          className={`lg:col-span-7 space-y-6 editor-pane pb-16 md:pb-0 ${
             activeTab === 'editor' ? 'block' : 'hidden lg:block'
           }`}
         >
@@ -172,9 +205,33 @@ export const QuoteApp: React.FC = () => {
             activeTab === 'preview' ? 'block' : 'hidden lg:block'
           }`}
         >
-          <QuotePreview quote={quote} ui={ui} onNotify={addToast} />
+          <QuotePreview
+            quote={quote}
+            ui={ui}
+            onOpenFullViewer={openFullViewer}
+          />
         </div>
       </div>
+
+      {/* Mobile-only Sticky Floating Live Preview Button */}
+      <MobilePreviewButton
+        label={ui.livePreview || 'Live Preview'}
+        ariaLabel={ui.tabPreview || ui.livePreview || 'Live Preview'}
+        isModalOpen={isFullViewerOpen}
+        visible={activeTab === 'editor' && !isFullViewerOpen && isWorkspaceVisible}
+        onOpen={openFullViewer}
+      />
+
+      {/* Single Shared Full-Page PDF Viewer Modal (mounted only while open) */}
+      {isFullViewerOpen && (
+        <PdfViewerModal
+          isOpen={true}
+          onClose={closeFullViewer}
+          quote={quote}
+          ui={ui}
+          onNotify={addToast}
+        />
+      )}
 
       {/* Modern Toast Notifications (Replacing plain alert()) */}
       <ToastNotification toasts={toasts} onDismiss={removeToast} />

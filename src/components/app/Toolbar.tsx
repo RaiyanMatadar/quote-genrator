@@ -43,7 +43,7 @@ const controlBase =
 const ghostBtn =
   'h-9 min-w-0 px-2.5 text-xs text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-md border border-neutral-200 dark:border-neutral-700 flex items-center justify-center gap-1.5 transition-colors';
 
-export const Toolbar: React.FC<ToolbarProps> = ({
+export const Toolbar: React.FC<ToolbarProps> = React.memo(({
   quote,
   ui,
   siteLanguage,
@@ -402,4 +402,6 @@ export const Toolbar: React.FC<ToolbarProps> = ({
       )}
     </div>
   );
-};
+});
+
+Toolbar.displayName = 'Toolbar';

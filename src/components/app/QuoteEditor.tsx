@@ -13,7 +13,7 @@ interface QuoteEditorProps {
   onChange: (updated: QuoteData) => void;
 }
 
-export const QuoteEditor: React.FC<QuoteEditorProps> = ({ quote, ui, onChange }) => {
+export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, onChange }) => {
   const updateMeta = (field: string, value: any) => {
     onChange({
       ...quote,
@@ -587,4 +587,6 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = ({ quote, ui, onChange })
       />
     </div>
   );
-};
+});
+
+QuoteEditor.displayName = 'QuoteEditor';

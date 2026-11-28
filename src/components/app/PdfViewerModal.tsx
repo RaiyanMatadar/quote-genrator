@@ -27,7 +27,7 @@ interface PdfViewerModalProps {
   onNotify?: (text: string, type: 'success' | 'error' | 'info') => void;
 }
 
-export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
+export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
   isOpen,
   onClose,
   quote,
@@ -182,10 +182,11 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
     };
   }, [isOpen, resetToFit]);
 
-  // Keyboard shortcuts
+  // Keyboard shortcuts, scroll lock, and focus preservation
   useEffect(() => {
     if (!isOpen) return;
 
+    const previouslyFocused = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -209,6 +210,9 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
+        previouslyFocused.focus({ preventScroll: true });
+      }
     };
   }, [isOpen, onClose, resetToFit]);
 
@@ -563,12 +567,16 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
       className="fixed inset-0 z-50 bg-[#1e1f20]/95 backdrop-blur-md flex flex-col select-none text-white animate-in fade-in duration-150"
     >
       {/* Top Bar */}
-      <header className="h-14 bg-[#1e1f20] border-b border-white/10 px-3 sm:px-6 flex items-center justify-between gap-2 shrink-0 z-30 shadow-md">
+      <header
+        className="min-h-14 bg-[#1e1f20] border-b border-white/10 px-3 sm:px-6 flex items-center justify-between gap-2 shrink-0 z-30 shadow-md"
+        style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+      >
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={onClose}
             title="Close viewer (Esc)"
+            aria-label={ui.close || 'Close PDF viewer'}
             className="p-2 text-neutral-300 hover:text-white hover:bg-white/10 rounded-full transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
@@ -679,17 +687,21 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
           }`}
       >
         {/* Mobile Controls */}
-        <div className="md:hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-[#28292a]/95 border border-white/15 px-3 py-1.5 rounded-full shadow-2xl backdrop-blur-md">
+        <div
+          className="md:hidden absolute left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 bg-[#28292a]/95 border border-white/15 px-3 py-1.5 rounded-full shadow-2xl backdrop-blur-md max-w-[calc(100vw-1.5rem)]"
+          style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+        >
           <button
             type="button"
             onClick={() => zoomBy(-0.15)}
             title="Zoom out"
+            aria-label={ui.zoomOut || 'Zoom out'}
             className="p-1.5 text-neutral-300 hover:text-white rounded-full transition-colors"
           >
             <ZoomOut className="w-4 h-4" />
           </button>
 
-          <span className="font-mono text-xs font-semibold px-1">
+          <span className="font-mono text-xs font-semibold px-1 tabular-nums">
             {Math.round(scale * 100)}%
           </span>
 
@@ -697,6 +709,7 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
             type="button"
             onClick={() => zoomBy(0.15)}
             title="Zoom in"
+            aria-label={ui.zoomIn || 'Zoom in'}
             className="p-1.5 text-neutral-300 hover:text-white rounded-full transition-colors"
           >
             <ZoomIn className="w-4 h-4" />
@@ -708,7 +721,8 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
             type="button"
             onClick={resetToFit}
             title="Fit to screen"
-            className="p-1 text-neutral-300 hover:text-white rounded-full transition-colors"
+            aria-label={ui.fitWidth || 'Fit to screen'}
+            className="p-1.5 text-neutral-300 hover:text-white rounded-full transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
@@ -719,10 +733,11 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
             type="button"
             onClick={onClose}
             title="Close PDF viewer"
-            aria-label="Close PDF viewer"
-            className="p-1.5 text-red-500 hover:text-white hover:bg-red-600 rounded-full transition-colors"
+            aria-label={ui.close || 'Close PDF viewer'}
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-white bg-red-600/90 hover:bg-red-600 rounded-full transition-colors shrink-0"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5" />
+            <span>{ui.close || 'Close'}</span>
           </button>
         </div>
 
@@ -773,4 +788,6 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
       </main>
     </div>
   );
-};
+});
+
+PdfViewerModal.displayName = 'PdfViewerModal';
