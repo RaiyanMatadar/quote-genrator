@@ -73,7 +73,7 @@ export const CreativeTemplate: React.FC<TemplateProps> = ({ quote }) => {
             </div>
           </div>
 
-          <div className="min-w-0 p-3.5 rounded-xl bg-neutral-50 border border-neutral-100">
+          <div className="min-w-0 p-3.5 rounded-xl bg-neutral-50 border border-neutral-100 text-right">
             <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">{t.to}</span>
             <p className="font-bold text-sm text-neutral-900 break-words">{quote.to.name || 'Client Name'}</p>
             <div className="text-neutral-500 text-[11px] space-y-0.5 mt-1 leading-snug">

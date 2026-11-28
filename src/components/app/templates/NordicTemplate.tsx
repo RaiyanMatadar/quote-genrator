@@ -70,7 +70,7 @@ export const NordicTemplate: React.FC<TemplateProps> = ({ quote }) => {
           </div>
 
           {/* Quote To Card */}
-          <div className="min-w-0 bg-white p-4 rounded-2xl border border-neutral-200/80">
+          <div className="min-w-0 bg-white p-4 rounded-2xl border border-neutral-200/80 text-right">
             <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">{t.to}</span>
             <p className="text-sm font-bold text-neutral-900 break-words">{quote.to.name || 'Client Name'}</p>
             <div className="text-neutral-500 text-[11px] mt-1 space-y-0.5 leading-snug">

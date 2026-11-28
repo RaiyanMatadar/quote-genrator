@@ -74,7 +74,7 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote }) => {
           </div>
 
           {/* Quote To */}
-          <div className="min-w-0">
+          <div className="min-w-0 text-right">
             <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">
               {t.to}
             </span>

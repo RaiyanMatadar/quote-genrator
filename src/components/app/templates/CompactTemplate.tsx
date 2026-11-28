@@ -59,7 +59,7 @@ export const CompactTemplate: React.FC<TemplateProps> = ({ quote }) => {
             </div>
           </div>
 
-          <div className="min-w-0 border border-neutral-300 p-2.5 bg-neutral-50/50">
+          <div className="min-w-0 border border-neutral-300 p-2.5 bg-neutral-50/50 text-right">
             <span className="text-[9px] uppercase tracking-widest text-neutral-400 block mb-1.5">// {t.to}</span>
             <div className="space-y-0.5">
               <p className="font-bold text-xs tracking-tight font-sans text-neutral-950 break-words">

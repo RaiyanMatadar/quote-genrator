@@ -89,7 +89,7 @@ export const CorporateTemplate: React.FC<TemplateProps> = ({ quote }) => {
             </div>
           </div>
 
-          <div className="min-w-0 p-3.5 rounded-md border border-neutral-200 bg-neutral-50/50">
+          <div className="min-w-0 p-3.5 rounded-md border border-neutral-200 bg-neutral-50/50 text-right">
             <span className="text-[10px] font-mono uppercase font-bold text-neutral-500 block mb-1.5">
               {t.to}
             </span>

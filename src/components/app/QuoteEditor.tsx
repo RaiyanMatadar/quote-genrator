@@ -5,7 +5,7 @@ import { LineItemsEditor } from './LineItemsEditor';
 import { SignaturePad } from './SignaturePad';
 import { computeFinancials, formatMoney } from '../../utils/calculations';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
-import { Plus, Trash2, Building, User, DollarSign, CreditCard } from 'lucide-react';
+import { Plus, Trash2, Building, DollarSign, CreditCard } from 'lucide-react';
 
 interface QuoteEditorProps {
   quote: QuoteData;
@@ -100,220 +100,62 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
 
   return (
     <div className="space-y-6 text-xs text-neutral-800 dark:text-neutral-200">
-      {/* 1. Header & Logo */}
-      <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-          {/* Logo Uploader */}
-          <LogoUploader
-            branding={quote.branding}
-            onChange={(newBranding) => onChange({ ...quote, branding: newBranding })}
-          />
+      {/* 1. From Details */}
+      <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 sm:p-5 shadow-xs space-y-3">
+        <label className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
+          <Building className="w-3.5 h-3.5 shrink-0" />
+          <span className="truncate">{ui.fromTitle}</span>
+        </label>
 
-          {/* Document Title & Metadata */}
-          <div className="space-y-3">
-            <div>
-              <label className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium block mb-1">
-                {ui.docTitleLabel}
-              </label>
-              <input
-                type="text"
-                value={quote.meta.title}
-                onChange={(e) => updateMeta('title', e.target.value)}
-                placeholder="QUOTE / ESTIMATE"
-                className="w-full text-base font-bold px-3 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900 dark:focus:border-neutral-400 focus:outline-hidden"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
-                  {ui.quoteNumberLabel}
-                </label>
-                <input
-                  type="text"
-                  value={quote.meta.quoteNumber}
-                  onChange={(e) => updateMeta('quoteNumber', e.target.value)}
-                  className="w-full font-mono text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
-                />
-              </div>
-              <div>
-                <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
-                  {ui.poNumberLabel}
-                </label>
-                <input
-                  type="text"
-                  placeholder="Optional PO#"
-                  value={quote.meta.poNumber || ''}
-                  onChange={(e) => updateMeta('poNumber', e.target.value)}
-                  className="w-full font-mono text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
-                  {ui.dateLabel}
-                </label>
-                <input
-                  type="date"
-                  value={quote.meta.issueDate}
-                  onChange={(e) => updateMeta('issueDate', e.target.value)}
-                  className="w-full font-mono text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
-                />
-              </div>
-              <div>
-                <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
-                  {ui.validUntilLabel}
-                </label>
-                <input
-                  type="date"
-                  value={quote.meta.validUntil || ''}
-                  onChange={(e) => updateMeta('validUntil', e.target.value)}
-                  className="w-full font-mono text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. From & To Details - Compact Two Column Layout */}
-      <div className="grid grid-cols-2 gap-2 sm:gap-4 items-start">
-        {/* From Box */}
-        <div className="min-w-0 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-2.5 sm:p-4 shadow-xs space-y-2 sm:space-y-3">
-          <label className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
-            <Building className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">{ui.fromTitle}</span>
-          </label>
-
-          <input
-            type="text"
-            placeholder={ui.fromNamePlaceholder}
-            value={quote.from.name}
-            onChange={(e) => updateFrom('name', e.target.value)}
-            className="w-full min-w-0 font-semibold text-xs sm:text-sm px-2 sm:px-3 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
-          />
+        <input
+          type="text"
+          placeholder={ui.fromNamePlaceholder}
+          value={quote.from.name}
+          onChange={(e) => updateFrom('name', e.target.value)}
+          className="w-full min-w-0 font-semibold text-xs sm:text-sm px-3 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input
             type="email"
             placeholder={ui.emailPlaceholder}
             value={quote.from.email}
             onChange={(e) => updateFrom('email', e.target.value)}
-            className="w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+            className="w-full min-w-0 text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
           />
           <input
             type="tel"
             placeholder={ui.phonePlaceholder}
             value={quote.from.phone}
             onChange={(e) => updateFrom('phone', e.target.value)}
-            className="w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+            className="w-full min-w-0 text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
           />
-          <input
-            type="text"
-            placeholder={ui.addressPlaceholder}
-            value={quote.from.address}
-            onChange={(e) => updateFrom('address', e.target.value)}
-            className="w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
-          />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input
-              type="text"
-              placeholder={ui.cityZipPlaceholder}
-              value={quote.from.cityStateZip}
-              onChange={(e) => updateFrom('cityStateZip', e.target.value)}
-              className="w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
-            />
-            <input
-              type="text"
-              placeholder={ui.taxIdPlaceholder}
-              value={quote.from.taxId}
-              onChange={(e) => updateFrom('taxId', e.target.value)}
-              className="w-full min-w-0 text-xs font-mono px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
-            />
-          </div>
         </div>
-
-        {/* Quote To Box */}
-        <div className="min-w-0 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-2.5 sm:p-4 shadow-xs space-y-2 sm:space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-1">
-            <label className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5 min-w-0">
-              <User className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">{ui.toTitle}</span>
-            </label>
-            <label className="flex items-center gap-1 text-[9px] sm:text-[11px] text-neutral-500 dark:text-neutral-400 cursor-pointer shrink-0">
-              <input
-                type="checkbox"
-                checked={quote.to.hasShippingAddress}
-                onChange={(e) => updateTo('hasShippingAddress', e.target.checked)}
-                className="rounded border-neutral-300 dark:border-neutral-700 text-neutral-900 focus:ring-0 w-3 h-3"
-              />
-              <span>{ui.shipToToggle}</span>
-            </label>
-          </div>
-
+        <input
+          type="text"
+          placeholder={ui.addressPlaceholder}
+          value={quote.from.address}
+          onChange={(e) => updateFrom('address', e.target.value)}
+          className="w-full min-w-0 text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input
             type="text"
-            placeholder={ui.toNamePlaceholder}
-            value={quote.to.name}
-            onChange={(e) => updateTo('name', e.target.value)}
-            className="w-full min-w-0 font-semibold text-xs sm:text-sm px-2 sm:px-3 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
-          />
-          <input
-            type="email"
-            placeholder={ui.emailPlaceholder}
-            value={quote.to.email}
-            onChange={(e) => updateTo('email', e.target.value)}
-            className="w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
-          />
-          <input
-            type="tel"
-            placeholder={ui.phonePlaceholder}
-            value={quote.to.phone}
-            onChange={(e) => updateTo('phone', e.target.value)}
-            className="w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+            placeholder={ui.cityZipPlaceholder}
+            value={quote.from.cityStateZip}
+            onChange={(e) => updateFrom('cityStateZip', e.target.value)}
+            className="w-full min-w-0 text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
           />
           <input
             type="text"
-            placeholder={ui.addressPlaceholder}
-            value={quote.to.address}
-            onChange={(e) => updateTo('address', e.target.value)}
-            className="w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+            placeholder={ui.taxIdPlaceholder}
+            value={quote.from.taxId}
+            onChange={(e) => updateFrom('taxId', e.target.value)}
+            className="w-full min-w-0 text-xs font-mono px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input
-              type="text"
-              placeholder={ui.cityZipPlaceholder}
-              value={quote.to.cityStateZip}
-              onChange={(e) => updateTo('cityStateZip', e.target.value)}
-              className="w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
-            />
-            <input
-              type="text"
-              placeholder={ui.taxIdPlaceholder}
-              value={quote.to.taxId}
-              onChange={(e) => updateTo('taxId', e.target.value)}
-              className="w-full min-w-0 text-xs font-mono px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
-            />
-          </div>
-
-          {quote.to.hasShippingAddress && (
-            <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800">
-              <label className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 uppercase block mb-1">
-                {ui.shippingDestination}
-              </label>
-              <textarea
-                rows={2}
-                placeholder="Specific site or delivery address..."
-                value={quote.to.shipToAddress || ''}
-                onChange={(e) => updateTo('shipToAddress', e.target.value)}
-                className="w-full min-w-0 text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md"
-              />
-            </div>
-          )}
         </div>
       </div>
 
-      {/* 3. Line Items Editor */}
+      {/* 2. Line Items Editor */}
       <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 sm:p-5 shadow-xs">
         <LineItemsEditor
           items={quote.items}
@@ -323,7 +165,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
         />
       </div>
 
-      {/* 4. Financials Calculation Block */}
+      {/* 3. Financials Calculation Block */}
       <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
         <label className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
           <DollarSign className="w-3.5 h-3.5" /> {ui.financialsTitle}
@@ -341,8 +183,8 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
                     type="button"
                     onClick={() => recomputeFinancials({ discountType: 'percentage' })}
                     className={`px-2 py-0.5 ${quote.financials.discountType === 'percentage'
-                        ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 font-semibold'
-                        : 'text-neutral-600 dark:text-neutral-400'
+                      ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 font-semibold'
+                      : 'text-neutral-600 dark:text-neutral-400'
                       }`}
                   >
                     %
@@ -351,8 +193,8 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
                     type="button"
                     onClick={() => recomputeFinancials({ discountType: 'fixed' })}
                     className={`px-2 py-0.5 ${quote.financials.discountType === 'fixed'
-                        ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 font-semibold'
-                        : 'text-neutral-600 dark:text-neutral-400'
+                      ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 font-semibold'
+                      : 'text-neutral-600 dark:text-neutral-400'
                       }`}
                   >
                     {ui.fixed}
@@ -501,7 +343,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
         </div>
       </div>
 
-      {/* 5. Notes & Terms & Payment Wire Info */}
+      {/* 4. Notes & Terms & Payment Wire Info */}
       <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
         <label className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
           <CreditCard className="w-3.5 h-3.5" /> {ui.notesAndTermsTitle}
@@ -569,7 +411,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
         </div>
       </div>
 
-      {/* 6. Signature Pad */}
+      {/* 5. Signature Pad */}
       <SignaturePad
         signature={quote.signature}
         onChange={(newSig) => onChange({ ...quote, signature: newSig })}
@@ -586,6 +428,84 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
           statement: ui.statement
         }}
       />
+
+      {/* 6. Header & Logo + Quote Details (moved to the end) */}
+      <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          {/* Logo Uploader */}
+          <LogoUploader
+            branding={quote.branding}
+            onChange={(newBranding) => onChange({ ...quote, branding: newBranding })}
+          />
+
+          {/* Document Title & Metadata */}
+          <div className="space-y-3">
+            <div>
+              <label className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium block mb-1">
+                {ui.docTitleLabel}
+              </label>
+              <input
+                type="text"
+                value={quote.meta.title}
+                onChange={(e) => updateMeta('title', e.target.value)}
+                placeholder="QUOTE / ESTIMATE"
+                className="w-full text-base font-bold px-3 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900 dark:focus:border-neutral-400 focus:outline-hidden"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+                  {ui.quoteNumberLabel}
+                </label>
+                <input
+                  type="text"
+                  value={quote.meta.quoteNumber}
+                  onChange={(e) => updateMeta('quoteNumber', e.target.value)}
+                  className="w-full font-mono text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+                  {ui.poNumberLabel}
+                </label>
+                <input
+                  type="text"
+                  placeholder="Optional PO#"
+                  value={quote.meta.poNumber || ''}
+                  onChange={(e) => updateMeta('poNumber', e.target.value)}
+                  className="w-full font-mono text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+                  {ui.dateLabel}
+                </label>
+                <input
+                  type="date"
+                  value={quote.meta.issueDate}
+                  onChange={(e) => updateMeta('issueDate', e.target.value)}
+                  className="w-full font-mono text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+                  {ui.validUntilLabel}
+                </label>
+                <input
+                  type="date"
+                  value={quote.meta.validUntil || ''}
+                  onChange={(e) => updateMeta('validUntil', e.target.value)}
+                  className="w-full font-mono text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 });
