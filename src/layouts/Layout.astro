@@ -1,6 +1,6 @@
 ---
 // src/layouts/Layout.astro
-import '../styles/global.css';
+import "../styles/global.css";
 
 interface Props {
   title?: string;
@@ -12,46 +12,45 @@ interface Props {
 }
 
 const {
-  title = "Quote Generator – Free Quotation Generator Software & Estimate Builder",
-  description = "Free quote generator and quotation generator software. Create professional estimates, custom PDF quotes, and sales proposals with our automated quote builder. 100% free.",
+  title = "Free Quote & Invoice Generator – Create PDF Online",
+  description = "Free quote and invoice generator. Create professional quotes, estimates and invoices, add your logo, taxes and signature, and download a PDF. No sign-up.",
   canonicalPath,
   keywords,
   breadcrumbTitle,
-  noindex = false
+  noindex = false,
 } = Astro.props;
 
 const siteRoot = "https://quotegeneratorfree.com";
 const canonicalUrl = canonicalPath
-  ? `${siteRoot}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`
-  : `${siteRoot}${Astro.url.pathname === '/' ? '' : Astro.url.pathname}`;
+  ? `${siteRoot}${canonicalPath.startsWith("/") ? canonicalPath : `/${canonicalPath}`}`
+  : `${siteRoot}${Astro.url.pathname === "/" ? "" : Astro.url.pathname}`;
 const ogImageUrl = `${siteRoot}/og-image.png`;
+const logoUrl = `${siteRoot}/apple-touch-icon.png`;
+const ogImageAlt =
+  "Quote Generator Free - Free Online Quote and Invoice Generator";
 
+// Note: Google ignores the keywords meta tag. Kept only for other crawlers.
 const defaultKeywords = [
   "quote generator",
+  "invoice generator",
+  "quote and invoice generator",
+  "free invoice generator",
+  "invoice maker",
+  "invoice template",
+  "pdf invoice generator",
   "quotation generator",
-  "quotation generator software",
-  "quote and proposal software",
-  "sales quote software",
   "estimate generator",
-  "quote builder",
-  "quote creation tool",
-  "digital quote software",
   "quote template",
-  "free quote template",
-  "printable quote generator",
   "pdf quote generator",
-  "custom quote generator",
+  "freelance invoice generator",
+  "gst invoice generator",
+  "vat invoice generator",
+  "quote to invoice",
   "construction quote generator",
   "contractor quote software",
   "freelance quote generator",
-  "service quote software",
   "b2b quote generator",
-  "wholesale quote generator",
-  "quote management software",
-  "client quote approval software",
-  "quote to invoice software",
-  "cpq software",
-  "automated quote generator"
+  "wholesale invoice generator",
 ].join(", ");
 
 const seoKeywords = keywords || defaultKeywords;
@@ -60,106 +59,111 @@ const graphItems: any[] = [
   {
     "@type": "WebApplication",
     "@id": `${siteRoot}/#webapp`,
-    "name": "Quote Generator Free",
-    "alternateName": [
+    name: "Quote Generator Free",
+    alternateName: [
       "Quote Generator",
+      "Invoice Generator",
+      "Quote and Invoice Generator",
+      "Free Invoice Maker",
       "Quotation Generator",
-      "Quotation Generator Software",
-      "Free Estimate Generator",
-      "Digital Quote Builder",
-      "PDF Quote Generator"
+      "PDF Quote Generator",
+      "PDF Invoice Generator",
     ],
-    "url": siteRoot,
-    "description": description,
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "All",
-    "browserRequirements": "Requires JavaScript. Requires HTML5.",
-    "softwareVersion": "2.0.0",
-    "offers": {
+    url: siteRoot,
+    description: description,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "All",
+    browserRequirements: "Requires JavaScript. Requires HTML5.",
+    softwareVersion: "2.0.0",
+    offers: {
       "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
+      price: "0",
+      priceCurrency: "USD",
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "1280",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
-    "featureList": [
-      "Universal Logo Engine supporting PNG, JPG, SVG, WebP, and GIF",
-      "Instant Real-Time A4 PDF Preview & Printable Quote Generator",
-      "100% Client-Side Private Generation without Server Data Storage",
-      "150+ Currencies and Multi-Tax Dynamic Calculation Engine",
-      "5 Designer Quote Templates with Custom Color Themes",
-      "Built-in Digital Signature Pad for Client Quote Approval",
-      "Lightweight CPQ Software Line Items and Discount Automation",
-      "Seamless Quote to Invoice Software Transition Data"
-    ]
+    featureList: [
+      "Create quotations, estimates and invoices in one tool",
+      "Logo upload supporting PNG, JPG, SVG, WebP, and GIF",
+      "Real-time A4 PDF preview and download",
+      "Created in your browser, no sign-up required",
+      "Multiple currencies, multiple tax rows and discounts",
+      "Deposit, amount paid and balance due for invoices",
+      "Built-in digital signature pad",
+      "Custom brand colors and designer templates",
+    ],
   },
   {
     "@type": "Organization",
     "@id": `${siteRoot}/#organization`,
-    "name": "Quote Generator Free",
-    "url": siteRoot,
-    "logo": {
+    name: "Quote Generator Free",
+    url: siteRoot,
+    logo: {
       "@type": "ImageObject",
-      "url": ogImageUrl,
-      "width": 1200,
-      "height": 630
-    }
+      url: logoUrl,
+      width: 180,
+      height: 180,
+    },
   },
   {
     "@type": "WebSite",
     "@id": `${siteRoot}/#website`,
-    "url": siteRoot,
-    "name": "Quote Generator Free",
-    "publisher": {
-      "@id": `${siteRoot}/#organization`
-    }
-  }
+    url: siteRoot,
+    name: "Quote Generator Free",
+    publisher: {
+      "@id": `${siteRoot}/#organization`,
+    },
+  },
 ];
 
-if (canonicalPath && canonicalPath !== '/' && canonicalPath !== '') {
+if (canonicalPath && canonicalPath !== "/" && canonicalPath !== "") {
   graphItems.push({
     "@type": "BreadcrumbList",
-    "itemListElement": [
+    itemListElement: [
       {
         "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": siteRoot
+        position: 1,
+        name: "Home",
+        item: siteRoot,
       },
       {
         "@type": "ListItem",
-        "position": 2,
-        "name": breadcrumbTitle || title,
-        "item": canonicalUrl
-      }
-    ]
+        position: 2,
+        name: breadcrumbTitle || title,
+        item: canonicalUrl,
+      },
+    ],
   });
 }
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@graph": graphItems
+  "@graph": graphItems,
 };
 ---
 
 <!doctype html>
 <html lang="en" class="scroll-smooth">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-KNR7TCHB"></script>
+    <!-- Google Tag Manager -->
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-KNR7TCHB");
     </script>
+    <!-- End Google Tag Manager -->
+
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-    
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+
     <!-- Favicon & PWA Icons -->
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -172,38 +176,42 @@ const jsonLd = {
 
     <!-- Instant Dark Mode & Language Detection Script (Prevents FOUC) -->
     <script is:inline>
-      (function() {
+      (function () {
         try {
-          const stored = localStorage.getItem('theme');
-          const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (stored === 'dark' || (!stored && systemDark)) {
-            document.documentElement.classList.add('dark');
+          const stored = localStorage.getItem("theme");
+          const systemDark = window.matchMedia(
+            "(prefers-color-scheme: dark)",
+          ).matches;
+          if (stored === "dark" || (!stored && systemDark)) {
+            document.documentElement.classList.add("dark");
           } else {
-            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.remove("dark");
           }
 
           // Auto-respond to system theme changes if user hasn't explicitly set preference
-          window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-            if (!localStorage.getItem('theme')) {
-              if (e.matches) {
-                document.documentElement.classList.add('dark');
-              } else {
-                document.documentElement.classList.remove('dark');
+          window
+            .matchMedia("(prefers-color-scheme: dark)")
+            .addEventListener("change", function (e) {
+              if (!localStorage.getItem("theme")) {
+                if (e.matches) {
+                  document.documentElement.classList.add("dark");
+                } else {
+                  document.documentElement.classList.remove("dark");
+                }
               }
-            }
-          });
+            });
 
           // Set initial website language and direction
-          const storedLang = localStorage.getItem('site_language') || 'en';
+          const storedLang = localStorage.getItem("site_language") || "en";
           document.documentElement.lang = storedLang;
-          document.documentElement.dir = storedLang === 'ar' ? 'rtl' : 'ltr';
+          document.documentElement.dir = storedLang === "ar" ? "rtl" : "ltr";
         } catch (e) {}
       })();
     </script>
 
     <!-- Client-side global i18n orchestrator -->
     <script>
-      import '../scripts/i18n';
+      import "../scripts/i18n";
     </script>
 
     <!-- Essential Primary SEO Meta Tags -->
@@ -212,11 +220,26 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="keywords" content={seoKeywords} />
     <link rel="canonical" href={canonicalUrl} />
-    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+    <meta
+      name="robots"
+      content={
+        noindex
+          ? "noindex, nofollow"
+          : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      }
+    />
     <meta name="author" content="Quote Generator Free" />
     <meta name="application-name" content="Quote Generator Free" />
-    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta
+      name="theme-color"
+      content="#09090b"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
 
     <!-- Open Graph / Facebook / LinkedIn Meta Tags -->
     <meta property="og:type" content="website" />
@@ -230,7 +253,7 @@ const jsonLd = {
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Quote Generator Free - Online Quotation Generator Software & Estimate Builder" />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -238,17 +261,30 @@ const jsonLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content="Quote Generator Free - Online Quotation Generator Software & Estimate Builder" />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- Schema.org JSON-LD (Graph: WebApplication, Organization, WebSite, FAQPage) -->
+    <!-- Schema.org JSON-LD (Graph: WebApplication, Organization, WebSite, BreadcrumbList) -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="bg-[#fafafa] dark:bg-[#09090b] text-[#171717] dark:text-[#ededed] min-h-screen flex flex-col font-sans selection:bg-neutral-900 dark:selection:bg-neutral-100 selection:text-white dark:selection:text-neutral-900 transition-colors duration-200">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-KNR7TCHB"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <slot />
   </body>
 </html>

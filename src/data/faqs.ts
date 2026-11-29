@@ -10,109 +10,127 @@ export const faqs: FaqItem[] = [
   {
     id: 'faq-what-is-quote-generator',
     category: 'Overview',
-    question: 'What is an online quotation generator and how does it work?',
+    question: 'What is an online quote and invoice generator and how does it work?',
     answerText:
-      'An online quotation generator is a web-based business application that allows freelancers, contractors, agencies, and small business owners to quickly create, format, and calculate commercial price quotes and estimates. Instead of manually editing spreadsheets or documents, you fill in company details, client information, itemized services or products, quantities, rates, taxes, and discounts. The generator automatically computes subtotals, applied taxes, and the grand total in real time, producing an instant print-ready vector PDF quotation.',
+      'An online quote and invoice generator is a web-based business tool that lets freelancers, contractors, agencies, and small businesses create, calculate, and export professional quotes, estimates, and invoices. You choose Quotation or Invoice at the top of the editor, fill in your company details, client information, line items, taxes, and discounts, and the generator computes subtotals, taxes, and balance due in real time to produce an instant print-ready PDF.',
     answerHtml:
-      '<p>An <strong>online quotation generator</strong> is a web-based business application that allows freelancers, contractors, agencies, and small business owners to quickly create, format, and calculate commercial price quotes and estimates.</p><p>Instead of manually editing complex spreadsheets or Word documents, you simply enter your company details, client information, itemized goods or services, quantities, rates, and tax parameters. The generator automatically calculates subtotals, discounts, and tax liabilities in real time, instantly generating an exportable, professional vector PDF quotation ready to send to prospective clients.</p>'
+      '<p>An <strong>online quote and invoice generator</strong> is a web-based tool that lets freelancers, contractors, agencies, and small businesses create, calculate, and export professional quotes, estimates, and invoices.</p><p>Simply choose <strong>Quotation</strong> or <strong>Invoice</strong> at the top of the editor, enter your company and client details, list your items, and set taxes or discounts. The generator calculates subtotals, taxes, and balance due in real time, producing an instant print-ready PDF in your browser.</p>'
   },
   {
     id: 'faq-create-quote-free',
     category: 'Getting Started',
-    question: 'How do I create a professional business quote for free?',
+    question: 'How do I create a professional quote or invoice for free?',
     answerText:
-      'Creating a professional quote on Quote Generator Free takes under two minutes: 1) Fill in your business name, contact information, and upload your company logo. 2) Enter client billing and optional shipping details. 3) Add line items with descriptions, quantities, unit metrics (hrs, items, projects), and rates. 4) Set applicable tax rates (VAT, GST, Sales Tax) and discount percentages or fixed amounts. 5) Choose one of 5 designer templates and customize your brand accent color. 6) Click "Download PDF" or "Print" to export your high-resolution quotation instantly with no account or payment required.',
+      'Creating a quote or invoice on Quote Generator Free takes under two minutes: 1) Select Quotation or Invoice at the top of the editor. 2) Fill in your business details and upload your company logo. 3) Enter client billing and optional shipping details. 4) Add line items with descriptions, quantities, units, and rates. 5) Configure tax rates (VAT, GST, Sales Tax), discounts, and for invoices add a due date, amount paid, bank details, or payment link. 6) Choose one of 5 designer templates and click "Download PDF" or "Print".',
     answerHtml:
-      '<p>Creating a professional business quote is completely free and takes under two minutes with our step-by-step workflow:</p><ol class="list-decimal pl-5 space-y-1 my-2"><li><strong>Business Profile:</strong> Enter your company details, contact info, and upload your logo.</li><li><strong>Client Information:</strong> Add your client’s name, billing address, and optional project shipping location.</li><li><strong>Line Items:</strong> Itemize your services or products with clear descriptions, quantities, unit metrics (hrs, units, project), and unit rates.</li><li><strong>Taxes & Discounts:</strong> Configure regional tax rules (VAT, GST, sales tax) and apply percentage or fixed discounts.</li><li><strong>Branding:</strong> Select from 5 designer templates (Minimalist, Corporate, Creative, Nordic, Compact) and choose your brand accent color.</li><li><strong>Instant Export:</strong> Click <em>Download PDF</em> or <em>Print</em> to obtain your high-resolution quotation immediately.</li></ol>'
+      '<p>Creating a professional quote or invoice is completely free and takes under two minutes:</p><ol class="list-decimal pl-5 space-y-1 my-2"><li><strong>Choose Document Type:</strong> Select <em>Quotation</em> or <em>Invoice</em> at the top of the editor.</li><li><strong>Business Profile:</strong> Enter your company details, contact info, and upload your logo.</li><li><strong>Client Information:</strong> Add your client’s name, billing address, and optional shipping location.</li><li><strong>Line Items:</strong> Itemize your services or products with descriptions, quantities, units, and rates.</li><li><strong>Taxes, Discounts &amp; Payment:</strong> Set VAT/GST/sales tax, apply discounts, and for invoices add a due date, amount paid, bank details, or a payment link.</li><li><strong>Branding &amp; Export:</strong> Pick from 5 designer templates and click <em>Download PDF</em> or <em>Print</em> immediately.</li></ol>'
   },
   {
-    id: 'faq-pdf-and-share',
-    category: 'Export & Sharing',
-    question: 'Can I download my quotation as a PDF or share it via a link?',
+    id: 'faq-is-invoice-generator-free',
+    category: 'Pricing',
+    question: 'Is the invoice generator really free with no watermarks?',
     answerText:
-      'Yes. You can instantly export and download your quotation as a high-resolution, vector-quality PDF optimized for standard A4 and US Letter printing. The PDF is generated client-side in your browser for maximum privacy and speed. You can attach the downloaded PDF file directly to any email, WhatsApp message, Slack conversation, or CRM record. Furthermore, you can embed direct online payment links (such as Stripe, PayPal, or custom client portals) right inside the payment section of your quote so clients can settle balances with a single click.',
+      'Yes. Both the quote generator and the free invoice generator are 100% free to use with no subscriptions, no usage limits, no sign-up, and zero watermarks on your downloaded PDFs.',
     answerHtml:
-      '<p><strong>Yes.</strong> You can instantly download your quotation as a high-resolution, vector-quality PDF calibrated for standard A4 and US Letter printing. The generation occurs 100% client-side in your browser for instant speed and complete privacy.</p><p>Once downloaded, you can attach the PDF to an email, WhatsApp message, Slack message, or CRM deal. Additionally, you can embed direct payment links (such as Stripe, PayPal, or client portal URLs) in the quote payment section, allowing clients to approve and pay for your services seamlessly.</p>'
-  },
-  {
-    id: 'faq-terms-payments-signatures',
-    category: 'Compliance & Legal',
-    question: 'Can I include terms and conditions, payment schedules, and digital signatures?',
-    answerText:
-      'Yes. Quote Generator Free provides specialized sections to include comprehensive commercial terms and conditions, validity duration, advance deposit requirements, and milestone payment schedules. It also includes bank payment details (bank name, account number, IBAN, and SWIFT code) and a built-in interactive Digital Signature Pad that supports both hand-drawn signatures (touchscreen or mouse) and legally formal typed signatures with authorized title and timestamp.',
-    answerHtml:
-      '<p><strong>Yes.</strong> Quote Generator Free includes comprehensive fields designed for legal clarity and commercial protection:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Terms & Conditions:</strong> Specify payment schedules, delivery milestones, project scope boundaries, and quotation validity windows (e.g., 30 calendar days).</li><li><strong>Payment Instructions:</strong> Include bank name, account holder, account number, IBAN, SWIFT/BIC codes, and online payment links.</li><li><strong>Digital Signature Pad:</strong> Built-in touchscreen- and mouse-compatible electronic signature pad supporting drawn signatures or typed legal authorizations with signer title and timestamp.</li></ul>'
-  },
-  {
-    id: 'faq-standard-quote-elements',
-    category: 'Best Practices',
-    question: 'What should be included in a standard business quotation?',
-    answerText:
-      'A standard, professional business quotation should include: 1) Header with company name, branding logo, contact information, and tax ID (VAT/GST/EIN). 2) Document metadata including a unique quotation number, issue date, and validity expiration date. 3) Client information including company name, contact person, and billing/shipping address. 4) An itemized schedule of services or goods with descriptions, units, quantities, and unit rates. 5) Financial summary detailing subtotal, taxes (GST/VAT), discounts, shipping fees, and final balance due. 6) Payment methods and banking instructions. 7) Terms and conditions alongside a client acceptance signature block.',
-    answerHtml:
-      '<p>A complete, professional business quotation should always include the following core elements:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Header & Branding:</strong> Company name, logo, contact information, website, and business tax registration ID (VAT, GST, or EIN).</li><li><strong>Document Tracking:</strong> Unique quote reference number (e.g., <code>Q-2026-001</code>), issue date, and quote expiry/validity date.</li><li><strong>Client Information:</strong> Client name, company, email, phone, and billing or site address.</li><li><strong>Itemized Scope:</strong> Granular line items detailing descriptions, unit metrics (hours, days, units), quantities, and unit prices.</li><li><strong>Financial Breakdown:</strong> Subtotal, itemized tax rates (VAT/GST/Sales Tax), applied discounts, shipping fees, and grand total.</li><li><strong>Payment & Legal Terms:</strong> Payment terms (e.g., net 30, deposit upon kickoff), accepted payment channels, and an authorized client signature approval line.</li></ul>'
-  },
-  {
-    id: 'faq-logo-and-brand-customization',
-    category: 'Customization',
-    question: 'Can I customize the quotation template with my company logo and brand colors?',
-    answerText:
-      'Yes! Quote Generator Free features a Universal Logo Engine that accepts high-resolution PNG, JPG, JPEG, SVG vector graphics, WebP, and GIF files. You can adjust the logo width, scale, and alignment (left, center, or right). Additionally, you can choose from 5 designer quotation templates (Minimalist, Corporate, Creative, Nordic, and Compact) and personalize table accents, header banners, borders, and badges using an interactive color picker or custom HEX code.',
-    answerHtml:
-      '<p><strong>Yes.</strong> You have complete aesthetic control over your quotation branding:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Universal Logo Engine:</strong> Upload company logos in PNG, JPG, JPEG, SVG vector graphics, WebP, or GIF formats. Easily adjust dimensions, scaling, and alignment (left, center, right).</li><li><strong>5 Designer Templates:</strong> Switch instantly between Minimalist, Corporate, Creative, Nordic, and Compact layouts to reflect your industry aesthetic.</li><li><strong>Brand Color Palettes:</strong> Choose from preset color palettes or supply your exact corporate HEX color code to style header accents, line items, and signature elements.</li></ul>'
-  },
-  {
-    id: 'faq-taxes-gst-vat-discounts',
-    category: 'Calculations',
-    question: 'Does the quotation generator automatically calculate taxes, GST/VAT, and discounts?',
-    answerText:
-      'Yes. The intelligent calculation engine computes all financial totals in real time. It calculates line item totals, supports line-level tax exemption toggles, enables multiple simultaneous tax tiers (VAT, GST, CGST/SGST, Provincial/State Sales Tax), computes flat or percentage discounts, and accounts for shipping charges and advance deposits to produce a mathematically verified total balance due.',
-    answerHtml:
-      '<p><strong>Yes.</strong> The intelligent calculation engine handles all financial mathematics dynamically in real time:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Line-by-Line Calculations:</strong> Multiplies quantity by unit rate and displays calculated line amounts automatically.</li><li><strong>Tax-Exemption Toggles:</strong> Choose whether each specific line item is taxable or tax-exempt.</li><li><strong>Multi-Tax Tiers:</strong> Add multiple tax lines (e.g., VAT, GST, CGST/SGST, PST, or local sales taxes) with custom percentage rates.</li><li><strong>Flexible Discounts:</strong> Apply discounts as either an overall percentage (%) or a fixed flat deduction.</li><li><strong>Shipping & Deposits:</strong> Factor in shipping costs and record advance payments to display the remaining balance due accurately.</li></ul>'
-  },
-  {
-    id: 'faq-multiple-currencies',
-    category: 'International',
-    question: 'Can I create quotes in multiple currencies for international clients?',
-    answerText:
-      'Yes. Quote Generator Free supports over 150 international currencies, including USD ($), EUR (€), GBP (£), CAD ($), AUD ($), JPY (¥), INR (₹), AED (د.إ), CHF, SGD, and more. When you select a currency, the quote automatically formats all line item rates, subtotals, tax breakdowns, and final totals with the correct currency symbol and localized number formatting.',
-    answerHtml:
-      '<p><strong>Yes.</strong> Quote Generator Free supports over <strong>150 world currencies</strong>, including US Dollar ($), Euro (€), British Pound (£), Canadian Dollar (CAD $), Australian Dollar (AUD $), Japanese Yen (¥), Indian Rupee (₹), UAE Dirham (د.إ), Swiss Franc (CHF), and Singapore Dollar (SGD $).</p><p>Switching currencies automatically updates all line items, tax breakdowns, subtotals, and total sums with appropriate currency symbols and standard financial notation, making international quoting effortless.</p>'
+      '<p><strong>Yes.</strong> Both the quote generator and our <strong>free invoice generator</strong> are 100% free to use with no monthly plans, no document limits, no sign-up required, and <strong>zero watermarks</strong> on your exported PDF quotes and invoices.</p>'
   },
   {
     id: 'faq-quote-vs-estimate-vs-invoice',
     category: 'Overview',
-    question: 'What is the difference between a quotation, an estimate, and an invoice?',
+    question: 'What is the difference between a quote, an estimate, and an invoice?',
     answerText:
-      'While all three are essential commercial documents, they serve different stages of client engagement: 1) An Estimate is an initial, non-binding approximation of project costs that can fluctuate as scope changes. 2) A Quotation (Quote) is a formal, fixed-price proposal that legally binds the seller to the agreed price if accepted within the validity window. 3) An Invoice is a formal request for payment issued after deliverables are completed or according to agreed milestone schedules. You can toggle your document title between Quote, Estimate, Proforma Invoice, and Invoice with one click.',
+      'While all three are essential commercial documents, they serve different stages of a job: 1) An Estimate is a preliminary approximation of project costs that may adjust if scope changes. 2) A Quotation (Quote) is a formal price offer sent before work starts for the client to accept within a validity window. 3) An Invoice is a formal request for payment issued after work or delivery, including a due date, amount paid, balance due, and payment details. You can switch between Quotation and Invoice at the top of the editor and customize the document title.',
     answerHtml:
-      '<p>Although related, these three financial documents fulfill distinct roles in the sales workflow:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Estimate:</strong> A preliminary projection of expected costs subject to scope evolution. It is non-binding and intended to give clients an approximate price range.</li><li><strong>Quotation (Quote):</strong> A formal, fixed-price commercial offer. Once accepted by the client within the stated validity timeframe, it becomes a binding commitment to deliver work at that exact price.</li><li><strong>Invoice:</strong> A formal payment demand issued upon project milestone delivery or final completion, containing payment terms and due dates.</li></ul><p>With Quote Generator Free, you can toggle between <em>Quote</em>, <em>Estimate</em>, <em>Proforma Invoice</em>, and <em>Invoice</em> document headers in one click.</p>'
+      '<p>Although related, these documents fulfill distinct roles in your workflow:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Estimate:</strong> A preliminary cost projection subject to scope changes before work begins.</li><li><strong>Quotation (Quote):</strong> A formal price offer sent before the job starts, typically paired with a <em>Valid Until</em> date and client acceptance signature.</li><li><strong>Invoice:</strong> A formal request for payment issued for completed work or milestones, featuring a <em>Due Date</em>, <em>Bill To</em> details, amount paid, balance due, and payment instructions.</li></ul><p>With Quote Generator Free, you can switch between <em>Quotation</em> and <em>Invoice</em> at the top of the editor and customize the document title (such as Quote, Estimate, or Invoice) in seconds.</p>'
   },
   {
     id: 'faq-convert-quote-to-invoice',
     category: 'Billing',
-    question: 'Can I convert an approved quotation directly into an invoice?',
+    question: 'Can I turn a quote into an invoice without retyping everything?',
     answerText:
-      'Yes. Converting an approved quotation into an invoice takes only seconds. Because all line items, pricing, client details, and tax calculations are preserved in your current session, you simply change the document title from "QUOTE" to "INVOICE", update the document number (e.g. from Q-2026-001 to INV-2026-001), set your payment due date, and download or print the final invoice without re-entering any data.',
+      'Yes. Converting an approved quotation into an invoice takes one click. Switch the Document Type selector at the top of the editor from Quotation to Invoice: your line items, pricing, client details, logo, and tax calculations stay intact, while the document title updates to INVOICE, default QUO- numbers swap to INV-, Valid Until switches to Due Date, Quote To switches to Bill To, and invoice payment fields (amount paid, balance due, bank details, payment link) appear automatically.',
     answerHtml:
-      '<p><strong>Yes.</strong> Converting an approved quote into a billable invoice takes just a few seconds:</p><ol class="list-decimal pl-5 space-y-1 my-2"><li>Change the document title selector from <strong>QUOTE</strong> to <strong>INVOICE</strong>.</li><li>Update the reference number (e.g., from <code>Q-2026-001</code> to <code>INV-2026-001</code>).</li><li>Set the payment due date and any updated milestone notes.</li><li>Click <strong>Download PDF</strong> or <strong>Print</strong> to generate the completed invoice immediately.</li></ol><p>All line items, client details, calculations, and tax percentages remain perfectly intact without manual re-entry.</p>'
+      '<p><strong>Yes.</strong> Turning an approved quote into an invoice takes a single click:</p><ol class="list-decimal pl-5 space-y-1 my-2"><li>Switch the <strong>Document Type</strong> selector at the top of the editor from <em>Quotation</em> to <em>Invoice</em>.</li><li>Your line items, client details, logo, and tax rows stay intact automatically.</li><li>The document title updates to <code>INVOICE</code>, standard <code>QUO-</code> prefixes switch to <code>INV-</code>, <em>Valid Until</em> updates to <em>Due Date</em>, and invoice payment fields (amount paid, balance due, bank details, and payment link) unlock immediately.</li><li>Review the due date and click <strong>Download PDF</strong> or <strong>Print</strong>.</li></ol>'
+  },
+  {
+    id: 'faq-taxes-gst-vat-discounts',
+    category: 'Calculations',
+    question: 'Can I add GST, VAT, or sales tax and discounts to quotes and invoices?',
+    answerText:
+      'Yes. The calculation engine computes all totals in real time for both quotes and invoices. You can add multiple tax rows (GST, VAT, CGST/SGST, or sales tax) with custom labels and rates, toggle tax per line item, apply percentage or fixed discounts, and include shipping fees and amounts paid.',
+    answerHtml:
+      '<p><strong>Yes.</strong> The calculation engine handles all financial totals dynamically in real time for both quotes and invoices:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Multi-Tax Rows (GST, VAT, Sales Tax):</strong> Add one or more custom tax lines (e.g., GST, VAT, CGST/SGST, or local sales tax) with your exact rates.</li><li><strong>Line-Level Tax Toggles:</strong> Mark individual line items as taxable or tax-exempt.</li><li><strong>Flexible Discounts:</strong> Apply discounts as either a percentage (%) or a fixed amount.</li><li><strong>Shipping &amp; Amount Paid:</strong> Include shipping fees and record deposits or payments made on invoices to compute the exact balance due.</li></ul>'
+  },
+  {
+    id: 'faq-invoice-payment-tracking',
+    category: 'Billing',
+    question: 'Can I include due dates, bank details, payment links, and balance due on invoices?',
+    answerText:
+      'Yes. When Invoice mode is selected, you can set a Due Date, enter any Deposit or Amount Paid, and the generator automatically calculates the remaining Balance Due and displays the payment status (Unpaid, Partially Paid, or Paid). You can also add your bank name, account or wire number, and a direct online payment link such as Stripe or PayPal.',
+    answerHtml:
+      '<p><strong>Yes.</strong> In <strong>Invoice</strong> mode, you get dedicated billing controls built right into the editor:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Due Date &amp; Payment Status:</strong> Set an invoice due date and automatically display <em>Unpaid</em>, <em>Partially Paid</em>, or <em>Paid</em> status based on the amount paid.</li><li><strong>Amount Paid &amp; Balance Due:</strong> Record partial deposits or payments received and show the exact remaining balance due.</li><li><strong>Bank Details &amp; Payment Link:</strong> Include your bank name, account/wire number, and a direct online payment link (e.g., Stripe, PayPal, or payment portal).</li></ul>'
+  },
+  {
+    id: 'faq-pdf-and-share',
+    category: 'Export & Sharing',
+    question: 'Can I download my quote or invoice as a PDF and print it?',
+    answerText:
+      'Yes. You can instantly export and download your quote or invoice as a high-resolution PDF calibrated for A4 printing, or print it directly. The PDF is generated client-side in your browser for maximum privacy and speed so you can attach it to an email, WhatsApp message, or Slack conversation.',
+    answerHtml:
+      '<p><strong>Yes.</strong> You can instantly download your quote or invoice as a high-resolution PDF calibrated for A4 printing, or use the Print button. Generation happens 100% client-side in your browser for fast export and complete privacy, ready to attach to emails, WhatsApp, or client portals.</p>'
+  },
+  {
+    id: 'faq-terms-payments-signatures',
+    category: 'Compliance & Legal',
+    question: 'Can I include terms and conditions and digital signatures?',
+    answerText:
+      'Yes. Quote Generator Free lets you add custom notes, commercial terms and conditions, and an optional built-in Digital Signature Pad. You or your client can sign by drawing with a mouse or touchscreen, or by typing an authorized name with signer title and date.',
+    answerHtml:
+      '<p><strong>Yes.</strong> You can include custom notes, terms and conditions, and an optional built-in <strong>Digital Signature Pad</strong>:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Notes &amp; Terms:</strong> Specify quotation validity windows, project scope, or invoice payment terms (e.g., Net 15 or Net 30).</li><li><strong>Digital Signature Pad:</strong> Sign directly using a mouse, trackpad, or touchscreen, or type an authorized name with title, date, and acceptance or payment statement.</li></ul>'
+  },
+  {
+    id: 'faq-standard-quote-elements',
+    category: 'Best Practices',
+    question: 'What should be included in a standard business quote or invoice?',
+    answerText:
+      'A complete business quote or invoice should include: 1) Header with your business name, logo, contact details, and tax ID (VAT/GST/EIN). 2) Document number, issue date, and either Valid Until date (for quotes) or Due Date (for invoices). 3) Client billing and optional shipping details. 4) Itemized descriptions, quantities, units, and rates. 5) Subtotal, discounts, taxes, shipping, and total (plus amount paid and balance due on invoices). 6) Terms, bank/payment details, and signature when required.',
+    answerHtml:
+      '<p>A complete, professional business quote or invoice should include:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Header &amp; Branding:</strong> Company name, logo, contact info, and business tax ID (VAT, GST, or EIN).</li><li><strong>Document Tracking:</strong> Unique reference number (e.g., <code>QUO-2026-01</code> or <code>INV-2026-01</code>), issue date, and <em>Valid Until</em> (quotes) or <em>Due Date</em> (invoices).</li><li><strong>Client Information:</strong> Client name, company, email, phone, and billing or shipping address.</li><li><strong>Itemized Breakdown:</strong> Descriptions, quantities, units, and unit rates.</li><li><strong>Financial Summary:</strong> Subtotal, discounts, itemized taxes (VAT/GST/Sales Tax), shipping, and total—plus amount paid and balance due on invoices.</li><li><strong>Payment &amp; Terms:</strong> Payment instructions, bank details or payment link, terms, and signature block when needed.</li></ul>'
+  },
+  {
+    id: 'faq-logo-and-brand-customization',
+    category: 'Customization',
+    question: 'Can I customize the quote and invoice templates with my logo and brand colors?',
+    answerText:
+      'Yes! Quote Generator Free accepts PNG, JPG, JPEG, SVG, WebP, and GIF logos with adjustable sizing. You can choose from 5 designer templates (Modern Minimalist, Executive Corporate, Creative Studio, Nordic Clean, and Compact Tech) and apply your brand accent color.',
+    answerHtml:
+      '<p><strong>Yes.</strong> You have full control over your document branding:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Universal Logo Engine:</strong> Upload company logos in PNG, JPG, JPEG, SVG, WebP, or GIF formats and adjust the logo size.</li><li><strong>5 Designer Templates:</strong> Switch instantly between Modern Minimalist, Executive Corporate, Creative Studio, Nordic Clean, and Compact Tech for both quotes and invoices.</li><li><strong>Brand Accent Colors:</strong> Pick from preset accent colors to style headings, tables, and highlights.</li></ul>'
+  },
+  {
+    id: 'faq-multiple-currencies',
+    category: 'International',
+    question: 'Can I create quotes and invoices in multiple currencies?',
+    answerText:
+      'Yes. Quote Generator Free supports 150+ international currencies, including USD ($), EUR (€), GBP (£), CAD ($), AUD ($), JPY (¥), INR (₹), AED, CHF, SGD, and more. Switching currency automatically updates symbols and formatting across every line item, tax, and total.',
+    answerHtml:
+      '<p><strong>Yes.</strong> Quote Generator Free supports over <strong>150 world currencies</strong>, including USD ($), EUR (€), GBP (£), CAD ($), AUD ($), JPY (¥), INR (₹), AED, CHF, and SGD.</p><p>Switching currencies automatically formats all line items, taxes, subtotals, totals, and balances due with the appropriate currency symbol.</p>'
   },
   {
     id: 'faq-no-signup-required',
     category: 'Privacy & Security',
-    question: 'Do I need to sign up or create an account to generate a quote?',
+    question: 'Do I need to sign up or create an account to create a quote or invoice?',
     answerText:
-      'No registration, sign-up, or account creation is required. You can start creating quotes immediately upon visiting the website. Quote Generator Free runs 100% client-side in your web browser. None of your sensitive commercial data, client information, pricing, or uploaded logos are sent to or stored on external servers. Everything is saved locally on your device in your browser local storage.',
+      'No registration, sign-up, or account creation is required. Quote Generator Free runs 100% client-side in your browser. Your commercial data, client information, pricing, and logos are never sent to external servers and are saved locally in your browser storage.',
     answerHtml:
-      '<p><strong>No.</strong> Quote Generator Free is completely registration-free. You do not need to create an account, provide an email address, or input a credit card to create and download unlimited quotes.</p><p>The application runs <strong>100% in your browser</strong>. Your company information, client database, pricing, and uploaded logos are processed client-side and saved exclusively in your browser’s private <code>localStorage</code>—ensuring maximum commercial privacy and data security.</p>'
+      '<p><strong>No.</strong> Quote Generator Free is completely registration-free. You do not need an account, email address, or credit card to create and download unlimited quotes and invoices.</p><p>The app runs <strong>100% in your browser</strong>. Your business details, client info, pricing, and logos are processed client-side and saved locally in your browser’s <code>localStorage</code> for privacy.</p>'
   },
   {
     id: 'faq-mobile-phone-support',
     category: 'Accessibility',
-    question: 'Can I create and send quotations from my mobile phone?',
+    question: 'Can I create and send quotes and invoices from my mobile phone?',
     answerText:
-      'Yes. Quote Generator Free is fully responsive and optimized for mobile devices and tablets across iOS (iPhone, iPad) and Android. You can enter quote items, upload logos from your photo gallery, sign documents using your finger on the touch-friendly signature pad, preview the formatted quotation, and download or share the PDF directly from your mobile browser while on the road or at a job site.',
+      'Yes. Quote Generator Free is responsive and works on smartphones and tablets (iOS and Android). You can enter items, upload logos from your device, sign on the touch-friendly signature pad, preview the formatted document, and download the PDF directly from your mobile browser.',
     answerHtml:
-      '<p><strong>Yes.</strong> The application is fully responsive and specifically designed to work seamlessly on smartphones and tablets (iOS and Android).</p><p>You can add line items on the go, upload company logos directly from your phone’s camera or photo library, sign proposals using your finger on the touch-sensitive signature pad, preview the live quotation, and download or email the finished PDF quotation directly from your mobile device.</p>'
+      '<p><strong>Yes.</strong> The web app is fully responsive and works seamlessly on smartphones and tablets (iOS and Android). You can add items on the go, upload logos from your photo library, sign with your finger on the signature pad, inspect the live preview, and download your PDF quote or invoice directly from your mobile browser.</p>'
   }
 ];

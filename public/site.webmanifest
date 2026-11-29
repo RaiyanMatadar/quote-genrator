@@ -1,6 +1,7 @@
 {
-  "name": " Quote Generator Free",
-  "short_name": " QuoteGenerator",
+  "name": "Quote & Invoice Generator Free",
+  "short_name": "Quote & Invoice",
+  "description": "Free online quote and invoice generator. Create professional quotes, estimates, and PDF invoices in your browser with no sign-up.",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
