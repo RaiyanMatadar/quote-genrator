@@ -137,8 +137,8 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
             aria-checked={!isInvoice}
             onClick={() => handleDocumentTypeChange('quotation')}
             className={`px-3.5 py-1.5 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${!isInvoice
-                ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-xs'
-                : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+              ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-xs'
+              : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
               }`}
           >
             <FileText className="w-3.5 h-3.5" />
@@ -150,8 +150,8 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
             aria-checked={isInvoice}
             onClick={() => handleDocumentTypeChange('invoice')}
             className={`px-3.5 py-1.5 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${isInvoice
-                ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-xs'
-                : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+              ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-xs'
+              : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
               }`}
           >
             <Receipt className="w-3.5 h-3.5" />
@@ -239,7 +239,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
       </div>
 
       {/* 2. From & To Details - Compact Two Column Layout */}
-      <div className="grid grid-cols-1 gap-2 sm:gap-4 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-4 items-start">
         {/* From Box */}
         <div className="min-w-0 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-2.5 sm:p-4 shadow-xs space-y-2 sm:space-y-3">
           <label className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
@@ -560,10 +560,10 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
                     <span className="font-sans text-neutral-500 dark:text-neutral-400">{ui.paymentStatusLabel}:</span>
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${paymentStatus === 'paid'
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                          : paymentStatus === 'partially_paid'
-                            ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                            : 'bg-neutral-200 text-neutral-800 dark:bg-neutral-700 dark:text-neutral-200'
+                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                        : paymentStatus === 'partially_paid'
+                          ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                          : 'bg-neutral-200 text-neutral-800 dark:bg-neutral-700 dark:text-neutral-200'
                         }`}
                     >
                       {paymentStatusLabel}

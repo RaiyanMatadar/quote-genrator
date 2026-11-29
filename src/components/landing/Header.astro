@@ -4,7 +4,7 @@ import { SUPPORTED_LANGUAGES } from '../../data/translations';
 ---
 
 <header class="sticky top-0 z-40 w-full bg-white/90 dark:bg-[#09090b]/90 backdrop-blur-md border-b border-neutral-200/80 dark:border-neutral-800/80 transition-colors no-print">
-  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
     <!-- Brand -->
     <a href="/" class="flex items-center gap-2 group shrink-0 min-w-0">
       <div class="w-7 h-7 rounded-md bg-[#020202] dark:bg-white flex items-center justify-center text-white dark:text-[#020202] group-hover:scale-105 transition-transform shrink-0 shadow-sm">
@@ -15,36 +15,36 @@ import { SUPPORTED_LANGUAGES } from '../../data/translations';
         </svg>
       </div>
       <div class="flex items-center gap-1.5 min-w-0">
-        <span data-i18n="brandName" class="font-bold text-xs sm:text-sm tracking-tight text-neutral-950 dark:text-neutral-50 truncate max-w-[150px] xs:max-w-[190px] sm:max-w-none">
+        <span data-i18n="brandName" class="font-bold text-xs sm:text-sm tracking-tight text-neutral-950 dark:text-neutral-50 truncate max-w-[170px] sm:max-w-none whitespace-nowrap">
           Quote Generator Free
         </span>
       </div>
     </a>
 
-    <!-- Nav Links (Desktop: md+) -->
-    <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-xs text-neutral-600 dark:text-neutral-400 font-medium">
-      <a href="/#editor" data-i18n="navGenerator" class="hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors">Generator</a>
-      <a href="/#features" data-i18n="navFeatures" class="hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors">Features</a>
-      <a href="/#seo-overview" class="hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors">Guide</a>
-      <a href="/#faq" data-i18n="navFaq" class="hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors">FAQ</a>
-      <a href="/about" class="hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors">About</a>
-      <a href="/contact" class="hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors">Contact</a>
+    <!-- Nav Links (Desktop: lg+) -->
+    <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-xs text-neutral-600 dark:text-neutral-400 font-medium min-w-0">
+      <a href="/#editor" data-i18n="navGenerator" class="whitespace-nowrap hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors">Generator</a>
+      <a href="/#features" data-i18n="navFeatures" class="whitespace-nowrap hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors">Features</a>
+      <a href="/#seo-overview" class="whitespace-nowrap hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors">Guide</a>
+      <a href="/#faq" data-i18n="navFaq" class="whitespace-nowrap hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors">FAQ</a>
+      <a href="/about" class="whitespace-nowrap hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors">About</a>
+      <a href="/contact" class="whitespace-nowrap hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors">Contact</a>
     </nav>
 
-    <!-- Desktop Right Controls (md+) -->
-    <div class="hidden md:flex items-center gap-2.5 shrink-0">
+    <!-- Desktop Right Controls (lg+) -->
+    <div class="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
       <!-- Global Website Language Selector -->
       <div class="relative flex items-center">
         <label for="global-lang-select" class="sr-only">Select Website Language</label>
         <div class="relative flex items-center">
-          <svg class="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400 pointer-events-none absolute left-2 z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400 pointer-events-none absolute left-2.5 z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
           </svg>
           <select
             id="global-lang-select"
             aria-label="Select Website Language"
             title="Website Language"
-            class="global-lang-select pl-7 pr-7 py-1 text-xs font-medium text-neutral-700 dark:text-neutral-300 bg-neutral-100/60 dark:bg-neutral-800/60 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-md cursor-pointer transition-colors focus:ring-1 focus:ring-neutral-900 dark:focus:ring-neutral-100"
+            class="global-lang-select max-w-[130px] xl:max-w-none pl-8! pr-7! py-1 text-xs font-medium text-neutral-700 dark:text-neutral-300 bg-neutral-100/60 dark:bg-neutral-800/60 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-md cursor-pointer transition-colors focus:ring-1 focus:ring-neutral-900 dark:focus:ring-neutral-100"
           >
             {SUPPORTED_LANGUAGES.map((lang) => (
               <option value={lang.code}>
@@ -73,15 +73,43 @@ import { SUPPORTED_LANGUAGES } from '../../data/translations';
       <!-- Create Quote Button -->
       <a
         href="/#editor"
-        class="inline-flex items-center justify-center px-4 py-1.5 text-xs font-semibold text-white dark:text-neutral-900 bg-neutral-900 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-100 rounded-full transition-colors shadow-2xs whitespace-nowrap leading-none"
+        class="inline-flex items-center justify-center px-3.5 xl:px-4 py-1.5 text-xs font-semibold text-white dark:text-neutral-900 bg-neutral-900 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-100 rounded-full transition-colors shadow-2xs whitespace-nowrap leading-none shrink-0"
       >
         <span data-i18n="btnCreateQuote">Create Quote</span>
       </a>
     </div>
 
-    <!-- Mobile Controls (< md: Dark Mode Toggle + Hamburger Menu) -->
-    <div class="flex items-center gap-1 md:hidden shrink-0">
-      <!-- Dark/Light Theme Toggle (Mobile) -->
+    <!-- Mobile & Tablet Controls (< lg) -->
+    <div class="flex items-center gap-1.5 sm:gap-2 lg:hidden shrink-0">
+      <!-- Language Selector (Mobile L 425px+ and Tablet only) -->
+      <div class="relative hidden min-[425px]:flex items-center">
+        <label for="global-lang-select-tablet" class="sr-only">Select Website Language</label>
+        <svg class="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400 pointer-events-none absolute left-2.5 z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+        </svg>
+        <select
+          id="global-lang-select-tablet"
+          aria-label="Select Website Language"
+          title="Website Language"
+          class="global-lang-select pl-8! pr-6! py-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300 bg-neutral-100/60 dark:bg-neutral-800/60 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-md cursor-pointer transition-colors focus:ring-1 focus:ring-neutral-900 dark:focus:ring-neutral-100"
+        >
+          {SUPPORTED_LANGUAGES.map((lang) => (
+            <option value={lang.code}>
+              {lang.nativeName}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <!-- Create Quote CTA on Tablet / Wide Mobile (sm to lg) -->
+      <a
+        href="/#editor"
+        class="hidden sm:inline-flex items-center justify-center px-3.5 py-1.5 text-xs font-semibold text-white dark:text-neutral-900 bg-neutral-900 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-100 rounded-full transition-colors shadow-2xs whitespace-nowrap leading-none"
+      >
+        <span data-i18n="btnCreateQuote">Create Quote</span>
+      </a>
+
+      <!-- Dark/Light Theme Toggle (Mobile & Tablet) -->
       <button
         type="button"
         aria-label="Toggle theme"
@@ -116,69 +144,71 @@ import { SUPPORTED_LANGUAGES } from '../../data/translations';
     </div>
   </div>
 
-  <!-- Mobile Hamburger Drawer / Dropdown Panel -->
+  <!-- Mobile & Tablet Hamburger Drawer / Dropdown Panel -->
   <div
     id="mobile-menu"
-    class="hidden md:hidden border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#09090b] px-4 pt-3 pb-5 space-y-4 shadow-xl transition-all duration-200 ease-out"
+    class="hidden lg:hidden border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#09090b] px-4 sm:px-6 pt-3 pb-5 shadow-xl transition-all duration-200 ease-out"
   >
-    <!-- Navigation Links -->
-    <nav class="flex flex-col space-y-1 text-xs font-medium text-neutral-700 dark:text-neutral-300">
-      <a href="/#editor" data-i18n="navGenerator" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-950 dark:hover:text-white transition-colors">
-        Generator
-      </a>
-      <a href="/#features" data-i18n="navFeatures" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-950 dark:hover:text-white transition-colors">
-        Features
-      </a>
-      <a href="/#seo-overview" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-950 dark:hover:text-white transition-colors">
-        Guide
-      </a>
-      <a href="/#faq" data-i18n="navFaq" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-950 dark:hover:text-white transition-colors">
-        FAQ
-      </a>
-      <a href="/about" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-950 dark:hover:text-white transition-colors">
-        About Us
-      </a>
-      <a href="/contact" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-950 dark:hover:text-white transition-colors">
-        Contact Us
-      </a>
-      <div class="pt-2 mt-1 border-t border-neutral-100 dark:border-neutral-800 flex gap-4 text-[11px] text-neutral-500 px-3">
-        <a href="/privacy-policy" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Privacy Policy</a>
-        <a href="/terms" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Terms of Service</a>
-      </div>
-    </nav>
-
-    <!-- Secondary Actions & Controls -->
-    <div class="border-t border-neutral-100 dark:border-neutral-800 pt-3 space-y-3">
-      <!-- Website Language Selector -->
-      <div>
-        <label for="global-lang-select-mobile" class="block text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium mb-1.5">
-          Website Language
-        </label>
-        <div class="relative flex items-center">
-          <svg class="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400 pointer-events-none absolute left-3 z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
-          </svg>
-          <select
-            id="global-lang-select-mobile"
-            aria-label="Select Website Language"
-            class="global-lang-select w-full pl-9 pr-8 py-2 text-xs font-medium text-neutral-800 dark:text-neutral-200 bg-neutral-100 dark:bg-neutral-800/80 border border-neutral-200 dark:border-neutral-700 rounded-lg cursor-pointer"
-          >
-            {SUPPORTED_LANGUAGES.map((lang) => (
-              <option value={lang.code}>
-                {lang.nativeName} ({lang.code.toUpperCase()})
-              </option>
-            ))}
-          </select>
+    <div class="max-w-7xl mx-auto space-y-4">
+      <!-- Navigation Links -->
+      <nav class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs font-medium text-neutral-700 dark:text-neutral-300">
+        <a href="/#editor" data-i18n="navGenerator" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-950 dark:hover:text-white transition-colors">
+          Generator
+        </a>
+        <a href="/#features" data-i18n="navFeatures" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-950 dark:hover:text-white transition-colors">
+          Features
+        </a>
+        <a href="/#seo-overview" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-950 dark:hover:text-white transition-colors">
+          Guide
+        </a>
+        <a href="/#faq" data-i18n="navFaq" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-950 dark:hover:text-white transition-colors">
+          FAQ
+        </a>
+        <a href="/about" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-950 dark:hover:text-white transition-colors">
+          About Us
+        </a>
+        <a href="/contact" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-950 dark:hover:text-white transition-colors">
+          Contact Us
+        </a>
+        <div class="sm:col-span-2 pt-2 mt-1 border-t border-neutral-100 dark:border-neutral-800 flex gap-4 text-[11px] text-neutral-500 px-3">
+          <a href="/privacy-policy" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Privacy Policy</a>
+          <a href="/terms" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Terms of Service</a>
         </div>
-      </div>
+      </nav>
 
-      <!-- Create Quote Button -->
-      <a
-        href="/#editor"
-        class="mobile-nav-link w-full py-2.5 text-center text-xs font-semibold text-white dark:text-neutral-900 bg-neutral-900 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-100 rounded-lg shadow-sm block transition-colors"
-      >
-        <span data-i18n="btnCreateQuote">Create Quote</span>
-      </a>
+      <!-- Secondary Actions & Controls -->
+      <div class="border-t border-neutral-100 dark:border-neutral-800 pt-3 space-y-3">
+        <!-- Website Language Selector (only below 425px, larger screens have it in the top bar) -->
+        <div class="min-[425px]:hidden">
+          <label for="global-lang-select-mobile" class="block text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium mb-1.5">
+            Website Language
+          </label>
+          <div class="relative flex items-center">
+            <svg class="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400 pointer-events-none absolute left-3 z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+            </svg>
+            <select
+              id="global-lang-select-mobile"
+              aria-label="Select Website Language"
+              class="global-lang-select w-full pl-10! pr-8! py-2 text-xs font-medium text-neutral-800 dark:text-neutral-200 bg-neutral-100 dark:bg-neutral-800/80 border border-neutral-200 dark:border-neutral-700 rounded-lg cursor-pointer"
+            >
+              {SUPPORTED_LANGUAGES.map((lang) => (
+                <option value={lang.code}>
+                  {lang.nativeName} ({lang.code.toUpperCase()})
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <!-- Create Quote Button (Mobile < sm, shown in top bar on sm+) -->
+        <a
+          href="/#editor"
+          class="mobile-nav-link sm:hidden w-full py-2.5 text-center text-xs font-semibold text-white dark:text-neutral-900 bg-neutral-900 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-100 rounded-lg shadow-sm block transition-colors"
+        >
+          <span data-i18n="btnCreateQuote">Create Quote</span>
+        </a>
+      </div>
     </div>
   </div>
 </header>
@@ -229,6 +259,14 @@ import { SUPPORTED_LANGUAGES } from '../../data/translations';
     // Close on Escape key
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        toggleMobileMenu(false);
+      }
+    });
+
+    // Keep aria-expanded in sync when resizing up to desktop
+    const desktopMq = window.matchMedia('(min-width: 1024px)');
+    desktopMq.addEventListener('change', (e) => {
+      if (e.matches) {
         toggleMobileMenu(false);
       }
     });
