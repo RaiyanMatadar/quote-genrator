@@ -28,11 +28,11 @@ export const faqs: FaqItem[] = [
   {
     id: 'faq-is-invoice-generator-free',
     category: 'Pricing',
-    question: 'Is the invoice generator really free with no watermarks?',
+    question: 'Is the invoice generator really free without overlay watermarks?',
     answerText:
-      'Yes. Both the quote generator and the free invoice generator are 100% free to use with no subscriptions, no usage limits, no sign-up, and zero watermarks on your downloaded PDFs.',
+      'Yes. Both the quote generator and the free invoice generator are 100% free to use with no subscriptions, no usage limits, no sign-up, and no overlay watermarks blocking your document content. Downloaded PDFs include only a small bottom page footer ("Quote Generator Free", page number, and "quotegeneratorfree.com").',
     answerHtml:
-      '<p><strong>Yes.</strong> Both the quote generator and our <strong>free invoice generator</strong> are 100% free to use with no monthly plans, no document limits, no sign-up required, and <strong>zero watermarks</strong> on your exported PDF quotes and invoices.</p>'
+      '<p><strong>Yes.</strong> Both the quote generator and our <strong>free invoice generator</strong> are 100% free to use with no monthly plans, no document limits, no sign-up required, and <strong>no overlay watermarks</strong> blocking your document content. Downloaded PDFs include only a small bottom page footer (<em>Quote Generator Free</em>, page number, and <em>quotegeneratorfree.com</em>).</p>'
   },
   {
     id: 'faq-quote-vs-estimate-vs-invoice',

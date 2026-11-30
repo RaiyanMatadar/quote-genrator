@@ -63,9 +63,9 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = f
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-sm font-semibold tracking-tight text-neutral-950 break-words">
+                  <p className="text-sm font-semibold tracking-tight text-neutral-950 break-words">
                     {quote.from.name || 'Your Company Name'}
-                  </h2>
+                  </p>
                   <div className="text-neutral-500 text-[11px] space-y-0.5 mt-1 leading-snug">
                     {quote.from.email && <p className="break-all">{quote.from.email}</p>}
                     {quote.from.phone && <p className="break-words">{quote.from.phone}</p>}
@@ -333,12 +333,12 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = f
           </div>
 
           <div className="text-right">
-            <h2
+            <div
               className="text-2xl font-bold tracking-tight mb-2 uppercase"
               style={{ color: accent }}
             >
               {quote.meta.title || defaultTitle}
-            </h2>
+            </div>
             <div className="space-y-1 text-[11px] font-mono text-neutral-600">
               <p><span className="text-neutral-400 font-sans">{numberLabel}:</span> <span className="font-semibold text-neutral-900">{quote.meta.quoteNumber}</span></p>
               <p><span className="text-neutral-400 font-sans">{t.date}:</span> {quote.meta.issueDate}</p>

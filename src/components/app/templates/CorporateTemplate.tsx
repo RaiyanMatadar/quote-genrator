@@ -50,7 +50,7 @@ export const CorporateTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fa
             </div>
   
             <div className="text-right shrink-0">
-              <h2 className="text-2xl font-black uppercase tracking-wider">{quote.meta.title || defaultTitle}</h2>
+              <div className="text-2xl font-black uppercase tracking-wider">{quote.meta.title || defaultTitle}</div>
             </div>
           </div>
   
@@ -324,7 +324,7 @@ export const CorporateTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fa
           </div>
 
           <div className="text-right">
-            <h2 className="text-2xl font-black uppercase tracking-wider">{quote.meta.title || defaultTitle}</h2>
+            <div className="text-2xl font-black uppercase tracking-wider">{quote.meta.title || defaultTitle}</div>
             <p className="font-mono text-xs text-white/90 font-medium">#{quote.meta.quoteNumber}</p>
           </div>
         </div>

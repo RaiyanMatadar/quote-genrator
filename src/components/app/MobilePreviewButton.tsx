@@ -26,7 +26,7 @@ export const MobilePreviewButton: React.FC<MobilePreviewButtonProps> = React.mem
       <button
         type="button"
         onClick={onOpen}
-        aria-label={ariaLabel}
+        aria-label={ariaLabel || label}
         aria-haspopup="dialog"
         aria-expanded={isModalOpen}
         className="pointer-events-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-100 active:scale-95 text-xs font-semibold shadow-xl shadow-black/20 dark:shadow-black/40 ring-1 ring-white/15 dark:ring-neutral-900/10 transition-all"

@@ -1,5 +1,7 @@
 ---
 // src/layouts/Layout.astro
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
 import "../styles/global.css";
 
 interface Props {
@@ -102,7 +104,28 @@ const graphItems: any[] = [
   },
 ];
 
-if (normalizedPath !== "/") {
+if (normalizedPath === "/") {
+  graphItems.push({
+    "@type": "WebApplication",
+    "@id": `${siteRoot}/#webapp`,
+    name: "Quote Generator Free",
+    url: `${siteRoot}/`,
+    description:
+      "Free online quote and invoice generator. Create professional quotes, estimates, and PDF invoices directly in your browser.",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    publisher: {
+      "@id": `${siteRoot}/#organization`,
+    },
+  });
+} else {
   graphItems.push({
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -133,19 +156,43 @@ const jsonLd = noindex
 <!doctype html>
 <html lang="en" class="scroll-smooth">
   <head>
+    <meta charset="utf-8" />
+
     <!-- Google tag (gtag.js) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-M4QL7N5V6T"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
+      window.gtag = gtag;
       gtag("js", new Date());
       gtag("config", "G-M4QL7N5V6T");
+      (function () {
+        var loaded = false;
+        function loadGtag() {
+          if (loaded) return;
+          loaded = true;
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=G-M4QL7N5V6T";
+          document.head.appendChild(s);
+        }
+        function scheduleGtag() {
+          if ("requestIdleCallback" in window) {
+            window.requestIdleCallback(loadGtag, { timeout: 2000 });
+          } else {
+            window.setTimeout(loadGtag, 1500);
+          }
+        }
+        if (document.readyState === "complete") {
+          scheduleGtag();
+        } else {
+          window.addEventListener("load", scheduleGtag, { once: true });
+        }
+      })();
     </script>
     <!-- End Google tag (gtag.js) -->
 
-    <meta charset="utf-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
@@ -249,14 +296,6 @@ const jsonLd = noindex
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
-
-    <!-- Web Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
 
     <!-- Schema.org JSON-LD (Graph: Organization, WebSite, WebPage, BreadcrumbList) -->
     {jsonLd && (

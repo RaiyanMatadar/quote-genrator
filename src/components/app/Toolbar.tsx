@@ -143,6 +143,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
               })
             }
             title={ui.template}
+            aria-label={ui.template}
             className={`${controlBase} col-span-2 w-full sm:col-span-1 sm:w-auto`}
           >
             {TEMPLATES.map((tmpl) => (
@@ -153,9 +154,9 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
           </select>
 
           {/* Accent Color Palette */}
-          <div className="col-span-2 h-9 flex items-center gap-2 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-md px-2.5 sm:col-span-1">
-            <Palette className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
-            <div className="flex flex-1 items-center justify-between gap-1.5 sm:flex-none sm:justify-start">
+          <div className="col-span-2 h-9 flex items-center gap-1.5 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-md px-2 sm:col-span-1">
+            <Palette className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400 shrink-0" />
+            <div className="flex flex-1 items-center justify-between gap-0.5 sm:flex-none sm:justify-start">
               {ACCENT_COLORS.map((color) => (
                 <button
                   key={color.id}
@@ -168,12 +169,16 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
                   }
                   title={color.name}
                   aria-label={color.name}
-                  className="w-4 h-4 rounded-full transition-transform hover:scale-110 flex items-center justify-center shrink-0"
-                  style={{ backgroundColor: color.hex }}
+                  className="w-6 h-6 rounded-full transition-transform hover:scale-110 flex items-center justify-center shrink-0 cursor-pointer"
                 >
-                  {quote.branding.accentColor === color.hex && (
-                    <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
-                  )}
+                  <span
+                    className="w-4 h-4 rounded-full flex items-center justify-center"
+                    style={{ backgroundColor: color.hex }}
+                  >
+                    {quote.branding.accentColor === color.hex && (
+                      <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
+                    )}
+                  </span>
                 </button>
               ))}
             </div>
@@ -188,6 +193,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
               onChange({ ...quote, currency: nextCurrency });
             }}
             title={ui.currency}
+            aria-label={ui.currency}
             className={`${controlBase} w-full sm:w-auto font-mono font-medium`}
           >
             {ALL_CURRENCIES.map((c) => (
@@ -202,6 +208,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
             value={siteLanguage}
             onChange={(e) => onSiteLanguageChange(e.target.value)}
             title={ui.websiteLanguage}
+            aria-label={ui.websiteLanguage}
             className={`${controlBase} w-full sm:w-auto`}
           >
             {SUPPORTED_LANGUAGES.map((lang) => (
@@ -317,7 +324,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
                   <p className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
                     {ui.noDrafts || 'No saved quotations found'}
                   </p>
-                  <p className="text-[11px] text-neutral-400 dark:text-neutral-500 max-w-xs mx-auto leading-relaxed">
+                  <p className="text-[11px] text-neutral-600 dark:text-neutral-400 max-w-xs mx-auto leading-relaxed">
                     Quotations are automatically saved here as you work, download, or create new quotes.
                   </p>
                 </div>
@@ -359,7 +366,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
                           <p className="text-neutral-600 dark:text-neutral-300 text-[11px] font-medium truncate max-w-[200px] sm:max-w-[240px]">
                             {draft.clientName || 'Unnamed Client'}
                           </p>
-                          <div className="flex items-center gap-1 text-[10px] text-neutral-400 dark:text-neutral-500 pt-0.5">
+                          <div className="flex items-center gap-1 text-[10px] text-neutral-500 dark:text-neutral-400 pt-0.5">
                             <Clock className="w-3 h-3" />
                             <span>{formattedDate}</span>
                           </div>
@@ -388,11 +395,12 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
                           <button
                             type="button"
                             title={ui.deleteDraft || 'Delete draft'}
+                            aria-label={ui.deleteDraft || 'Delete draft'}
                             onClick={(e) => {
                               e.stopPropagation();
                               handleDeleteDraft(draft.id);
                             }}
-                            className="p-1 text-neutral-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-md transition-colors"
+                            className="p-1.5 text-neutral-500 dark:text-neutral-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-md transition-colors"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>

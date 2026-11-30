@@ -16,11 +16,7 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !page.includes('/404') &&
-        !page.includes('/500') &&
-        !page.endsWith('/privacy/') &&
-        !page.endsWith('/privacy') &&
-        !page.endsWith('/terms-and-conditions/') &&
-        !page.endsWith('/terms-and-conditions'),
+        !page.includes('/500'),
     }),
   ],
   vite: {

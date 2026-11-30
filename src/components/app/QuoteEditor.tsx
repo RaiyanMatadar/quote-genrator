@@ -172,10 +172,11 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
           {/* Document Title & Metadata */}
           <div className="space-y-3">
             <div>
-              <label className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium block mb-1">
+              <label htmlFor="doc-title" className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium block mb-1">
                 {ui.docTitleLabel}
               </label>
               <input
+                id="doc-title"
                 type="text"
                 value={quote.meta.title}
                 onChange={(e) => updateMeta('title', e.target.value)}
@@ -186,10 +187,11 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+                <label htmlFor="doc-number" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
                   {isInvoice ? ui.invoiceNumberLabel : ui.quoteNumberLabel}
                 </label>
                 <input
+                  id="doc-number"
                   type="text"
                   value={quote.meta.quoteNumber}
                   onChange={(e) => updateMeta('quoteNumber', e.target.value)}
@@ -197,10 +199,11 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
                 />
               </div>
               <div>
-                <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+                <label htmlFor="doc-po" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
                   {ui.poNumberLabel}
                 </label>
                 <input
+                  id="doc-po"
                   type="text"
                   placeholder="Optional PO#"
                   value={quote.meta.poNumber || ''}
@@ -212,10 +215,11 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+                <label htmlFor="doc-issue-date" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
                   {ui.dateLabel}
                 </label>
                 <input
+                  id="doc-issue-date"
                   type="date"
                   value={quote.meta.issueDate}
                   onChange={(e) => updateMeta('issueDate', e.target.value)}
@@ -223,10 +227,11 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
                 />
               </div>
               <div>
-                <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+                <label htmlFor="doc-due-date" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
                   {isInvoice ? ui.dueDateLabel : ui.validUntilLabel}
                 </label>
                 <input
+                  id="doc-due-date"
                   type="date"
                   value={quote.meta.validUntil || ''}
                   onChange={(e) => updateMeta('validUntil', e.target.value)}
@@ -242,13 +247,14 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-4 items-start">
         {/* From Box */}
         <div className="min-w-0 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-2.5 sm:p-4 shadow-xs space-y-2 sm:space-y-3">
-          <label className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
+          <span className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
             <Building className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">{ui.fromTitle}</span>
-          </label>
+          </span>
 
           <input
             type="text"
+            aria-label={ui.fromNamePlaceholder}
             placeholder={ui.fromNamePlaceholder}
             value={quote.from.name}
             onChange={(e) => updateFrom('name', e.target.value)}
@@ -256,6 +262,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
           />
           <input
             type="email"
+            aria-label={`Your ${ui.emailPlaceholder}`}
             placeholder={ui.emailPlaceholder}
             value={quote.from.email}
             onChange={(e) => updateFrom('email', e.target.value)}
@@ -263,6 +270,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
           />
           <input
             type="tel"
+            aria-label={`Your ${ui.phonePlaceholder}`}
             placeholder={ui.phonePlaceholder}
             value={quote.from.phone}
             onChange={(e) => updateFrom('phone', e.target.value)}
@@ -270,6 +278,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
           />
           <input
             type="text"
+            aria-label={`Your ${ui.addressPlaceholder}`}
             placeholder={ui.addressPlaceholder}
             value={quote.from.address}
             onChange={(e) => updateFrom('address', e.target.value)}
@@ -278,6 +287,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input
               type="text"
+              aria-label={`Your ${ui.cityZipPlaceholder}`}
               placeholder={ui.cityZipPlaceholder}
               value={quote.from.cityStateZip}
               onChange={(e) => updateFrom('cityStateZip', e.target.value)}
@@ -285,6 +295,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
             />
             <input
               type="text"
+              aria-label={`Your ${ui.taxIdPlaceholder}`}
               placeholder={ui.taxIdPlaceholder}
               value={quote.from.taxId}
               onChange={(e) => updateFrom('taxId', e.target.value)}
@@ -296,16 +307,16 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
         {/* Quote To Box */}
         <div className="min-w-0 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-2.5 sm:p-4 shadow-xs space-y-2 sm:space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-1">
-            <label className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5 min-w-0">
+            <span className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5 min-w-0">
               <User className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">{isInvoice ? ui.billToTitle : ui.toTitle}</span>
-            </label>
-            <label className="flex items-center gap-1 text-[9px] sm:text-[11px] text-neutral-500 dark:text-neutral-400 cursor-pointer shrink-0">
+            </span>
+            <label className="inline-flex items-center gap-1.5 min-h-[24px] px-1 text-[10px] sm:text-[11px] text-neutral-500 dark:text-neutral-400 cursor-pointer shrink-0">
               <input
                 type="checkbox"
                 checked={quote.to.hasShippingAddress}
                 onChange={(e) => updateTo('hasShippingAddress', e.target.checked)}
-                className="rounded border-neutral-300 dark:border-neutral-700 text-neutral-900 focus:ring-0 w-3 h-3"
+                className="rounded border-neutral-300 dark:border-neutral-700 text-neutral-900 focus:ring-0 w-4 h-4"
               />
               <span>{ui.shipToToggle}</span>
             </label>
@@ -313,6 +324,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
 
           <input
             type="text"
+            aria-label={ui.toNamePlaceholder}
             placeholder={ui.toNamePlaceholder}
             value={quote.to.name}
             onChange={(e) => updateTo('name', e.target.value)}
@@ -320,6 +332,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
           />
           <input
             type="email"
+            aria-label={`Client ${ui.emailPlaceholder}`}
             placeholder={ui.emailPlaceholder}
             value={quote.to.email}
             onChange={(e) => updateTo('email', e.target.value)}
@@ -327,6 +340,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
           />
           <input
             type="tel"
+            aria-label={`Client ${ui.phonePlaceholder}`}
             placeholder={ui.phonePlaceholder}
             value={quote.to.phone}
             onChange={(e) => updateTo('phone', e.target.value)}
@@ -334,6 +348,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
           />
           <input
             type="text"
+            aria-label={`Client ${ui.addressPlaceholder}`}
             placeholder={ui.addressPlaceholder}
             value={quote.to.address}
             onChange={(e) => updateTo('address', e.target.value)}
@@ -342,6 +357,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input
               type="text"
+              aria-label={`Client ${ui.cityZipPlaceholder}`}
               placeholder={ui.cityZipPlaceholder}
               value={quote.to.cityStateZip}
               onChange={(e) => updateTo('cityStateZip', e.target.value)}
@@ -349,6 +365,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
             />
             <input
               type="text"
+              aria-label={`Client ${ui.taxIdPlaceholder}`}
               placeholder={ui.taxIdPlaceholder}
               value={quote.to.taxId}
               onChange={(e) => updateTo('taxId', e.target.value)}
@@ -358,10 +375,11 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
 
           {quote.to.hasShippingAddress && (
             <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800">
-              <label className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 uppercase block mb-1">
+              <label htmlFor="ship-to-address" className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 uppercase block mb-1">
                 {ui.shippingDestination}
               </label>
               <textarea
+                id="ship-to-address"
                 rows={2}
                 placeholder="Specific site or delivery address..."
                 value={quote.to.shipToAddress || ''}
@@ -385,9 +403,9 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
 
       {/* 4. Financials Calculation Block */}
       <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
-        <label className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
+        <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
           <DollarSign className="w-3.5 h-3.5" /> {ui.financialsTitle}
-        </label>
+        </span>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {/* Controls: Discount & Tax Options */}
@@ -423,6 +441,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
                 type="number"
                 min="0"
                 step="any"
+                aria-label={ui.clientDiscount}
                 placeholder={quote.financials.discountType === 'percentage' ? 'e.g. 10 (%)' : 'e.g. 150'}
                 value={quote.financials.discountValue === 0 ? '' : quote.financials.discountValue}
                 onChange={(e) => recomputeFinancials({ discountValue: Math.max(0, Number(e.target.value) || 0) })}
@@ -447,6 +466,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
                 <div key={tax.id} className="flex items-center gap-2">
                   <input
                     type="text"
+                    aria-label={`Tax ${idx + 1} name`}
                     value={tax.name}
                     onChange={(e) => updateTaxRow(idx, 'name', e.target.value)}
                     className="flex-1 text-xs px-2 py-1 border border-neutral-200 dark:border-neutral-700 rounded bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white"
@@ -456,18 +476,21 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
                       type="number"
                       min="0"
                       step="any"
+                      aria-label={`Tax ${idx + 1} rate percentage`}
                       value={tax.rate === 0 ? '' : tax.rate}
                       onChange={(e) => updateTaxRow(idx, 'rate', Math.max(0, Number(e.target.value) || 0))}
                       className="w-full text-xs font-mono px-1.5 py-1 border border-neutral-200 dark:border-neutral-700 rounded bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white text-right"
                     />
-                    <span className="text-[11px] text-neutral-500 font-mono">%</span>
+                    <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-mono">%</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => removeTaxRow(tax.id)}
-                    className="text-neutral-400 hover:text-red-600 p-1"
+                    title={`Remove tax ${idx + 1}`}
+                    aria-label={`Remove tax ${idx + 1}`}
+                    className="text-neutral-500 dark:text-neutral-400 hover:text-red-600 p-1.5"
                   >
-                    <Trash2 className="w-3 h-3" />
+                    <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
               ))}
@@ -476,10 +499,11 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
             {/* Shipping & Deposit (Amount Paid shown in Invoice mode only) */}
             <div className={`grid grid-cols-1 ${isInvoice ? 'sm:grid-cols-2' : ''} gap-3`}>
               <div>
-                <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+                <label htmlFor="shipping-fee" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
                   {ui.shippingFee}
                 </label>
                 <input
+                  id="shipping-fee"
                   type="number"
                   min="0"
                   step="any"
@@ -490,10 +514,11 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
               </div>
               {isInvoice && (
                 <div>
-                  <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+                  <label htmlFor="amount-paid" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
                     {ui.depositPaid}
                   </label>
                   <input
+                    id="amount-paid"
                     type="number"
                     min="0"
                     step="any"
@@ -578,16 +603,17 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
 
       {/* 5. Notes & Terms & Payment Wire Info */}
       <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
-        <label className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
+        <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
           <CreditCard className="w-3.5 h-3.5" /> {isInvoice ? ui.notesAndTermsTitle : ui.notesOnlyTitle}
-        </label>
+        </span>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+            <label htmlFor="doc-notes" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
               {ui.notesLabel}
             </label>
             <textarea
+              id="doc-notes"
               rows={3}
               placeholder={ui.notesPlaceholder}
               value={quote.payment.notes}
@@ -597,10 +623,11 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
           </div>
 
           <div>
-            <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+            <label htmlFor="doc-terms" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
               {ui.termsLabel}
             </label>
             <textarea
+              id="doc-terms"
               rows={3}
               placeholder={ui.termsPlaceholder}
               value={quote.payment.terms}
@@ -613,8 +640,9 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
         {isInvoice && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-neutral-100 dark:border-neutral-800">
             <div>
-              <label className="text-[10px] font-mono text-neutral-400 block mb-0.5">{ui.bankNameLabel}</label>
+              <label htmlFor="bank-name" className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 block mb-0.5">{ui.bankNameLabel}</label>
               <input
+                id="bank-name"
                 type="text"
                 placeholder="e.g. Chase / Barclays"
                 value={quote.payment.bankName}
@@ -623,8 +651,9 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
               />
             </div>
             <div>
-              <label className="text-[10px] font-mono text-neutral-400 block mb-0.5">{ui.accountNumberLabel}</label>
+              <label htmlFor="account-number" className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 block mb-0.5">{ui.accountNumberLabel}</label>
               <input
+                id="account-number"
                 type="text"
                 placeholder="e.g. 123456789"
                 value={quote.payment.accountNumber}
@@ -633,8 +662,9 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({ quote, ui, 
               />
             </div>
             <div>
-              <label className="text-[10px] font-mono text-neutral-400 block mb-0.5">{ui.paymentLinkLabel}</label>
+              <label htmlFor="payment-link" className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 block mb-0.5">{ui.paymentLinkLabel}</label>
               <input
+                id="payment-link"
                 type="text"
                 placeholder="https://pay.yoursite.com"
                 value={quote.payment.paymentLink}

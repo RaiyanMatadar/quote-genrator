@@ -134,15 +134,15 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
   return (
     <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5 shadow-xs space-y-4">
       <div className="flex items-center justify-between">
-        <label className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
+        <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
           <PenTool className="w-3.5 h-3.5" /> {labels.signatureTitle || 'Client Acceptance & Signature'}
-        </label>
-        <label className="flex items-center gap-1.5 text-xs text-neutral-700 dark:text-neutral-300 cursor-pointer">
+        </span>
+        <label className="inline-flex items-center gap-1.5 min-h-[24px] text-xs text-neutral-700 dark:text-neutral-300 cursor-pointer">
           <input
             type="checkbox"
             checked={signature.enabled}
             onChange={(e) => onChange({ ...signature, enabled: e.target.checked })}
-            className="rounded border-neutral-300 dark:border-neutral-700 text-neutral-900 focus:ring-0 w-3.5 h-3.5"
+            className="rounded border-neutral-300 dark:border-neutral-700 text-neutral-900 focus:ring-0 w-4 h-4"
           />
           <span>{labels.includeSignature || 'Include Signature Section'}</span>
         </label>
@@ -201,7 +201,7 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
                   <Eraser className="w-3 h-3" /> {labels.clear || 'Clear'}
                 </button>
               </div>
-              <p className="text-[11px] text-neutral-400 dark:text-neutral-500">
+              <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
                 {labels.drawHint || 'Sign with your mouse, trackpad, or finger on touch screens.'}
               </p>
             </div>
@@ -209,6 +209,7 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
             <div className="space-y-2">
               <input
                 type="text"
+                aria-label={labels.typeName || 'Authorized signatory name'}
                 placeholder={labels.typePlaceholder || 'Enter authorized signatory name...'}
                 value={signature.typedName || ''}
                 onChange={(e) => onChange({ ...signature, typedName: e.target.value })}
@@ -226,10 +227,11 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div>
-              <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+              <label htmlFor="sig-signer-title" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
                 {labels.signerTitle || 'Signer Title / Role'}
               </label>
               <input
+                id="sig-signer-title"
                 type="text"
                 placeholder="e.g. Managing Director"
                 value={signature.signerTitle || ''}
@@ -238,10 +240,11 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
               />
             </div>
             <div>
-              <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+              <label htmlFor="sig-signed-date" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
                 {labels.signedDate || 'Signed Date'}
               </label>
               <input
+                id="sig-signed-date"
                 type="date"
                 value={signature.signedDate || ''}
                 onChange={(e) => onChange({ ...signature, signedDate: e.target.value })}
@@ -251,10 +254,11 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
           </div>
 
           <div>
-            <label className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+            <label htmlFor="sig-statement" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
               {labels.statement || 'Acceptance Statement'}
             </label>
             <textarea
+              id="sig-statement"
               rows={2}
               value={signature.declarationText || ''}
               onChange={(e) => onChange({ ...signature, declarationText: e.target.value })}

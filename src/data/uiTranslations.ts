@@ -178,13 +178,13 @@ export const SITE_UI_TRANSLATIONS: Record<string, SiteUiDictionary> = {
     navFaq: 'FAQ',
     btnCreateQuote: 'Create Quote / Invoice',
 
-    heroEyebrow: '100% Free · No Sign-Up · Zero Server Latency',
+    heroEyebrow: '100% Free · No Sign-Up · Works in Your Browser',
     heroHeadline: 'Free Quote & Invoice Generator',
     heroSubtitle: 'A fast, free online quote and invoice generator for freelancers, contractors, and businesses. Create quotes, estimates, and invoices, add your logo, calculate taxes, preview in real time, and download PDFs instantly.',
-    badgeLogoEngine: 'Universal Logo Engine',
+    badgeLogoEngine: 'Custom Logo Upload',
     badgePdfPreview: 'Live A4 PDF Preview',
     badgeLanguages: '12+ Languages & Currencies',
-    badgePrivate: '100% Private (Runs In Browser)',
+    badgePrivate: 'Quotes Stay in Your Browser',
 
     template: 'Template',
     accentColor: 'Accent Color',
@@ -320,7 +320,7 @@ export const SITE_UI_TRANSLATIONS: Record<string, SiteUiDictionary> = {
     faqTitle: 'Frequently Asked Questions',
 
     footerCopyright: 'Quote Generator Free. 100% Free & Open In-Browser Tool.',
-    footerNotice: 'No cookies · No database storage · Zero tracking',
+    footerNotice: 'Quotes & invoices stay in your browser · Google Analytics for anonymous usage stats',
     themeToggle: 'Toggle Theme'
   },
   es: {

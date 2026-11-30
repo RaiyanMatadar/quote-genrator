@@ -89,9 +89,9 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({ branding, onChange }
               }
             }}
           />
-          <Upload className="w-5 h-5 text-neutral-400 mb-1.5" />
+          <Upload className="w-5 h-5 text-neutral-500 dark:text-neutral-400 mb-1.5" />
           <p className="text-xs font-medium text-neutral-700 dark:text-neutral-300">Click to upload or drag & drop</p>
-          <p className="text-[11px] text-neutral-400 dark:text-neutral-500 mt-0.5">PNG, JPG, SVG, WebP, GIF (Max 8MB)</p>
+          <p className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-0.5">PNG, JPG, SVG, WebP, GIF (Max 8MB)</p>
           {errorMsg && <p className="text-xs text-red-600 dark:text-red-400 mt-2">{errorMsg}</p>}
         </div>
       ) : (
@@ -117,6 +117,7 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({ branding, onChange }
                 min="60"
                 max="220"
                 step="5"
+                aria-label="Logo size in pixels"
                 value={branding.logoWidth}
                 onChange={(e) => onChange({ ...branding, logoWidth: Number(e.target.value) })}
                 className="w-full accent-neutral-900 dark:accent-neutral-100 cursor-pointer h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none"
@@ -131,6 +132,7 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({ branding, onChange }
                   <button
                     key={align}
                     type="button"
+                    aria-label={`Align logo ${align}`}
                     onClick={() => onChange({ ...branding, logoAlignment: align })}
                     className={`flex-1 py-1 flex items-center justify-center rounded text-neutral-600 dark:text-neutral-400 transition-colors ${
                       branding.logoAlignment === align

@@ -261,10 +261,10 @@ export const QuoteApp: React.FC = () => {
           }`}
         >
           <div className="flex items-center justify-between no-print px-1">
-            <span className="text-[11px] font-mono text-neutral-400 dark:text-neutral-500 uppercase tracking-widest">
+            <span className="text-[11px] font-mono text-neutral-600 dark:text-neutral-400 uppercase tracking-widest">
               {isInvoice ? ui.invoiceFormEditorTitle : ui.formEditorTitle}
             </span>
-            <span className="text-[11px] font-mono text-neutral-400 dark:text-neutral-500 flex items-center gap-1">
+            <span className="text-[11px] font-mono text-neutral-600 dark:text-neutral-400 flex items-center gap-1">
               <CheckCircle2 className="w-3 h-3 text-emerald-500" />{' '}
               {saveStatus === 'Saving...'
                 ? ui.statusSaving
@@ -294,7 +294,7 @@ export const QuoteApp: React.FC = () => {
       {/* Mobile-only Sticky Floating Live Preview Button */}
       <MobilePreviewButton
         label={ui.livePreview || 'Live Preview'}
-        ariaLabel={ui.tabPreview || ui.livePreview || 'Live Preview'}
+        ariaLabel={ui.livePreview || 'Live Preview'}
         isModalOpen={isFullViewerOpen}
         visible={activeTab === 'editor' && !isFullViewerOpen && isWorkspaceVisible}
         onOpen={openFullViewer}

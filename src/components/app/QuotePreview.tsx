@@ -107,6 +107,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
             type="button"
             onClick={() => setZoomLevel((z) => Math.max(0.35, Number((z - 0.1).toFixed(2))))}
             title={ui.zoomOut}
+            aria-label={ui.zoomOut}
             className="p-1.5 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
           >
             <ZoomOut className="w-3.5 h-3.5" />
@@ -115,6 +116,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
             type="button"
             onClick={handleFitWidth}
             title={ui.fitWidth}
+            aria-label={ui.fitWidth}
             className="p-1.5 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
           >
             <Maximize2 className="w-3.5 h-3.5" />
@@ -123,6 +125,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
             type="button"
             onClick={() => setZoomLevel((z) => Math.min(1.3, Number((z + 0.1).toFixed(2))))}
             title={ui.zoomIn}
+            aria-label={ui.zoomIn}
             className="p-1.5 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
           >
             <ZoomIn className="w-3.5 h-3.5" />
