@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Upload, X, AlignLeft, AlignCenter, AlignRight, Image as ImageIcon } from 'lucide-react';
 import { processLogoFile } from '../../utils/logoProcessor';
+import { trackLogoUploaded } from '../../utils/analytics';
 import type { Branding } from '../../types/quote';
 
 interface LogoUploaderProps {
@@ -21,6 +22,7 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({ branding, onChange }
         ...branding,
         logoUrl: processed.dataUrl
       });
+      trackLogoUploaded(processed.format);
     } catch (err: any) {
       setErrorMsg(err.message || 'Failed to process image');
     }

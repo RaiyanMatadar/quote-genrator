@@ -18,6 +18,8 @@ import {
   Move
 } from 'lucide-react';
 import { downloadQuotePDF, printQuote } from '../../utils/pdfExporter';
+import { trackDocumentCreatedOnce } from '../../utils/analytics';
+import { getDocumentType } from '../../utils/documentMode';
 
 interface PdfViewerModalProps {
   isOpen: boolean;
@@ -523,11 +525,13 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
     setIsExporting(true);
 
     try {
+      const docType = getDocumentType(quote);
       await downloadQuotePDF(
         'quotation-print-target',
         quote.meta.quoteNumber,
-        quote.documentType || 'quotation'
+        docType
       );
+      trackDocumentCreatedOnce(quote.id, docType, 'download');
 
       onNotify?.('PDF downloaded successfully!', 'success');
     } catch (err: any) {

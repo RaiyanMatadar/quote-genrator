@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import { downloadQuotePDF, printQuote } from '../../utils/pdfExporter';
 import { formatMoney } from '../../utils/calculations';
+import { markDocumentCreationKnown, trackDocumentCreatedOnce } from '../../utils/analytics';
+import { getDocumentType } from '../../utils/documentMode';
 import {
   saveToHistory,
   getHistoryList,
@@ -64,12 +66,14 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
   const handleDownload = async () => {
     setIsExporting(true);
     try {
+      const docType = getDocumentType(quote);
       saveToHistory(quote);
       await downloadQuotePDF(
         'quotation-print-target',
         quote.meta.quoteNumber,
-        quote.documentType || 'quotation'
+        docType
       );
+      trackDocumentCreatedOnce(quote.id, docType, 'download');
       if (onNotify) {
         onNotify('PDF downloaded successfully!', 'success');
       }
@@ -93,6 +97,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
   const restoreDraft = (id: string) => {
     const loaded = loadQuoteFromHistory(id);
     if (loaded) {
+      markDocumentCreationKnown(loaded.id, getDocumentType(loaded));
       onChange(loaded);
       setShowHistoryModal(false);
       if (onNotify) {

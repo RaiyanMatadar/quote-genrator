@@ -1,4 +1,6 @@
 
+import { trackPdfDownload } from './analytics';
+
 const BRAND_NAME = 'Quote Generator Free';
 const BRAND_LOGO_URL = '/logo.svg';
 
@@ -856,6 +858,7 @@ export async function downloadQuotePDF(
       .replace(/[^a-zA-Z0-9_\-\.]/g, '_');
 
     pdf.save(`${prefix}-${cleanNumber}.pdf`);
+    trackPdfDownload(documentType);
 
     // Confetti
     try {

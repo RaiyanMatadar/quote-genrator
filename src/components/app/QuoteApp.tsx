@@ -19,6 +19,8 @@ import {
 } from '../../utils/currencyDetector';
 import { getSiteUiTranslation } from '../../data/uiTranslations';
 import { ToastNotification, type ToastMessage } from '../ui/ToastNotification';
+import { trackDocumentCreatedOnce } from '../../utils/analytics';
+import { getDocumentType } from '../../utils/documentMode';
 import { Edit3, Eye, CheckCircle2 } from 'lucide-react';
 
 export const QuoteApp: React.FC = () => {
@@ -32,6 +34,10 @@ export const QuoteApp: React.FC = () => {
   const workspaceRef = useRef<HTMLDivElement>(null);
   const detectedCurrencyRef = useRef<string | null>(null);
   const manualCurrencyTouchedRef = useRef<boolean>(false);
+  const activeDocRef = useRef<{ id: string; type: 'quotation' | 'invoice' }>({
+    id: quote.id,
+    type: getDocumentType(quote)
+  });
 
   // Modern Toast notification state
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -71,6 +77,7 @@ export const QuoteApp: React.FC = () => {
     // 1. Load active draft if present (never overwrite existing quote currency)
     if (hasSavedCurrentQuote()) {
       const saved = loadCurrentQuote();
+      activeDocRef.current = { id: saved.id, type: getDocumentType(saved) };
       setQuote(saved);
       setSaveStatus('Loaded from browser');
       if (!preferred && syncDetected.needsIpFallback) {
@@ -85,10 +92,13 @@ export const QuoteApp: React.FC = () => {
       const initialCurrency = preferred || syncDetected.currency;
       const initialDocType = getPreferredDocumentType() || 'quotation';
       const freshInitial = createDefaultQuote(initialCurrency, initialDocType);
-      setQuote((prev) => ({
-        ...freshInitial,
-        id: prev.id
-      }));
+      setQuote((prev) => {
+        activeDocRef.current = { id: prev.id, type: initialDocType };
+        return {
+          ...freshInitial,
+          id: prev.id
+        };
+      });
 
       if (!preferred && syncDetected.needsIpFallback) {
         resolveDetectedCurrencyAsync().then((ipCurrency) => {
@@ -164,6 +174,14 @@ export const QuoteApp: React.FC = () => {
   }, [addToast]);
 
   const handleQuoteChange = useCallback((updated: QuoteData) => {
+    const nextType = getDocumentType(updated);
+    const prevDoc = activeDocRef.current;
+    if (updated.id === prevDoc.id) {
+      const method = nextType !== prevDoc.type ? 'type_switch' : 'edit';
+      trackDocumentCreatedOnce(updated.id, nextType, method);
+    }
+    activeDocRef.current = { id: updated.id, type: nextType };
+
     setQuote((prev) => {
       if (updated.currency !== prev.currency) {
         manualCurrencyTouchedRef.current = true;
@@ -182,9 +200,11 @@ export const QuoteApp: React.FC = () => {
     fresh.id = 'quote-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6);
     const randomNum = Math.floor(100 + Math.random() * 900);
     fresh.meta.quoteNumber = `${defaultDocType === 'invoice' ? 'INV' : 'QUO'}-2026-${randomNum}`;
+    activeDocRef.current = { id: fresh.id, type: defaultDocType };
     setQuote(fresh);
     saveCurrentQuote(fresh);
     setSaveStatus('Draft reset');
+    trackDocumentCreatedOnce(fresh.id, defaultDocType, 'new_document');
   }, [quote.documentType]);
 
   const ui = getSiteUiTranslation(siteLanguage);
@@ -254,7 +274,7 @@ export const QuoteApp: React.FC = () => {
             </span>
           </div>
 
-          <QuoteEditor quote={quote} ui={ui} onChange={setQuote} />
+          <QuoteEditor quote={quote} ui={ui} onChange={handleQuoteChange} />
         </div>
 
         {/* Live Preview Column (5 cols on desktop, sticky following user scroll) */}
