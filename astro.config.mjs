@@ -10,6 +10,7 @@ export default defineConfig({
     enabled: false
   },
   site: 'https://quotegeneratorfree.com',
+  trailingSlash: 'always',
   integrations: [
     react(),
     sitemap({

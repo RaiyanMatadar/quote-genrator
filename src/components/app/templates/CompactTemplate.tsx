@@ -36,9 +36,9 @@ export const CompactTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fals
         <div>
           {/* Compact Spec-Sheet Top Bar */}
           <div data-pdf-block="header" className="border-b border-neutral-300 pb-2.5 mb-3 text-center">
-            <h1 className="text-xl font-bold uppercase tracking-wider font-sans break-words" style={{ color: accent }}>
+            <div className="text-xl font-bold uppercase tracking-wider font-sans break-words" style={{ color: accent }}>
               {quote.meta.title || defaultTitle}
-            </h1>
+            </div>
           </div>
   
           {/* From & Quote To Side by Side */}
@@ -248,9 +248,9 @@ export const CompactTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fals
           </div>
 
           <div className="text-right space-y-1">
-            <h1 className="text-xl font-bold uppercase tracking-wider font-sans" style={{ color: accent }}>
+            <div className="text-xl font-bold uppercase tracking-wider font-sans" style={{ color: accent }}>
               {quote.meta.title || defaultTitle}
-            </h1>
+            </div>
             <p className="text-xs font-bold">{numberLabel.toUpperCase()}: {quote.meta.quoteNumber}</p>
             <p className="text-[10px] text-neutral-600">{t.date.toUpperCase()}: {quote.meta.issueDate}</p>
             {quote.meta.validUntil && <p className="text-[10px] text-neutral-600">{date2Label.toUpperCase()}: {quote.meta.validUntil}</p>}

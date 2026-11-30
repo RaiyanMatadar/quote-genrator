@@ -40,9 +40,9 @@ export const CreativeTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fal
           {/* Header */}
           <div data-pdf-block="header" className="flex flex-row justify-between items-center gap-6 pb-3">
             <div className="min-w-0">
-              <h1 className="text-2xl font-black tracking-tight text-neutral-950 break-words">
+              <div className="text-2xl font-black tracking-tight text-neutral-950 break-words">
                 {quote.from.name || 'Your Company Name'}
-              </h1>
+              </div>
             </div>
   
             <div className="text-right bg-neutral-900 text-white px-5 py-3 rounded-xl shrink-0">
@@ -278,7 +278,7 @@ export const CreativeTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fal
                 className="max-h-20 object-contain mb-3"
               />
             )}
-            <h1 className="text-xl font-black tracking-tight text-neutral-950">{quote.from.name}</h1>
+            <div className="text-xl font-black tracking-tight text-neutral-950">{quote.from.name}</div>
             <p className="text-neutral-500 text-[11px]">{quote.from.email} · {quote.from.phone}</p>
           </div>
 

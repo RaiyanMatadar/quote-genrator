@@ -8,6 +8,7 @@ interface Props {
   canonicalPath?: string;
   keywords?: string;
   breadcrumbTitle?: string;
+  pageType?: "WebPage" | "AboutPage" | "ContactPage";
   noindex?: boolean;
 }
 
@@ -17,15 +18,20 @@ const {
   canonicalPath,
   keywords,
   breadcrumbTitle,
+  pageType = "WebPage",
   noindex = false,
 } = Astro.props;
 
 const siteRoot = "https://quotegeneratorfree.com";
-const canonicalUrl = canonicalPath
-  ? `${siteRoot}${canonicalPath.startsWith("/") ? canonicalPath : `/${canonicalPath}`}`
-  : `${siteRoot}${Astro.url.pathname === "/" ? "" : Astro.url.pathname}`;
+const ensureTrailingSlash = (p: string) => {
+  if (!p || p === "/") return "/";
+  return p.endsWith("/") ? p : `${p}/`;
+};
+const rawPath = canonicalPath ?? Astro.url.pathname;
+const normalizedPath = ensureTrailingSlash(rawPath);
+const canonicalUrl = `${siteRoot}${normalizedPath}`;
 const ogImageUrl = `${siteRoot}/og-image.png`;
-const logoUrl = `${siteRoot}/apple-touch-icon.png`;
+const logoUrl = `${siteRoot}/web-app-manifest-512x512.png`;
 const ogImageAlt =
   "Quote Generator Free - Free Online Quote and Invoice Generator";
 
@@ -57,64 +63,46 @@ const seoKeywords = keywords || defaultKeywords;
 
 const graphItems: any[] = [
   {
-    "@type": "WebApplication",
-    "@id": `${siteRoot}/#webapp`,
-    name: "Quote Generator Free",
-    alternateName: [
-      "Quote Generator",
-      "Invoice Generator",
-      "Quote and Invoice Generator",
-      "Free Invoice Maker",
-      "Quotation Generator",
-      "PDF Quote Generator",
-      "PDF Invoice Generator",
-    ],
-    url: siteRoot,
-    description: description,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "All",
-    browserRequirements: "Requires JavaScript. Requires HTML5.",
-    softwareVersion: "2.0.0",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
-    featureList: [
-      "Create quotations, estimates and invoices in one tool",
-      "Logo upload supporting PNG, JPG, SVG, WebP, and GIF",
-      "Real-time A4 PDF preview and download",
-      "Created in your browser, no sign-up required",
-      "Multiple currencies, multiple tax rows and discounts",
-      "Deposit, amount paid and balance due for invoices",
-      "Built-in digital signature pad",
-      "Custom brand colors and designer templates",
-    ],
-  },
-  {
     "@type": "Organization",
     "@id": `${siteRoot}/#organization`,
     name: "Quote Generator Free",
-    url: siteRoot,
+    url: `${siteRoot}/`,
+    email: "support@quotegeneratorfree.com",
     logo: {
       "@type": "ImageObject",
       url: logoUrl,
-      width: 180,
-      height: 180,
+      width: 512,
+      height: 512,
     },
   },
   {
     "@type": "WebSite",
     "@id": `${siteRoot}/#website`,
-    url: siteRoot,
+    url: `${siteRoot}/`,
     name: "Quote Generator Free",
+    description:
+      "Free online quote and invoice generator for freelancers, contractors, and small businesses.",
     publisher: {
       "@id": `${siteRoot}/#organization`,
     },
   },
+  {
+    "@type": pageType,
+    "@id": `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description: description,
+    isPartOf: {
+      "@id": `${siteRoot}/#website`,
+    },
+    about: {
+      "@id": `${siteRoot}/#organization`,
+    },
+    inLanguage: "en",
+  },
 ];
 
-if (canonicalPath && canonicalPath !== "/" && canonicalPath !== "") {
+if (normalizedPath !== "/") {
   graphItems.push({
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -122,7 +110,7 @@ if (canonicalPath && canonicalPath !== "/" && canonicalPath !== "") {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: siteRoot,
+        item: `${siteRoot}/`,
       },
       {
         "@type": "ListItem",
@@ -134,10 +122,12 @@ if (canonicalPath && canonicalPath !== "/" && canonicalPath !== "") {
   });
 }
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": graphItems,
-};
+const jsonLd = noindex
+  ? null
+  : {
+      "@context": "https://schema.org",
+      "@graph": graphItems,
+    };
 ---
 
 <!doctype html>
@@ -271,10 +261,12 @@ const jsonLd = {
       rel="stylesheet"
     />
 
-    <!-- Schema.org JSON-LD (Graph: WebApplication, Organization, WebSite, BreadcrumbList) -->
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <!-- Schema.org JSON-LD (Graph: Organization, WebSite, WebPage, BreadcrumbList) -->
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
   </head>
-  <body class="bg-[#fafafa] dark:bg-[#09090b] text-[#171717] dark:text-[#ededed] min-h-screen flex flex-col font-sans selection:bg-neutral-900 dark:selection:bg-neutral-100 selection:text-white dark:selection:text-neutral-900 transition-colors duration-200">
+  <body id="top" class="bg-[#fafafa] dark:bg-[#09090b] text-[#171717] dark:text-[#ededed] min-h-screen flex flex-col font-sans selection:bg-neutral-900 dark:selection:bg-neutral-100 selection:text-white dark:selection:text-neutral-900 transition-colors duration-200">
     <!-- Google Tag Manager (noscript) -->
     <noscript>
       <iframe

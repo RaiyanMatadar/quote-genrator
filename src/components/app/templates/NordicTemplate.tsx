@@ -61,9 +61,9 @@ export const NordicTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = false
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
-                  <h1 className="text-sm font-bold text-neutral-900 break-words">
+                  <div className="text-sm font-bold text-neutral-900 break-words">
                     {quote.from.name || 'Your Company Name'}
-                  </h1>
+                  </div>
                   <div className="text-neutral-500 text-[11px] mt-1 space-y-0.5 leading-snug">
                     {quote.from.email && <p className="break-all">{quote.from.email}</p>}
                     {quote.from.phone && <p className="break-words">{quote.from.phone}</p>}
@@ -264,7 +264,7 @@ export const NordicTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = false
                 className="max-h-16 object-contain mb-3"
               />
             )}
-            <h1 className="text-lg font-bold text-neutral-900">{quote.from.name}</h1>
+            <div className="text-lg font-bold text-neutral-900">{quote.from.name}</div>
             <p className="text-neutral-500 text-[11px]">{quote.from.address} · {quote.from.cityStateZip}</p>
           </div>
 

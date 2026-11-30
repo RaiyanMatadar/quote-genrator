@@ -36,12 +36,12 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = f
         <div>
           {/* Document Header */}
           <div data-pdf-block="header" className="pb-3.5 border-b border-neutral-200 text-center">
-            <h1
+            <div
               className="text-2xl font-bold tracking-tight uppercase break-words"
               style={{ color: accent }}
             >
               {quote.meta.title || defaultTitle}
-            </h1>
+            </div>
           </div>
   
           {/* From & Quote To Side by Side */}
@@ -322,7 +322,7 @@ export const MinimalistTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = f
                 />
               </div>
             ) : null}
-            <h1 className="text-lg font-semibold tracking-tight text-neutral-950">{quote.from.name || 'Your Company Name'}</h1>
+            <div className="text-lg font-semibold tracking-tight text-neutral-950">{quote.from.name || 'Your Company Name'}</div>
             <div className="text-neutral-500 text-[11px] space-y-0.5 mt-1">
               {quote.from.address && <p>{quote.from.address}</p>}
               {quote.from.cityStateZip && <p>{quote.from.cityStateZip}</p>}

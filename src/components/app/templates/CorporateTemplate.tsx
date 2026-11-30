@@ -41,7 +41,7 @@ export const CorporateTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fa
             style={{ backgroundColor: accent }}
           >
             <div className="min-w-0">
-              <h1 className="text-xl font-bold tracking-tight break-words">{quote.from.name || 'Your Company Name'}</h1>
+              <div className="text-xl font-bold tracking-tight break-words">{quote.from.name || 'Your Company Name'}</div>
               {(quote.from.email || quote.from.phone) && (
                 <p className="text-white/80 text-[11px] break-all">
                   {quote.from.email || quote.from.phone}
@@ -318,7 +318,7 @@ export const CorporateTemplate: React.FC<TemplateProps> = ({ quote, pdfMode = fa
               </div>
             )}
             <div>
-              <h1 className="text-xl font-bold tracking-tight">{quote.from.name || 'Your Company Name'}</h1>
+              <div className="text-xl font-bold tracking-tight">{quote.from.name || 'Your Company Name'}</div>
               <p className="text-white/80 text-[11px]">{quote.from.email || quote.from.phone}</p>
             </div>
           </div>

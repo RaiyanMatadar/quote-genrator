@@ -1,0 +1,18 @@
+# Quote Generator Free
+
+> Free, privacy-first in-browser quote, estimate, and invoice generator with real-time A4 PDF preview, 5 designer templates, 150+ currencies, multi-tax calculations, and digital signatures—no sign-up or watermarks.
+
+## Core Capabilities
+- **Quotation & Invoice Modes**: Switch between Quotation/Estimate and Invoice in one click while keeping all client details, line items, logos, and tax rows intact.
+- **Real-Time A4 PDF Preview & Export**: Instant 60fps A4 preview with zoom controls, full-screen PDF viewer, direct print support, and watermark-free PDF downloads.
+- **Designer Templates & Branding**: Choose from Minimalist, Corporate, Creative, Nordic, and Compact templates with custom brand accent colors and logo uploads (PNG, JPG, SVG, WebP, GIF).
+- **Financial & Tax Engine**: Automatic subtotals, percentage or fixed discounts, per-item taxability, multiple tax rows (VAT, GST, sales tax), shipping, deposits, amount paid, and balance due tracking.
+- **Global Support**: 150+ currencies with localized formatting and 12 interface and document languages (including RTL Arabic).
+- **100% Client-Side Privacy**: All drafts, client records, pricing, and logos are processed locally in the browser via `localStorage` with zero server uploads.
+
+## Key Pages
+- [Home & Quote/Invoice Generator](https://quotegeneratorfree.com/): Interactive quote and invoice builder, feature overview, comparison guide, and FAQs.
+- [About Us](https://quotegeneratorfree.com/about/): Story, privacy-first principles, and supported industries.
+- [Contact Us](https://quotegeneratorfree.com/contact/): Support email channels, troubleshooting guide, and feedback form.
+- [Privacy Policy](https://quotegeneratorfree.com/privacy-policy/): Details on 100% client-side processing, local storage, and zero tracking.
+- [Terms & Conditions](https://quotegeneratorfree.com/terms/): Free commercial and personal use terms.
