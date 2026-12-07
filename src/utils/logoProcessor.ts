@@ -20,19 +20,19 @@ export async function processLogoFile(file: File): Promise<ProcessedLogo> {
     throw new Error('Unsupported format. Please upload PNG, JPG, SVG, WebP, or GIF.');
   }
 
-  // Max 8MB
   if (file.size > 8 * 1024 * 1024) {
     throw new Error('Logo file size exceeds 8MB. Please use a smaller file.');
   }
 
-  // If SVG
   if (file.type === 'image/svg+xml') {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = (e) => {
-        const svgContent = e.target?.result as string;
-        // Basic sanitization: strip script tags
-        const sanitized = svgContent.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
+        if (typeof e.target?.result !== 'string') {
+          reject(new Error('Failed to read SVG file.'));
+          return;
+        }
+        const sanitized = e.target.result.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
         const dataUrl = `data:image/svg+xml;utf8,${encodeURIComponent(sanitized)}`;
 
         const img = new Image();
@@ -48,7 +48,6 @@ export async function processLogoFile(file: File): Promise<ProcessedLogo> {
           });
         };
         img.onerror = () => {
-          // Fallback if natural width fails
           resolve({
             dataUrl,
             width: 200,
@@ -64,11 +63,14 @@ export async function processLogoFile(file: File): Promise<ProcessedLogo> {
     });
   }
 
-  // For Raster Images (PNG, JPG, WebP, GIF)
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (e) => {
-      const rawDataUrl = e.target?.result as string;
+      if (typeof e.target?.result !== 'string') {
+        reject(new Error('Failed to read image file.'));
+        return;
+      }
+      const rawDataUrl = e.target.result;
       const img = new Image();
       img.onload = () => {
         const naturalW = img.naturalWidth;
@@ -79,8 +81,8 @@ export async function processLogoFile(file: File): Promise<ProcessedLogo> {
         const maxDimension = 1200;
         if (naturalW > maxDimension || naturalH > maxDimension) {
           const canvas = document.createElement('canvas');
-          let targetW = naturalW;
-          let targetH = naturalH;
+          let targetW: number;
+          let targetH: number;
 
           if (naturalW > naturalH) {
             targetW = maxDimension;

@@ -9,12 +9,6 @@ export interface LineItem {
   isTaxable: boolean;
 }
 
-export interface CustomField {
-  id: string;
-  label: string;
-  value: string;
-}
-
 export interface BusinessDetails {
   name: string;
   email: string;
@@ -22,7 +16,6 @@ export interface BusinessDetails {
   address: string;
   cityStateZip: string;
   taxId: string; // e.g. VAT, GST, EIN
-  customFields: CustomField[];
 }
 
 export interface ClientDetails {
@@ -34,7 +27,6 @@ export interface ClientDetails {
   taxId: string;
   shipToAddress?: string;
   hasShippingAddress: boolean;
-  customFields: CustomField[];
 }
 
 export interface TaxItem {
@@ -62,7 +54,6 @@ export interface DocumentMeta {
   issueDate: string;
   validUntil: string;
   poNumber: string;
-  customFields: CustomField[];
 }
 
 export interface Branding {

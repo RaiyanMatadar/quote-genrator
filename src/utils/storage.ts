@@ -1,5 +1,6 @@
 import type { DocumentType, QuoteData } from '../types/quote';
 import { computeFinancials } from './calculations';
+import { getDocumentType } from './documentMode';
 import { ALL_CURRENCIES } from '../data/currencies';
 import { DEFAULT_CURRENCY_CODE } from '../data/countryCurrencies';
 import { TRANSLATIONS } from '../data/translations';
@@ -8,6 +9,7 @@ const CURRENT_QUOTE_KEY = 'quote_current_draft';
 const HISTORY_LIST_KEY = 'quote_history_list';
 const PREFERRED_CURRENCY_KEY = 'quote_preferred_currency';
 const PREFERRED_DOC_TYPE_KEY = 'quote_preferred_document_type';
+const MAX_HISTORY_DRAFTS = 20;
 
 export interface SavedDraftSummary {
   id: string;
@@ -19,10 +21,29 @@ export interface SavedDraftSummary {
   lastUpdated: string;
 }
 
-export function getPreferredDocumentType(): DocumentType | null {
+function getLocalStorageSafe(): Storage | null {
   if (typeof window === 'undefined' || !window.localStorage) return null;
+  return window.localStorage;
+}
+
+function readRawStorage(key: string): string | null {
+  const ls = getLocalStorageSafe();
+  if (!ls) return null;
+  return ls.getItem(key);
+}
+
+function formatIsoDate(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+export function getPreferredDocumentType(): DocumentType | null {
+  const ls = getLocalStorageSafe();
+  if (!ls) return null;
   try {
-    const raw = localStorage.getItem(PREFERRED_DOC_TYPE_KEY);
+    const raw = ls.getItem(PREFERRED_DOC_TYPE_KEY);
     if (raw === 'quotation' || raw === 'invoice') return raw;
     return null;
   } catch {
@@ -31,10 +52,11 @@ export function getPreferredDocumentType(): DocumentType | null {
 }
 
 export function savePreferredDocumentType(docType: DocumentType): void {
-  if (typeof window === 'undefined' || !window.localStorage) return;
+  const ls = getLocalStorageSafe();
+  if (!ls) return;
   try {
     if (docType === 'quotation' || docType === 'invoice') {
-      localStorage.setItem(PREFERRED_DOC_TYPE_KEY, docType);
+      ls.setItem(PREFERRED_DOC_TYPE_KEY, docType);
     }
   } catch (e) {
     console.warn('Unable to save preferred document type:', e);
@@ -42,9 +64,10 @@ export function savePreferredDocumentType(docType: DocumentType): void {
 }
 
 export function getPreferredCurrency(): string | null {
-  if (typeof window === 'undefined' || !window.localStorage) return null;
+  const ls = getLocalStorageSafe();
+  if (!ls) return null;
   try {
-    const raw = localStorage.getItem(PREFERRED_CURRENCY_KEY);
+    const raw = ls.getItem(PREFERRED_CURRENCY_KEY);
     if (!raw) return null;
     const upper = raw.trim().toUpperCase();
     const exists = ALL_CURRENCIES.some((c) => c.code.toUpperCase() === upper);
@@ -55,11 +78,12 @@ export function getPreferredCurrency(): string | null {
 }
 
 export function savePreferredCurrency(currencyCode: string): void {
-  if (typeof window === 'undefined' || !window.localStorage) return;
+  const ls = getLocalStorageSafe();
+  if (!ls) return;
   try {
     const upper = currencyCode.trim().toUpperCase();
     if (ALL_CURRENCIES.some((c) => c.code.toUpperCase() === upper)) {
-      localStorage.setItem(PREFERRED_CURRENCY_KEY, upper);
+      ls.setItem(PREFERRED_CURRENCY_KEY, upper);
     }
   } catch (e) {
     console.warn('Unable to save preferred currency:', e);
@@ -67,9 +91,8 @@ export function savePreferredCurrency(currencyCode: string): void {
 }
 
 export function hasSavedCurrentQuote(): boolean {
-  if (typeof window === 'undefined' || !window.localStorage) return false;
   try {
-    const raw = localStorage.getItem(CURRENT_QUOTE_KEY);
+    const raw = readRawStorage(CURRENT_QUOTE_KEY);
     if (!raw) return false;
     const parsed = JSON.parse(raw);
     return Boolean(parsed && parsed.id && parsed.items);
@@ -80,10 +103,14 @@ export function hasSavedCurrentQuote(): boolean {
 
 export function createDefaultQuote(
   currencyCode: string = DEFAULT_CURRENCY_CODE,
-  documentType: DocumentType = 'quotation'
+  documentType: DocumentType = 'quotation',
+  baseDate?: Date
 ): QuoteData {
-  const today = '2026-11-24';
-  const validDate = '2026-12-24';
+  // Use deterministic dates when baseDate is omitted so SSR matches initial hydration.
+  const today = baseDate ? formatIsoDate(baseDate) : '2026-11-24';
+  const validDate = baseDate
+    ? formatIsoDate(new Date(baseDate.getTime() + 30 * 24 * 60 * 60 * 1000))
+    : '2026-12-24';
   const isInvoice = documentType === 'invoice';
 
   const defaultItems = [
@@ -95,7 +122,7 @@ export function createDefaultQuote(
       unit: 'project',
       rate: 1850,
       amount: 1850,
-      isTaxable: true
+      isTaxable: true,
     },
     {
       id: 'item-2',
@@ -105,7 +132,7 @@ export function createDefaultQuote(
       unit: 'hrs',
       rate: 85,
       amount: 3400,
-      isTaxable: true
+      isTaxable: true,
     },
     {
       id: 'item-3',
@@ -115,8 +142,8 @@ export function createDefaultQuote(
       unit: 'setup',
       rate: 750,
       amount: 750,
-      isTaxable: false
-    }
+      isTaxable: false,
+    },
   ];
 
   const defaultFinancials = computeFinancials(
@@ -140,14 +167,13 @@ export function createDefaultQuote(
       issueDate: today,
       validUntil: validDate,
       poNumber: 'PO-9842',
-      customFields: []
     },
     branding: {
       logoUrl: '',
       logoWidth: 150,
       logoAlignment: 'left',
       templateId: 'minimalist',
-      accentColor: '#171717'
+      accentColor: '#171717',
     },
     from: {
       name: 'Acme Studio & Labs',
@@ -156,7 +182,6 @@ export function createDefaultQuote(
       address: '742 Evergreen Terrace, Suite 400',
       cityStateZip: 'San Francisco, CA 94107',
       taxId: 'US-EIN-94-1234567',
-      customFields: []
     },
     to: {
       name: 'Nexus Horizon Corp',
@@ -167,7 +192,6 @@ export function createDefaultQuote(
       taxId: 'TX-VAT-884920',
       hasShippingAddress: false,
       shipToAddress: '',
-      customFields: []
     },
     items: defaultItems,
     financials: defaultFinancials,
@@ -178,7 +202,7 @@ export function createDefaultQuote(
       ibanSwift: 'SVNBUS33XXX',
       paymentLink: 'https://pay.acmestudio.design/q/001',
       notes: 'Thank you for considering Acme Studio! We are excited about the prospect of partnering on this initiative.',
-      terms: '• Quote valid for 30 calendar days from issue date.\n• 30% advance deposit required prior to project kickoff.\n• Deliverables will be released upon full settlement of balance due.'
+      terms: '• Quote valid for 30 calendar days from issue date.\n• 30% advance deposit required prior to project kickoff.\n• Deliverables will be released upon full settlement of balance due.',
     },
     signature: {
       enabled: true,
@@ -188,30 +212,30 @@ export function createDefaultQuote(
       signerTitle: 'Head of Accounts',
       declarationText: isInvoice
         ? TRANSLATIONS.en.invoicePaymentNotice
-        : TRANSLATIONS.en.acceptanceNotice
-    }
+        : TRANSLATIONS.en.acceptanceNotice,
+    },
   };
 }
 
 export function saveCurrentQuote(quote: QuoteData): void {
-  if (typeof window === 'undefined' || !window.localStorage) return;
+  const ls = getLocalStorageSafe();
+  if (!ls) return;
   try {
-    localStorage.setItem(CURRENT_QUOTE_KEY, JSON.stringify(quote));
+    ls.setItem(CURRENT_QUOTE_KEY, JSON.stringify(quote));
   } catch (e) {
     console.warn('Unable to save quote to localStorage:', e);
   }
 }
 
 export function loadCurrentQuote(): QuoteData {
-  if (typeof window === 'undefined' || !window.localStorage) return createDefaultQuote();
   try {
-    const raw = localStorage.getItem(CURRENT_QUOTE_KEY);
+    const raw = readRawStorage(CURRENT_QUOTE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.id && parsed.items) {
         return {
           ...parsed,
-          documentType: parsed.documentType === 'invoice' ? 'invoice' : 'quotation'
+          documentType: getDocumentType(parsed),
         };
       }
     }
@@ -222,39 +246,44 @@ export function loadCurrentQuote(): QuoteData {
 }
 
 export function saveToHistory(quote: QuoteData): void {
-  if (typeof window === 'undefined' || !window.localStorage) return;
+  const ls = getLocalStorageSafe();
+  if (!ls) return;
   try {
     const history = getHistoryList();
     const summary: SavedDraftSummary = {
       id: quote.id,
-      documentType: quote.documentType === 'invoice' ? 'invoice' : 'quotation',
+      documentType: getDocumentType(quote),
       quoteNumber: quote.meta.quoteNumber || 'Untitled',
       clientName: quote.to.name || 'Unnamed Client',
       total: quote.financials.total,
       currency: quote.currency,
-      lastUpdated: new Date().toISOString()
+      lastUpdated: new Date().toISOString(),
     };
 
-    const filtered = history.filter(h => h.id !== quote.id);
-    const updated = [summary, ...filtered].slice(0, 20);
+    const filtered = history.filter((h) => h.id !== quote.id);
+    const merged = [summary, ...filtered];
+    const updated = merged.slice(0, MAX_HISTORY_DRAFTS);
+    const evicted = merged.slice(MAX_HISTORY_DRAFTS);
 
-    localStorage.setItem(HISTORY_LIST_KEY, JSON.stringify(updated));
-    localStorage.setItem(`quote_draft_${quote.id}`, JSON.stringify(quote));
+    ls.setItem(HISTORY_LIST_KEY, JSON.stringify(updated));
+    ls.setItem(`quote_draft_${quote.id}`, JSON.stringify(quote));
+    for (const old of evicted) {
+      ls.removeItem(`quote_draft_${old.id}`);
+    }
   } catch (e) {
     console.warn('Failed to save to history:', e);
   }
 }
 
 export function getHistoryList(): SavedDraftSummary[] {
-  if (typeof window === 'undefined' || !window.localStorage) return [];
   try {
-    const raw = localStorage.getItem(HISTORY_LIST_KEY);
+    const raw = readRawStorage(HISTORY_LIST_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
         return parsed.map((item) => ({
           ...item,
-          documentType: item?.documentType === 'invoice' ? 'invoice' : 'quotation'
+          documentType: getDocumentType({ documentType: item?.documentType }),
         }));
       }
     }
@@ -265,14 +294,13 @@ export function getHistoryList(): SavedDraftSummary[] {
 }
 
 export function loadQuoteFromHistory(id: string): QuoteData | null {
-  if (typeof window === 'undefined' || !window.localStorage) return null;
   try {
-    const raw = localStorage.getItem(`quote_draft_${id}`);
+    const raw = readRawStorage(`quote_draft_${id}`);
     if (raw) {
       const parsed = JSON.parse(raw);
       return {
         ...parsed,
-        documentType: parsed.documentType === 'invoice' ? 'invoice' : 'quotation'
+        documentType: getDocumentType(parsed),
       };
     }
   } catch (e) {
@@ -282,11 +310,12 @@ export function loadQuoteFromHistory(id: string): QuoteData | null {
 }
 
 export function deleteQuoteFromHistory(id: string): void {
-  if (typeof window === 'undefined' || !window.localStorage) return;
+  const ls = getLocalStorageSafe();
+  if (!ls) return;
   try {
     const history = getHistoryList().filter((h) => h.id !== id);
-    localStorage.setItem(HISTORY_LIST_KEY, JSON.stringify(history));
-    localStorage.removeItem(`quote_draft_${id}`);
+    ls.setItem(HISTORY_LIST_KEY, JSON.stringify(history));
+    ls.removeItem(`quote_draft_${id}`);
   } catch (e) {
     console.warn('Failed to delete quote from history:', e);
   }

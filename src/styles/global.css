@@ -34,6 +34,9 @@
   --radius-lg: 16px;
   --radius-pill-category: 64px;
   --radius-pill: 100px;
+
+  --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* Custom Base & Reset */
@@ -42,8 +45,34 @@ html {
   color: var(--color-ink);
   font-family: var(--font-sans);
   scroll-behavior: smooth;
+  scroll-padding-block-start: 4.25rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #f4f4f5;
+  }
+
+  button,
+  [role="button"],
+  [role="radio"],
+  summary,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
 }
 
 /* Dark Mode Theme */
@@ -86,11 +115,10 @@ select:hover {
   background-color: #f7f7f8;
 }
 
-select:focus {
-  outline: 2px solid transparent;
+select:focus-visible {
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
   border-color: var(--color-ink);
-  box-shadow: 0 0 0 1px var(--color-ink);
 }
 
 select:disabled {
@@ -99,7 +127,6 @@ select:disabled {
   pointer-events: none;
 }
 
-.dark select,
 html.dark select {
   background-color: #18181b;
   color: #f4f4f5;
@@ -107,16 +134,14 @@ html.dark select {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23a1a1aa' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
 }
 
-.dark select:hover,
 html.dark select:hover {
   border-color: #3f3f46;
   background-color: #202024;
 }
 
-.dark select:focus,
-html.dark select:focus {
+html.dark select:focus-visible {
+  outline-color: #f4f4f5;
   border-color: #f4f4f5;
-  box-shadow: 0 0 0 1px #f4f4f5;
 }
 
 /* Cross-browser styling for options dropdown menu */
@@ -133,16 +158,11 @@ select option:checked {
   font-weight: 600;
 }
 
-.dark select option,
 html.dark select option {
   background-color: #18181b;
   color: #f4f4f5;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.75rem;
-  font-family: var(--font-sans);
 }
 
-.dark select option:checked,
 html.dark select option:checked {
   background-color: #27272a;
   color: #ffffff;
@@ -176,6 +196,70 @@ html.dark select option:checked {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 8px 16px -4px rgba(0, 0, 0, 0.06);
 }
 
+/* Modal & Toast Entrances (CSS compositor-only, reduced-motion safe) */
+@keyframes ui-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ui-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ui-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ui-backdrop-enter {
+  animation: ui-backdrop-in 160ms var(--ease-ui) both;
+}
+
+.ui-panel-enter {
+  animation: ui-panel-in 200ms var(--ease-ui) both;
+}
+
+.ui-toast-enter {
+  animation: ui-toast-in 220ms var(--ease-ui) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
+
+  .ui-panel-enter,
+  .ui-toast-enter {
+    animation: ui-backdrop-in 140ms ease-out both;
+  }
+
+  .ui-backdrop-enter {
+    animation-duration: 120ms;
+  }
+}
+
 /* Printable Document always stays pure white paper with dark ink */
 #quotation-print-target {
   background: #ffffff !important;
@@ -204,9 +288,7 @@ html.dark select option:checked {
   header,
   footer,
   section:not(#editor),
-  .toolbar-container,
-  .editor-pane,
-  .preview-toolbar {
+  .editor-pane {
     display: none !important;
   }
 

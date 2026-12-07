@@ -63,93 +63,91 @@ const defaultKeywords = [
 
 const seoKeywords = keywords || defaultKeywords;
 
-const graphItems: any[] = [
-  {
-    "@type": "Organization",
-    "@id": `${siteRoot}/#organization`,
-    name: "Quote Generator Free",
-    url: `${siteRoot}/`,
-    email: "support@quotegeneratorfree.com",
-    logo: {
-      "@type": "ImageObject",
-      url: logoUrl,
-      width: 512,
-      height: 512,
-    },
-  },
-  {
-    "@type": "WebSite",
-    "@id": `${siteRoot}/#website`,
-    url: `${siteRoot}/`,
-    name: "Quote Generator Free",
-    description:
-      "Free online quote and invoice generator for freelancers, contractors, and small businesses.",
-    publisher: {
-      "@id": `${siteRoot}/#organization`,
-    },
-  },
-  {
-    "@type": pageType,
-    "@id": `${canonicalUrl}#webpage`,
-    url: canonicalUrl,
-    name: title,
-    description: description,
-    isPartOf: {
-      "@id": `${siteRoot}/#website`,
-    },
-    about: {
-      "@id": `${siteRoot}/#organization`,
-    },
-    inLanguage: "en",
-  },
-];
-
-if (normalizedPath === "/") {
-  graphItems.push({
-    "@type": "WebApplication",
-    "@id": `${siteRoot}/#webapp`,
-    name: "Quote Generator Free",
-    url: `${siteRoot}/`,
-    description:
-      "Free online quote and invoice generator. Create professional quotes, estimates, and PDF invoices directly in your browser.",
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Any",
-    browserRequirements: "Requires JavaScript",
-    isAccessibleForFree: true,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
-    publisher: {
-      "@id": `${siteRoot}/#organization`,
-    },
-  });
-} else {
-  graphItems.push({
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: `${siteRoot}/`,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: breadcrumbTitle || title,
-        item: canonicalUrl,
-      },
-    ],
-  });
-}
+const pageSpecificGraphNode =
+  normalizedPath === "/"
+    ? {
+        "@type": "WebApplication",
+        "@id": `${siteRoot}/#webapp`,
+        name: "Quote Generator Free",
+        url: `${siteRoot}/`,
+        description:
+          "Free online quote and invoice generator. Create professional quotes, estimates, and PDF invoices directly in your browser.",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Any",
+        browserRequirements: "Requires JavaScript",
+        isAccessibleForFree: true,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+        publisher: {
+          "@id": `${siteRoot}/#organization`,
+        },
+      }
+    : {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${siteRoot}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: breadcrumbTitle || title,
+            item: canonicalUrl,
+          },
+        ],
+      };
 
 const jsonLd = noindex
   ? null
   : {
       "@context": "https://schema.org",
-      "@graph": graphItems,
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": `${siteRoot}/#organization`,
+          name: "Quote Generator Free",
+          url: `${siteRoot}/`,
+          email: "support@quotegeneratorfree.com",
+          logo: {
+            "@type": "ImageObject",
+            url: logoUrl,
+            width: 512,
+            height: 512,
+          },
+        },
+        {
+          "@type": "WebSite",
+          "@id": `${siteRoot}/#website`,
+          url: `${siteRoot}/`,
+          name: "Quote Generator Free",
+          description:
+            "Free online quote and invoice generator for freelancers, contractors, and small businesses.",
+          publisher: {
+            "@id": `${siteRoot}/#organization`,
+          },
+        },
+        {
+          "@type": pageType,
+          "@id": `${canonicalUrl}#webpage`,
+          url: canonicalUrl,
+          name: title,
+          description,
+          isPartOf: {
+            "@id": `${siteRoot}/#website`,
+          },
+          about: {
+            "@id": `${siteRoot}/#organization`,
+          },
+          inLanguage: "en",
+        },
+        pageSpecificGraphNode,
+      ],
     };
 ---
 
@@ -162,17 +160,17 @@ const jsonLd = noindex
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
-        dataLayer.push(arguments);
+        window.dataLayer.push(arguments);
       }
       window.gtag = gtag;
       gtag("js", new Date());
       gtag("config", "G-M4QL7N5V6T");
       (function () {
-        var loaded = false;
+        let loaded = false;
         function loadGtag() {
           if (loaded) return;
           loaded = true;
-          var s = document.createElement("script");
+          const s = document.createElement("script");
           s.async = true;
           s.src = "https://www.googletagmanager.com/gtag/js?id=G-M4QL7N5V6T";
           document.head.appendChild(s);
@@ -225,7 +223,7 @@ const jsonLd = noindex
           // Auto-respond to system theme changes if user hasn't explicitly set preference
           window
             .matchMedia("(prefers-color-scheme: dark)")
-            .addEventListener("change", function (e) {
+            .addEventListener("change", (e) => {
               if (!localStorage.getItem("theme")) {
                 if (e.matches) {
                   document.documentElement.classList.add("dark");
@@ -239,7 +237,9 @@ const jsonLd = noindex
           const storedLang = localStorage.getItem("site_language") || "en";
           document.documentElement.lang = storedLang;
           document.documentElement.dir = storedLang === "ar" ? "rtl" : "ltr";
-        } catch (e) {}
+        } catch {
+          // Ignore storage or DOM initialization errors
+        }
       })();
     </script>
 
@@ -302,7 +302,13 @@ const jsonLd = noindex
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}
   </head>
-  <body id="top" class="bg-[#fafafa] dark:bg-[#09090b] text-[#171717] dark:text-[#ededed] min-h-screen flex flex-col font-sans selection:bg-neutral-900 dark:selection:bg-neutral-100 selection:text-white dark:selection:text-neutral-900 transition-colors duration-200">
+  <body id="top" class="bg-[#fafafa] dark:bg-[#09090b] text-[#171717] dark:text-[#ededed] min-h-screen flex flex-col font-sans selection:bg-neutral-900 dark:selection:bg-neutral-100 selection:text-white dark:selection:text-neutral-900">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-neutral-900 focus:text-white dark:focus:bg-white dark:focus:text-neutral-900 focus:text-xs focus:font-semibold focus:shadow-lg"
+    >
+      Skip to main content
+    </a>
     <slot />
   </body>
 </html>

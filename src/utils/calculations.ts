@@ -1,7 +1,7 @@
 import type { LineItem, TaxItem, Financials } from '../types/quote';
 import { getCurrency } from '../data/currencies';
 
-export function roundTo(num: number, decimals: number = 2): number {
+function roundTo(num: number, decimals: number = 2): number {
   if (isNaN(num) || !isFinite(num)) return 0;
   const factor = Math.pow(10, decimals);
   return Math.round((num + Number.EPSILON) * factor) / factor;
@@ -21,14 +21,12 @@ export function computeFinancials(
   shipping: number,
   amountPaid: number
 ): Financials {
-  // 1. Subtotal
   const subtotal = roundTo(
     items.reduce((sum, item) => sum + (isNaN(item.amount) ? 0 : item.amount || 0), 0),
     2
   );
 
-  // 2. Discount with strict validation
-  let discountAmount = 0;
+  let discountAmount: number;
   if (discountType === 'percentage') {
     const safePercent = Math.min(100, Math.max(0, discountValue || 0));
     discountAmount = roundTo(subtotal * (safePercent / 100), 2);
@@ -36,7 +34,6 @@ export function computeFinancials(
     discountAmount = roundTo(Math.min(subtotal, Math.max(0, discountValue || 0)), 2);
   }
 
-  // 3. Taxable Base (supports per-item taxable toggle)
   const hasTaxableFlagging = items.some((i) => i.isTaxable !== undefined);
   let taxableSubtotal = subtotal;
   if (hasTaxableFlagging && items.some((i) => !i.isTaxable)) {
@@ -49,7 +46,6 @@ export function computeFinancials(
     taxableSubtotal = Math.max(0, subtotal - discountAmount);
   }
 
-  // 4. Taxes
   const calculatedTaxes: TaxItem[] = (taxes || []).map((tax) => {
     const rate = Math.max(0, tax.rate || 0);
     const amount = roundTo(taxableSubtotal * (rate / 100), 2);
@@ -64,14 +60,12 @@ export function computeFinancials(
     2
   );
 
-  // 5. Total
   const safeShipping = Math.max(0, shipping || 0);
   const total = roundTo(
     Math.max(0, subtotal - discountAmount + totalTaxAmount + safeShipping),
     2
   );
 
-  // 6. Balance Due
   const safePaid = Math.max(0, amountPaid || 0);
   const balanceDue = roundTo(Math.max(0, total - safePaid), 2);
 

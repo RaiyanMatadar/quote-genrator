@@ -1,26 +1,30 @@
 import React, { useState, useEffect, useRef } from 'react';
 import type { QuoteData } from '../../types/quote';
-import { MinimalistTemplate } from './templates/MinimalistTemplate';
-import { CorporateTemplate } from './templates/CorporateTemplate';
-import { CreativeTemplate } from './templates/CreativeTemplate';
-import { NordicTemplate } from './templates/NordicTemplate';
-import { CompactTemplate } from './templates/CompactTemplate';
+import { QuoteDocumentView } from './templates/QuoteDocumentView';
 import { ZoomIn, ZoomOut, Maximize2, Expand } from 'lucide-react';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
 
 interface QuotePreviewProps {
   quote: QuoteData;
   ui: SiteUiDictionary;
+  printTargetRef: React.RefObject<HTMLDivElement | null>;
   onOpenFullViewer: () => void;
 }
 
-export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui, onOpenFullViewer }) => {
+const A4_WIDTH_PX = 794;
+const A4_HEIGHT_PX = 1123;
+
+function computeFitZoom(containerWidth: number, maxZoom: number = 1): number {
+  const padding = containerWidth < 640 ? 16 : 32;
+  const availableWidth = containerWidth - padding;
+  const zoom = Math.max(0.25, Math.min(maxZoom, availableWidth / A4_WIDTH_PX));
+  return Number(zoom.toFixed(2));
+}
+
+export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui, printTargetRef, onOpenFullViewer }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [zoomLevel, setZoomLevel] = useState<number>(0.85);
-  const a4WidthPx = 794; // 210mm at 96 DPI
-  const a4HeightPx = 1123; // 297mm
 
-  // Auto-fit zoom on mount, container resize, and window resize for small screens
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -29,14 +33,9 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
       const containerW = el.clientWidth;
       if (containerW <= 0) return;
 
-      // Minimal margin on mobile (16px total) vs desktop (32px)
       const padding = containerW < 640 ? 16 : 32;
-      const availableW = containerW - padding;
-
-      if (availableW < a4WidthPx) {
-        // Accurately fit down to 320px screens (~270-280px available)
-        const autoZoom = Math.max(0.25, Math.min(1, availableW / a4WidthPx));
-        setZoomLevel(Number(autoZoom.toFixed(2)));
+      if (containerW - padding < A4_WIDTH_PX) {
+        setZoomLevel(computeFitZoom(containerW, 1));
       } else {
         setZoomLevel(0.85);
       }
@@ -46,9 +45,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
 
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(() => {
-        autoScale();
-      });
+      ro = new ResizeObserver(autoScale);
       ro.observe(el);
     }
 
@@ -61,32 +58,12 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
 
   const handleFitWidth = () => {
     if (containerRef.current) {
-      const containerW = containerRef.current.clientWidth;
-      const padding = containerW < 640 ? 16 : 32;
-      const availableW = containerW - padding;
-      const fitZoom = Math.max(0.25, Math.min(1.2, availableW / a4WidthPx));
-      setZoomLevel(Number(fitZoom.toFixed(2)));
+      setZoomLevel(computeFitZoom(containerRef.current.clientWidth, 1.2));
     }
   };
 
-  const renderTemplate = () => {
-    switch (quote.branding.templateId) {
-      case 'corporate':
-        return <CorporateTemplate quote={quote} pdfMode />;
-      case 'creative':
-        return <CreativeTemplate quote={quote} pdfMode />;
-      case 'nordic':
-        return <NordicTemplate quote={quote} pdfMode />;
-      case 'compact':
-        return <CompactTemplate quote={quote} pdfMode />;
-      case 'minimalist':
-      default:
-        return <MinimalistTemplate quote={quote} pdfMode />;
-    }
-  };
-
-  const effectiveWidth = Math.round(a4WidthPx * zoomLevel);
-  const effectiveHeight = Math.round(a4HeightPx * zoomLevel);
+  const effectiveWidth = Math.round(A4_WIDTH_PX * zoomLevel);
+  const effectiveHeight = Math.round(A4_HEIGHT_PX * zoomLevel);
 
   return (
     <div className="flex flex-col h-full bg-neutral-100 dark:bg-neutral-900/60 rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden shadow-xs transition-colors">
@@ -96,7 +73,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
           <span className="text-xs font-mono font-medium text-neutral-600 dark:text-neutral-300 uppercase tracking-wider">
             {ui.livePreview}
           </span>
-          <span className="text-[11px] bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 px-2 py-0.5 rounded font-mono">
+          <span className="text-[11px] bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 px-2 py-0.5 rounded font-mono tabular-nums">
             {Math.round(zoomLevel * 100)}%
           </span>
         </div>
@@ -108,7 +85,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
             onClick={() => setZoomLevel((z) => Math.max(0.35, Number((z - 0.1).toFixed(2))))}
             title={ui.zoomOut}
             aria-label={ui.zoomOut}
-            className="p-1.5 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+            className="p-1.5 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)]"
           >
             <ZoomOut className="w-3.5 h-3.5" />
           </button>
@@ -117,7 +94,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
             onClick={handleFitWidth}
             title={ui.fitWidth}
             aria-label={ui.fitWidth}
-            className="p-1.5 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+            className="p-1.5 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)]"
           >
             <Maximize2 className="w-3.5 h-3.5" />
           </button>
@@ -126,7 +103,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
             onClick={() => setZoomLevel((z) => Math.min(1.3, Number((z + 0.1).toFixed(2))))}
             title={ui.zoomIn}
             aria-label={ui.zoomIn}
-            className="p-1.5 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+            className="p-1.5 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)]"
           >
             <ZoomIn className="w-3.5 h-3.5" />
           </button>
@@ -138,7 +115,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
             type="button"
             onClick={onOpenFullViewer}
             title="Open Dedicated Full-Screen PDF Viewer"
-            className="px-2.5 py-1 text-xs font-semibold text-neutral-800 dark:text-neutral-200 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 rounded-md flex items-center gap-1.5 transition-colors shadow-2xs"
+            className="px-2.5 py-1 text-xs font-semibold text-neutral-800 dark:text-neutral-200 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 rounded-md flex items-center gap-1.5 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] shadow-2xs"
           >
             <Expand className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Full Viewer</span>
@@ -149,34 +126,35 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
       {/* Preview Viewport Canvas */}
       <div
         ref={containerRef}
-        className="flex-1 overflow-x-auto overflow-y-auto p-2 sm:p-6 flex items-start justify-center min-h-[440px] max-w-full relative group"
+        className="flex-1 overflow-x-auto overflow-y-auto overscroll-contain p-2 sm:p-6 flex items-start justify-center min-h-[440px] max-w-full relative group"
       >
-        {/* Desktop Hover Zoom / Expand Indicator */}
-        <div 
+        {/* Desktop Hover Expand Action */}
+        <button
+          type="button"
           onClick={onOpenFullViewer}
-          className="hidden lg:flex items-center gap-1.5 absolute top-4 right-4 z-20 px-3 py-1.5 rounded-full bg-neutral-900/85 dark:bg-white/90 text-white dark:text-neutral-900 text-[11px] font-mono font-medium opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-md backdrop-blur-xs cursor-pointer hover:scale-105"
+          aria-label="Open Dedicated Full-Screen PDF Viewer"
+          className="hidden lg:flex items-center gap-1.5 absolute top-4 right-4 z-20 px-3 py-1.5 rounded-full bg-neutral-900/85 dark:bg-white/90 text-white dark:text-neutral-900 text-[11px] font-mono font-medium opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-[opacity,transform,background-color] duration-150 ease-[var(--ease-ui)] shadow-md backdrop-blur-xs cursor-pointer active:scale-[0.97]"
         >
-          <Expand className="w-3 h-3" />
+          <Expand className="w-3 h-3" aria-hidden="true" />
           <span>Click to Open Full Viewer</span>
-        </div>
+        </button>
 
         {/* Scaled A4 Document Container */}
         <div
-          onClick={onOpenFullViewer}
           style={{
             width: `${effectiveWidth}px`,
             height: `${effectiveHeight}px`,
             position: 'relative'
           }}
-          className="shadow-xl rounded-sm print-sheet shrink-0 transition-all duration-150 cursor-pointer group-hover:ring-2 lg:group-hover:ring-neutral-400/50 dark:lg:group-hover:ring-neutral-600/50 mx-auto"
-          title="Click to open Full-Screen Google Drive Viewer"
+          className="shadow-xl rounded-sm print-sheet shrink-0 transition-[box-shadow] duration-150 ease-[var(--ease-ui)] group-hover:ring-2 lg:group-hover:ring-neutral-400/50 dark:lg:group-hover:ring-neutral-600/50 mx-auto"
         >
           <div
             id="quotation-print-target"
+            ref={printTargetRef}
             style={{
-              width: `${a4WidthPx}px`,
-              minWidth: `${a4WidthPx}px`,
-              maxWidth: `${a4WidthPx}px`,
+              width: `${A4_WIDTH_PX}px`,
+              minWidth: `${A4_WIDTH_PX}px`,
+              maxWidth: `${A4_WIDTH_PX}px`,
               transform: `scale(${zoomLevel})`,
               transformOrigin: 'top left',
               position: 'absolute',
@@ -184,7 +162,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
               left: 0
             }}
           >
-            {renderTemplate()}
+            <QuoteDocumentView quote={quote} />
           </div>
         </div>
       </div>

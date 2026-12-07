@@ -21,11 +21,12 @@ interface SignaturePadProps {
 
 export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange, labels = {} }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const lastDrawnDataUrlRef = useRef<string>('');
   const [isDrawing, setIsDrawing] = useState(false);
 
-  // Redraw existing signature if available
   useEffect(() => {
     if (signature.type === 'drawn' && canvasRef.current && signature.dataUrl) {
+      if (signature.dataUrl === lastDrawnDataUrlRef.current) return;
       const canvas = canvasRef.current;
       const ctx = canvas.getContext('2d');
       if (ctx) {
@@ -37,9 +38,8 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
         img.src = signature.dataUrl;
       }
     }
-  }, [signature.type]);
+  }, [signature.type, signature.dataUrl]);
 
-  // Accurate coordinate calculation respecting CSS scaling vs canvas resolution
   const getCoordinates = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
       const canvas = canvasRef.current;
@@ -50,19 +50,16 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
       let clientY = 0;
 
       if ('touches' in e) {
-        if (e.touches && e.touches.length > 0) {
-          clientX = e.touches[0].clientX;
-          clientY = e.touches[0].clientY;
-        } else if ('changedTouches' in e && (e as any).changedTouches.length > 0) {
-          clientX = (e as any).changedTouches[0].clientX;
-          clientY = (e as any).changedTouches[0].clientY;
+        const touch = e.touches[0] ?? e.changedTouches[0];
+        if (touch) {
+          clientX = touch.clientX;
+          clientY = touch.clientY;
         }
       } else {
         clientX = e.clientX;
         clientY = e.clientY;
       }
 
-      // Essential fix: scale coordinates by ratio of internal canvas pixels to CSS displayed pixels
       const scaleX = canvas.width / (rect.width || 1);
       const scaleY = canvas.height / (rect.height || 1);
 
@@ -113,6 +110,7 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
     if (!isDrawing || !canvasRef.current) return;
     setIsDrawing(false);
     const dataUrl = canvasRef.current.toDataURL('image/png');
+    lastDrawnDataUrlRef.current = dataUrl;
     onChange({
       ...signature,
       dataUrl
@@ -125,6 +123,7 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
     if (ctx) {
       ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
     }
+    lastDrawnDataUrlRef.current = '';
     onChange({
       ...signature,
       dataUrl: ''
@@ -142,7 +141,7 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
             type="checkbox"
             checked={signature.enabled}
             onChange={(e) => onChange({ ...signature, enabled: e.target.checked })}
-            className="rounded border-neutral-300 dark:border-neutral-700 text-neutral-900 focus:ring-0 w-4 h-4"
+            className="rounded border-neutral-300 dark:border-neutral-700 text-neutral-900 w-4 h-4"
           />
           <span>{labels.includeSignature || 'Include Signature Section'}</span>
         </label>
@@ -154,8 +153,9 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
           <div className="flex gap-2">
             <button
               type="button"
+              aria-pressed={signature.type === 'typed'}
               onClick={() => onChange({ ...signature, type: 'typed' })}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md flex items-center gap-1.5 transition-colors ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-md flex items-center gap-1.5 active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] ${
                 signature.type === 'typed'
                   ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900'
                   : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-700'
@@ -165,8 +165,9 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
             </button>
             <button
               type="button"
+              aria-pressed={signature.type === 'drawn'}
               onClick={() => onChange({ ...signature, type: 'drawn' })}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md flex items-center gap-1.5 transition-colors ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-md flex items-center gap-1.5 active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] ${
                 signature.type === 'drawn'
                   ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900'
                   : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-700'
@@ -213,7 +214,7 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
                 placeholder={labels.typePlaceholder || 'Enter authorized signatory name...'}
                 value={signature.typedName || ''}
                 onChange={(e) => onChange({ ...signature, typedName: e.target.value })}
-                className="w-full text-sm px-3 py-2 border border-neutral-200 dark:border-neutral-700 rounded-md bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 focus:border-neutral-900 dark:focus:border-neutral-400 focus:outline-hidden"
+                className="w-full text-sm px-3 py-2 border border-neutral-200 dark:border-neutral-700 rounded-md bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 focus:border-neutral-900 dark:focus:border-neutral-400"
               />
               {signature.typedName && (
                 <div className="p-3 bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-100 dark:border-neutral-800 rounded text-center">

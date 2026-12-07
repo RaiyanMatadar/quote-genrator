@@ -13,7 +13,7 @@ const GENERIC_TIMEZONES = new Set(['UTC', 'Etc/UTC', 'Etc/GMT', 'GMT', 'GMT0', '
 /**
  * Map a 2-letter ISO country code to a supported currency code, or null if unknown/unsupported.
  */
-export function getSupportedCurrencyForCountry(countryCode: string | null | undefined): string | null {
+function getSupportedCurrencyForCountry(countryCode: string | null | undefined): string | null {
   if (!countryCode) return null;
   const currency = COUNTRY_TO_CURRENCY[countryCode.trim().toUpperCase()];
   if (!currency) return null;
@@ -46,12 +46,12 @@ function parseLocaleTag(tag: string): { language: string; region: string | null 
  * Synchronously detect the user's country using timezone and browser locale.
  * Returns null if detection is unclear (e.g. generic UTC timezone + bare/ambiguous locale).
  */
-export function detectCountrySync(): { country: string | null; isUnclear: boolean } {
+function detectCountrySync(): { country: string | null; isUnclear: boolean } {
   if (typeof window === 'undefined') {
     return { country: null, isUnclear: true };
   }
 
-  let timeZone = '';
+  let timeZone: string;
   try {
     timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   } catch {
@@ -102,21 +102,23 @@ export function detectCountrySync(): { country: string | null; isUnclear: boolea
 /**
  * Free IP-based country lookup fallback (used only when timezone + locale are unclear).
  */
-export async function detectCountryByIp(timeoutMs: number = 2500): Promise<string | null> {
+async function detectCountryByIp(timeoutMs: number = 2500): Promise<string | null> {
   if (typeof window === 'undefined' || typeof fetch !== 'function') {
     return null;
   }
 
-  const endpoints: Array<{ url: string; extract: (data: any) => string | null }> = [
-    {
-      url: 'https://ipapi.co/json/',
-      extract: (d) => (typeof d?.country_code === 'string' ? d.country_code : null)
-    },
-    {
-      url: 'https://api.country.is/',
-      extract: (d) => (typeof d?.country === 'string' ? d.country : null)
-    }
+  const endpoints = [
+    { url: 'https://ipapi.co/json/', field: 'country_code' as const },
+    { url: 'https://api.country.is/', field: 'country' as const }
   ];
+
+  const extractCountryField = (payload: unknown, field: 'country_code' | 'country'): string | null => {
+    if (!payload || typeof payload !== 'object' || !(field in payload)) return null;
+    const value = field === 'country_code'
+      ? (payload as { country_code?: unknown }).country_code
+      : (payload as { country?: unknown }).country;
+    return typeof value === 'string' ? value : null;
+  };
 
   for (const ep of endpoints) {
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -128,13 +130,13 @@ export async function detectCountryByIp(timeoutMs: number = 2500): Promise<strin
         headers: { Accept: 'application/json' }
       });
       if (!res.ok) continue;
-      const data = await res.json();
-      const country = ep.extract(data);
+      const data: unknown = await res.json();
+      const country = extractCountryField(data, ep.field);
       if (country && /^[a-zA-Z]{2}$/.test(country.trim())) {
         return country.trim().toUpperCase();
       }
     } catch {
-      // Try next endpoint or fail silently
+      // Fall through to the next endpoint.
     } finally {
       if (timer) clearTimeout(timer);
     }

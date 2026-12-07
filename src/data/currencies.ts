@@ -7,10 +7,6 @@ export interface Currency {
   locale: string;
 }
 
-export const POPULAR_CURRENCIES = [
-  'USD', 'EUR', 'GBP', 'CAD', 'AUD', 'JPY', 'INR', 'CHF', 'SGD', 'AED', 'CNY'
-];
-
 export const ALL_CURRENCIES: Currency[] = [
   { code: 'USD', name: 'US Dollar', symbol: '$', symbolPosition: 'prefix', decimalPlaces: 2, locale: 'en-US' },
   { code: 'EUR', name: 'Euro', symbol: '€', symbolPosition: 'suffix', decimalPlaces: 2, locale: 'en-IE' },
