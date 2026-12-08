@@ -1,7 +1,7 @@
 import type { DocumentType, QuoteData } from '../types/quote';
 import { computeFinancials } from './calculations';
 import { getDocumentType } from './documentMode';
-import { ALL_CURRENCIES } from '../data/currencies';
+import { isSupportedCurrency } from '../data/currencies';
 import { DEFAULT_CURRENCY_CODE } from '../data/countryCurrencies';
 import { TRANSLATIONS } from '../data/translations';
 
@@ -70,8 +70,7 @@ export function getPreferredCurrency(): string | null {
     const raw = ls.getItem(PREFERRED_CURRENCY_KEY);
     if (!raw) return null;
     const upper = raw.trim().toUpperCase();
-    const exists = ALL_CURRENCIES.some((c) => c.code.toUpperCase() === upper);
-    return exists ? upper : null;
+    return isSupportedCurrency(upper) ? upper : null;
   } catch {
     return null;
   }
@@ -82,7 +81,7 @@ export function savePreferredCurrency(currencyCode: string): void {
   if (!ls) return;
   try {
     const upper = currencyCode.trim().toUpperCase();
-    if (ALL_CURRENCIES.some((c) => c.code.toUpperCase() === upper)) {
+    if (isSupportedCurrency(upper)) {
       ls.setItem(PREFERRED_CURRENCY_KEY, upper);
     }
   } catch (e) {
@@ -152,7 +151,8 @@ export function createDefaultQuote(
     5,
     [{ id: 'tax-1', name: 'Tax / VAT', rate: 10, amount: 0 }],
     0,
-    isInvoice ? 1500 : 0
+    isInvoice ? 1500 : 0,
+    currencyCode || DEFAULT_CURRENCY_CODE
   );
 
   return {

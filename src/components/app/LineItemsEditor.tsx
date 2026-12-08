@@ -89,7 +89,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
     if (field === 'quantity' || field === 'rate') {
       const q = field === 'quantity' ? Math.max(0, Number(value) || 0) : item.quantity;
       const r = field === 'rate' ? Math.max(0, Number(value) || 0) : item.rate;
-      item.amount = calculateLineAmount(q, r);
+      item.amount = calculateLineAmount(q, r, currency);
     }
 
     updated[index] = item;

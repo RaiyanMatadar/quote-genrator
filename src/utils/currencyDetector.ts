@@ -1,23 +1,76 @@
-import { ALL_CURRENCIES } from '../data/currencies';
+import { isSupportedCurrency } from '../data/currencies';
 import {
   COUNTRY_TO_CURRENCY,
   DEFAULT_CURRENCY_CODE,
   LANGUAGE_TO_COUNTRY,
-  TIMEZONE_TO_COUNTRY
+  TIMEZONE_TO_COUNTRY,
 } from '../data/countryCurrencies';
 
-const SUPPORTED_CURRENCY_CODES = new Set(ALL_CURRENCIES.map((c) => c.code.toUpperCase()));
+const GEO_CACHE_KEY = 'quote_geo_country_cache';
+const GEO_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
-const GENERIC_TIMEZONES = new Set(['UTC', 'Etc/UTC', 'Etc/GMT', 'GMT', 'GMT0', 'UCT', 'Universal', 'Zulu']);
+interface GeoCacheEntry {
+  country: string;
+  timestamp: number;
+}
+
+let inFlightIpCountryPromise: Promise<string | null> | null = null;
 
 /**
- * Map a 2-letter ISO country code to a supported currency code, or null if unknown/unsupported.
+ * Map a 2-letter ISO 3166-1 alpha-2 country code to a supported ISO 4217 currency code,
+ * or null if unknown/unsupported.
  */
-function getSupportedCurrencyForCountry(countryCode: string | null | undefined): string | null {
+export function getSupportedCurrencyForCountry(
+  countryCode: string | null | undefined
+): string | null {
   if (!countryCode) return null;
   const currency = COUNTRY_TO_CURRENCY[countryCode.trim().toUpperCase()];
   if (!currency) return null;
-  return SUPPORTED_CURRENCY_CODES.has(currency.toUpperCase()) ? currency.toUpperCase() : null;
+  const upper = currency.toUpperCase();
+  return isSupportedCurrency(upper) ? upper : null;
+}
+
+/**
+ * Read cached IP-detected country code from localStorage if still within TTL.
+ */
+export function getCachedGeoCountry(): string | null {
+  if (typeof window === 'undefined' || !window.localStorage) return null;
+  try {
+    const raw = localStorage.getItem(GEO_CACHE_KEY);
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    const { country, timestamp } = parsed as Partial<GeoCacheEntry>;
+    if (
+      typeof country === 'string' &&
+      /^[A-Z]{2}$/.test(country.trim().toUpperCase()) &&
+      typeof timestamp === 'number' &&
+      Date.now() - timestamp < GEO_CACHE_TTL_MS
+    ) {
+      return country.trim().toUpperCase();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Persist IP-detected country code in localStorage to avoid repeated geolocation API calls.
+ */
+export function cacheGeoCountry(countryCode: string): void {
+  if (typeof window === 'undefined' || !window.localStorage) return;
+  const normalized = countryCode.trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(normalized)) return;
+  try {
+    const entry: GeoCacheEntry = {
+      country: normalized,
+      timestamp: Date.now(),
+    };
+    localStorage.setItem(GEO_CACHE_KEY, JSON.stringify(entry));
+  } catch {
+    // Ignore storage quota or private-mode errors
+  }
 }
 
 function parseLocaleTag(tag: string): { language: string; region: string | null } {
@@ -27,7 +80,7 @@ function parseLocaleTag(tag: string): { language: string; region: string | null 
       const loc = new Intl.Locale(tag);
       return {
         language: (loc.language || '').toLowerCase(),
-        region: loc.region ? loc.region.toUpperCase() : null
+        region: loc.region ? loc.region.toUpperCase() : null,
       };
     }
   } catch {
@@ -38,15 +91,15 @@ function parseLocaleTag(tag: string): { language: string; region: string | null 
   const regionPart = parts.slice(1).find((p) => /^[a-zA-Z]{2}$/.test(p));
   return {
     language,
-    region: regionPart ? regionPart.toUpperCase() : null
+    region: regionPart ? regionPart.toUpperCase() : null,
   };
 }
 
 /**
- * Synchronously detect the user's country using timezone and browser locale.
- * Returns null if detection is unclear (e.g. generic UTC timezone + bare/ambiguous locale).
+ * Synchronously infer a fallback country from timezone or browser locale.
+ * Never prompts for location permission.
  */
-function detectCountrySync(): { country: string | null; isUnclear: boolean } {
+export function detectCountrySync(): { country: string | null; isUnclear: boolean } {
   if (typeof window === 'undefined') {
     return { country: null, isUnclear: true };
   }
@@ -58,14 +111,10 @@ function detectCountrySync(): { country: string | null; isUnclear: boolean } {
     timeZone = '';
   }
 
-  // 1. Timezone is the strongest non-prompt location signal
   if (timeZone && TIMEZONE_TO_COUNTRY[timeZone]) {
     return { country: TIMEZONE_TO_COUNTRY[timeZone], isUnclear: false };
   }
 
-  const isGenericTz = !timeZone || GENERIC_TIMEZONES.has(timeZone);
-
-  // 2. Check browser locales (navigator.languages, navigator.language, Intl locale)
   const candidateTags: string[] = [];
   if (typeof navigator !== 'undefined') {
     if (Array.isArray(navigator.languages)) {
@@ -85,8 +134,8 @@ function detectCountrySync(): { country: string | null; isUnclear: boolean } {
   for (const tag of candidateTags) {
     const { language, region } = parseLocaleTag(tag);
     if (region) {
-      // If timezone is generic UTC/missing and locale is default en-US, treat as unclear so IP lookup can disambiguate
-      if (isGenericTz && language === 'en' && region === 'US') {
+      // Do not treat generic default en-US locale as authoritative when timezone didn't match US
+      if (language === 'en' && region === 'US') {
         continue;
       }
       return { country: region, isUnclear: false };
@@ -99,75 +148,143 @@ function detectCountrySync(): { country: string | null; isUnclear: boolean } {
   return { country: null, isUnclear: true };
 }
 
+function isLocalhost(): boolean {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname;
+  return host === 'localhost' || host === '127.0.0.1' || host === '::1';
+}
+
+async function fetchWithTimeout(
+  url: string,
+  timeoutMs: number,
+  accept: string
+): Promise<Response> {
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  try {
+    return await fetch(url, {
+      method: 'GET',
+      signal: controller?.signal,
+      headers: { Accept: accept },
+    });
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+function extractCountryField(payload: unknown, field: 'country_code' | 'country'): string | null {
+  if (!payload || typeof payload !== 'object' || !(field in payload)) return null;
+  const value =
+    field === 'country_code'
+      ? (payload as { country_code?: unknown }).country_code
+      : (payload as { country?: unknown }).country;
+  return typeof value === 'string' ? value : null;
+}
+
 /**
- * Free IP-based country lookup fallback (used only when timezone + locale are unclear).
+ * IP-based country detection with persistent caching, in-flight deduplication,
+ * and multi-provider fallback. Never requests browser GPS/location permission.
  */
-async function detectCountryByIp(timeoutMs: number = 2500): Promise<string | null> {
+export async function detectCountryByIp(timeoutMs: number = 2500): Promise<string | null> {
   if (typeof window === 'undefined' || typeof fetch !== 'function') {
     return null;
   }
 
-  const endpoints = [
-    { url: 'https://ipapi.co/json/', field: 'country_code' as const },
-    { url: 'https://api.country.is/', field: 'country' as const }
-  ];
-
-  const extractCountryField = (payload: unknown, field: 'country_code' | 'country'): string | null => {
-    if (!payload || typeof payload !== 'object' || !(field in payload)) return null;
-    const value = field === 'country_code'
-      ? (payload as { country_code?: unknown }).country_code
-      : (payload as { country?: unknown }).country;
-    return typeof value === 'string' ? value : null;
-  };
-
-  for (const ep of endpoints) {
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-    try {
-      const res = await fetch(ep.url, {
-        method: 'GET',
-        signal: controller?.signal,
-        headers: { Accept: 'application/json' }
-      });
-      if (!res.ok) continue;
-      const data: unknown = await res.json();
-      const country = extractCountryField(data, ep.field);
-      if (country && /^[a-zA-Z]{2}$/.test(country.trim())) {
-        return country.trim().toUpperCase();
-      }
-    } catch {
-      // Fall through to the next endpoint.
-    } finally {
-      if (timer) clearTimeout(timer);
-    }
+  const cached = getCachedGeoCountry();
+  if (cached) {
+    return cached;
   }
 
-  return null;
+  if (inFlightIpCountryPromise) {
+    return inFlightIpCountryPromise;
+  }
+
+  inFlightIpCountryPromise = (async () => {
+    // 1. Same-origin Cloudflare edge trace in production (zero external API call)
+    if (!isLocalhost()) {
+      try {
+        const res = await fetchWithTimeout('/cdn-cgi/trace', timeoutMs, 'text/plain');
+        if (res.ok) {
+          const text = await res.text();
+          const match = text.match(/^loc=([A-Z]{2})$/m);
+          if (match?.[1] && match[1] !== 'XX' && match[1] !== 'T1') {
+            cacheGeoCountry(match[1]);
+            return match[1];
+          }
+        }
+      } catch {
+        // Fall through to external IP geolocation endpoints
+      }
+    }
+
+    // 2. Reliable HTTPS GeoIP JSON endpoints (ordered by availability & rate limits)
+    const endpoints = [
+      { url: 'https://api.country.is/', field: 'country' as const },
+      { url: 'https://get.geojs.io/v1/ip/country.json', field: 'country' as const },
+      { url: 'https://ipapi.co/json/', field: 'country_code' as const },
+    ];
+
+    for (const ep of endpoints) {
+      try {
+        const res = await fetchWithTimeout(ep.url, timeoutMs, 'application/json');
+        if (!res.ok) continue;
+        const data: unknown = await res.json();
+        const rawCountry = extractCountryField(data, ep.field);
+        if (rawCountry && /^[a-zA-Z]{2}$/.test(rawCountry.trim())) {
+          const normalized = rawCountry.trim().toUpperCase();
+          if (normalized !== 'XX' && normalized !== 'ZZ') {
+            cacheGeoCountry(normalized);
+            return normalized;
+          }
+        }
+      } catch {
+        // Fall through to the next endpoint.
+      }
+    }
+
+    return null;
+  })();
+
+  try {
+    return await inFlightIpCountryPromise;
+  } finally {
+    inFlightIpCountryPromise = null;
+  }
 }
 
 /**
- * Resolve default currency synchronously from timezone/locale, flagging whether IP fallback is needed.
+ * Resolve an immediate initial currency synchronously (cached IP country -> timezone/locale -> USD),
+ * indicating whether a fresh IP lookup should run in the background.
  */
 export function resolveDetectedCurrencySync(): { currency: string; needsIpFallback: boolean } {
-  const { country, isUnclear } = detectCountrySync();
-  if (country) {
-    const mapped = getSupportedCurrencyForCountry(country);
+  const cachedCountry = getCachedGeoCountry();
+  if (cachedCountry) {
+    const mapped = getSupportedCurrencyForCountry(cachedCountry);
     return {
       currency: mapped || DEFAULT_CURRENCY_CODE,
-      needsIpFallback: false
+      needsIpFallback: false,
     };
   }
+
+  const { country } = detectCountrySync();
+  const mapped = country ? getSupportedCurrencyForCountry(country) : null;
   return {
-    currency: DEFAULT_CURRENCY_CODE,
-    needsIpFallback: isUnclear
+    currency: mapped || DEFAULT_CURRENCY_CODE,
+    needsIpFallback: true,
   };
 }
 
 /**
- * Resolve currency via free IP lookup fallback, defaulting to DEFAULT_CURRENCY_CODE.
+ * Resolve currency via IP-based geolocation, falling back cleanly to timezone/locale or USD.
  */
 export async function resolveDetectedCurrencyAsync(): Promise<string> {
-  const country = await detectCountryByIp();
-  const mapped = getSupportedCurrencyForCountry(country);
-  return mapped || DEFAULT_CURRENCY_CODE;
+  const ipCountry = await detectCountryByIp();
+  if (ipCountry) {
+    const mapped = getSupportedCurrencyForCountry(ipCountry);
+    if (mapped) return mapped;
+  }
+
+  const { country } = detectCountrySync();
+  const fallbackMapped = country ? getSupportedCurrencyForCountry(country) : null;
+  return fallbackMapped || DEFAULT_CURRENCY_CODE;
 }

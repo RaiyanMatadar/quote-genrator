@@ -174,7 +174,7 @@ export const FinancialSummaryCard: React.FC<FinancialSummaryCardProps> = ({
                 <span className="font-sans">
                   {ui.discount} ({financials.discountType === 'percentage' ? `${financials.discountValue}%` : ui.fixed}):
                 </span>
-                <span>-{formatMoney(financials.discountAmount, currency)}</span>
+                <span>{formatMoney(-financials.discountAmount, currency)}</span>
               </div>
             )}
 

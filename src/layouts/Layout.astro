@@ -233,10 +233,45 @@ const jsonLd = noindex
               }
             });
 
-          // Set initial website language and direction
-          const storedLang = localStorage.getItem("site_language") || "en";
-          document.documentElement.lang = storedLang;
-          document.documentElement.dir = storedLang === "ar" ? "rtl" : "ltr";
+          // Set initial website language and direction (stored preference -> browser language -> "en")
+          const supported = new Set([
+            "en",
+            "es",
+            "fr",
+            "de",
+            "pt",
+            "it",
+            "nl",
+            "pl",
+            "ar",
+            "hi",
+            "ja",
+            "zh",
+          ]);
+          const matchLang = function (tag) {
+            if (!tag) return null;
+            const lower = String(tag).trim().toLowerCase();
+            if (!lower) return null;
+            if (supported.has(lower)) return lower;
+            const primary = lower.replace(/_/g, "-").split("-")[0];
+            return supported.has(primary) ? primary : null;
+          };
+          let initialLang = matchLang(localStorage.getItem("site_language"));
+          if (!initialLang) {
+            const browserTags = Array.isArray(navigator.languages)
+              ? navigator.languages.concat(navigator.language || [])
+              : [navigator.language];
+            for (let i = 0; i < browserTags.length; i++) {
+              const matched = matchLang(browserTags[i]);
+              if (matched) {
+                initialLang = matched;
+                break;
+              }
+            }
+          }
+          initialLang = initialLang || "en";
+          document.documentElement.lang = initialLang;
+          document.documentElement.dir = initialLang === "ar" ? "rtl" : "ltr";
         } catch {
           // Ignore storage or DOM initialization errors
         }

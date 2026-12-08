@@ -21,6 +21,10 @@ import {
   resolveDetectedCurrencySync,
 } from '../utils/currencyDetector';
 import {
+  resolveInitialSiteLanguage,
+  SITE_LANGUAGE_STORAGE_KEY,
+} from '../utils/languageDetector';
+import {
   markDocumentCreationKnown,
   trackDocumentCreatedOnce,
   trackPdfDownload,
@@ -98,10 +102,7 @@ export function useQuoteDocument() {
         .catch(() => {});
     }
 
-    const storedLang = localStorage.getItem('site_language');
-    if (storedLang) {
-      setSiteLanguage(storedLang);
-    }
+    setSiteLanguage(resolveInitialSiteLanguage());
 
     const isLanguageChangeEvent = (e: Event): e is CustomEvent<{ lang?: unknown }> => 'detail' in e;
     const handleGlobalLang = (e: Event) => {
@@ -133,7 +134,7 @@ export function useQuoteDocument() {
     (newLang: string) => {
       setSiteLanguage(newLang);
       try {
-        localStorage.setItem('site_language', newLang);
+        localStorage.setItem(SITE_LANGUAGE_STORAGE_KEY, newLang);
         window.dispatchEvent(new CustomEvent('site-language-changed', { detail: { lang: newLang } }));
         addToast('Website language updated', 'info');
       } catch {

@@ -71,7 +71,8 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
       partialFinancials.discountValue ?? quote.financials.discountValue,
       partialFinancials.taxes ?? quote.financials.taxes,
       partialFinancials.shipping ?? quote.financials.shipping,
-      partialFinancials.amountPaid ?? quote.financials.amountPaid
+      partialFinancials.amountPaid ?? quote.financials.amountPaid,
+      quote.currency
     );
     onChange({
       ...quote,

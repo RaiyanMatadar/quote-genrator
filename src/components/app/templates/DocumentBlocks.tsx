@@ -167,7 +167,7 @@ export const DocumentTotals: React.FC<DocumentTotalsProps> = ({ quote, vm, varia
             {financials.discountType === 'percentage' ? ` (${financials.discountValue}%)` : ''}
             {labelSuffix}
           </span>
-          <span>-{formatMoney(financials.discountAmount, currency)}</span>
+          <span>{formatMoney(-financials.discountAmount, currency)}</span>
         </div>
       )}
 

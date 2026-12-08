@@ -1,4 +1,8 @@
 import { CHROME_TRANSLATIONS } from '../data/chromeTranslations';
+import {
+  resolveInitialSiteLanguage,
+  SITE_LANGUAGE_STORAGE_KEY,
+} from '../utils/languageDetector';
 
 export function initLanguageSystem() {
   function applyLanguage(lang: string) {
@@ -24,17 +28,17 @@ export function initLanguageSystem() {
     });
   }
 
-  const savedLang = (typeof window !== 'undefined' && localStorage.getItem('site_language')) || 'en';
-  applyLanguage(savedLang);
+  const initialLang = resolveInitialSiteLanguage();
+  applyLanguage(initialLang);
 
   const selects = document.querySelectorAll<HTMLSelectElement>('.global-lang-select');
   selects.forEach((sel) => {
-    sel.value = savedLang;
+    sel.value = initialLang;
     sel.addEventListener('change', (e) => {
       const target = e.target as HTMLSelectElement;
       const newLang = target.value;
       try {
-        localStorage.setItem('site_language', newLang);
+        localStorage.setItem(SITE_LANGUAGE_STORAGE_KEY, newLang);
       } catch {
         // Ignore storage errors
       }

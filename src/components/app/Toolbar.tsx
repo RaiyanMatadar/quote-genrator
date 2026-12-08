@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import type { Branding, DocumentType, QuoteData } from '../../types/quote';
 import { TEMPLATES, ACCENT_COLORS } from '../../data/templates';
-import { ALL_CURRENCIES } from '../../data/currencies';
+import { CurrencySelector } from './CurrencySelector';
 import { SUPPORTED_LANGUAGES } from '../../data/translations';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
 import {
@@ -150,21 +150,12 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
             </div>
           </div>
 
-          <select
+          <CurrencySelector
             value={quote.currency}
-            onChange={(e) => {
-              onCurrencyChange(e.target.value);
-            }}
-            title={ui.currency}
-            aria-label={ui.currency}
-            className={`${controlBase} w-full sm:w-auto font-mono font-medium`}
-          >
-            {ALL_CURRENCIES.map((c) => (
-              <option key={c.code} value={c.code}>
-                {c.code} ({c.symbol})
-              </option>
-            ))}
-          </select>
+            onChange={onCurrencyChange}
+            label={ui.currency}
+            className="w-full sm:w-auto"
+          />
 
           <select
             value={siteLanguage}

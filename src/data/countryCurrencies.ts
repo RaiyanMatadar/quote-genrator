@@ -1,105 +1,31 @@
+import countryToCurrency from 'country-to-currency';
+
 export const DEFAULT_CURRENCY_CODE = 'USD';
 
 /**
- * ISO 3166-1 alpha-2 country code -> ISO 4217 currency code.
- * Extend this map to support additional countries.
+ * Authoritative ISO 3166-1 alpha-2 country code -> ISO 4217 currency code.
+ * Sourced from `country-to-currency` (covering 250+ countries & territories).
  */
 export const COUNTRY_TO_CURRENCY: Record<string, string> = {
-  // North America
-  US: 'USD',
-  PR: 'USD',
-  GU: 'USD',
-  VI: 'USD',
-  EC: 'USD',
-  SV: 'USD',
-  PA: 'USD',
-  CA: 'CAD',
-  MX: 'MXN',
-
-  // South America
-  BR: 'BRL',
-  CL: 'CLP',
-  CO: 'COP',
-
-  // United Kingdom & Europe (non-Eurozone)
-  GB: 'GBP',
-  IM: 'GBP',
-  JE: 'GBP',
-  GG: 'GBP',
-  CH: 'CHF',
-  LI: 'CHF',
-  SE: 'SEK',
-  NO: 'NOK',
-  DK: 'DKK',
-  PL: 'PLN',
-  CZ: 'CZK',
-  HU: 'HUF',
-  TR: 'TRY',
-
-  // Eurozone countries
-  AT: 'EUR',
-  BE: 'EUR',
-  CY: 'EUR',
-  DE: 'EUR',
-  EE: 'EUR',
-  ES: 'EUR',
-  FI: 'EUR',
-  FR: 'EUR',
-  GR: 'EUR',
-  HR: 'EUR',
-  IE: 'EUR',
-  IT: 'EUR',
-  LT: 'EUR',
-  LU: 'EUR',
-  LV: 'EUR',
-  MT: 'EUR',
-  NL: 'EUR',
-  PT: 'EUR',
-  SI: 'EUR',
-  SK: 'EUR',
-  AD: 'EUR',
-  MC: 'EUR',
-  SM: 'EUR',
-  VA: 'EUR',
-  ME: 'EUR',
+  ...countryToCurrency,
+  // Ensure disputed/special codes sometimes returned by GeoIP providers resolve cleanly
   XK: 'EUR',
-
-  // Asia-Pacific
-  IN: 'INR',
-  JP: 'JPY',
-  CN: 'CNY',
-  SG: 'SGD',
-  AU: 'AUD',
-  NZ: 'NZD',
-  KR: 'KRW',
-  HK: 'HKD',
-  MY: 'MYR',
-  TH: 'THB',
-  ID: 'IDR',
-  PH: 'PHP',
-  VN: 'VND',
-  PK: 'PKR',
-  BD: 'BDT',
-
-  // Middle East & Africa
-  AE: 'AED',
-  SA: 'SAR',
-  QA: 'QAR',
-  KW: 'KWD',
-  OM: 'OMR',
-  IL: 'ILS',
-  EG: 'EGP',
-  ZA: 'ZAR',
-  NG: 'NGN'
+  PS: 'ILS',
 };
 
 /**
  * IANA timezone -> ISO 3166-1 alpha-2 country code.
+ * Used only as an instant non-blocking fallback before IP geolocation resolves or if offline.
  */
 export const TIMEZONE_TO_COUNTRY: Record<string, string> = {
-  // India
+  // India & South Asia
   'Asia/Kolkata': 'IN',
   'Asia/Calcutta': 'IN',
+  'Asia/Karachi': 'PK',
+  'Asia/Dhaka': 'BD',
+  'Asia/Colombo': 'LK',
+  'Asia/Kathmandu': 'NP',
+  'Asia/Katmandu': 'NP',
 
   // United States
   'America/New_York': 'US',
@@ -152,13 +78,15 @@ export const TIMEZONE_TO_COUNTRY: Record<string, string> = {
   'America/Yellowknife': 'CA',
   'America/Iqaluit': 'CA',
 
-  // United Kingdom
+  // United Kingdom & Ireland
   'Europe/London': 'GB',
   'Europe/Belfast': 'GB',
+  'Europe/Dublin': 'IE',
 
   // Eurozone
   'Europe/Vienna': 'AT',
   'Europe/Brussels': 'BE',
+  'Europe/Sofia': 'BG',
   'Asia/Nicosia': 'CY',
   'Europe/Nicosia': 'CY',
   'Europe/Berlin': 'DE',
@@ -170,7 +98,6 @@ export const TIMEZONE_TO_COUNTRY: Record<string, string> = {
   'Europe/Paris': 'FR',
   'Europe/Athens': 'GR',
   'Europe/Zagreb': 'HR',
-  'Europe/Dublin': 'IE',
   'Europe/Rome': 'IT',
   'Europe/Vilnius': 'LT',
   'Europe/Luxembourg': 'LU',
@@ -191,7 +118,13 @@ export const TIMEZONE_TO_COUNTRY: Record<string, string> = {
   'Europe/Warsaw': 'PL',
   'Europe/Prague': 'CZ',
   'Europe/Budapest': 'HU',
+  'Europe/Bucharest': 'RO',
+  'Europe/Kiev': 'UA',
+  'Europe/Kyiv': 'UA',
   'Europe/Istanbul': 'TR',
+  'Europe/Moscow': 'RU',
+  'Europe/Belgrade': 'RS',
+  'Atlantic/Reykjavik': 'IS',
 
   // Middle East
   'Asia/Dubai': 'AE',
@@ -199,6 +132,11 @@ export const TIMEZONE_TO_COUNTRY: Record<string, string> = {
   'Asia/Qatar': 'QA',
   'Asia/Kuwait': 'KW',
   'Asia/Muscat': 'OM',
+  'Asia/Bahrain': 'BH',
+  'Asia/Amman': 'JO',
+  'Asia/Baghdad': 'IQ',
+  'Asia/Beirut': 'LB',
+  'Asia/Tehran': 'IR',
   'Asia/Jerusalem': 'IL',
   'Asia/Tel_Aviv': 'IL',
 
@@ -210,6 +148,7 @@ export const TIMEZONE_TO_COUNTRY: Record<string, string> = {
   'Asia/Singapore': 'SG',
   'Asia/Seoul': 'KR',
   'Asia/Hong_Kong': 'HK',
+  'Asia/Taipei': 'TW',
   'Asia/Kuala_Lumpur': 'MY',
   'Asia/Kuching': 'MY',
   'Asia/Bangkok': 'TH',
@@ -219,8 +158,8 @@ export const TIMEZONE_TO_COUNTRY: Record<string, string> = {
   'Asia/Manila': 'PH',
   'Asia/Ho_Chi_Minh': 'VN',
   'Asia/Saigon': 'VN',
-  'Asia/Karachi': 'PK',
-  'Asia/Dhaka': 'BD',
+  'Asia/Almaty': 'KZ',
+  'Asia/Tashkent': 'UZ',
 
   // Australia & New Zealand
   'Australia/Sydney': 'AU',
@@ -242,11 +181,21 @@ export const TIMEZONE_TO_COUNTRY: Record<string, string> = {
   'America/Monterrey': 'MX',
   'America/Cancun': 'MX',
   'America/Tijuana': 'MX',
+  'America/Argentina/Buenos_Aires': 'AR',
+  'America/Buenos_Aires': 'AR',
   'America/Santiago': 'CL',
   'America/Bogota': 'CO',
+  'America/Lima': 'PE',
+  'America/Guayaquil': 'EC',
+  'America/Panama': 'PA',
+  'America/Montevideo': 'UY',
   'Africa/Cairo': 'EG',
   'Africa/Johannesburg': 'ZA',
-  'Africa/Lagos': 'NG'
+  'Africa/Lagos': 'NG',
+  'Africa/Nairobi': 'KE',
+  'Africa/Accra': 'GH',
+  'Africa/Casablanca': 'MA',
+  'Africa/Tunis': 'TN',
 };
 
 /**
@@ -278,5 +227,8 @@ export const LANGUAGE_TO_COUNTRY: Record<string, string> = {
   de: 'DE',
   fr: 'FR',
   it: 'IT',
-  zh: 'CN'
+  ro: 'RO',
+  uk: 'UA',
+  ru: 'RU',
+  zh: 'CN',
 };
