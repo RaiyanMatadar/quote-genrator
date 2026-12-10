@@ -80,7 +80,7 @@ export const CompactTemplate: React.FC<TemplateComponentProps> = ({ quote }) => 
               <tr key={item.id}>
                 <td className="py-1.5 px-2 border-r border-neutral-300 text-neutral-400">{idx + 1}</td>
                 <td className="py-1.5 px-2 border-r border-neutral-300">
-                  <span className="font-semibold">{item.description}</span>
+                  <span className="font-semibold">{item.description || 'Item description'}</span>
                   {item.details && <span className="text-neutral-500 block text-[10px]">{item.details}</span>}
                 </td>
                 <td className="py-1.5 px-2 border-r border-neutral-300 text-right">{item.quantity} {item.unit}</td>
@@ -134,7 +134,7 @@ export const CompactTemplate: React.FC<TemplateComponentProps> = ({ quote }) => 
               </div>
               <div className="text-right">
                 <span className="text-neutral-400">{`// ${t.signatureDate.toUpperCase()}`}</span>
-                <p className="my-1">{quote.signature.signedDate}</p>
+                <p className="my-1">{quote.signature.signedDate || quote.meta.issueDate}</p>
                 <div className="w-24 border-b border-neutral-400" />
               </div>
             </div>

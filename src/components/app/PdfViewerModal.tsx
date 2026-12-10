@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import type { DocumentType, QuoteData } from '../../types/quote';
+import type { QuoteData } from '../../types/quote';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
 import { QuoteDocumentView } from './templates/QuoteDocumentView';
 import {
@@ -7,12 +7,13 @@ import {
   ZoomOut,
   RotateCcw,
   Printer,
-  Download,
   X,
   FileText,
   Move,
 } from 'lucide-react';
-import { usePdfExport } from '../../hooks/usePdfExport';
+import type { PdfExportStatus } from '../../hooks/usePdfExport';
+import { DownloadPdfButton } from './DownloadPdfButton';
+import { PostDownloadBar } from './PostDownloadBar';
 import { usePanZoomViewport } from '../../hooks/usePanZoomViewport';
 import { getDocumentType } from '../../utils/documentMode';
 import { restoreFocus } from '../ui/focusUtils';
@@ -22,10 +23,13 @@ interface PdfViewerModalProps {
   onClose: () => void;
   quote: QuoteData;
   ui: SiteUiDictionary;
-  printTargetRef: React.RefObject<HTMLDivElement | null>;
-  onBeforeExport?: (quote: QuoteData) => void;
-  onPdfDownloaded?: (docId: string, docType: DocumentType) => void;
-  onNotify?: (text: string, type: 'success' | 'error' | 'info') => void;
+  exportStatus: PdfExportStatus;
+  hasDownloaded: boolean;
+  lastDownloadedFilename: string | null;
+  onDownloadPdf: () => void;
+  onCreateAnother: () => void;
+  onSwitchType: () => void;
+  onDismissPostDownload: () => void;
 }
 
 const A4_WIDTH_PX = 794;
@@ -35,18 +39,15 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
   onClose,
   quote,
   ui,
-  printTargetRef,
-  onBeforeExport,
-  onPdfDownloaded,
-  onNotify,
+  exportStatus,
+  hasDownloaded,
+  lastDownloadedFilename,
+  onDownloadPdf,
+  onCreateAnother,
+  onSwitchType,
+  onDismissPostDownload,
 }) => {
-  const { isExporting, handleDownloadPdf } = usePdfExport({
-    quote,
-    targetRef: printTargetRef,
-    onBeforeExport,
-    onExportSuccess: onPdfDownloaded,
-    onNotify,
-  });
+  const isInvoice = getDocumentType(quote) === 'invoice';
 
   const {
     viewportRef,
@@ -192,22 +193,14 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
             <Printer className="w-4 h-4" />
           </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              void handleDownloadPdf();
-            }}
-            disabled={isExporting}
-            title={ui.btnDownloadPdf || 'Download PDF'}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-neutral-900 hover:bg-neutral-100 enabled:active:scale-[0.97] font-semibold text-xs transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] shadow-sm disabled:opacity-50"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">
-              {isExporting
-                ? ui.generatingPdf || 'Generating...'
-                : ui.btnDownloadPdf || 'Download'}
-            </span>
-          </button>
+          <DownloadPdfButton
+            exportStatus={exportStatus}
+            ui={ui}
+            onClick={onDownloadPdf}
+            size="sm"
+            variant="inverted"
+            hideLabelOnXs
+          />
         </div>
       </header>
 
@@ -287,6 +280,32 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
           <span className="text-neutral-600">|</span>
           <span className="font-semibold text-white">Esc to close</span>
         </div>
+
+        {/* Post-Download Next-Step Bar inside Full Viewer */}
+        {hasDownloaded && (
+          <div
+            className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:inset-x-auto md:bottom-5 md:left-1/2 md:-translate-x-1/2 md:w-[26rem] lg:top-[4.5rem] lg:right-5 lg:bottom-auto lg:left-auto lg:translate-x-0 z-30"
+            onPointerDown={(e) => e.stopPropagation()}
+          >
+            <PostDownloadBar
+              isInvoice={isInvoice}
+              isExporting={exportStatus === 'generating'}
+              fileName={lastDownloadedFilename}
+              ui={ui}
+              variant="dark-modal"
+              onDownloadAgain={onDownloadPdf}
+              onCreateAnother={() => {
+                onCreateAnother();
+                onClose();
+              }}
+              onSwitchType={() => {
+                onSwitchType();
+                onClose();
+              }}
+              onDismiss={onDismissPostDownload}
+            />
+          </div>
+        )}
 
         {/* PDF Document */}
         <div

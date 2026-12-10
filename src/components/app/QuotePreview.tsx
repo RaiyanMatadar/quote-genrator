@@ -1,14 +1,25 @@
 import React, { useState, useEffect, useRef } from 'react';
 import type { QuoteData } from '../../types/quote';
 import { QuoteDocumentView } from './templates/QuoteDocumentView';
-import { ZoomIn, ZoomOut, Maximize2, Expand } from 'lucide-react';
+import { ZoomIn, ZoomOut, Maximize2, Expand, Printer } from 'lucide-react';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
+import type { PdfExportStatus } from '../../hooks/usePdfExport';
+import { DownloadPdfButton } from './DownloadPdfButton';
+import { PostDownloadBar } from './PostDownloadBar';
 
 interface QuotePreviewProps {
   quote: QuoteData;
   ui: SiteUiDictionary;
+  isInvoice: boolean;
   printTargetRef: React.RefObject<HTMLDivElement | null>;
+  exportStatus: PdfExportStatus;
+  hasDownloaded: boolean;
+  lastDownloadedFilename: string | null;
   onOpenFullViewer: () => void;
+  onDownloadPdf: () => void;
+  onCreateAnother: () => void;
+  onSwitchType: () => void;
+  onDismissPostDownload: () => void;
 }
 
 const A4_WIDTH_PX = 794;
@@ -21,7 +32,20 @@ function computeFitZoom(containerWidth: number, maxZoom: number = 1): number {
   return Number(zoom.toFixed(2));
 }
 
-export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui, printTargetRef, onOpenFullViewer }) => {
+export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
+  quote,
+  ui,
+  isInvoice,
+  printTargetRef,
+  exportStatus,
+  hasDownloaded,
+  lastDownloadedFilename,
+  onOpenFullViewer,
+  onDownloadPdf,
+  onCreateAnother,
+  onSwitchType,
+  onDismissPostDownload,
+}) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [zoomLevel, setZoomLevel] = useState<number>(0.85);
 
@@ -66,7 +90,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
   const effectiveHeight = Math.round(A4_HEIGHT_PX * zoomLevel);
 
   return (
-    <div className="flex flex-col h-full bg-neutral-100 dark:bg-neutral-900/60 rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden shadow-xs transition-colors">
+    <div className="flex flex-col lg:max-h-[calc(100vh-10.5rem)] bg-neutral-100 dark:bg-neutral-900/60 rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden shadow-xs transition-colors">
       {/* Preview Header & Controls */}
       <div className="bg-white dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800 px-3 sm:px-4 py-2.5 flex items-center justify-between no-print">
         <div className="flex items-center gap-2">
@@ -126,7 +150,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
       {/* Preview Viewport Canvas */}
       <div
         ref={containerRef}
-        className="flex-1 overflow-x-auto overflow-y-auto overscroll-contain p-2 sm:p-6 flex items-start justify-center min-h-[440px] max-w-full relative group"
+        className="flex-1 min-h-[320px] lg:min-h-0 overflow-x-auto overflow-y-auto overscroll-contain p-2 sm:p-6 flex items-start justify-center max-w-full relative group"
       >
         {/* Desktop Hover Expand Action */}
         <button
@@ -165,6 +189,48 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({ quote, ui
             <QuoteDocumentView quote={quote} />
           </div>
         </div>
+      </div>
+
+      {/* Prominent Sticky Export Action Footer */}
+      <div className="bg-white dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800 p-3 sm:p-4 space-y-3 no-print">
+        <div className="flex items-center gap-2">
+          <DownloadPdfButton
+            exportStatus={exportStatus}
+            ui={ui}
+            onClick={onDownloadPdf}
+            size="lg"
+            className="flex-1 min-w-0"
+          />
+          <button
+            type="button"
+            onClick={() => window.print()}
+            title={ui.btnPrint}
+            aria-label={ui.btnPrint}
+            className="h-11 sm:h-12 px-3.5 rounded-full border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700 active:scale-[0.98] text-xs font-medium inline-flex items-center justify-center gap-1.5 shrink-0 transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
+          >
+            <Printer className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span className="hidden xl:inline">{ui.btnPrint}</span>
+          </button>
+        </div>
+
+        {!hasDownloaded && (
+          <p className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 text-center">
+            {ui.noSignupInstantHint || 'Instant download · No sign-up required'}
+          </p>
+        )}
+
+        {hasDownloaded && (
+          <PostDownloadBar
+            isInvoice={isInvoice}
+            isExporting={exportStatus === 'generating'}
+            fileName={lastDownloadedFilename}
+            ui={ui}
+            onDownloadAgain={onDownloadPdf}
+            onCreateAnother={onCreateAnother}
+            onSwitchType={onSwitchType}
+            onDismiss={onDismissPostDownload}
+          />
+        )}
       </div>
     </div>
   );

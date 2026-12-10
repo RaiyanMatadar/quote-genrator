@@ -174,7 +174,7 @@ export const DocumentTotals: React.FC<DocumentTotalsProps> = ({ quote, vm, varia
       {financials.taxes.map((tax) => (
         <div key={tax.id} className={`flex justify-between ${isCompact ? '' : 'py-1'} ${rowTextColor}`}>
           <span className={rowFontClass}>
-            {tax.name} ({tax.rate}%){labelSuffix}
+            {tax.name || 'Tax'} ({tax.rate}%){labelSuffix}
           </span>
           <span>{formatMoney(tax.amount, currency)}</span>
         </div>

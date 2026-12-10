@@ -90,7 +90,7 @@ export const NordicTemplate: React.FC<TemplateComponentProps> = ({ quote }) => {
                 <tr key={item.id}>
                   <td className="py-3.5 px-4 font-mono text-neutral-400">{idx + 1}</td>
                   <td className="py-3.5 px-4">
-                    <p className="font-semibold text-neutral-900">{item.description}</p>
+                    <p className="font-semibold text-neutral-900">{item.description || 'Item description'}</p>
                     {item.details && <p className="text-[11px] text-neutral-500 mt-0.5">{item.details}</p>}
                   </td>
                   <td className="py-3.5 px-4 text-right font-mono text-neutral-600">
@@ -151,7 +151,7 @@ export const NordicTemplate: React.FC<TemplateComponentProps> = ({ quote }) => {
               </div>
               <div className="text-right">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">{t.signatureDate}</span>
-                <p className="font-mono text-xs">{quote.signature.signedDate}</p>
+                <p className="font-mono text-xs">{quote.signature.signedDate || quote.meta.issueDate}</p>
               </div>
             </div>
           </div>

@@ -19,6 +19,7 @@ interface PartyDetailsCardProps {
   namePlaceholder: string;
   ui: SiteUiDictionary;
   party: PartyFields;
+  nameError?: string;
   onFieldChange: (field: keyof PartyFields, value: string | boolean) => void;
 }
 
@@ -32,9 +33,12 @@ export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
   namePlaceholder,
   ui,
   party,
+  nameError,
   onFieldChange,
 }) => {
   const ariaPrefix = kind === 'from' ? 'Your' : 'Client';
+  const nameInputId = `party-${kind}-name`;
+  const nameErrorId = `party-${kind}-name-error`;
 
   return (
     <div className="min-w-0 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-2.5 sm:p-4 shadow-xs space-y-2 sm:space-y-3">
@@ -56,14 +60,28 @@ export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
         )}
       </div>
 
-      <input
-        type="text"
-        aria-label={namePlaceholder}
-        placeholder={namePlaceholder}
-        value={party.name}
-        onChange={(e) => onFieldChange('name', e.target.value)}
-        className="w-full min-w-0 font-semibold text-xs sm:text-sm px-2 sm:px-3 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
-      />
+      <div>
+        <input
+          id={nameInputId}
+          type="text"
+          aria-label={namePlaceholder}
+          aria-invalid={Boolean(nameError)}
+          aria-describedby={nameError ? nameErrorId : undefined}
+          placeholder={namePlaceholder}
+          value={party.name}
+          onChange={(e) => onFieldChange('name', e.target.value)}
+          className={`w-full min-w-0 font-semibold text-xs sm:text-sm px-2 sm:px-3 py-1.5 border bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md transition-colors ${
+            nameError
+              ? 'border-amber-500 ring-2 ring-amber-500/20 dark:border-amber-400 dark:ring-amber-400/20 focus:border-amber-600'
+              : 'border-neutral-200 dark:border-neutral-700 focus:border-neutral-900'
+          }`}
+        />
+        {nameError && (
+          <p id={nameErrorId} role="alert" className="text-[11px] font-medium text-amber-700 dark:text-amber-300 mt-1">
+            {nameError}
+          </p>
+        )}
+      </div>
       <input
         type="email"
         aria-label={`${ariaPrefix} ${ui.emailPlaceholder}`}

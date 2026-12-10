@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import type { Branding, DocumentType, QuoteData } from '../../types/quote';
+import type { Branding, QuoteData } from '../../types/quote';
 import { TEMPLATES, ACCENT_COLORS } from '../../data/templates';
 import { CurrencySelector } from './CurrencySelector';
 import { SUPPORTED_LANGUAGES } from '../../data/translations';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
 import {
-  Download,
   Printer,
   FilePlus,
   History,
@@ -14,7 +13,8 @@ import {
 } from 'lucide-react';
 import { getDocumentType } from '../../utils/documentMode';
 import type { SavedDraftSummary } from '../../utils/storage';
-import { usePdfExport } from '../../hooks/usePdfExport';
+import type { PdfExportStatus } from '../../hooks/usePdfExport';
+import { DownloadPdfButton } from './DownloadPdfButton';
 import { ModernModal } from '../ui/ModernModal';
 import { HistoryModal } from './HistoryModal';
 
@@ -23,17 +23,15 @@ interface ToolbarProps {
   ui: SiteUiDictionary;
   siteLanguage: string;
   historyDrafts: SavedDraftSummary[];
-  printTargetRef: React.RefObject<HTMLDivElement | null>;
+  exportStatus: PdfExportStatus;
   onSiteLanguageChange: (lang: string) => void;
   onChange: (updated: QuoteData) => void;
   onCurrencyChange: (currency: string) => void;
   onReset: () => void;
   onRefreshHistory: () => void;
-  onSaveToHistory: (quote: QuoteData) => void;
   onRestoreDraft: (id: string) => boolean;
   onDeleteDraft: (id: string) => void;
-  onPdfDownloaded: (docId: string, docType: DocumentType) => void;
-  onNotify?: (text: string, type: 'success' | 'error' | 'info') => void;
+  onDownloadPdf: () => void;
 }
 
 const controlBase =
@@ -51,30 +49,20 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
   ui,
   siteLanguage,
   historyDrafts,
-  printTargetRef,
+  exportStatus,
   onSiteLanguageChange,
   onChange,
   onCurrencyChange,
   onReset,
   onRefreshHistory,
-  onSaveToHistory,
   onRestoreDraft,
   onDeleteDraft,
-  onPdfDownloaded,
-  onNotify,
+  onDownloadPdf,
 }) => {
   const [showHistoryModal, setShowHistoryModal] = useState(false);
   const [showNewQuoteModal, setShowNewQuoteModal] = useState(false);
 
   const isInvoice = getDocumentType(quote) === 'invoice';
-
-  const { isExporting, handleDownloadPdf } = usePdfExport({
-    quote,
-    targetRef: printTargetRef,
-    onBeforeExport: onSaveToHistory,
-    onExportSuccess: onPdfDownloaded,
-    onNotify,
-  });
 
   const openHistory = () => {
     onRefreshHistory();
@@ -205,17 +193,13 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
             <span className="truncate">{ui.btnPrint}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              void handleDownloadPdf();
-            }}
-            disabled={isExporting}
-            className="h-9 min-w-0 px-3 sm:px-4 text-xs font-semibold text-white dark:text-neutral-900 bg-neutral-900 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-100 disabled:opacity-50 enabled:active:scale-[0.97] rounded-full flex items-center justify-center gap-1.5 transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] shadow-xs"
-          >
-            <Download className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">{isExporting ? ui.generatingPdf : ui.btnDownloadPdf}</span>
-          </button>
+          <DownloadPdfButton
+            exportStatus={exportStatus}
+            ui={ui}
+            onClick={onDownloadPdf}
+            size="md"
+            className="col-span-2 sm:col-span-1"
+          />
         </div>
       </div>
 

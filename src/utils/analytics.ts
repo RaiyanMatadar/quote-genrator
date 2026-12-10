@@ -28,18 +28,29 @@ function getDocumentCreationKey(docId: string, docType: DocumentType): string {
 }
 
 /**
- * Sends a privacy-safe GA4 custom event via gtag.js without PII or document contents.
+ * Sends a privacy-safe GA4 custom event via gtag.js (or pushes directly to window.dataLayer)
+ * without PII or document contents.
  */
 export function trackEvent(eventName: AnalyticsEventName, params?: EventParams): void {
-  if (typeof window === 'undefined' || typeof window.gtag !== 'function') {
+  if (typeof window === 'undefined') {
     return;
   }
 
   try {
-    if (params && Object.keys(params).length > 0) {
-      window.gtag('event', eventName, params);
-    } else {
-      window.gtag('event', eventName);
+    if (typeof window.gtag === 'function') {
+      if (params && Object.keys(params).length > 0) {
+        window.gtag('event', eventName, params);
+      } else {
+        window.gtag('event', eventName);
+      }
+      return;
+    }
+
+    if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({
+        event: eventName,
+        ...params,
+      });
     }
   } catch {
     // Analytics must never disrupt app functionality.
@@ -77,12 +88,12 @@ export function trackDocumentCreatedOnce(
 }
 
 /**
- * Fires pdf_download after a PDF export succeeds.
+ * Fires pdf_download after a PDF export succeeds with document_type ('quote' or 'invoice').
  */
 export function trackPdfDownload(docType: DocumentType): void {
-  const normalizedType: DocumentType = docType === 'invoice' ? 'invoice' : 'quotation';
+  const trackedType = docType === 'invoice' ? 'invoice' : 'quote';
   trackEvent('pdf_download', {
-    document_type: normalizedType
+    document_type: trackedType
   });
 }
 

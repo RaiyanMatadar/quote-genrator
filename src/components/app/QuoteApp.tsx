@@ -3,14 +3,45 @@ import { Toolbar } from './Toolbar';
 import { QuoteEditor } from './QuoteEditor';
 import { QuotePreview } from './QuotePreview';
 import { PdfViewerModal } from './PdfViewerModal';
-import { MobilePreviewButton } from './MobilePreviewButton';
+import { MobileActionBar } from './MobileActionBar';
+import { PostDownloadBar } from './PostDownloadBar';
 import { getSiteUiTranslation } from '../../data/uiTranslations';
 import { ToastNotification } from '../ui/ToastNotification';
 import { getDocumentType } from '../../utils/documentMode';
 import { saveToHistory } from '../../utils/storage';
 import { trackLogoUploaded } from '../../utils/analytics';
 import { useQuoteDocument } from '../../hooks/useQuoteDocument';
+import { usePdfExport } from '../../hooks/usePdfExport';
+import { validateQuoteForPdf } from '../../utils/pdfValidation';
+import type { PdfValidationIssue, ValidationErrorsMap } from '../../utils/pdfValidation';
+import type { DocumentType, QuoteData } from '../../types/quote';
 import { Edit3, Eye, CheckCircle2 } from 'lucide-react';
+
+function findFocusableIssueElement(issue: PdfValidationIssue): HTMLElement | null {
+  const candidates = [issue.elementId, issue.fallbackElementId].filter(
+    (id): id is string => Boolean(id)
+  );
+  for (const id of candidates) {
+    const el = document.getElementById(id);
+    if (el && el.offsetParent !== null) {
+      return el;
+    }
+  }
+  return document.getElementById(issue.elementId);
+}
+
+function focusValidationIssue(issue: PdfValidationIssue): void {
+  const el = findFocusableIssueElement(issue);
+  if (!el) return;
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({
+    behavior: prefersReduced ? 'auto' : 'smooth',
+    block: 'center',
+  });
+  el.focus({ preventScroll: true });
+}
 
 export const QuoteApp: React.FC = () => {
   const {
@@ -35,8 +66,143 @@ export const QuoteApp: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'editor' | 'preview'>('editor');
   const [isFullViewerOpen, setIsFullViewerOpen] = useState<boolean>(false);
   const [isWorkspaceVisible, setIsWorkspaceVisible] = useState<boolean>(true);
+  const [validationErrors, setValidationErrors] = useState<ValidationErrorsMap>({});
+
   const workspaceRef = useRef<HTMLDivElement>(null);
   const printTargetRef = useRef<HTMLDivElement>(null);
+
+  const ui = getSiteUiTranslation(siteLanguage);
+  const isInvoice = getDocumentType(quote) === 'invoice';
+
+  const validateBeforeExport = useCallback((): boolean => {
+    const issues = validateQuoteForPdf(quote, ui);
+    if (issues.length === 0) {
+      setValidationErrors({});
+      return true;
+    }
+
+    const nextErrors: ValidationErrorsMap = {};
+    for (const issue of issues) {
+      nextErrors[issue.field] = issue.message;
+    }
+    setValidationErrors(nextErrors);
+
+    const firstIssue = issues[0];
+    if (isFullViewerOpen) {
+      setIsFullViewerOpen(false);
+    }
+
+    const isMobilePreview =
+      typeof window !== 'undefined' &&
+      window.innerWidth < 1024 &&
+      activeTab === 'preview';
+
+    if (isMobilePreview || isFullViewerOpen) {
+      if (isMobilePreview) {
+        setActiveTab('editor');
+      }
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          focusValidationIssue(firstIssue);
+        });
+      });
+    } else {
+      focusValidationIssue(firstIssue);
+    }
+
+    addToast(firstIssue.message, 'error');
+    return false;
+  }, [quote, ui, activeTab, isFullViewerOpen, addToast]);
+
+  const {
+    exportStatus,
+    hasDownloaded,
+    lastDownloadedFilename,
+    handleDownloadPdf,
+    dismissPostDownload,
+    resetExportFeedback,
+  } = usePdfExport({
+    quote,
+    targetRef: printTargetRef,
+    validateBeforeExport,
+    onBeforeExport: saveToHistory,
+    onExportSuccess: recordPdfDownloaded,
+    onNotify: addToast,
+  });
+
+  const handleQuoteChange = useCallback(
+    (updated: QuoteData) => {
+      updateQuote(updated);
+      setValidationErrors((prev) => {
+        if (Object.keys(prev).length === 0) return prev;
+        let changed = false;
+        const next: ValidationErrorsMap = { ...prev };
+        if (next.quoteNumber && updated.meta.quoteNumber.trim()) {
+          delete next.quoteNumber;
+          changed = true;
+        }
+        if (next.fromName && updated.from.name.trim()) {
+          delete next.fromName;
+          changed = true;
+        }
+        if (next.toName && updated.to.name.trim()) {
+          delete next.toName;
+          changed = true;
+        }
+        if (next.items && updated.items.some((item) => item.description.trim().length > 0)) {
+          delete next.items;
+          changed = true;
+        }
+        return changed ? next : prev;
+      });
+    },
+    [updateQuote]
+  );
+
+  const handleDocumentTypeChange = useCallback(
+    (nextType: DocumentType) => {
+      changeDocumentType(nextType);
+      setValidationErrors({});
+      resetExportFeedback();
+    },
+    [changeDocumentType, resetExportFeedback]
+  );
+
+  const handleResetDocument = useCallback(() => {
+    resetDocument();
+    setValidationErrors({});
+    resetExportFeedback();
+  }, [resetDocument, resetExportFeedback]);
+
+  const handleRestoreDraft = useCallback(
+    (id: string): boolean => {
+      const ok = restoreDraft(id);
+      if (ok) {
+        setValidationErrors({});
+        resetExportFeedback();
+      }
+      return ok;
+    },
+    [restoreDraft, resetExportFeedback]
+  );
+
+  const handleSwitchAfterDownload = useCallback(() => {
+    saveToHistory(quote);
+    const nextType: DocumentType = isInvoice ? 'quotation' : 'invoice';
+    changeDocumentType(nextType);
+    setValidationErrors({});
+    resetExportFeedback();
+    addToast(
+      nextType === 'invoice'
+        ? 'Switched to Invoice — client & item details kept'
+        : 'Switched to Quote — client & item details kept',
+      'info'
+    );
+  }, [quote, isInvoice, changeDocumentType, resetExportFeedback, addToast]);
+
+  const triggerDownloadPdf = useCallback(() => {
+    void handleDownloadPdf();
+  }, [handleDownloadPdf]);
 
   const openFullViewer = useCallback(() => {
     setIsFullViewerOpen(true);
@@ -46,7 +212,7 @@ export const QuoteApp: React.FC = () => {
     setIsFullViewerOpen(false);
   }, []);
 
-  // Keep mobile floating preview button visible while user is at or inside the quote workspace
+  // Keep fixed bottom action bar visible while user is at or inside the quote workspace
   useEffect(() => {
     const el = workspaceRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
@@ -63,31 +229,27 @@ export const QuoteApp: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  const ui = getSiteUiTranslation(siteLanguage);
-  const isInvoice = getDocumentType(quote) === 'invoice';
-
   return (
     <div
       ref={workspaceRef}
-      className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6"
+      className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-24 sm:pb-28"
     >
-      {/* Top Toolbar */}
+      <div className="space-y-4 sm:space-y-6">
+        {/* Top Toolbar */}
       <Toolbar
         quote={quote}
         ui={ui}
         siteLanguage={siteLanguage}
         historyDrafts={historyDrafts}
-        printTargetRef={printTargetRef}
+        exportStatus={exportStatus}
         onSiteLanguageChange={changeSiteLanguage}
-        onChange={updateQuote}
+        onChange={handleQuoteChange}
         onCurrencyChange={changeCurrency}
-        onReset={resetDocument}
+        onReset={handleResetDocument}
         onRefreshHistory={refreshHistory}
-        onSaveToHistory={saveToHistory}
-        onRestoreDraft={restoreDraft}
+        onRestoreDraft={handleRestoreDraft}
         onDeleteDraft={deleteDraft}
-        onPdfDownloaded={recordPdfDownloaded}
-        onNotify={addToast}
+        onDownloadPdf={triggerDownloadPdf}
       />
 
       {/* Mobile Tab Switcher (<lg) */}
@@ -120,7 +282,7 @@ export const QuoteApp: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start relative">
         {/* Editor Column (7 cols on desktop) */}
         <div
-          className={`lg:col-span-7 space-y-6 editor-pane pb-16 md:pb-0 ${
+          className={`lg:col-span-7 space-y-6 editor-pane ${
             activeTab === 'editor' ? 'block' : 'hidden lg:block'
           }`}
         >
@@ -143,9 +305,12 @@ export const QuoteApp: React.FC = () => {
           <QuoteEditor
             quote={quote}
             ui={ui}
-            onChange={updateQuote}
-            onDocumentTypeChange={changeDocumentType}
+            validationErrors={validationErrors}
+            exportStatus={exportStatus}
+            onChange={handleQuoteChange}
+            onDocumentTypeChange={handleDocumentTypeChange}
             onLogoUploaded={trackLogoUploaded}
+            onDownloadPdf={triggerDownloadPdf}
           />
         </div>
 
@@ -158,19 +323,53 @@ export const QuoteApp: React.FC = () => {
           <QuotePreview
             quote={quote}
             ui={ui}
+            isInvoice={isInvoice}
             printTargetRef={printTargetRef}
+            exportStatus={exportStatus}
+            hasDownloaded={hasDownloaded}
+            lastDownloadedFilename={lastDownloadedFilename}
             onOpenFullViewer={openFullViewer}
+            onDownloadPdf={triggerDownloadPdf}
+            onCreateAnother={handleResetDocument}
+            onSwitchType={handleSwitchAfterDownload}
+            onDismissPostDownload={dismissPostDownload}
           />
         </div>
       </div>
+      </div>
 
-      {/* Mobile-only Sticky Floating Live Preview Button */}
-      <MobilePreviewButton
-        label={ui.livePreview || 'Live Preview'}
-        ariaLabel={ui.livePreview || 'Live Preview'}
+      {/* Mobile Post-Download Next-Step Bar (shown above sticky bar when on Editor tab) */}
+      {hasDownloaded && activeTab === 'editor' && isWorkspaceVisible && !isFullViewerOpen && (
+        <div
+          className="lg:hidden fixed inset-x-3 z-25 no-print"
+          style={{ bottom: 'calc(4.65rem + env(safe-area-inset-bottom, 0px))' }}
+        >
+          <div className="max-w-xl mx-auto shadow-xl rounded-xl">
+            <PostDownloadBar
+              isInvoice={isInvoice}
+              isExporting={exportStatus === 'generating'}
+              fileName={lastDownloadedFilename}
+              ui={ui}
+              onDownloadAgain={triggerDownloadPdf}
+              onCreateAnother={handleResetDocument}
+              onSwitchType={handleSwitchAfterDownload}
+              onDismiss={dismissPostDownload}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Fixed Bottom Action Bar (all viewports) */}
+      <MobileActionBar
+        activeTab={activeTab}
+        isInvoice={isInvoice}
         isModalOpen={isFullViewerOpen}
-        visible={activeTab === 'editor' && !isFullViewerOpen && isWorkspaceVisible}
-        onOpen={openFullViewer}
+        visible={!isFullViewerOpen && isWorkspaceVisible}
+        exportStatus={exportStatus}
+        ui={ui}
+        onSwitchToEdit={() => setActiveTab('editor')}
+        onOpenPreview={openFullViewer}
+        onDownloadPdf={triggerDownloadPdf}
       />
 
       {/* Single Shared Full-Page PDF Viewer Modal (mounted only while open) */}
@@ -180,10 +379,13 @@ export const QuoteApp: React.FC = () => {
           onClose={closeFullViewer}
           quote={quote}
           ui={ui}
-          printTargetRef={printTargetRef}
-          onBeforeExport={saveToHistory}
-          onPdfDownloaded={recordPdfDownloaded}
-          onNotify={addToast}
+          exportStatus={exportStatus}
+          hasDownloaded={hasDownloaded}
+          lastDownloadedFilename={lastDownloadedFilename}
+          onDownloadPdf={triggerDownloadPdf}
+          onCreateAnother={handleResetDocument}
+          onSwitchType={handleSwitchAfterDownload}
+          onDismissPostDownload={dismissPostDownload}
         />
       )}
 

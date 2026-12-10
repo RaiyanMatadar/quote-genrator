@@ -17,6 +17,7 @@ const SCALE = 2;
 export interface ExportPdfOptions {
   quoteNumber?: string;
   documentType?: DocumentType;
+  fileName?: string;
 }
 
 /**
@@ -79,6 +80,7 @@ export async function exportDocumentPdf(
     await renderPdfDocument(clonedTarget, pagesCss, {
       quoteNumber: options.quoteNumber,
       documentType: options.documentType === 'invoice' ? 'invoice' : 'quotation',
+      fileName: options.fileName,
       pageWidthMm: PAGE_WIDTH_MM,
       pageHeightMm: PAGE_HEIGHT_MM,
       footerHeightMm: FOOTER_HEIGHT_MM,

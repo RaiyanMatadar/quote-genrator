@@ -8,6 +8,7 @@ interface LineItemsEditorProps {
   items: LineItem[];
   currency: string;
   ui: SiteUiDictionary;
+  itemsError?: string;
   onChange: (updated: LineItem[]) => void;
 }
 
@@ -81,7 +82,7 @@ function createBlankLineItem(): LineItem {
   };
 }
 
-export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currency, ui, onChange }) => {
+export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currency, ui, itemsError, onChange }) => {
   const handleItemChange = (index: number, field: keyof LineItem, value: string | number | boolean) => {
     const updated = [...items];
     const item = { ...updated[index], [field]: value };
@@ -166,12 +167,19 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
                 <td className="py-2 pl-3 pr-1 text-neutral-400 font-mono tabular-nums text-[11px]">{idx + 1}</td>
                 <td className="py-2 px-2">
                   <input
+                    id={idx === 0 ? 'line-item-0-description' : undefined}
                     type="text"
                     aria-label={`Item ${idx + 1} description`}
+                    aria-invalid={Boolean(itemsError && idx === 0)}
+                    aria-describedby={itemsError && idx === 0 ? 'line-items-error' : undefined}
                     placeholder={ui.itemPlaceholder}
                     value={item.description}
                     onChange={(e) => handleItemChange(idx, 'description', e.target.value)}
-                    className="w-full font-medium text-neutral-900 dark:text-neutral-100 border-0 rounded px-1 py-1 text-xs placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-transparent"
+                    className={`w-full font-medium text-neutral-900 dark:text-neutral-100 rounded px-1.5 py-1 text-xs placeholder:text-neutral-400 dark:placeholder:text-neutral-500 transition-colors ${
+                      itemsError && idx === 0
+                        ? 'border border-amber-500 ring-2 ring-amber-500/20 dark:border-amber-400 dark:ring-amber-400/20 bg-amber-50/40 dark:bg-amber-950/20'
+                        : 'border-0 bg-transparent'
+                    }`}
                   />
                   <input
                     type="text"
@@ -262,12 +270,19 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
             </div>
 
             <input
+              id={idx === 0 ? 'mobile-line-item-0-description' : undefined}
               type="text"
               aria-label={`Item ${idx + 1} description`}
+              aria-invalid={Boolean(itemsError && idx === 0)}
+              aria-describedby={itemsError && idx === 0 ? 'line-items-error' : undefined}
               placeholder={ui.itemPlaceholder}
               value={item.description}
               onChange={(e) => handleItemChange(idx, 'description', e.target.value)}
-              className="w-full text-xs font-medium border border-neutral-200 dark:border-neutral-700 rounded p-1.5 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white"
+              className={`w-full text-xs font-medium border rounded p-1.5 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white transition-colors ${
+                itemsError && idx === 0
+                  ? 'border-amber-500 ring-2 ring-amber-500/20 dark:border-amber-400 dark:ring-amber-400/20'
+                  : 'border-neutral-200 dark:border-neutral-700'
+              }`}
             />
             <input
               type="text"
@@ -336,6 +351,12 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
           </div>
         ))}
       </div>
+
+      {itemsError && (
+        <p id="line-items-error" role="alert" className="text-[11px] font-medium text-amber-700 dark:text-amber-300">
+          {itemsError}
+        </p>
+      )}
 
       <button
         type="button"

@@ -59,7 +59,7 @@ export const ModernModal: React.FC<ModernModalProps> = ({
       aria-modal="true"
       aria-labelledby={titleId}
       onClick={onCancel}
-      className="fixed inset-0 z-50 bg-neutral-950/60 backdrop-blur-xs flex items-center justify-center p-4 ui-backdrop-enter"
+      className="fixed inset-0 z-[60] bg-neutral-950/60 backdrop-blur-xs flex items-center justify-center p-4 ui-backdrop-enter"
     >
       <div
         ref={panelRef}

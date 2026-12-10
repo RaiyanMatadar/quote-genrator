@@ -105,7 +105,7 @@ export const CorporateTemplate: React.FC<TemplateComponentProps> = ({ quote }) =
                 <tr key={item.id} className={idx % 2 === 0 ? 'bg-white' : 'bg-neutral-50/60'}>
                   <td className="py-3 px-3 font-mono text-neutral-400">{idx + 1}</td>
                   <td className="py-3 px-3">
-                    <p className="font-semibold text-neutral-900">{item.description}</p>
+                    <p className="font-semibold text-neutral-900">{item.description || 'Item description'}</p>
                     {item.details && <p className="text-[11px] text-neutral-500 mt-0.5">{item.details}</p>}
                   </td>
                   <td className="py-3 px-3 text-right font-mono">
@@ -173,7 +173,7 @@ export const CorporateTemplate: React.FC<TemplateComponentProps> = ({ quote }) =
               </div>
               <div className="text-right">
                 <span className="text-[10px] font-mono uppercase font-bold text-neutral-400 block">{t.signatureDate}</span>
-                <p className="font-mono text-xs">{quote.signature.signedDate}</p>
+                <p className="font-mono text-xs">{quote.signature.signedDate || quote.meta.issueDate}</p>
                 <div className="w-32 border-b border-neutral-900 pt-1" />
               </div>
             </div>

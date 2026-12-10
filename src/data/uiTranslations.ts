@@ -109,6 +109,18 @@ export interface SiteUiDictionary {
   fitWidth: string;
   zoomOut: string;
   zoomIn: string;
+  pdfDownloaded: string;
+  downloadAgain: string;
+  createAnotherQuote: string;
+  createAnotherInvoice: string;
+  switchToInvoice: string;
+  switchToQuote: string;
+  readyToDownloadTitle: string;
+  noSignupInstantHint: string;
+  missingDocNumber: string;
+  missingBusinessName: string;
+  missingClientName: string;
+  missingLineItem: string;
 }
 
 export const SITE_UI_TRANSLATIONS: Record<string, SiteUiDictionary> = {
@@ -221,7 +233,19 @@ export const SITE_UI_TRANSLATIONS: Record<string, SiteUiDictionary> = {
     "livePreview": "Live Preview",
     "fitWidth": "Fit Width",
     "zoomOut": "Zoom Out",
-    "zoomIn": "Zoom In"
+    "zoomIn": "Zoom In",
+    "pdfDownloaded": "PDF Downloaded!",
+    "downloadAgain": "Download Again",
+    "createAnotherQuote": "Create Another Quote",
+    "createAnotherInvoice": "Create Another Invoice",
+    "switchToInvoice": "Switch to Invoice",
+    "switchToQuote": "Switch to Quote",
+    "readyToDownloadTitle": "Ready to save your document?",
+    "noSignupInstantHint": "Instant download · No sign-up required",
+    "missingDocNumber": "Please enter a document number.",
+    "missingBusinessName": "Please enter your business or sender name.",
+    "missingClientName": "Please enter a client or company name.",
+    "missingLineItem": "Please enter a description for at least one line item."
   },
   "es": {
     "template": "Plantilla",
@@ -332,7 +356,19 @@ export const SITE_UI_TRANSLATIONS: Record<string, SiteUiDictionary> = {
     "livePreview": "Vista Previa",
     "fitWidth": "Ajustar Ancho",
     "zoomOut": "Alejar",
-    "zoomIn": "Acercar"
+    "zoomIn": "Acercar",
+    "pdfDownloaded": "¡PDF Descargado!",
+    "downloadAgain": "Descargar de nuevo",
+    "createAnotherQuote": "Crear otra cotización",
+    "createAnotherInvoice": "Crear otra factura",
+    "switchToInvoice": "Cambiar a Factura",
+    "switchToQuote": "Cambiar a Cotización",
+    "readyToDownloadTitle": "¿Listo para guardar tu documento?",
+    "noSignupInstantHint": "Descarga instantánea · Sin registro",
+    "missingDocNumber": "Ingresa un número de documento.",
+    "missingBusinessName": "Ingresa el nombre de tu empresa.",
+    "missingClientName": "Ingresa el nombre del cliente o empresa.",
+    "missingLineItem": "Ingresa una descripción para al menos un concepto."
   },
   "fr": {
     "template": "Modèle",
@@ -443,7 +479,19 @@ export const SITE_UI_TRANSLATIONS: Record<string, SiteUiDictionary> = {
     "livePreview": "Aperçu en Direct",
     "fitWidth": "Ajuster",
     "zoomOut": "Zoom -",
-    "zoomIn": "Zoom +"
+    "zoomIn": "Zoom +",
+    "pdfDownloaded": "PDF téléchargé !",
+    "downloadAgain": "Télécharger à nouveau",
+    "createAnotherQuote": "Créer un autre devis",
+    "createAnotherInvoice": "Créer une autre facture",
+    "switchToInvoice": "Passer en Facture",
+    "switchToQuote": "Passer en Devis",
+    "readyToDownloadTitle": "Prêt à enregistrer votre document ?",
+    "noSignupInstantHint": "Téléchargement instantané · Sans inscription",
+    "missingDocNumber": "Veuillez saisir un numéro de document.",
+    "missingBusinessName": "Veuillez saisir le nom de votre entreprise.",
+    "missingClientName": "Veuillez saisir le nom du client.",
+    "missingLineItem": "Veuillez décrire au moins un article."
   },
   "de": {
     "template": "Vorlage",
@@ -554,7 +602,19 @@ export const SITE_UI_TRANSLATIONS: Record<string, SiteUiDictionary> = {
     "livePreview": "Live-Vorschau",
     "fitWidth": "Anpassen",
     "zoomOut": "Verkleinern",
-    "zoomIn": "Vergrößern"
+    "zoomIn": "Vergrößern",
+    "pdfDownloaded": "PDF heruntergeladen!",
+    "downloadAgain": "Erneut herunterladen",
+    "createAnotherQuote": "Weiteres Angebot erstellen",
+    "createAnotherInvoice": "Weitere Rechnung erstellen",
+    "switchToInvoice": "Zu Rechnung wechseln",
+    "switchToQuote": "Zu Angebot wechseln",
+    "readyToDownloadTitle": "Bereit zum Speichern?",
+    "noSignupInstantHint": "Sofort-Download · Ohne Anmeldung",
+    "missingDocNumber": "Bitte geben Sie eine Dokumentnummer ein.",
+    "missingBusinessName": "Bitte geben Sie Ihren Firmennamen ein.",
+    "missingClientName": "Bitte geben Sie den Kundennamen ein.",
+    "missingLineItem": "Bitte beschreiben Sie mindestens eine Position."
   },
   "pt": {
     "template": "Modelo",
@@ -665,7 +725,19 @@ export const SITE_UI_TRANSLATIONS: Record<string, SiteUiDictionary> = {
     "livePreview": "Pré-visualização",
     "fitWidth": "Ajustar",
     "zoomOut": "Reduzir",
-    "zoomIn": "Ampliar"
+    "zoomIn": "Ampliar",
+    "pdfDownloaded": "PDF baixado!",
+    "downloadAgain": "Baixar novamente",
+    "createAnotherQuote": "Criar outro orçamento",
+    "createAnotherInvoice": "Criar outra fatura",
+    "switchToInvoice": "Mudar para Fatura",
+    "switchToQuote": "Mudar para Orçamento",
+    "readyToDownloadTitle": "Pronto para salvar seu documento?",
+    "noSignupInstantHint": "Download instantâneo · Sem cadastro",
+    "missingDocNumber": "Informe o número do documento.",
+    "missingBusinessName": "Informe o nome da sua empresa.",
+    "missingClientName": "Informe o nome do cliente.",
+    "missingLineItem": "Informe a descrição de pelo menos um item."
   },
   "it": {
     "template": "Modello",
@@ -776,7 +848,19 @@ export const SITE_UI_TRANSLATIONS: Record<string, SiteUiDictionary> = {
     "livePreview": "Anteprima Live",
     "fitWidth": "Adatta",
     "zoomOut": "Zoom -",
-    "zoomIn": "Zoom +"
+    "zoomIn": "Zoom +",
+    "pdfDownloaded": "PDF scaricato!",
+    "downloadAgain": "Scarica di nuovo",
+    "createAnotherQuote": "Crea altro preventivo",
+    "createAnotherInvoice": "Crea altra fattura",
+    "switchToInvoice": "Passa a Fattura",
+    "switchToQuote": "Passa a Preventivo",
+    "readyToDownloadTitle": "Pronto per salvare il documento?",
+    "noSignupInstantHint": "Download immediato · Nessuna registrazione",
+    "missingDocNumber": "Inserisci il numero del documento.",
+    "missingBusinessName": "Inserisci il nome della tua azienda.",
+    "missingClientName": "Inserisci il nome del cliente.",
+    "missingLineItem": "Inserisci la descrizione per almeno una voce."
   },
   "nl": {
     "template": "Sjabloon",
@@ -887,7 +971,19 @@ export const SITE_UI_TRANSLATIONS: Record<string, SiteUiDictionary> = {
     "livePreview": "Live Voorbeeld",
     "fitWidth": "Passend Maken",
     "zoomOut": "Uitzoomen",
-    "zoomIn": "Inzoomen"
+    "zoomIn": "Inzoomen",
+    "pdfDownloaded": "PDF gedownload!",
+    "downloadAgain": "Opnieuw downloaden",
+    "createAnotherQuote": "Nieuwe offerte maken",
+    "createAnotherInvoice": "Nieuwe factuur maken",
+    "switchToInvoice": "Wisselen naar Factuur",
+    "switchToQuote": "Wisselen naar Offerte",
+    "readyToDownloadTitle": "Klaar om uw document op te slaan?",
+    "noSignupInstantHint": "Direct downloaden · Geen account nodig",
+    "missingDocNumber": "Vul een documentnummer in.",
+    "missingBusinessName": "Vul uw bedrijfsnaam in.",
+    "missingClientName": "Vul de naam van de klant in.",
+    "missingLineItem": "Vul een omschrijving in voor minimaal één regel."
   },
   "pl": {
     "template": "Szablon",
@@ -998,7 +1094,19 @@ export const SITE_UI_TRANSLATIONS: Record<string, SiteUiDictionary> = {
     "livePreview": "Podgląd na Żywo",
     "fitWidth": "Dopasuj Szerokość",
     "zoomOut": "Pomniejsz",
-    "zoomIn": "Powiększ"
+    "zoomIn": "Powiększ",
+    "pdfDownloaded": "PDF pobrany!",
+    "downloadAgain": "Pobierz ponownie",
+    "createAnotherQuote": "Utwórz kolejną wycenę",
+    "createAnotherInvoice": "Utwórz kolejną fakturę",
+    "switchToInvoice": "Przełącz na Fakturę",
+    "switchToQuote": "Przełącz na Wycenę",
+    "readyToDownloadTitle": "Gotowy do zapisania dokumentu?",
+    "noSignupInstantHint": "Natychmiastowe pobieranie · Bez rejestracji",
+    "missingDocNumber": "Podaj numer dokumentu.",
+    "missingBusinessName": "Podaj nazwę swojej firmy.",
+    "missingClientName": "Podaj nazwę klienta.",
+    "missingLineItem": "Podaj opis dla przynajmniej jednej pozycji."
   },
   "ar": {
     "template": "النموذج",
@@ -1109,7 +1217,19 @@ export const SITE_UI_TRANSLATIONS: Record<string, SiteUiDictionary> = {
     "livePreview": "معاينة حية",
     "fitWidth": "ملاءمة العرض",
     "zoomOut": "تصغير",
-    "zoomIn": "تكبير"
+    "zoomIn": "تكبير",
+    "pdfDownloaded": "تم تحميل PDF!",
+    "downloadAgain": "تحميل مرة أخرى",
+    "createAnotherQuote": "إنشاء عرض أسعار آخر",
+    "createAnotherInvoice": "إنشاء فاتورة أخرى",
+    "switchToInvoice": "التبديل إلى فاتورة",
+    "switchToQuote": "التبديل إلى عرض أسعار",
+    "readyToDownloadTitle": "هل أنت جاهز لحفظ المستند؟",
+    "noSignupInstantHint": "تحميل فوري · بدون تسجيل",
+    "missingDocNumber": "يرجى إدخال رقم المستند.",
+    "missingBusinessName": "يرجى إدخال اسم شركتك أو المرسل.",
+    "missingClientName": "يرجى إدخال اسم العميل أو المؤسسة.",
+    "missingLineItem": "يرجى إدخال وصف لبند واحد على الأقل."
   },
   "hi": {
     "template": "टेम्पलेट",
@@ -1220,7 +1340,19 @@ export const SITE_UI_TRANSLATIONS: Record<string, SiteUiDictionary> = {
     "livePreview": "लाइव पूर्वावलोकन",
     "fitWidth": "चौड़ाई में फिट करें",
     "zoomOut": "छोटा करें",
-    "zoomIn": "बड़ा करें"
+    "zoomIn": "बड़ा करें",
+    "pdfDownloaded": "PDF डाउनलोड हो गया!",
+    "downloadAgain": "फिर से डाउनलोड करें",
+    "createAnotherQuote": "एक और कोटेशन बनाएं",
+    "createAnotherInvoice": "एक और इनवॉइस बनाएं",
+    "switchToInvoice": "इनवॉइस में बदलें",
+    "switchToQuote": "कोटेशन में बदलें",
+    "readyToDownloadTitle": "दस्तावेज़ सहेजने के लिए तैयार हैं?",
+    "noSignupInstantHint": "तुरंत डाउनलोड · साइन-अप की आवश्यकता नहीं",
+    "missingDocNumber": "कृपया दस्तावेज़ संख्या दर्ज करें।",
+    "missingBusinessName": "कृपया अपना व्यवसाय या नाम दर्ज करें।",
+    "missingClientName": "कृपया ग्राहक या कंपनी का नाम दर्ज करें।",
+    "missingLineItem": "कृपया कम से कम एक आइटम का विवरण दर्ज करें।"
   },
   "ja": {
     "template": "テンプレート",
@@ -1331,7 +1463,19 @@ export const SITE_UI_TRANSLATIONS: Record<string, SiteUiDictionary> = {
     "livePreview": "プレビュー",
     "fitWidth": "画面幅に合わせる",
     "zoomOut": "縮小",
-    "zoomIn": "拡大"
+    "zoomIn": "拡大",
+    "pdfDownloaded": "PDFをダウンロードしました！",
+    "downloadAgain": "もう一度ダウンロード",
+    "createAnotherQuote": "別の見積書を作成",
+    "createAnotherInvoice": "別の請求書を作成",
+    "switchToInvoice": "請求書に切り替える",
+    "switchToQuote": "見積書に切り替える",
+    "readyToDownloadTitle": "PDFとして保存する準備が整いましたか？",
+    "noSignupInstantHint": "登録不要で今すぐダウンロード",
+    "missingDocNumber": "書類番号を入力してください。",
+    "missingBusinessName": "発行者名または会社名を入力してください。",
+    "missingClientName": "顧客名または会社名を入力してください。",
+    "missingLineItem": "少なくとも1つの品目名を入力してください。"
   },
   "zh": {
     "template": "模板风格",
@@ -1442,7 +1586,19 @@ export const SITE_UI_TRANSLATIONS: Record<string, SiteUiDictionary> = {
     "livePreview": "实时预览",
     "fitWidth": "适应页面宽度",
     "zoomOut": "缩小",
-    "zoomIn": "放大"
+    "zoomIn": "放大",
+    "pdfDownloaded": "PDF 已下载！",
+    "downloadAgain": "再次下载",
+    "createAnotherQuote": "创建另一份报价单",
+    "createAnotherInvoice": "创建另一张发票",
+    "switchToInvoice": "切换为发票",
+    "switchToQuote": "切换为报价单",
+    "readyToDownloadTitle": "准备好保存您的文档了吗？",
+    "noSignupInstantHint": "即时下载 · 无需注册登录",
+    "missingDocNumber": "请输入单据编号。",
+    "missingBusinessName": "请输入您的企业或发件方名称。",
+    "missingClientName": "请输入客户或企业名称。",
+    "missingLineItem": "请至少填写一项服务或产品名称。"
   }
 };
 

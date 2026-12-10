@@ -10,6 +10,9 @@ import { computeFinancials } from '../../utils/calculations';
 import { getDocumentType, getPaymentStatus } from '../../utils/documentMode';
 import type { PaymentStatusKey } from '../../utils/documentMode';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
+import type { PdfExportStatus } from '../../hooks/usePdfExport';
+import type { ValidationErrorsMap } from '../../utils/pdfValidation';
+import { DownloadPdfButton } from './DownloadPdfButton';
 import { Building, User, CreditCard, FileText, Receipt } from 'lucide-react';
 
 const PAYMENT_STATUS_LABEL_KEY: Record<PaymentStatusKey, keyof Pick<SiteUiDictionary, 'statusPaid' | 'statusPartiallyPaid' | 'statusUnpaid'>> = {
@@ -21,17 +24,23 @@ const PAYMENT_STATUS_LABEL_KEY: Record<PaymentStatusKey, keyof Pick<SiteUiDictio
 interface QuoteEditorProps {
   quote: QuoteData;
   ui: SiteUiDictionary;
+  validationErrors?: ValidationErrorsMap;
+  exportStatus: PdfExportStatus;
   onChange: (updated: QuoteData) => void;
   onDocumentTypeChange: (nextType: DocumentType) => void;
   onLogoUploaded?: (format: string) => void;
+  onDownloadPdf: () => void;
 }
 
 export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
   quote,
   ui,
+  validationErrors,
+  exportStatus,
   onChange,
   onDocumentTypeChange,
   onLogoUploaded,
+  onDownloadPdf,
 }) => {
   const updateMeta = (field: keyof QuoteData['meta'], value: string) => {
     onChange({
@@ -199,8 +208,19 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                   type="text"
                   value={quote.meta.quoteNumber}
                   onChange={(e) => updateMeta('quoteNumber', e.target.value)}
-                  className="w-full font-mono text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+                  aria-invalid={Boolean(validationErrors?.quoteNumber)}
+                  aria-describedby={validationErrors?.quoteNumber ? 'doc-number-error' : undefined}
+                  className={`w-full font-mono text-xs px-2.5 py-1.5 border bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md transition-colors ${
+                    validationErrors?.quoteNumber
+                      ? 'border-amber-500 ring-2 ring-amber-500/20 dark:border-amber-400 dark:ring-amber-400/20 focus:border-amber-600'
+                      : 'border-neutral-200 dark:border-neutral-700 focus:border-neutral-900'
+                  }`}
                 />
+                {validationErrors?.quoteNumber && (
+                  <p id="doc-number-error" role="alert" className="text-[11px] font-medium text-amber-700 dark:text-amber-300 mt-1">
+                    {validationErrors.quoteNumber}
+                  </p>
+                )}
               </div>
               <div>
                 <label htmlFor="doc-po" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
@@ -256,6 +276,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
           namePlaceholder={ui.fromNamePlaceholder}
           ui={ui}
           party={quote.from}
+          nameError={validationErrors?.fromName}
           onFieldChange={updateFromField}
         />
 
@@ -266,6 +287,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
           namePlaceholder={ui.toNamePlaceholder}
           ui={ui}
           party={quote.to}
+          nameError={validationErrors?.toName}
           onFieldChange={updateToField}
         />
       </div>
@@ -276,6 +298,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
           items={quote.items}
           currency={quote.currency}
           ui={ui}
+          itemsError={validationErrors?.items}
           onChange={handleLineItemsChange}
         />
       </div>
@@ -408,6 +431,25 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
           statement: isInvoice ? ui.paymentNoticeLabel : ui.statement,
         }}
       />
+
+      {/* 7. End-of-Form Primary Download CTA */}
+      <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div className="space-y-0.5">
+          <p className="text-sm font-semibold text-neutral-900 dark:text-white">
+            {ui.readyToDownloadTitle || 'Ready to save your document?'}
+          </p>
+          <p className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
+            {ui.noSignupInstantHint || 'Instant download · No sign-up required'}
+          </p>
+        </div>
+        <DownloadPdfButton
+          exportStatus={exportStatus}
+          ui={ui}
+          onClick={onDownloadPdf}
+          size="lg"
+          className="w-full sm:w-auto shrink-0"
+        />
+      </div>
     </div>
   );
 });

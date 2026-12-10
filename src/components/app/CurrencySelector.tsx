@@ -242,7 +242,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = React.memo(
           <>
             {/* Mobile backdrop */}
             <div
-              className="fixed inset-0 z-40 bg-neutral-950/50 backdrop-blur-[1px] sm:hidden"
+              className="fixed inset-0 z-[55] bg-neutral-950/50 backdrop-blur-[1px] sm:hidden"
               onClick={closeDropdown}
               aria-hidden="true"
             />
@@ -252,7 +252,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = React.memo(
               role="dialog"
               aria-label={label}
               onKeyDown={handleKeyDown}
-              className="fixed inset-x-3 bottom-3 z-50 sm:inset-auto sm:absolute sm:left-0 sm:top-full sm:mt-1.5 sm:w-80 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[70vh] sm:max-h-96"
+              className="fixed inset-x-3 bottom-3 z-[60] sm:inset-auto sm:absolute sm:left-0 sm:top-full sm:mt-1.5 sm:w-80 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[70vh] sm:max-h-96"
             >
               {/* Search Header */}
               <div className="p-2 border-b border-neutral-100 dark:border-neutral-800 flex items-center gap-2 bg-neutral-50/70 dark:bg-neutral-900">

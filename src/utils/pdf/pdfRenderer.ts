@@ -5,6 +5,7 @@ import type { PageSliceCss } from './domPaginator';
 export interface PdfRenderOptions {
   quoteNumber?: string;
   documentType: DocumentType;
+  fileName?: string;
   pageWidthMm: number;
   pageHeightMm: number;
   footerHeightMm: number;
@@ -243,9 +244,10 @@ export async function renderPdfDocument(
     pdf.link(197 - linkWidth, 287, linkWidth, 7, { url: options.websiteUrl });
   }
 
-  const prefix = options.documentType === 'invoice' ? 'Invoice' : 'Quotation';
+  const prefix = options.documentType === 'invoice' ? 'Invoice' : 'Quote';
   const fallbackNum = options.documentType === 'invoice' ? 'INV-2026-01' : 'QUO-2026-01';
   const cleanNumber = (options.quoteNumber || fallbackNum).trim().replace(/[^a-zA-Z0-9_.-]/g, '_');
+  const resolvedFilename = options.fileName?.trim() || `${prefix}-${cleanNumber}.pdf`;
 
-  pdf.save(`${prefix}-${cleanNumber}.pdf`);
+  pdf.save(resolvedFilename);
 }
