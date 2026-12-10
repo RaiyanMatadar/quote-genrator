@@ -34,7 +34,7 @@ export const MobileActionBar: React.FC<MobileActionBarProps> = React.memo(({
 
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 w-full z-50 m-0 border-t border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-md shadow-[0_-6px_20px_-6px_rgba(0,0,0,0.08)] dark:shadow-[0_-6px_20px_-6px_rgba(0,0,0,0.45)] pb-[env(safe-area-inset-bottom)] no-print"
+      className="lg:hidden fixed bottom-0 left-0 right-0 w-full z-50 m-0 border-t border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-md shadow-[0_-6px_20px_-6px_rgba(0,0,0,0.08)] dark:shadow-[0_-6px_20px_-6px_rgba(0,0,0,0.45)] pb-[env(safe-area-inset-bottom)] no-print"
     >
       <div className="max-w-xl mx-auto px-3 py-2.5 flex items-center gap-2">
         {activeTab === 'editor' ? (

@@ -18,7 +18,7 @@ export const ToastNotification: React.FC<ToastNotificationProps> = ({ toasts, on
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      className="fixed top-[calc(4.25rem+env(safe-area-inset-top,0px))] left-4 right-4 sm:left-auto sm:right-4 lg:top-auto lg:bottom-20 lg:left-4 lg:right-auto z-[60] flex flex-col gap-2 sm:max-w-sm sm:w-full pointer-events-none no-print"
+      className="fixed top-[calc(4.25rem+env(safe-area-inset-top,0px))] left-4 right-4 sm:left-auto sm:right-4 lg:top-auto lg:bottom-4 lg:left-4 lg:right-auto z-[60] flex flex-col gap-2 sm:max-w-sm sm:w-full pointer-events-none no-print"
     >
       {toasts.map((toast) => (
         <div

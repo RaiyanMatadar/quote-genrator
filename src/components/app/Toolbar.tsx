@@ -13,8 +13,6 @@ import {
 } from 'lucide-react';
 import { getDocumentType } from '../../utils/documentMode';
 import type { SavedDraftSummary } from '../../utils/storage';
-import type { PdfExportStatus } from '../../hooks/usePdfExport';
-import { DownloadPdfButton } from './DownloadPdfButton';
 import { ModernModal } from '../ui/ModernModal';
 import { HistoryModal } from './HistoryModal';
 
@@ -23,7 +21,6 @@ interface ToolbarProps {
   ui: SiteUiDictionary;
   siteLanguage: string;
   historyDrafts: SavedDraftSummary[];
-  exportStatus: PdfExportStatus;
   onSiteLanguageChange: (lang: string) => void;
   onChange: (updated: QuoteData) => void;
   onCurrencyChange: (currency: string) => void;
@@ -31,7 +28,6 @@ interface ToolbarProps {
   onRefreshHistory: () => void;
   onRestoreDraft: (id: string) => boolean;
   onDeleteDraft: (id: string) => void;
-  onDownloadPdf: () => void;
 }
 
 const controlBase =
@@ -49,7 +45,6 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
   ui,
   siteLanguage,
   historyDrafts,
-  exportStatus,
   onSiteLanguageChange,
   onChange,
   onCurrencyChange,
@@ -57,7 +52,6 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
   onRefreshHistory,
   onRestoreDraft,
   onDeleteDraft,
-  onDownloadPdf,
 }) => {
   const [showHistoryModal, setShowHistoryModal] = useState(false);
   const [showNewQuoteModal, setShowNewQuoteModal] = useState(false);
@@ -160,8 +154,8 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
           </select>
         </div>
 
-        {/* Right group: History, New, Print, Download */}
-        <div className="grid grid-cols-2 gap-2 border-t border-neutral-100 dark:border-neutral-800 pt-3 sm:flex sm:flex-wrap sm:items-center sm:justify-end lg:border-t-0 lg:pt-0">
+        {/* Right group: History, New, Print */}
+        <div className="grid grid-cols-3 gap-2 border-t border-neutral-100 dark:border-neutral-800 pt-3 sm:flex sm:flex-wrap sm:items-center sm:justify-start lg:justify-end lg:border-t-0 lg:pt-0 shrink-0">
           <button
             type="button"
             onClick={openHistory}
@@ -192,14 +186,6 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
             <Printer className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">{ui.btnPrint}</span>
           </button>
-
-          <DownloadPdfButton
-            exportStatus={exportStatus}
-            ui={ui}
-            onClick={onDownloadPdf}
-            size="md"
-            className="col-span-2 sm:col-span-1"
-          />
         </div>
       </div>
 

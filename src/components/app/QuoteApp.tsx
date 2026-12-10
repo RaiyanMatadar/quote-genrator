@@ -232,25 +232,23 @@ export const QuoteApp: React.FC = () => {
   return (
     <div
       ref={workspaceRef}
-      className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-24 sm:pb-28"
+      className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-24 lg:pb-6"
     >
       <div className="space-y-4 sm:space-y-6">
         {/* Top Toolbar */}
-      <Toolbar
-        quote={quote}
-        ui={ui}
-        siteLanguage={siteLanguage}
-        historyDrafts={historyDrafts}
-        exportStatus={exportStatus}
-        onSiteLanguageChange={changeSiteLanguage}
-        onChange={handleQuoteChange}
-        onCurrencyChange={changeCurrency}
-        onReset={handleResetDocument}
-        onRefreshHistory={refreshHistory}
-        onRestoreDraft={handleRestoreDraft}
-        onDeleteDraft={deleteDraft}
-        onDownloadPdf={triggerDownloadPdf}
-      />
+        <Toolbar
+          quote={quote}
+          ui={ui}
+          siteLanguage={siteLanguage}
+          historyDrafts={historyDrafts}
+          onSiteLanguageChange={changeSiteLanguage}
+          onChange={handleQuoteChange}
+          onCurrencyChange={changeCurrency}
+          onReset={handleResetDocument}
+          onRefreshHistory={refreshHistory}
+          onRestoreDraft={handleRestoreDraft}
+          onDeleteDraft={deleteDraft}
+        />
 
       {/* Mobile Tab Switcher (<lg) */}
       <div className="lg:hidden flex border border-neutral-200 dark:border-neutral-800 rounded-lg p-1 bg-white dark:bg-neutral-900 shadow-2xs no-print">
@@ -359,7 +357,7 @@ export const QuoteApp: React.FC = () => {
         </div>
       )}
 
-      {/* Fixed Bottom Action Bar (all viewports) */}
+      {/* Mobile/Tablet Fixed Bottom Action Bar (<lg) */}
       <MobileActionBar
         activeTab={activeTab}
         isInvoice={isInvoice}

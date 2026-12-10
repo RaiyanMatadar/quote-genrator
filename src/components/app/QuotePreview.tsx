@@ -90,20 +90,20 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
   const effectiveHeight = Math.round(A4_HEIGHT_PX * zoomLevel);
 
   return (
-    <div className="flex flex-col lg:max-h-[calc(100vh-10.5rem)] bg-neutral-100 dark:bg-neutral-900/60 rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden shadow-xs transition-colors">
+    <div className="flex flex-col lg:max-h-[calc(100vh-6rem)] bg-neutral-100 dark:bg-neutral-900/60 rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden shadow-xs transition-colors">
       {/* Preview Header & Controls */}
-      <div className="bg-white dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800 px-3 sm:px-4 py-2.5 flex items-center justify-between no-print">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-mono font-medium text-neutral-600 dark:text-neutral-300 uppercase tracking-wider">
+      <div className="bg-white dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800 px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 no-print">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <span className="text-xs font-mono font-medium text-neutral-600 dark:text-neutral-300 uppercase tracking-wider whitespace-nowrap">
             {ui.livePreview}
           </span>
-          <span className="text-[11px] bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 px-2 py-0.5 rounded font-mono tabular-nums">
+          <span className="text-[11px] bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 px-2 py-0.5 rounded font-mono tabular-nums shrink-0">
             {Math.round(zoomLevel * 100)}%
           </span>
         </div>
 
         {/* Viewport Zoom & Full-Page Viewer Controls */}
-        <div className="flex items-center gap-1 sm:gap-1.5">
+        <div className="flex items-center gap-0.5 sm:gap-1 xl:gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => setZoomLevel((z) => Math.max(0.35, Number((z - 0.1).toFixed(2))))}
@@ -132,17 +132,18 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
             <ZoomIn className="w-3.5 h-3.5" />
           </button>
 
-          <div className="w-px h-4 bg-neutral-200 dark:bg-neutral-700 mx-1" />
+          <div className="w-px h-4 bg-neutral-200 dark:bg-neutral-700 mx-0.5 sm:mx-1" />
 
           {/* Dedicated Full-Page Google Drive Style Viewer Button */}
           <button
             type="button"
             onClick={onOpenFullViewer}
             title="Open Dedicated Full-Screen PDF Viewer"
-            className="px-2.5 py-1 text-xs font-semibold text-neutral-800 dark:text-neutral-200 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 rounded-md flex items-center gap-1.5 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] shadow-2xs"
+            aria-label="Open Dedicated Full-Screen PDF Viewer"
+            className="px-2 xl:px-2.5 py-1 text-xs font-semibold text-neutral-800 dark:text-neutral-200 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 rounded-md flex items-center gap-1.5 shrink-0 whitespace-nowrap active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] shadow-2xs"
           >
-            <Expand className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Full Viewer</span>
+            <Expand className="w-3.5 h-3.5 shrink-0" />
+            <span className="hidden sm:inline lg:hidden xl:inline">Full Viewer</span>
           </button>
         </div>
       </div>
