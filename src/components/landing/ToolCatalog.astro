@@ -1,0 +1,1012 @@
+---
+// src/components/landing/ToolCatalog.astro
+import DocThumb from './DocThumb.astro';
+import {
+  CATALOG_GROUPS,
+  CATALOG_ITEMS,
+  HELPER_QUESTIONS,
+  resolveCatalogHref,
+  resolveCatalogVariantHref,
+} from '../../data/catalog';
+import { DOC_TYPE_TINTS } from '../../data/quickStarts';
+
+const siteRoot = 'https://quotegeneratorfree.com';
+const initialItem = CATALOG_ITEMS[0];
+const initialTint = DOC_TYPE_TINTS[initialItem.documentType] ?? DOC_TYPE_TINTS.invoice;
+
+const catalogJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Business document generators on Quote Generator Free',
+  description:
+    'Free browser-based tools to create invoices, quotes, estimates, receipts, purchase orders, and credit notes without an account.',
+  numberOfItems: CATALOG_ITEMS.length,
+  itemListElement: CATALOG_ITEMS.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.title,
+    description: item.plainDescription,
+    url: `${siteRoot}${resolveCatalogHref(item)}`,
+  })),
+};
+
+const stageDataPayload = CATALOG_ITEMS.map((item) => {
+  const tint = DOC_TYPE_TINTS[item.documentType] ?? DOC_TYPE_TINTS.invoice;
+  return {
+    id: item.id,
+    title: item.title,
+    actionLabel: item.actionLabel,
+    plainDescription: item.plainDescription,
+    documentType: item.documentType,
+    href: resolveCatalogHref(item),
+    tintBg: tint.bg,
+    tintBorder: tint.border,
+    sample: item.stageSample,
+    variants: (item.variants ?? []).map((v) => ({
+      label: v.label,
+      href: resolveCatalogVariantHref(v),
+    })),
+  };
+});
+---
+
+<!--
+  Future SEO Note:
+  When flipping any `routeReady` flag in `src/data/catalog.ts` from `false` to `true`,
+  give each dedicated tool page (`src/pages/<slug>/index.astro`) its own unique <title>,
+  meta description, and at least 150 words of original helpful explanation so it is not thin content.
+-->
+<section
+  id="tool-catalog"
+  aria-labelledby="catalog-heading"
+  class="scroll-mt-20 mt-[var(--space-8)] md:mt-[var(--space-12)] no-print"
+>
+  <!-- Heading + Helper Strip (compact above the two-panel picker) -->
+  <div class="flex flex-col gap-[var(--space-3)] mb-[var(--space-3)]">
+    <div class="flex flex-col lg:flex-row lg:items-baseline justify-between gap-1 lg:gap-[var(--space-4)]">
+      <h2
+        id="catalog-heading"
+        class="font-serif font-semibold text-[clamp(1.35rem,2.15vw,1.75rem)] tracking-[-0.02em] leading-[1.12] text-(--color-ink-warm) dark:text-(--color-sheet)"
+      >
+        Every document, in one place
+      </h2>
+      <p class="text-sm text-(--color-body-warm) dark:text-(--color-sheet)/75 text-pretty">
+        Pick the one you need. Each one is free and ready in about a minute.
+      </p>
+    </div>
+
+    <!-- Friendly "Not sure which one?" Strip -->
+    <div
+      aria-labelledby="catalog-helper-label"
+      class="flex flex-col lg:flex-row lg:items-center gap-[var(--space-2)] lg:gap-[var(--space-3)]"
+    >
+      <p
+        id="catalog-helper-label"
+        class="text-xs font-semibold text-(--color-body-warm) dark:text-(--color-sheet)/75 shrink-0"
+      >
+        Not sure which one?
+      </p>
+
+      <div class="catalog-helper-track flex overflow-x-auto snap-x snap-mandatory gap-[var(--space-2)] -mx-4 px-4 pb-1 lg:pb-0 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-3 lg:flex-1 lg:overflow-visible">
+        {HELPER_QUESTIONS.map((q) => (
+          <button
+            type="button"
+            data-helper-target={q.targetCardId}
+            class="catalog-helper-btn w-[78%] sm:w-[46%] shrink-0 snap-start lg:w-auto lg:shrink min-h-[48px] lg:min-h-[44px] px-3.5 py-2 rounded-xl bg-(--color-surface-card)/75 dark:bg-(--color-surface-card-dark) text-left flex items-center justify-between gap-2 text-xs sm:text-[13px] font-medium text-(--color-ink-warm) dark:text-(--color-sheet) cursor-pointer select-none"
+          >
+            <span class="min-w-0 leading-snug">{q.question}</span>
+            <span class="text-xs font-semibold text-(--color-accent) dark:text-(--color-accent-text-dark) whitespace-nowrap shrink-0">
+              {q.resultLabel}
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Screen-Reader Status Region -->
+  <p id="catalog-live-status" role="status" class="sr-only"></p>
+
+  <!-- Calm Two-Panel Document Picker (Desktop ~40% Left / ~60% Right, Accordion below lg) -->
+  <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] gap-[var(--space-4)] lg:gap-[var(--space-6)] items-stretch">
+    <!-- LEFT (~40%): Search + Grouped Minimal Picker Rows -->
+    <div class="min-w-0 flex flex-col gap-[var(--space-2)]">
+      <!-- Real Search Input with Explicit Label + Clear Control -->
+      <div>
+        <label for="catalog-search" class="sr-only">
+          Search document types
+        </label>
+        <div class="relative flex items-center">
+          <span
+            class="pointer-events-none absolute left-3.5 text-(--color-body-warm) dark:text-(--color-sheet)/70"
+            aria-hidden="true"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </span>
+
+          <input
+            id="catalog-search"
+            type="search"
+            enterkeyhint="search"
+            autocomplete="off"
+            placeholder="Type what you need, like receipt or order"
+            class="catalog-search-input w-full min-h-[48px] lg:min-h-[44px] pl-10 pr-11 py-2 rounded-xl border border-(--color-hairline-warm) dark:border-(--color-surface-card)/15 bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-base lg:text-sm text-(--color-ink-warm) dark:text-(--color-sheet) placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-sheet)/55 transition-colors duration-150"
+          />
+
+          <button
+            id="catalog-search-clear"
+            type="button"
+            hidden
+            aria-label="Clear search text"
+            class="absolute right-0.5 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-(--color-body-warm) dark:text-(--color-sheet)/75 hover:text-(--color-ink-warm) dark:hover:text-(--color-sheet) cursor-pointer select-none"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.75"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Grouped Row List -->
+      <div
+        id="catalog-list-scroll"
+        class="catalog-list-scroll min-w-0 lg:h-[346px] lg:overflow-y-auto lg:pr-1"
+      >
+        <div id="catalog-groups-container" class="space-y-[var(--space-2)] pb-1">
+          {CATALOG_GROUPS.map((group) => (
+            <div data-picker-group={group.id} class="min-w-0">
+              <p class="px-3 pt-2 pb-1 text-xs font-medium text-(--color-body-warm) dark:text-(--color-sheet)/65 select-none">
+                {group.title}
+              </p>
+
+              <ul class="space-y-0.5 list-none">
+                {group.items.map((item) => {
+                  const tint = DOC_TYPE_TINTS[item.documentType] ?? DOC_TYPE_TINTS.invoice;
+                  const resolvedHref = resolveCatalogHref(item);
+                  const isInitial = item.id === initialItem.id;
+                  const searchBlob = [
+                    item.title,
+                    item.plainDescription,
+                    item.groupTitle,
+                    ...item.searchKeywords,
+                    ...(item.variants?.map((v) => v.label) ?? []),
+                  ]
+                    .join(' ')
+                    .toLowerCase();
+
+                  return (
+                    <li
+                      id={item.id}
+                      data-catalog-card
+                      data-item-id={item.id}
+                      data-group={item.groupId}
+                      data-search={searchBlob}
+                      data-active={isInitial ? 'true' : 'false'}
+                      class="picker-item min-w-0"
+                    >
+                      <a
+                        href={resolvedHref}
+                        data-picker-link
+                        data-item-id={item.id}
+                        aria-current={isInitial ? 'true' : undefined}
+                        aria-expanded={isInitial ? 'true' : 'false'}
+                        style={`--row-dot-bg: ${tint.bg}; --row-dot-border: ${tint.border};`}
+                        class="picker-row-link relative flex items-center justify-between gap-3 min-h-[48px] lg:min-h-[42px] px-3 py-2 rounded-xl select-none"
+                      >
+                        <span class="min-w-0 flex items-center gap-2.5">
+                          <span class="picker-row-dot w-2.5 h-2.5 rounded-full shrink-0 border" aria-hidden="true"></span>
+                          <span class="font-serif font-semibold text-base lg:text-[17px] leading-snug text-(--color-ink-warm) dark:text-(--color-sheet) truncate">
+                            {item.title}
+                          </span>
+                        </span>
+
+                        <svg
+                          class="picker-row-arrow w-4 h-4 text-(--color-accent) dark:text-(--color-accent-text-dark) shrink-0"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          aria-hidden="true"
+                        >
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                      </a>
+
+                      {/* Mobile & Tablet Inline Accordion Panel (< lg) */}
+                      <div
+                        data-accordion-panel
+                        hidden={!isInitial}
+                        class="lg:hidden px-3 pb-3 pt-2"
+                      >
+                        <div
+                          style={`background-color: ${tint.bg}; border-color: ${tint.border};`}
+                          class="rounded-xl border p-3.5 flex flex-col sm:flex-row sm:items-center gap-3.5"
+                        >
+                          <div class="w-[128px] shrink-0 mx-auto sm:mx-0" aria-hidden="true">
+                            <DocThumb type={item.documentType} featured={false} />
+                          </div>
+
+                          <div class="min-w-0 flex-1 flex flex-col gap-2.5">
+                            <p class="text-[13px] leading-relaxed text-(--color-ink-warm) dark:text-(--color-sheet) text-pretty">
+                              {item.plainDescription}
+                            </p>
+
+                            {item.variants && item.variants.length > 0 && (
+                              <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 list-none" aria-label={`${item.title} options`}>
+                                {item.variants.map((variant) => (
+                                  <li>
+                                    <a
+                                      href={resolveCatalogVariantHref(variant)}
+                                      class="inline-flex items-center min-h-[48px] text-xs font-medium text-(--color-ink-warm) dark:text-(--color-sheet) underline decoration-(--color-ink-warm)/35 dark:decoration-(--color-sheet)/35 underline-offset-4"
+                                    >
+                                      {variant.label}
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+
+                            <a
+                              href={resolvedHref}
+                              class="w-full sm:w-fit min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) text-sm font-semibold whitespace-nowrap select-none"
+                            >
+                              <span>{item.actionLabel}</span>
+                              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                              </svg>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <!-- Empty Search State -->
+        <div
+          id="catalog-empty-state"
+          hidden
+          class="rounded-xl bg-(--color-surface-card)/60 dark:bg-(--color-surface-card-dark) p-[var(--space-6)] text-center"
+        >
+          <p class="font-serif font-semibold text-base text-(--color-ink-warm) dark:text-(--color-sheet)">
+            No matching document found
+          </p>
+          <p class="mt-1 text-xs text-(--color-body-warm) dark:text-(--color-sheet)/75">
+            Try another word, such as bill, price, paid, or order.
+          </p>
+          <button
+            id="catalog-empty-reset"
+            type="button"
+            class="mt-[var(--space-3)] min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-full bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) text-xs font-semibold cursor-pointer select-none"
+          >
+            Show all
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT (~60%, Desktop lg+): Live Preview Stage on Tinted Surface -->
+    <div
+      id="catalog-stage"
+      style={`--stage-bg: ${initialTint.bg}; --stage-border: ${initialTint.border};`}
+      class="catalog-stage hidden lg:flex rounded-2xl border p-6 xl:p-7 min-h-[396px] items-center overflow-hidden min-w-0"
+    >
+      <div class="w-full grid grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[248px_minmax(0,1fr)] gap-6 xl:gap-8 items-center">
+        <!-- Scaled Paper Stack on Stage (back sheet peeking behind for desk depth) -->
+        <div class="relative mx-auto w-full select-none" aria-hidden="true">
+          <div class="catalog-back-sheet absolute inset-0 rounded-[4px] bg-(--color-paper) dark:bg-(--color-paper-dark) border border-(--color-hairline-warm) dark:border-(--color-surface-card)/15 opacity-75"></div>
+
+          <article
+            id="catalog-stage-sheet"
+            class="catalog-stage-sheet relative rounded-[4px] bg-(--color-paper) dark:bg-(--color-paper-dark) border border-(--color-hairline-warm) dark:border-(--color-surface-card)/20 p-4 text-(--color-ink-warm) dark:text-(--color-sheet) shadow-[0_8px_24px_-8px_rgba(24,22,20,0.18)]"
+          >
+            <!-- Paper Top Header -->
+            <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-(--color-hairline-warm) dark:border-(--color-surface-card)/15">
+              <div class="min-w-0">
+                <span
+                  id="stage-sheet-header"
+                  class="block text-xs font-bold tracking-wider uppercase text-(--color-ink-warm) dark:text-(--color-sheet)"
+                >
+                  {initialItem.stageSample.sheetHeader}
+                </span>
+                <span
+                  id="stage-sheet-number"
+                  class="block mt-0.5 text-[10px] font-mono text-(--color-body-warm) dark:text-(--color-sheet)/70 tabular-nums"
+                >
+                  {initialItem.stageSample.sheetNumber}
+                </span>
+              </div>
+
+              <span
+                id="stage-sheet-stamp"
+                class="px-1.5 py-0.5 rounded-[2px] border border-(--color-hairline-warm) dark:border-(--color-surface-card)/25 text-[8px] font-semibold tracking-wider text-(--color-body-warm) dark:text-(--color-sheet)/80 whitespace-nowrap shrink-0"
+              >
+                {initialItem.stageSample.stamp}
+              </span>
+            </div>
+
+            <!-- Sample Party Row -->
+            <div class="py-2.5 border-b border-(--color-hairline-warm)/70 dark:border-(--color-surface-card)/10">
+              <span
+                id="stage-sheet-party-label"
+                class="block text-[9px] uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-sheet)/65"
+              >
+                {initialItem.stageSample.partyLabel}
+              </span>
+              <span
+                id="stage-sheet-party-name"
+                class="block mt-0.5 text-xs font-semibold text-(--color-ink-warm) dark:text-(--color-sheet) truncate"
+              >
+                {initialItem.stageSample.partyName}
+              </span>
+            </div>
+
+            <!-- Sample Items -->
+            <div id="stage-sheet-lines" class="py-2.5 space-y-2">
+              {initialItem.stageSample.lines.map((line) => (
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                  <span class="text-(--color-body-warm) dark:text-(--color-sheet)/80 truncate">{line.label}</span>
+                  <span class="font-mono font-semibold text-(--color-ink-warm) dark:text-(--color-sheet) tabular-nums shrink-0">{line.amount}</span>
+                </div>
+              ))}
+            </div>
+
+            <!-- Sample Total Box -->
+            <div class="pt-2.5 border-t border-(--color-hairline-warm) dark:border-(--color-surface-card)/15 flex items-baseline justify-between gap-2">
+              <span
+                id="stage-sheet-total-label"
+                class="text-[10px] font-medium text-(--color-body-warm) dark:text-(--color-sheet)/75"
+              >
+                {initialItem.stageSample.totalLabel}
+              </span>
+              <span
+                id="stage-sheet-total-amount"
+                class="font-serif font-semibold text-base text-(--color-ink-warm) dark:text-(--color-sheet) tabular-nums"
+              >
+                {initialItem.stageSample.totalAmount}
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Stage Details & Primary Action -->
+        <div id="catalog-stage-details" class="min-w-0 flex flex-col justify-between gap-4">
+          <div class="min-w-0">
+            <h3
+              id="stage-title"
+              class="font-serif font-semibold text-[clamp(1.45rem,2.2vw,1.75rem)] tracking-[-0.02em] leading-[1.12] text-(--color-ink-warm) dark:text-(--color-sheet)"
+            >
+              {initialItem.title}
+            </h3>
+            <p
+              id="stage-description"
+              class="mt-2 text-sm sm:text-[15px] leading-relaxed text-(--color-ink-warm)/85 dark:text-(--color-sheet)/85 max-w-[36ch] text-pretty"
+            >
+              {initialItem.plainDescription}
+            </p>
+
+            <div
+              id="stage-variants"
+              class="mt-3 min-h-[28px] flex flex-wrap items-center gap-x-3.5 gap-y-1"
+            >
+              {initialItem.variants?.map((variant) => (
+                <a
+                  href={resolveCatalogVariantHref(variant)}
+                  class="text-xs font-medium text-(--color-ink-warm) dark:text-(--color-sheet) underline decoration-(--color-ink-warm)/35 dark:decoration-(--color-sheet)/35 hover:decoration-current underline-offset-4 transition-colors duration-150"
+                >
+                  {variant.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <a
+              id="stage-cta"
+              href={resolveCatalogHref(initialItem)}
+              class="catalog-stage-cta group min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) text-sm font-semibold whitespace-nowrap select-none"
+            >
+              <span id="stage-cta-label">{initialItem.actionLabel}</span>
+              <svg
+                class="catalog-stage-cta-arrow w-4 h-4 shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Closing Plain Paragraph + Faint Contact Link -->
+  <div class="mt-[var(--space-4)] pt-[var(--space-3)] border-t border-(--color-hairline-warm)/70 dark:border-(--color-surface-card)/10 flex flex-col md:flex-row md:items-end justify-between gap-[var(--space-3)]">
+    <p class="text-[13px] leading-relaxed text-(--color-body-warm) dark:text-(--color-sheet)/75 max-w-[74ch] text-pretty">
+      Quote Generator Free gives freelancers, tradespeople, and small shops one quiet place to make clean PDF paperwork. Pick any document above, fill in your numbers, and watch the finished page update beside you. There is no account to create and nothing gets uploaded to a server. Every draft and finished PDF stays in the browser on your own device.
+    </p>
+
+    <p class="text-xs text-(--color-body-warm) dark:text-(--color-sheet)/70 shrink-0">
+      Can't find it?{' '}
+      <a
+        href="/contact/"
+        class="inline-flex items-center min-h-[44px] py-2 font-semibold text-(--color-ink-warm) dark:text-(--color-sheet) underline decoration-(--color-hairline-warm) dark:decoration-(--color-surface-card)/25 hover:decoration-current underline-offset-4 transition-colors duration-150"
+      >
+        Tell us what you need
+      </a>
+    </p>
+  </div>
+
+  <script id="catalog-stage-data" type="application/json" set:html={JSON.stringify(stageDataPayload)} />
+  <script type="application/ld+json" set:html={JSON.stringify(catalogJsonLd)} />
+</section>
+
+<style>
+  .catalog-helper-track {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .catalog-helper-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .catalog-search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  @media (min-width: 1024px) {
+    .catalog-list-scroll {
+      scrollbar-width: thin;
+      mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 16px), transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 16px), transparent 100%);
+    }
+  }
+
+  .picker-row-dot {
+    background-color: var(--row-dot-bg);
+    border-color: var(--row-dot-border);
+  }
+
+  .picker-row-link {
+    transition: background-color var(--dur-fast) var(--ease-smooth);
+  }
+
+  /* Sliding active accent bar on the left edge */
+  .picker-row-link::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    opacity: 0;
+    transform: scaleY(0.35);
+    transition:
+      transform var(--dur-fast) var(--ease-out-expo),
+      opacity var(--dur-fast) var(--ease-smooth);
+  }
+
+  :global(html.dark) .picker-row-link::before {
+    background-color: var(--color-accent-text-dark);
+  }
+
+  .picker-row-arrow {
+    opacity: 0;
+    transform: translateX(-4px);
+    transition:
+      opacity var(--dur-fast) var(--ease-smooth),
+      transform var(--dur-fast) var(--ease-out-expo);
+  }
+
+  .picker-item[data-active='true'] .picker-row-link {
+    background-color: var(--color-surface-card);
+  }
+
+  :global(html.dark) .picker-item[data-active='true'] .picker-row-link {
+    background-color: var(--color-surface-card-dark);
+  }
+
+  .picker-item[data-active='true'] .picker-row-link::before {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  .picker-item[data-active='true'] .picker-row-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .picker-item[data-highlighted='true'] .picker-row-link {
+    animation: picker-row-pulse 900ms var(--ease-out-expo) 1;
+  }
+
+  @keyframes picker-row-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 45%, transparent);
+    }
+    55% {
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 20%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  .catalog-stage {
+    background-color: var(--stage-bg);
+    border-color: var(--stage-border);
+    transition:
+      background-color var(--dur-med) var(--ease-smooth),
+      border-color var(--dur-med) var(--ease-smooth);
+  }
+
+  .catalog-back-sheet {
+    transform: rotate(-3.2deg) translate(-6px, 5px);
+  }
+
+  .catalog-stage-sheet {
+    transform: rotate(-1.3deg);
+    transform-origin: center center;
+  }
+
+  .catalog-stage-cta {
+    transition:
+      transform var(--dur-fast) var(--ease-out-expo),
+      background-color var(--dur-fast) var(--ease-smooth);
+  }
+
+  .catalog-stage-cta-arrow,
+  .catalog-helper-btn {
+    transition:
+      transform var(--dur-fast) var(--ease-out-expo),
+      background-color var(--dur-fast) var(--ease-smooth);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .catalog-stage-cta:hover .catalog-stage-cta-arrow {
+      transform: translateX(3px);
+    }
+
+    .catalog-helper-btn:hover {
+      background-color: var(--color-surface-card);
+    }
+
+    :global(html.dark) .catalog-helper-btn:hover {
+      background-color: var(--color-paper-dark);
+    }
+  }
+
+  .catalog-stage-cta:active,
+  .catalog-helper-btn:active {
+    transform: scale(0.98);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .picker-row-link,
+    .picker-row-link::before,
+    .picker-row-arrow,
+    .catalog-stage,
+    .catalog-stage-cta,
+    .catalog-stage-cta-arrow,
+    .catalog-helper-btn {
+      transition-duration: 120ms !important;
+      transition-property: opacity, background-color, border-color !important;
+      transform: none !important;
+    }
+
+    .catalog-stage-sheet {
+      transform: none !important;
+    }
+
+    .catalog-back-sheet {
+      transform: rotate(-2deg) translate(-4px, 3px);
+    }
+
+    .picker-item[data-highlighted='true'] .picker-row-link {
+      animation: none;
+      outline: 2px solid var(--color-accent);
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const section = document.getElementById('tool-catalog');
+    const searchInput = document.getElementById('catalog-search');
+    const clearBtn = document.getElementById('catalog-search-clear');
+    const emptyState = document.getElementById('catalog-empty-state');
+    const emptyResetBtn = document.getElementById('catalog-empty-reset');
+    const groupsContainer = document.getElementById('catalog-groups-container');
+    const statusEl = document.getElementById('catalog-live-status');
+    const stageDataEl = document.getElementById('catalog-stage-data');
+
+    const stageEl = document.getElementById('catalog-stage');
+    const stageSheetEl = document.getElementById('catalog-stage-sheet');
+    const stageHeaderEl = document.getElementById('stage-sheet-header');
+    const stageNumberEl = document.getElementById('stage-sheet-number');
+    const stageStampEl = document.getElementById('stage-sheet-stamp');
+    const stagePartyLabelEl = document.getElementById('stage-sheet-party-label');
+    const stagePartyNameEl = document.getElementById('stage-sheet-party-name');
+    const stageLinesEl = document.getElementById('stage-sheet-lines');
+    const stageTotalLabelEl = document.getElementById('stage-sheet-total-label');
+    const stageTotalAmountEl = document.getElementById('stage-sheet-total-amount');
+    const stageTitleEl = document.getElementById('stage-title');
+    const stageDescEl = document.getElementById('stage-description');
+    const stageVariantsEl = document.getElementById('stage-variants');
+    const stageCtaEl = document.getElementById('stage-cta');
+    const stageCtaLabelEl = document.getElementById('stage-cta-label');
+
+    if (!section || !searchInput || !groupsContainer || !stageDataEl) return;
+
+    let stageItems;
+    try {
+      stageItems = JSON.parse(stageDataEl.textContent || '[]');
+    } catch {
+      return;
+    }
+    const stageMap = new Map(stageItems.map((it) => [it.id, it]));
+
+    const groups = Array.from(groupsContainer.querySelectorAll('[data-picker-group]'));
+    const rows = Array.from(groupsContainer.querySelectorAll('[data-catalog-card]'));
+    const helperButtons = Array.from(section.querySelectorAll('[data-helper-target]'));
+
+    let activeId = stageItems[0] ? stageItems[0].id : '';
+
+    function isDesktopMode() {
+      return window.matchMedia('(min-width: 1024px)').matches;
+    }
+
+    function renderStage(item) {
+      if (!item || !stageEl) return;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      stageEl.style.setProperty('--stage-bg', item.tintBg);
+      stageEl.style.setProperty('--stage-border', item.tintBorder);
+
+      if (stageHeaderEl) stageHeaderEl.textContent = item.sample.sheetHeader;
+      if (stageNumberEl) stageNumberEl.textContent = item.sample.sheetNumber;
+      if (stageStampEl) {
+        stageStampEl.textContent = item.sample.stamp || '';
+        stageStampEl.hidden = !item.sample.stamp;
+      }
+      if (stagePartyLabelEl) stagePartyLabelEl.textContent = item.sample.partyLabel;
+      if (stagePartyNameEl) stagePartyNameEl.textContent = item.sample.partyName;
+
+      if (stageLinesEl) {
+        stageLinesEl.replaceChildren();
+        for (let i = 0; i < item.sample.lines.length; i++) {
+          const line = item.sample.lines[i];
+          const rowDiv = document.createElement('div');
+          rowDiv.className = 'flex items-center justify-between gap-2 text-[11px]';
+
+          const lbl = document.createElement('span');
+          lbl.className = 'text-(--color-body-warm) dark:text-(--color-sheet)/80 truncate';
+          lbl.textContent = line.label;
+
+          const amt = document.createElement('span');
+          amt.className = 'font-mono font-semibold text-(--color-ink-warm) dark:text-(--color-sheet) tabular-nums shrink-0';
+          amt.textContent = line.amount;
+
+          rowDiv.appendChild(lbl);
+          rowDiv.appendChild(amt);
+          stageLinesEl.appendChild(rowDiv);
+        }
+      }
+
+      if (stageTotalLabelEl) stageTotalLabelEl.textContent = item.sample.totalLabel;
+      if (stageTotalAmountEl) stageTotalAmountEl.textContent = item.sample.totalAmount;
+      if (stageTitleEl) stageTitleEl.textContent = item.title;
+      if (stageDescEl) stageDescEl.textContent = item.plainDescription;
+
+      if (stageVariantsEl) {
+        stageVariantsEl.replaceChildren();
+        for (let i = 0; i < item.variants.length; i++) {
+          const v = item.variants[i];
+          const a = document.createElement('a');
+          a.href = v.href;
+          a.className =
+            'text-xs font-medium text-(--color-ink-warm) dark:text-(--color-sheet) underline decoration-(--color-ink-warm)/35 dark:decoration-(--color-sheet)/35 hover:decoration-current underline-offset-4 transition-colors duration-150';
+          a.textContent = v.label;
+          stageVariantsEl.appendChild(a);
+        }
+      }
+
+      if (stageCtaEl) stageCtaEl.setAttribute('href', item.href);
+      if (stageCtaLabelEl) stageCtaLabelEl.textContent = item.actionLabel;
+
+      if (stageSheetEl && typeof stageSheetEl.animate === 'function') {
+        if (reducedMotion) {
+          stageSheetEl.animate([{ opacity: 0.7 }, { opacity: 1 }], {
+            duration: 130,
+            easing: 'ease-out',
+          });
+        } else {
+          stageSheetEl.animate(
+            [
+              { opacity: 0.35, transform: 'translateY(8px) rotate(-3deg)' },
+              { opacity: 1, transform: 'translateY(0) rotate(-1.3deg)' },
+            ],
+            {
+              duration: 200,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            }
+          );
+        }
+      }
+    }
+
+    function setActiveDocument(itemId, options = {}) {
+      const item = stageMap.get(itemId);
+      if (!item) return;
+
+      const changed = activeId !== itemId;
+      activeId = itemId;
+
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const isTarget = row.getAttribute('data-item-id') === itemId;
+        row.setAttribute('data-active', isTarget ? 'true' : 'false');
+        const link = row.querySelector('[data-picker-link]');
+        const panel = row.querySelector('[data-accordion-panel]');
+
+        if (link) {
+          if (isTarget) {
+            link.setAttribute('aria-current', 'true');
+            link.setAttribute('aria-expanded', 'true');
+          } else {
+            link.removeAttribute('aria-current');
+            link.setAttribute('aria-expanded', 'false');
+          }
+        }
+        if (panel) {
+          panel.hidden = !isTarget;
+        }
+      }
+
+      if (changed || options.forceRender) {
+        renderStage(item);
+      }
+      if (options.announce && statusEl) {
+        statusEl.textContent = `Selected ${item.title}`;
+      }
+    }
+
+    function getVisibleRows() {
+      return rows.filter((r) => !r.hidden);
+    }
+
+    function syncClearVisibility() {
+      if (!clearBtn) return;
+      clearBtn.hidden = searchInput.value.trim().length === 0;
+    }
+
+    function applySearchFilter() {
+      const query = searchInput.value.trim().toLowerCase();
+      const words = query ? query.split(/\s+/).filter(Boolean) : [];
+      let visibleCount = 0;
+      let firstVisibleId = null;
+
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const blob = row.getAttribute('data-search') || '';
+        const match = words.length === 0 || words.every((w) => blob.includes(w));
+        row.hidden = !match;
+        if (match) {
+          visibleCount += 1;
+          if (!firstVisibleId) firstVisibleId = row.getAttribute('data-item-id');
+        }
+      }
+
+      for (let i = 0; i < groups.length; i++) {
+        const g = groups[i];
+        const hasVisibleRow = Array.from(g.querySelectorAll('[data-catalog-card]')).some((r) => !r.hidden);
+        g.hidden = !hasVisibleRow;
+      }
+
+      groupsContainer.hidden = visibleCount === 0;
+      if (emptyState) emptyState.hidden = visibleCount > 0;
+      if (stageEl && isDesktopMode()) {
+        stageEl.style.opacity = visibleCount === 0 ? '0.4' : '1';
+      }
+
+      if (firstVisibleId) {
+        const activeStillVisible = rows.some(
+          (r) => !r.hidden && r.getAttribute('data-item-id') === activeId
+        );
+        if (!activeStillVisible) {
+          setActiveDocument(firstVisibleId, { forceRender: true });
+        }
+      }
+
+      if (statusEl) {
+        statusEl.textContent =
+          visibleCount === 0
+            ? 'No matching documents found.'
+            : `Showing ${visibleCount} ${visibleCount === 1 ? 'document' : 'documents'}.`;
+      }
+    }
+
+    // Wire up row interactions (desktop hover/focus + ArrowUp/Down, mobile/tablet accordion)
+    for (let i = 0; i < rows.length; i++) {
+      const row = rows[i];
+      const itemId = row.getAttribute('data-item-id');
+      const link = row.querySelector('[data-picker-link]');
+      if (!itemId || !link) continue;
+
+      row.addEventListener('pointerenter', () => {
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && isDesktopMode()) {
+          if (activeId !== itemId) {
+            setActiveDocument(itemId);
+          }
+        }
+      });
+
+      link.addEventListener('focus', () => {
+        if (isDesktopMode() && activeId !== itemId) {
+          setActiveDocument(itemId, { announce: true });
+        }
+      });
+
+      link.addEventListener('click', (e) => {
+        if (!isDesktopMode()) {
+          e.preventDefault();
+          const currentlyActive = row.getAttribute('data-active') === 'true';
+          if (currentlyActive) {
+            row.setAttribute('data-active', 'false');
+            link.setAttribute('aria-expanded', 'false');
+            link.removeAttribute('aria-current');
+            const panel = row.querySelector('[data-accordion-panel]');
+            if (panel) panel.hidden = true;
+          } else {
+            setActiveDocument(itemId, { announce: true });
+          }
+        }
+      });
+
+      link.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Home' && e.key !== 'End') {
+          return;
+        }
+        e.preventDefault();
+        const visible = getVisibleRows();
+        if (visible.length === 0) return;
+        const currentIdx = visible.indexOf(row);
+        let nextIdx = currentIdx;
+        if (e.key === 'ArrowDown') nextIdx = (currentIdx + 1) % visible.length;
+        if (e.key === 'ArrowUp') nextIdx = (currentIdx - 1 + visible.length) % visible.length;
+        if (e.key === 'Home') nextIdx = 0;
+        if (e.key === 'End') nextIdx = visible.length - 1;
+
+        const targetRow = visible[nextIdx];
+        const targetId = targetRow.getAttribute('data-item-id');
+        const targetLink = targetRow.querySelector('[data-picker-link]');
+        if (targetId) setActiveDocument(targetId, { announce: true });
+        if (targetLink) {
+          targetLink.focus();
+          targetRow.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    searchInput.addEventListener('input', () => {
+      syncClearVisibility();
+      applySearchFilter();
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        syncClearVisibility();
+        applySearchFilter();
+        searchInput.focus();
+      });
+    }
+
+    if (emptyResetBtn) {
+      emptyResetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        syncClearVisibility();
+        applySearchFilter();
+        searchInput.focus();
+      });
+    }
+
+    // "Not sure which one?" helper buttons
+    let pulseTimer = null;
+    for (let i = 0; i < helperButtons.length; i++) {
+      helperButtons[i].addEventListener('click', () => {
+        const targetId = helperButtons[i].getAttribute('data-helper-target');
+        if (!targetId) return;
+        if (searchInput.value.trim().length > 0) {
+          searchInput.value = '';
+          syncClearVisibility();
+          applySearchFilter();
+        }
+        const targetRow = document.getElementById(targetId);
+        if (!targetRow) return;
+
+        setActiveDocument(targetId, { forceRender: true, announce: true });
+        for (let j = 0; j < rows.length; j++) {
+          rows[j].removeAttribute('data-highlighted');
+        }
+        targetRow.setAttribute('data-highlighted', 'true');
+
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        targetRow.scrollIntoView({
+          behavior: reduced ? 'auto' : 'smooth',
+          block: 'nearest',
+        });
+
+        const link = targetRow.querySelector('[data-picker-link]');
+        if (link && isDesktopMode()) {
+          link.focus({ preventScroll: true });
+        }
+
+        if (pulseTimer) clearTimeout(pulseTimer);
+        pulseTimer = setTimeout(() => {
+          targetRow.removeAttribute('data-highlighted');
+        }, 1200);
+      });
+    }
+
+    // One-shot 8px entrance fade for the section
+    if (typeof IntersectionObserver !== 'undefined' && typeof Element.prototype.animate === 'function') {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const enterObserver = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          enterObserver.disconnect();
+          if (reducedMotion) {
+            section.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: 130,
+              easing: 'ease-out',
+            });
+          } else {
+            section.animate(
+              [
+                { opacity: 0, transform: 'translateY(8px)' },
+                { opacity: 1, transform: 'translateY(0)' },
+              ],
+              {
+                duration: 240,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              }
+            );
+          }
+        },
+        { threshold: 0.08 }
+      );
+      enterObserver.observe(section);
+    }
+  })();
+</script>

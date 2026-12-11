@@ -6,6 +6,7 @@ import Hero from '../components/landing/Hero.astro';
 import ContinueDrafts from '../components/landing/ContinueDrafts.astro';
 import QuickStarts from '../components/landing/QuickStarts.astro';
 import DemoAndDocs from '../components/landing/DemoAndDocs.astro';
+import ToolCatalog from '../components/landing/ToolCatalog.astro';
 import Features from '../components/landing/Features.astro';
 import HowItWorks from '../components/landing/HowItWorks.astro';
 import SeoContent from '../components/landing/SeoContent.astro';
@@ -30,6 +31,7 @@ import { QuoteApp } from '../components/app/QuoteApp';
         <ContinueDrafts />
         <QuickStarts />
         <DemoAndDocs />
+        <ToolCatalog />
       </div>
     </div>
 
@@ -38,7 +40,6 @@ import { QuoteApp } from '../components/app/QuoteApp';
       <QuoteApp client:idle />
     </section>
 
-    <div id="tool-catalog" class="scroll-mt-16" aria-hidden="true"></div>
     <Features />
     <HowItWorks />
     <SeoContent />

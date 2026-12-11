@@ -24,6 +24,16 @@ export interface QuickStartItem {
   routeReady: boolean;
 }
 
+/** Shared desaturated per-type tint CSS custom properties (light & dark via global.css) */
+export const DOC_TYPE_TINTS: Record<QuickStartDocType, { bg: string; border: string }> = {
+  invoice: { bg: 'var(--tint-invoice-bg)', border: 'var(--tint-invoice-border)' },
+  quote: { bg: 'var(--tint-quote-bg)', border: 'var(--tint-quote-border)' },
+  estimate: { bg: 'var(--tint-estimate-bg)', border: 'var(--tint-estimate-border)' },
+  receipt: { bg: 'var(--tint-receipt-bg)', border: 'var(--tint-receipt-border)' },
+  'purchase-order': { bg: 'var(--tint-po-bg)', border: 'var(--tint-po-border)' },
+  'credit-note': { bg: 'var(--tint-credit-bg)', border: 'var(--tint-credit-border)' },
+};
+
 export const GENERATOR_FALLBACK_HREF = '/#editor';
 
 /**
