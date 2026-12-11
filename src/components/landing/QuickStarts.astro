@@ -27,10 +27,10 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
   aria-labelledby="quick-starts-heading"
   class="no-print"
 >
-  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-6 sm:mb-8">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-[var(--space-4)]">
     <h2
       id="quick-starts-heading"
-      class="font-serif font-semibold text-[clamp(1.5rem,2.6vw,2.1rem)] tracking-[-0.02em] leading-[1.12] text-(--color-ink-warm) dark:text-[#F4EFE6]"
+      class="font-serif font-semibold text-[clamp(1.35rem,2.15vw,1.75rem)] tracking-[-0.02em] leading-[1.12] text-(--color-ink-warm) dark:text-[#F4EFE6]"
     >
       What are you making today?
     </h2>
@@ -46,10 +46,10 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
     </a>
   </div>
 
-  <!-- Bento Grid: 1 Featured (2x2) + 5 Smaller Cards (3x3 desktop, 2-col mobile) -->
+  <!-- Compact 3x3 Bento Grid: Featured Invoice (2x2, side-by-side layout) + 5 Smaller Cards -->
   <div
     id="quick-starts-grid"
-    class="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-4 items-stretch"
+    class="grid grid-cols-2 md:grid-cols-3 gap-[var(--space-3)] items-stretch"
   >
     {QUICK_STARTS.map((item, idx) => {
       const isFeatured = idx === 0;
@@ -63,60 +63,99 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
           ? 'col-span-2 md:col-span-1'
           : 'col-span-1';
 
+      if (isFeatured) {
+        return (
+          <a
+            href={resolveQuickStartHref(item)}
+            data-quickstart-type={item.documentType}
+            style={`background-color: ${tint.bg}; border-color: ${tint.border}; --thumb-tilt: ${tilt.rest}; --thumb-tilt-hover: ${tilt.hover};`}
+            class={`qs-bento-card group relative overflow-hidden rounded-2xl border grid grid-cols-[minmax(0,1fr)_136px] sm:grid-cols-[minmax(0,1fr)_225px] lg:grid-cols-[minmax(0,1fr)_290px] xl:grid-cols-[minmax(0,1fr)_310px] items-stretch gap-[var(--space-3)] p-[var(--space-4)] md:p-5 min-h-[196px] md:min-h-[364px] min-w-0 select-none ${spanClass}`}
+          >
+            {/* Left Text + CTA */}
+            <div class="relative z-10 min-w-0 flex flex-col justify-between gap-[var(--space-3)]">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span class="text-xs font-medium text-(--color-body-warm) dark:text-[#B5AEA3]">
+                    {item.situationLabel}
+                  </span>
+                  <span
+                    data-last-used-badge
+                    hidden
+                    class="qs-last-used items-center gap-1.5 text-[11px] font-semibold text-(--color-accent) dark:text-(--color-accent-text-dark) whitespace-nowrap"
+                  >
+                    <span class="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true"></span>
+                    Last used
+                  </span>
+                </div>
+
+                <h3 class="mt-1 font-serif font-semibold tracking-[-0.02em] text-[22px] sm:text-[26px] leading-[1.08] text-(--color-ink-warm) dark:text-[#F4EFE6]">
+                  {item.title}
+                </h3>
+
+                <p class="mt-1 text-xs sm:text-sm leading-snug text-(--color-body-warm) dark:text-[#B5AEA3] max-w-[28ch] text-pretty">
+                  {item.description}
+                </p>
+              </div>
+
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] w-fit">
+                <span>Open invoice</span>
+                <svg
+                  class="qs-card-arrow w-3.5 h-3.5 shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </span>
+            </div>
+
+            {/* Right Tilted Invoice Thumbnail */}
+            <div class="relative flex items-end justify-end">
+              <div class="qs-thumb-frame pointer-events-none w-full -mb-5 -mr-2 sm:-mb-8 sm:-mr-3">
+                <DocThumb type={item.documentType} featured={true} />
+              </div>
+            </div>
+          </a>
+        );
+      }
+
       return (
         <a
           href={resolveQuickStartHref(item)}
           data-quickstart-type={item.documentType}
           style={`background-color: ${tint.bg}; border-color: ${tint.border}; --thumb-tilt: ${tilt.rest}; --thumb-tilt-hover: ${tilt.hover};`}
-          class={`qs-bento-card group relative overflow-hidden rounded-2xl border flex flex-col justify-between min-w-0 select-none ${spanClass} ${
-            isFeatured ? 'p-6 sm:p-7 min-h-[340px] md:min-h-[420px]' : 'p-4 sm:p-5 min-h-[225px] sm:min-h-[245px]'
-          }`}
+          class={`qs-bento-card group relative overflow-hidden rounded-2xl border flex flex-col justify-between p-[var(--space-3)] sm:p-[var(--space-4)] min-h-[164px] md:min-h-[176px] min-w-0 select-none ${spanClass}`}
         >
-          {/* Text Header */}
           <div class="relative z-10 min-w-0">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-medium text-(--color-body-warm) dark:text-[#B5AEA3]">
+              <span class="text-xs font-medium text-(--color-body-warm) dark:text-[#B5AEA3] truncate">
                 {item.situationLabel}
               </span>
               <span
                 data-last-used-badge
                 hidden
-                class="qs-last-used items-center gap-1.5 text-[11px] font-semibold text-(--color-accent) dark:text-(--color-accent-text-dark) whitespace-nowrap"
+                class="qs-last-used items-center gap-1 text-[11px] font-semibold text-(--color-accent) dark:text-(--color-accent-text-dark) whitespace-nowrap shrink-0"
               >
                 <span class="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true"></span>
                 Last used
               </span>
             </div>
 
-            <h3
-              class={`mt-1.5 font-serif font-semibold tracking-[-0.02em] text-(--color-ink-warm) dark:text-[#F4EFE6] ${
-                isFeatured
-                  ? 'text-[26px] sm:text-[32px] leading-[1.08]'
-                  : 'text-[19px] sm:text-[21px] leading-[1.15]'
-              }`}
-            >
+            <h3 class="mt-1 font-serif font-semibold tracking-[-0.02em] text-[17px] sm:text-[19px] leading-[1.12] text-(--color-ink-warm) dark:text-[#F4EFE6]">
               {item.title}
             </h3>
 
-            <p
-              class={`mt-1.5 text-(--color-body-warm) dark:text-[#B5AEA3] leading-snug text-pretty ${
-                isFeatured ? 'text-sm sm:text-[15px] max-w-[34ch]' : 'text-[13px] sm:text-sm'
-              }`}
-            >
+            <p class="mt-1 text-xs leading-snug text-(--color-body-warm) dark:text-[#B5AEA3] text-pretty">
               {item.description}
             </p>
           </div>
 
-          {/* Paper Thumbnail + Arrow */}
-          <div
-            class={`relative mt-4 flex items-end justify-between gap-3 ${
-              isFeatured ? 'pt-3' : 'pt-1'
-            }`}
-          >
-            <span
-              class="inline-flex items-center gap-1 text-xs font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] shrink-0 pb-1"
-            >
-              <span>{isFeatured ? 'Open invoice' : 'Open'}</span>
+          <div class="relative mt-2 flex items-end justify-between gap-2">
+            <span class="inline-flex items-center gap-1 text-xs font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] shrink-0 pb-0.5">
+              <span>Open</span>
               <svg
                 class="qs-card-arrow w-3.5 h-3.5 shrink-0"
                 fill="none"
@@ -131,14 +170,12 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
 
             <div
               class={`qs-thumb-frame pointer-events-none ${
-                isFeatured
-                  ? 'w-[74%] sm:w-[70%] max-w-[380px] -mb-8 sm:-mb-12 -mr-3 sm:-mr-5'
-                  : isLast
-                    ? 'w-[46%] sm:w-[44%] md:w-[66%] max-w-[175px] -mb-7 -mr-2'
-                    : 'w-[76%] sm:w-[68%] max-w-[165px] -mb-7 -mr-2'
+                isLast
+                  ? 'w-[38%] sm:w-[34%] md:w-[56%] max-w-[135px] -mb-5 -mr-2'
+                  : 'w-[66%] sm:w-[58%] max-w-[138px] -mb-5 -mr-2'
               }`}
             >
-              <DocThumb type={item.documentType} featured={isFeatured} />
+              <DocThumb type={item.documentType} featured={false} />
             </div>
           </div>
         </a>
@@ -171,15 +208,15 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
 
   .qs-thumb-frame :global(.doc-thumb-sheet) {
     box-shadow:
-      0 2px 6px rgba(24, 22, 20, 0.06),
-      0 12px 24px -8px rgba(24, 22, 20, 0.14);
+      0 2px 5px rgba(24, 22, 20, 0.06),
+      0 10px 20px -6px rgba(24, 22, 20, 0.14);
     transition: box-shadow 200ms var(--ease-out-expo);
   }
 
   :global(html.dark) .qs-thumb-frame :global(.doc-thumb-sheet) {
     box-shadow:
       0 4px 10px rgba(0, 0, 0, 0.35),
-      0 14px 28px -8px rgba(0, 0, 0, 0.52);
+      0 12px 24px -6px rgba(0, 0, 0, 0.52);
   }
 
   .qs-card-arrow {
@@ -189,11 +226,11 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
   @media (hover: hover) and (pointer: fine) {
     .qs-bento-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 28px -10px rgba(24, 22, 20, 0.14);
+      box-shadow: 0 12px 24px -10px rgba(24, 22, 20, 0.14);
     }
 
     :global(html.dark) .qs-bento-card:hover {
-      box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.55);
     }
 
     .qs-bento-card:hover .qs-thumb-frame {
@@ -203,7 +240,7 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
     .qs-bento-card:hover .qs-thumb-frame :global(.doc-thumb-sheet) {
       box-shadow:
         0 4px 10px rgba(24, 22, 20, 0.08),
-        0 18px 32px -8px rgba(24, 22, 20, 0.2);
+        0 16px 28px -8px rgba(24, 22, 20, 0.2);
     }
 
     .qs-bento-card:hover .qs-card-arrow {

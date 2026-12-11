@@ -10,12 +10,12 @@ const defaultDraftHref = resolveDraftHref(false);
   data-draft-href={defaultDraftHref}
   aria-labelledby="continue-drafts-heading"
   hidden
-  class="continue-drafts-section mb-16 lg:mb-24 no-print"
+  class="continue-drafts-section mb-[var(--space-8)] md:mb-[var(--space-12)] no-print"
 >
-  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-5 sm:mb-6">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-[var(--space-4)]">
     <h2
       id="continue-drafts-heading"
-      class="font-serif font-semibold text-[clamp(1.4rem,2.4vw,1.9rem)] tracking-[-0.02em] leading-[1.15] text-(--color-ink-warm) dark:text-[#F4EFE6]"
+      class="font-serif font-semibold text-[clamp(1.25rem,1.9vw,1.5rem)] tracking-[-0.02em] leading-[1.15] text-(--color-ink-warm) dark:text-[#F4EFE6]"
     >
       Pick up where you left off
     </h2>
@@ -33,11 +33,20 @@ const defaultDraftHref = resolveDraftHref(false);
 
   <div
     id="continue-drafts-grid"
-    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch"
+    class="drafts-scroll-track flex overflow-x-auto snap-x snap-mandatory gap-[var(--space-3)] -mx-4 px-4 pb-0.5 lg:grid lg:grid-cols-3 lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible items-stretch"
   ></div>
 </section>
 
 <style>
+  .drafts-scroll-track {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .drafts-scroll-track::-webkit-scrollbar {
+    display: none;
+  }
+
   :global(.draft-chip-shell) {
     display: grid;
     grid-template-rows: 1fr;
@@ -81,13 +90,13 @@ const defaultDraftHref = resolveDraftHref(false);
       box-shadow 200ms var(--ease-out-expo);
     box-shadow:
       0 2px 5px rgba(24, 22, 20, 0.06),
-      0 10px 20px -8px rgba(24, 22, 20, 0.14);
+      0 8px 16px -6px rgba(24, 22, 20, 0.14);
   }
 
   :global(html.dark .draft-thumb-paper) {
     box-shadow:
-      0 4px 10px rgba(0, 0, 0, 0.35),
-      0 12px 24px -8px rgba(0, 0, 0, 0.5);
+      0 3px 8px rgba(0, 0, 0, 0.35),
+      0 10px 20px -6px rgba(0, 0, 0, 0.5);
   }
 
   :global(.draft-open-arrow) {
@@ -103,18 +112,18 @@ const defaultDraftHref = resolveDraftHref(false);
 
   @media (hover: hover) and (pointer: fine) {
     :global(.draft-chip-card:hover) {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: #cfc5b3;
-      box-shadow: 0 10px 24px -10px rgba(24, 22, 20, 0.16);
+      box-shadow: 0 8px 18px -8px rgba(24, 22, 20, 0.16);
     }
 
     :global(html.dark .draft-chip-card:hover) {
       border-color: #423c36;
-      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.55);
     }
 
     :global(.draft-chip-card:hover .draft-thumb-paper) {
-      transform: translateY(-4px) rotate(var(--draft-tilt-hover, -0.4deg));
+      transform: translateY(-2px) rotate(var(--draft-tilt-hover, -0.4deg));
     }
 
     :global(.draft-chip-card:hover .draft-open-arrow) {
@@ -138,7 +147,7 @@ const defaultDraftHref = resolveDraftHref(false);
   }
 
   :global(.draft-chip-card:active) {
-    transform: scale(0.98);
+    transform: scale(0.985);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -305,7 +314,6 @@ const defaultDraftHref = resolveDraftHref(false);
             const hasAmount = total > 0;
             const hasContent = hasClient || fullInspection.hasRealItems || fullInspection.hasRealFrom || hasAmount;
 
-            // Drop empty drafts (no client, no items/edits, no amount)
             if (!hasContent) continue;
 
             candidates.push({
@@ -386,61 +394,48 @@ const defaultDraftHref = resolveDraftHref(false);
       }
     }
 
-    function buildMiniPaper(chip, index, isSingleFeatured) {
+    function buildCompactPaper(chip, index, isSingle) {
       const paper = document.createElement('div');
       const [tilt, tiltHover] = TILTS[index % TILTS.length];
       paper.style.setProperty('--draft-tilt', tilt);
       paper.style.setProperty('--draft-tilt-hover', tiltHover);
       paper.setAttribute('aria-hidden', 'true');
-      paper.className = isSingleFeatured
-        ? 'draft-thumb-paper w-full sm:w-52 shrink-0 bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#DFD8CB] dark:border-[#3D3731] rounded-[3px] p-3.5 text-[#181614] dark:text-[#EDE7DC] select-none'
-        : 'draft-thumb-paper w-full bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#DFD8CB] dark:border-[#3D3731] rounded-[3px] p-3 text-[#181614] dark:text-[#EDE7DC] select-none';
+      paper.className = isSingle
+        ? 'draft-thumb-paper w-[84px] sm:w-[96px] shrink-0 bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#DFD8CB] dark:border-[#3D3731] rounded-[3px] p-2 text-[#181614] dark:text-[#EDE7DC] select-none'
+        : 'draft-thumb-paper w-[74px] sm:w-[82px] shrink-0 bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#DFD8CB] dark:border-[#3D3731] rounded-[3px] p-2 text-[#181614] dark:text-[#EDE7DC] select-none';
 
       const head = document.createElement('div');
-      head.className = 'flex items-center justify-between gap-2 pb-1.5 border-b border-[#EAE4D8] dark:border-[#3C3630]';
+      head.className = 'flex items-center justify-between gap-1 pb-1 border-b border-[#EAE4D8] dark:border-[#3C3630]';
 
       const typeBadge = document.createElement('span');
-      typeBadge.className = 'text-[8px] font-semibold tracking-wider uppercase';
-      typeBadge.textContent = chip.documentType === 'invoice' ? 'INVOICE' : 'QUOTE';
+      typeBadge.className = 'text-[6.5px] font-semibold tracking-wider uppercase';
+      typeBadge.textContent = chip.documentType === 'invoice' ? 'INV' : 'QUO';
 
-      const clientLabel = document.createElement('span');
-      clientLabel.className = 'text-[9px] text-[#534D46] dark:text-[#B5AEA3] truncate max-w-[115px]';
-      clientLabel.textContent = chip.clientName || 'Saved draft';
+      const dot = document.createElement('span');
+      dot.className = 'h-1 w-5 rounded-full bg-[#534D46]/35 dark:bg-[#B5AEA3]/35';
 
       head.appendChild(typeBadge);
-      head.appendChild(clientLabel);
+      head.appendChild(dot);
 
-      const lines = document.createElement('div');
-      lines.className = 'py-2 space-y-1.5';
-      for (let i = 0; i < 2; i++) {
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-2';
-        const l1 = document.createElement('span');
-        l1.className = i === 0
-          ? 'h-1.5 w-20 rounded-full bg-[#181614]/50 dark:bg-[#EDE7DC]/50'
-          : 'h-1.5 w-14 rounded-full bg-[#181614]/35 dark:bg-[#EDE7DC]/35';
-        const l2 = document.createElement('span');
-        l2.className = 'h-1.5 w-7 rounded-full bg-[#181614]/60 dark:bg-[#EDE7DC]/60';
-        row.appendChild(l1);
-        row.appendChild(l2);
-        lines.appendChild(row);
-      }
+      const mid = document.createElement('div');
+      mid.className = 'py-1.5 space-y-1';
+      const l1 = document.createElement('span');
+      l1.className = 'block h-1 w-full rounded-full bg-[#181614]/45 dark:bg-[#EDE7DC]/45';
+      const l2 = document.createElement('span');
+      l2.className = 'block h-1 w-3/4 rounded-full bg-[#181614]/30 dark:bg-[#EDE7DC]/30';
+      mid.appendChild(l1);
+      mid.appendChild(l2);
 
       const foot = document.createElement('div');
-      foot.className = 'pt-1.5 border-t border-[#EAE4D8] dark:border-[#3C3630] flex items-center justify-between';
-      const totalLabel = document.createElement('span');
-      totalLabel.className = 'text-[8px] text-[#534D46] dark:text-[#B5AEA3]';
-      totalLabel.textContent = chip.documentType === 'invoice' ? 'Total due' : 'Estimate';
-
+      foot.className = 'pt-1 border-t border-[#EAE4D8] dark:border-[#3C3630] flex items-center justify-between';
       const totalVal = document.createElement('span');
-      totalVal.className = 'text-[10px] font-bold font-mono tabular-nums';
-      totalVal.textContent = chip.formattedAmount || '—';
+      totalVal.className = 'text-[8px] font-bold font-mono tabular-nums ml-auto';
+      totalVal.textContent = chip.formattedAmount || 'Draft';
 
-      foot.appendChild(totalLabel);
       foot.appendChild(totalVal);
 
       paper.appendChild(head);
-      paper.appendChild(lines);
+      paper.appendChild(mid);
       paper.appendChild(foot);
       return paper;
     }
@@ -471,20 +466,56 @@ const defaultDraftHref = resolveDraftHref(false);
       return svg;
     }
 
-    function buildChipElement(chip, index, isSingleFeatured) {
+    function buildChipElement(chip, index, totalCount) {
+      const isSingle = totalCount === 1;
       const shell = document.createElement('div');
-      shell.className = 'draft-chip-shell';
+      shell.className = isSingle
+        ? 'draft-chip-shell w-full'
+        : 'draft-chip-shell w-[84%] sm:w-[48%] shrink-0 snap-start lg:w-auto lg:shrink';
       shell.setAttribute('data-draft-id', chip.id);
 
       const inner = document.createElement('div');
       inner.className = 'draft-chip-inner p-0.5 -m-0.5';
 
       const card = document.createElement('article');
-      card.className = isSingleFeatured
-        ? 'draft-chip-card group rounded-2xl border border-(--color-hairline-warm) dark:border-[#302C27] bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 overflow-hidden'
-        : 'draft-chip-card group h-full rounded-2xl border border-(--color-hairline-warm) dark:border-[#302C27] bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) p-4 sm:p-5 flex flex-col justify-between gap-4 overflow-hidden';
+      card.className =
+        'draft-chip-card group h-full rounded-xl border border-(--color-hairline-warm) dark:border-[#302C27] bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) p-[var(--space-3)] md:px-[var(--space-4)] md:py-[var(--space-3)] flex items-center gap-[var(--space-3)] min-h-[84px] overflow-hidden';
 
-      // Small Discard icon button placed in footer row (never overlaps mini paper)
+      // Left: Compact tilted paper thumbnail
+      const paperEl = buildCompactPaper(chip, index, isSingle);
+
+      // Center: Title + Time + inline Open arrow (whole card stretched link)
+      const metaWrap = document.createElement('div');
+      metaWrap.className = 'min-w-0 flex-1';
+
+      const titleEl = document.createElement('h3');
+      titleEl.className = isSingle
+        ? 'font-serif font-semibold text-base sm:text-lg leading-tight text-(--color-ink-warm) dark:text-[#F4EFE6] truncate'
+        : 'font-serif font-semibold text-[15px] sm:text-base leading-tight text-(--color-ink-warm) dark:text-[#F4EFE6] truncate';
+      titleEl.textContent = chip.humanTitle;
+      titleEl.setAttribute('title', chip.humanTitle);
+
+      const subRow = document.createElement('div');
+      subRow.className = 'mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-(--color-body-warm) dark:text-[#B5AEA3]';
+
+      const timeEl = document.createElement('span');
+      timeEl.className = 'tabular-nums truncate';
+      timeEl.textContent = chip.relativeTime;
+
+      const openLink = document.createElement('a');
+      openLink.href = draftHref;
+      openLink.className =
+        'draft-open-link inline-flex items-center gap-1 font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] select-none';
+      openLink.setAttribute('aria-label', `Open ${chip.humanTitle}`);
+      openLink.appendChild(createArrowIcon());
+
+      subRow.appendChild(timeEl);
+      subRow.appendChild(openLink);
+
+      metaWrap.appendChild(titleEl);
+      metaWrap.appendChild(subRow);
+
+      // Right: Small Discard icon button with inline confirmation
       const discardWrap = document.createElement('div');
       discardWrap.className = 'relative z-10 flex items-center gap-1 shrink-0';
 
@@ -503,14 +534,14 @@ const defaultDraftHref = resolveDraftHref(false);
       const confirmBtn = document.createElement('button');
       confirmBtn.type = 'button';
       confirmBtn.className =
-        'min-h-[36px] px-2.5 inline-flex items-center justify-center rounded-md text-xs font-semibold text-(--color-error-deep) dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer select-none';
+        'min-h-[36px] px-2 inline-flex items-center justify-center rounded-md text-xs font-semibold text-(--color-error-deep) dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer select-none';
       confirmBtn.textContent = 'Remove';
       confirmBtn.setAttribute('aria-label', `Confirm removing ${chip.humanTitle}`);
 
       const cancelBtn = document.createElement('button');
       cancelBtn.type = 'button';
       cancelBtn.className =
-        'min-h-[36px] px-2.5 inline-flex items-center justify-center rounded-md text-xs font-medium text-(--color-body-warm) dark:text-[#B5AEA3] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer select-none';
+        'min-h-[36px] px-2 inline-flex items-center justify-center rounded-md text-xs font-medium text-(--color-body-warm) dark:text-[#B5AEA3] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer select-none';
       cancelBtn.textContent = 'Cancel';
 
       confirmGroup.appendChild(confirmBtn);
@@ -546,7 +577,7 @@ const defaultDraftHref = resolveDraftHref(false);
           if (grid.children.length === 0) {
             section.hidden = true;
           } else if (grid.children.length === 1) {
-            grid.className = 'grid grid-cols-1 max-w-2xl items-stretch';
+            grid.className = 'grid grid-cols-1 max-w-xl items-stretch';
           }
         }, delay);
       });
@@ -554,58 +585,9 @@ const defaultDraftHref = resolveDraftHref(false);
       discardWrap.appendChild(discardBtn);
       discardWrap.appendChild(confirmGroup);
 
-      // Tilted paper thumbnail
-      const paperWrap = document.createElement('div');
-      paperWrap.className = isSingleFeatured ? 'pt-1 sm:pt-0' : 'pt-1 px-1';
-      paperWrap.appendChild(buildMiniPaper(chip, index, isSingleFeatured));
-
-      // Meta + Footer Action Row
-      const metaWrap = document.createElement('div');
-      metaWrap.className = 'min-w-0 flex-1 flex flex-col justify-between gap-2';
-
-      const textGroup = document.createElement('div');
-      textGroup.className = 'min-w-0';
-
-      const titleEl = document.createElement('h3');
-      titleEl.className = isSingleFeatured
-        ? 'font-serif font-semibold text-xl sm:text-2xl text-(--color-ink-warm) dark:text-[#F4EFE6] truncate'
-        : 'font-serif font-semibold text-lg text-(--color-ink-warm) dark:text-[#F4EFE6] truncate';
-      titleEl.textContent = chip.humanTitle;
-      titleEl.setAttribute('title', chip.humanTitle);
-
-      const timeEl = document.createElement('p');
-      timeEl.className =
-        'mt-1 text-xs text-(--color-body-warm) dark:text-[#B5AEA3] tabular-nums truncate';
-      timeEl.textContent = chip.relativeTime;
-
-      textGroup.appendChild(titleEl);
-      textGroup.appendChild(timeEl);
-
-      const actionRow = document.createElement('div');
-      actionRow.className = 'flex items-center justify-between gap-2';
-
-      const openLink = document.createElement('a');
-      openLink.href = draftHref;
-      openLink.className =
-        'draft-open-link min-h-[44px] inline-flex items-center gap-1.5 text-xs font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] select-none';
-      const openText = document.createElement('span');
-      openText.textContent = 'Continue editing';
-      openLink.appendChild(openText);
-      openLink.appendChild(createArrowIcon());
-
-      actionRow.appendChild(openLink);
-      actionRow.appendChild(discardWrap);
-
-      metaWrap.appendChild(textGroup);
-      metaWrap.appendChild(actionRow);
-
-      if (isSingleFeatured) {
-        card.appendChild(metaWrap);
-        card.appendChild(paperWrap);
-      } else {
-        card.appendChild(paperWrap);
-        card.appendChild(metaWrap);
-      }
+      card.appendChild(paperEl);
+      card.appendChild(metaWrap);
+      card.appendChild(discardWrap);
 
       inner.appendChild(card);
       shell.appendChild(inner);
@@ -618,15 +600,15 @@ const defaultDraftHref = resolveDraftHref(false);
       return;
     }
 
-    const isSingle = drafts.length === 1;
-    if (isSingle) {
-      grid.className = 'grid grid-cols-1 max-w-2xl items-stretch';
+    if (drafts.length === 1) {
+      grid.className = 'grid grid-cols-1 max-w-xl items-stretch';
     } else if (drafts.length === 2) {
-      grid.className = 'grid grid-cols-1 md:grid-cols-2 max-w-4xl gap-4 items-stretch';
+      grid.className =
+        'drafts-scroll-track flex overflow-x-auto snap-x snap-mandatory gap-[var(--space-3)] -mx-4 px-4 pb-0.5 lg:grid lg:grid-cols-2 lg:max-w-3xl lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible items-stretch';
     }
 
     for (let i = 0; i < drafts.length; i++) {
-      grid.appendChild(buildChipElement(drafts[i], i, isSingle));
+      grid.appendChild(buildChipElement(drafts[i], i, drafts.length));
     }
     section.hidden = false;
 

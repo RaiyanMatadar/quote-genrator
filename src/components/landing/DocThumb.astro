@@ -13,64 +13,60 @@ const { type, featured = false } = Astro.props;
 {type === 'invoice' && (
   <div
     class={`doc-thumb-sheet w-full bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#DFD8CB] dark:border-[#3D3731] rounded-[3px] text-[#181614] dark:text-[#EDE7DC] select-none ${
-      featured ? 'p-4 sm:p-5 aspect-[210/245]' : 'p-3 aspect-[210/250]'
+      featured ? 'p-3 sm:p-4 aspect-[210/210]' : 'p-2.5 aspect-[210/155]'
     }`}
     aria-hidden="true"
   >
     {/* Header + Logo Square */}
-    <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#EAE4D8] dark:border-[#3C3630]">
-      <div class="flex items-center gap-2">
-        <span class="w-4 h-4 rounded-[2px] border border-[#D4CCB9] dark:border-[#4A433B] bg-[#F8F5EE] dark:bg-[#221E1B] shrink-0"></span>
+    <div class="flex items-start justify-between gap-2 pb-2 border-b border-[#EAE4D8] dark:border-[#3C3630]">
+      <div class="flex items-center gap-1.5">
+        <span class="w-3.5 h-3.5 rounded-[2px] border border-[#D4CCB9] dark:border-[#4A433B] bg-[#F8F5EE] dark:bg-[#221E1B] shrink-0"></span>
         <div class="space-y-1">
-          <span class="block h-1.5 w-14 rounded-full bg-[#181614]/80 dark:bg-[#EDE7DC]/80"></span>
-          <span class="block h-1 w-9 rounded-full bg-[#534D46]/40 dark:bg-[#B5AEA3]/40"></span>
+          <span class="block h-1.5 w-12 rounded-full bg-[#181614]/80 dark:bg-[#EDE7DC]/80"></span>
+          <span class="block h-1 w-8 rounded-full bg-[#534D46]/40 dark:bg-[#B5AEA3]/40"></span>
         </div>
       </div>
       <div class="text-right">
-        <span class="block text-[9px] sm:text-[10px] font-semibold tracking-wider text-[#181614] dark:text-[#EDE7DC]">
+        <span class="block text-[8px] sm:text-[9px] font-semibold tracking-wider text-[#181614] dark:text-[#EDE7DC]">
           INVOICE
         </span>
-        <span class="block mt-0.5 h-1 w-8 ml-auto rounded-full bg-[#534D46]/45 dark:bg-[#B5AEA3]/45"></span>
+        <span class="block mt-0.5 h-1 w-7 ml-auto rounded-full bg-[#534D46]/45 dark:bg-[#B5AEA3]/45"></span>
       </div>
     </div>
 
     {/* Bill To Row */}
-    <div class="grid grid-cols-2 gap-3 py-2 border-b border-[#F1ECE2] dark:border-[#342F2A]">
+    <div class="grid grid-cols-2 gap-2 py-1.5 border-b border-[#F1ECE2] dark:border-[#342F2A]">
       <div class="space-y-1">
-        <span class="block h-1 w-7 rounded-full bg-[#534D46]/35 dark:bg-[#B5AEA3]/35"></span>
-        <span class="block h-1.5 w-16 rounded-full bg-[#181614]/65 dark:bg-[#EDE7DC]/65"></span>
+        <span class="block h-1 w-6 rounded-full bg-[#534D46]/35 dark:bg-[#B5AEA3]/35"></span>
+        <span class="block h-1.5 w-14 rounded-full bg-[#181614]/65 dark:bg-[#EDE7DC]/65"></span>
       </div>
       <div class="space-y-1 flex flex-col items-end">
-        <span class="block h-1 w-8 rounded-full bg-[#534D46]/35 dark:bg-[#B5AEA3]/35"></span>
-        <span class="block h-1.5 w-12 rounded-full bg-[#181614]/55 dark:bg-[#EDE7DC]/55"></span>
+        <span class="block h-1 w-7 rounded-full bg-[#534D46]/35 dark:bg-[#B5AEA3]/35"></span>
+        <span class="block h-1.5 w-10 rounded-full bg-[#181614]/55 dark:bg-[#EDE7DC]/55"></span>
       </div>
     </div>
 
     {/* Mini Item Table */}
-    <div class="py-2 space-y-1.5">
-      <div class="flex items-center justify-between text-[7px] text-[#534D46]/70 dark:text-[#B5AEA3]/70 pb-1 border-b border-[#EAE4D8] dark:border-[#3C3630]">
-        <span class="h-1 w-10 rounded-full bg-[#534D46]/35 dark:bg-[#B5AEA3]/35"></span>
-        <span class="h-1 w-6 rounded-full bg-[#534D46]/35 dark:bg-[#B5AEA3]/35"></span>
+    <div class="py-1.5 space-y-1">
+      <div class="flex items-center justify-between gap-2 py-0.5">
+        <span class="h-1.5 w-20 rounded-full bg-[#181614]/55 dark:bg-[#EDE7DC]/55"></span>
+        <span class="h-1.5 w-7 rounded-full bg-[#181614]/75 dark:bg-[#EDE7DC]/75"></span>
       </div>
       <div class="flex items-center justify-between gap-2 py-0.5">
-        <span class="h-1.5 w-24 rounded-full bg-[#181614]/55 dark:bg-[#EDE7DC]/55"></span>
+        <span class="h-1.5 w-16 rounded-full bg-[#181614]/50 dark:bg-[#EDE7DC]/50"></span>
         <span class="h-1.5 w-8 rounded-full bg-[#181614]/75 dark:bg-[#EDE7DC]/75"></span>
       </div>
       <div class="flex items-center justify-between gap-2 py-0.5">
-        <span class="h-1.5 w-20 rounded-full bg-[#181614]/50 dark:bg-[#EDE7DC]/50"></span>
-        <span class="h-1.5 w-9 rounded-full bg-[#181614]/75 dark:bg-[#EDE7DC]/75"></span>
-      </div>
-      <div class="flex items-center justify-between gap-2 py-0.5">
-        <span class="h-1.5 w-16 rounded-full bg-[#181614]/45 dark:bg-[#EDE7DC]/45"></span>
-        <span class="h-1.5 w-7 rounded-full bg-[#181614]/70 dark:bg-[#EDE7DC]/70"></span>
+        <span class="h-1.5 w-14 rounded-full bg-[#181614]/45 dark:bg-[#EDE7DC]/45"></span>
+        <span class="h-1.5 w-6 rounded-full bg-[#181614]/70 dark:bg-[#EDE7DC]/70"></span>
       </div>
     </div>
 
     {/* Shaded Total Box */}
-    <div class="mt-2 pt-2 border-t border-[#EAE4D8] dark:border-[#3C3630] flex justify-end">
-      <div class="px-2.5 py-1.5 rounded-[3px] bg-[#F5F1E8] dark:bg-[#211E1B] border border-[#E5DEC9] dark:border-[#3C3630] flex items-center gap-3">
-        <span class="text-[8px] font-medium text-[#534D46] dark:text-[#B5AEA3]">Total</span>
-        <span class="text-[10px] font-bold font-mono tabular-nums text-[#181614] dark:text-[#F4EFE6]">$6,000</span>
+    <div class="mt-1.5 pt-1.5 border-t border-[#EAE4D8] dark:border-[#3C3630] flex justify-end">
+      <div class="px-2 py-1 rounded-[3px] bg-[#F5F1E8] dark:bg-[#211E1B] border border-[#E5DEC9] dark:border-[#3C3630] flex items-center gap-2">
+        <span class="text-[7px] font-medium text-[#534D46] dark:text-[#B5AEA3]">Total</span>
+        <span class="text-[9px] font-bold font-mono tabular-nums text-[#181614] dark:text-[#F4EFE6]">$6,000</span>
       </div>
     </div>
   </div>
@@ -78,131 +74,118 @@ const { type, featured = false } = Astro.props;
 
 {type === 'quote' && (
   <div
-    class="doc-thumb-sheet w-full bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#D4DDD3] dark:border-[#374237] rounded-[3px] p-3 aspect-[210/220] text-[#181614] dark:text-[#EDE7DC] select-none flex flex-col justify-between"
+    class="doc-thumb-sheet w-full bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#D4DDD3] dark:border-[#374237] rounded-[3px] p-2.5 aspect-[210/155] text-[#181614] dark:text-[#EDE7DC] select-none flex flex-col justify-between"
     aria-hidden="true"
   >
     <div>
-      <div class="flex items-center justify-between pb-2 border-b border-[#E7EDE6] dark:border-[#354035]">
-        <span class="text-[8px] font-semibold tracking-wider">QUOTE</span>
-        <span class="h-1 w-7 rounded-full bg-[#534D46]/40 dark:bg-[#B5AEA3]/40"></span>
+      <div class="flex items-center justify-between pb-1.5 border-b border-[#E7EDE6] dark:border-[#354035]">
+        <span class="text-[7px] font-semibold tracking-wider">QUOTE</span>
+        <span class="h-1 w-6 rounded-full bg-[#534D46]/40 dark:bg-[#B5AEA3]/40"></span>
       </div>
-      <div class="mt-2.5 space-y-2">
+      <div class="mt-1.5 space-y-1.5">
         <div class="flex items-center justify-between">
-          <span class="h-1.5 w-16 rounded-full bg-[#181614]/60 dark:bg-[#EDE7DC]/60"></span>
+          <span class="h-1.5 w-14 rounded-full bg-[#181614]/60 dark:bg-[#EDE7DC]/60"></span>
+          <span class="h-1.5 w-5 rounded-full bg-[#181614]/70 dark:bg-[#EDE7DC]/70"></span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="h-1.5 w-11 rounded-full bg-[#181614]/50 dark:bg-[#EDE7DC]/50"></span>
           <span class="h-1.5 w-6 rounded-full bg-[#181614]/70 dark:bg-[#EDE7DC]/70"></span>
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="h-1.5 w-14 rounded-full bg-[#181614]/50 dark:bg-[#EDE7DC]/50"></span>
-          <span class="h-1.5 w-7 rounded-full bg-[#181614]/70 dark:bg-[#EDE7DC]/70"></span>
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="h-1.5 w-12 rounded-full bg-[#181614]/45 dark:bg-[#EDE7DC]/45"></span>
-          <span class="h-1.5 w-5 rounded-full bg-[#181614]/65 dark:bg-[#EDE7DC]/65"></span>
         </div>
       </div>
     </div>
 
-    {/* Valid Until Stamp */}
-    <div class="pt-2 border-t border-[#E7EDE6] dark:border-[#354035] flex items-center justify-between gap-2">
-      <span class="px-1.5 py-0.5 rounded-[2px] border border-[#6E856D]/55 dark:border-[#7B9479]/55 text-[7px] font-semibold tracking-wider text-[#384C37] dark:text-[#B4CCB2]">
+    <div class="pt-1.5 border-t border-[#E7EDE6] dark:border-[#354035] flex items-center justify-between gap-1.5">
+      <span class="px-1 py-0.5 rounded-[2px] border border-[#6E856D]/55 dark:border-[#7B9479]/55 text-[6px] font-semibold tracking-wider text-[#384C37] dark:text-[#B4CCB2]">
         VALID UNTIL
       </span>
-      <span class="h-1.5 w-8 rounded-full bg-[#181614]/75 dark:bg-[#EDE7DC]/75"></span>
+      <span class="h-1.5 w-7 rounded-full bg-[#181614]/75 dark:bg-[#EDE7DC]/75"></span>
     </div>
   </div>
 )}
 
 {type === 'estimate' && (
   <div
-    class="doc-thumb-sheet w-full bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#E3D4CC] dark:border-[#423530] rounded-[3px] p-3 aspect-[210/220] text-[#181614] dark:text-[#EDE7DC] select-none flex flex-col justify-between"
+    class="doc-thumb-sheet w-full bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#E3D4CC] dark:border-[#423530] rounded-[3px] p-2.5 aspect-[210/155] text-[#181614] dark:text-[#EDE7DC] select-none flex flex-col justify-between"
     aria-hidden="true"
   >
     <div>
-      <div class="flex items-center justify-between pb-2 border-b border-[#F0E5DF] dark:border-[#3C302B]">
-        <span class="text-[8px] font-semibold tracking-wider">ESTIMATE</span>
-        <span class="h-1 w-6 rounded-full bg-[#534D46]/40 dark:bg-[#B5AEA3]/40"></span>
+      <div class="flex items-center justify-between pb-1.5 border-b border-[#F0E5DF] dark:border-[#3C302B]">
+        <span class="text-[7px] font-semibold tracking-wider">ESTIMATE</span>
+        <span class="h-1 w-5 rounded-full bg-[#534D46]/40 dark:bg-[#B5AEA3]/40"></span>
       </div>
 
-      {/* Prominent Range Callout */}
-      <div class="mt-2.5 p-2 rounded-[3px] bg-[#FBF4F0] dark:bg-[#231C19] border border-[#E8D5CC] dark:border-[#463630]">
-        <span class="block text-[7px] text-[#534D46] dark:text-[#B5AEA3]">Estimated range</span>
-        <span class="block mt-0.5 text-[10px] font-bold font-mono tabular-nums text-[#181614] dark:text-[#F4EFE6]">
+      <div class="mt-1.5 p-1.5 rounded-[3px] bg-[#FBF4F0] dark:bg-[#231C19] border border-[#E8D5CC] dark:border-[#463630]">
+        <span class="block text-[6px] text-[#534D46] dark:text-[#B5AEA3]">Range</span>
+        <span class="block text-[9px] font-bold font-mono tabular-nums text-[#181614] dark:text-[#F4EFE6]">
           $1.8k – $2.4k
         </span>
       </div>
     </div>
 
-    <div class="space-y-1.5 pt-2">
+    <div class="space-y-1 pt-1.5">
       <span class="block h-1.5 w-full rounded-full bg-[#181614]/45 dark:bg-[#EDE7DC]/45"></span>
-      <span class="block h-1.5 w-4/5 rounded-full bg-[#181614]/35 dark:bg-[#EDE7DC]/35"></span>
+      <span class="block h-1.5 w-3/4 rounded-full bg-[#181614]/35 dark:bg-[#EDE7DC]/35"></span>
     </div>
   </div>
 )}
 
 {type === 'receipt' && (
   <div
-    class="doc-thumb-sheet w-[76%] mx-auto bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#D1DBE3] dark:border-[#34404A] rounded-[3px] p-2.5 aspect-[160/225] text-[#181614] dark:text-[#EDE7DC] select-none flex flex-col justify-between"
+    class="doc-thumb-sheet w-[72%] mx-auto bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#D1DBE3] dark:border-[#34404A] rounded-[3px] p-2 aspect-[160/165] text-[#181614] dark:text-[#EDE7DC] select-none flex flex-col justify-between"
     aria-hidden="true"
   >
     <div>
-      <div class="text-center pb-1.5 border-b border-dashed border-[#C7D2DB] dark:border-[#3B4752]">
-        <span class="text-[8px] font-semibold tracking-wider">RECEIPT</span>
+      <div class="text-center pb-1 border-b border-dashed border-[#C7D2DB] dark:border-[#3B4752]">
+        <span class="text-[7px] font-semibold tracking-wider">RECEIPT</span>
       </div>
-      <div class="mt-2 space-y-1.5">
+      <div class="mt-1.5 space-y-1">
         <div class="flex justify-between">
-          <span class="h-1.5 w-11 rounded-full bg-[#181614]/50 dark:bg-[#EDE7DC]/50"></span>
-          <span class="h-1.5 w-5 rounded-full bg-[#181614]/70 dark:bg-[#EDE7DC]/70"></span>
+          <span class="h-1.5 w-9 rounded-full bg-[#181614]/50 dark:bg-[#EDE7DC]/50"></span>
+          <span class="h-1.5 w-4 rounded-full bg-[#181614]/70 dark:bg-[#EDE7DC]/70"></span>
         </div>
         <div class="flex justify-between">
-          <span class="h-1.5 w-9 rounded-full bg-[#181614]/45 dark:bg-[#EDE7DC]/45"></span>
-          <span class="h-1.5 w-5 rounded-full bg-[#181614]/70 dark:bg-[#EDE7DC]/70"></span>
+          <span class="h-1.5 w-7 rounded-full bg-[#181614]/45 dark:bg-[#EDE7DC]/45"></span>
+          <span class="h-1.5 w-4 rounded-full bg-[#181614]/70 dark:bg-[#EDE7DC]/70"></span>
         </div>
       </div>
     </div>
 
-    {/* PAID Stamp */}
-    <div class="pt-2 border-t border-dashed border-[#C7D2DB] dark:border-[#3B4752] flex items-center justify-between">
-      <span class="px-1.5 py-0.5 rounded-[2px] border-[1.5px] border-[#496378]/70 dark:border-[#8AA7BF]/70 text-[7px] font-bold tracking-widest text-[#314758] dark:text-[#B5CBE0] -rotate-6">
+    <div class="pt-1.5 border-t border-dashed border-[#C7D2DB] dark:border-[#3B4752] flex items-center justify-between">
+      <span class="px-1 py-0.5 rounded-[2px] border-[1.5px] border-[#496378]/70 dark:border-[#8AA7BF]/70 text-[6px] font-bold tracking-widest text-[#314758] dark:text-[#B5CBE0] -rotate-6">
         PAID
       </span>
-      <span class="text-[9px] font-bold font-mono tabular-nums">$840</span>
+      <span class="text-[8px] font-bold font-mono tabular-nums">$840</span>
     </div>
   </div>
 )}
 
 {type === 'purchase-order' && (
   <div
-    class="doc-thumb-sheet w-full bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#E2D9BE] dark:border-[#423C2C] rounded-[3px] p-3 aspect-[210/220] text-[#181614] dark:text-[#EDE7DC] select-none flex flex-col justify-between"
+    class="doc-thumb-sheet w-full bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#E2D9BE] dark:border-[#423C2C] rounded-[3px] p-2.5 aspect-[210/155] text-[#181614] dark:text-[#EDE7DC] select-none flex flex-col justify-between"
     aria-hidden="true"
   >
     <div>
-      <div class="flex items-center justify-between pb-1.5 border-b border-[#EFE9D6] dark:border-[#3C3728]">
-        <span class="text-[8px] font-semibold tracking-wider">PO #409</span>
-        <span class="h-1 w-6 rounded-full bg-[#534D46]/40 dark:bg-[#B5AEA3]/40"></span>
+      <div class="flex items-center justify-between pb-1 border-b border-[#EFE9D6] dark:border-[#3C3728]">
+        <span class="text-[7px] font-semibold tracking-wider">PO #409</span>
+        <span class="h-1 w-5 rounded-full bg-[#534D46]/40 dark:bg-[#B5AEA3]/40"></span>
       </div>
 
-      {/* Two Address Blocks */}
-      <div class="grid grid-cols-2 gap-2 py-2 border-b border-[#EFE9D6] dark:border-[#3C3728]">
-        <div class="p-1.5 rounded-[2px] bg-[#FAF6EA] dark:bg-[#222017] space-y-1">
-          <span class="block text-[6px] font-semibold text-[#534D46] dark:text-[#B5AEA3]">VENDOR</span>
-          <span class="block h-1 w-9 rounded-full bg-[#181614]/55 dark:bg-[#EDE7DC]/55"></span>
+      <div class="grid grid-cols-2 gap-1.5 py-1.5 border-b border-[#EFE9D6] dark:border-[#3C3728]">
+        <div class="p-1 rounded-[2px] bg-[#FAF6EA] dark:bg-[#222017] space-y-1">
+          <span class="block text-[5.5px] font-semibold text-[#534D46] dark:text-[#B5AEA3]">VENDOR</span>
+          <span class="block h-1 w-7 rounded-full bg-[#181614]/55 dark:bg-[#EDE7DC]/55"></span>
         </div>
-        <div class="p-1.5 rounded-[2px] bg-[#FAF6EA] dark:bg-[#222017] space-y-1">
-          <span class="block text-[6px] font-semibold text-[#534D46] dark:text-[#B5AEA3]">SHIP TO</span>
-          <span class="block h-1 w-9 rounded-full bg-[#181614]/55 dark:bg-[#EDE7DC]/55"></span>
+        <div class="p-1 rounded-[2px] bg-[#FAF6EA] dark:bg-[#222017] space-y-1">
+          <span class="block text-[5.5px] font-semibold text-[#534D46] dark:text-[#B5AEA3]">SHIP TO</span>
+          <span class="block h-1 w-7 rounded-full bg-[#181614]/55 dark:bg-[#EDE7DC]/55"></span>
         </div>
       </div>
     </div>
 
-    {/* Compact Item Grid */}
-    <div class="space-y-1.5 pt-1.5">
+    <div class="space-y-1 pt-1">
       <div class="flex justify-between">
-        <span class="h-1.5 w-16 rounded-full bg-[#181614]/50 dark:bg-[#EDE7DC]/50"></span>
-        <span class="h-1.5 w-6 rounded-full bg-[#181614]/70 dark:bg-[#EDE7DC]/70"></span>
-      </div>
-      <div class="flex justify-between">
-        <span class="h-1.5 w-12 rounded-full bg-[#181614]/45 dark:bg-[#EDE7DC]/45"></span>
-        <span class="h-1.5 w-6 rounded-full bg-[#181614]/70 dark:bg-[#EDE7DC]/70"></span>
+        <span class="h-1.5 w-14 rounded-full bg-[#181614]/50 dark:bg-[#EDE7DC]/50"></span>
+        <span class="h-1.5 w-5 rounded-full bg-[#181614]/70 dark:bg-[#EDE7DC]/70"></span>
       </div>
     </div>
   </div>
@@ -210,24 +193,24 @@ const { type, featured = false } = Astro.props;
 
 {type === 'credit-note' && (
   <div
-    class="doc-thumb-sheet w-full bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#E0D0D4] dark:border-[#423237] rounded-[3px] p-3 aspect-[210/220] text-[#181614] dark:text-[#EDE7DC] select-none flex flex-col justify-between"
+    class="doc-thumb-sheet w-full bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#E0D0D4] dark:border-[#423237] rounded-[3px] p-2.5 aspect-[210/155] text-[#181614] dark:text-[#EDE7DC] select-none flex flex-col justify-between"
     aria-hidden="true"
   >
     <div>
-      <div class="flex items-center justify-between pb-1.5 border-b border-[#EFE3E6] dark:border-[#3D2E33]">
-        <span class="text-[8px] font-semibold tracking-wider">CREDIT</span>
-        <span class="text-[7px] font-mono text-[#534D46] dark:text-[#B5AEA3]">Ref: INV-042</span>
+      <div class="flex items-center justify-between pb-1 border-b border-[#EFE3E6] dark:border-[#3D2E33]">
+        <span class="text-[7px] font-semibold tracking-wider">CREDIT</span>
+        <span class="text-[6px] font-mono text-[#534D46] dark:text-[#B5AEA3]">Ref: INV-042</span>
       </div>
 
-      <div class="mt-2.5 space-y-1.5">
+      <div class="mt-1.5 space-y-1.5">
         <span class="block h-1.5 w-4/5 rounded-full bg-[#181614]/50 dark:bg-[#EDE7DC]/50"></span>
         <span class="block h-1.5 w-3/5 rounded-full bg-[#181614]/40 dark:bg-[#EDE7DC]/40"></span>
       </div>
     </div>
 
-    <div class="pt-2 border-t border-[#EFE3E6] dark:border-[#3D2E33] flex items-center justify-between">
-      <span class="text-[7px] text-[#534D46] dark:text-[#B5AEA3]">Adjustment</span>
-      <span class="text-[10px] font-bold font-mono tabular-nums text-[#7A3541] dark:text-[#E29BA7]">
+    <div class="pt-1.5 border-t border-[#EFE3E6] dark:border-[#3D2E33] flex items-center justify-between">
+      <span class="text-[6.5px] text-[#534D46] dark:text-[#B5AEA3]">Adjustment</span>
+      <span class="text-[9px] font-bold font-mono tabular-nums text-[#7A3541] dark:text-[#E29BA7]">
         -$420
       </span>
     </div>

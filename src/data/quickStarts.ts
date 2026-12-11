@@ -26,6 +26,12 @@ export interface QuickStartItem {
 
 export const GENERATOR_FALLBACK_HREF = '/#editor';
 
+/**
+ * Single switchable constant for the "My Documents" destination.
+ * Update `MY_DOCUMENTS_HREF` (e.g. to '/my-documents/') once the dedicated page exists.
+ */
+export const MY_DOCUMENTS_HREF = '/#editor';
+
 export function resolveQuickStartHref(item: Pick<QuickStartItem, 'href' | 'routeReady'>): string {
   // Flip `routeReady: true` on an item in QUICK_STARTS once its dedicated route is built.
   return item.routeReady ? item.href : GENERATOR_FALLBACK_HREF;

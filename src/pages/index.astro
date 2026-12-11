@@ -5,6 +5,7 @@ import Header from '../components/landing/Header.astro';
 import Hero from '../components/landing/Hero.astro';
 import ContinueDrafts from '../components/landing/ContinueDrafts.astro';
 import QuickStarts from '../components/landing/QuickStarts.astro';
+import DemoAndDocs from '../components/landing/DemoAndDocs.astro';
 import Features from '../components/landing/Features.astro';
 import HowItWorks from '../components/landing/HowItWorks.astro';
 import SeoContent from '../components/landing/SeoContent.astro';
@@ -24,10 +25,11 @@ import { QuoteApp } from '../components/app/QuoteApp';
     <Hero />
 
     <!-- Calm Workspace Shelf: Saved Drafts + Quick-Start Situations -->
-    <div class="bg-(--color-desk) dark:bg-(--color-desk-dark) border-b border-(--color-hairline-warm)/70 dark:border-[#24221F] py-12 sm:py-16 lg:py-20 transition-colors">
+    <div class="bg-(--color-desk) dark:bg-(--color-desk-dark) border-b border-(--color-hairline-warm)/70 dark:border-[#24221F] py-[var(--space-6)] md:py-[var(--space-8)] transition-colors">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ContinueDrafts />
         <QuickStarts />
+        <DemoAndDocs />
       </div>
     </div>
 
