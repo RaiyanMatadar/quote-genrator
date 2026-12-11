@@ -15,18 +15,22 @@
   --color-link-deep: #0761d1;
   --color-link-soft: #d3e5ff;
 
-  /* Editorial Desk Hero & Header Tokens */
-  --color-desk: #F7F4EE;
-  --color-desk-dark: #111110;
+  /* Editorial Desk Hero, Header & Document Shelf Tokens */
+  --color-desk: #F5F1E8;
+  --color-desk-dark: #121110;
+  --color-surface-card: #EAE3D5;
+  --color-surface-card-dark: #1F1C19;
   --color-sheet: #FFFDF9;
   --color-sheet-dark: #1A1917;
-  --color-ink-warm: #181715;
-  --color-body-warm: #524E48;
-  --color-hairline-warm: #E5E0D5;
+  --color-paper: #FFFFFF;
+  --color-paper-dark: #2B2724;
+  --color-ink-warm: #181614;
+  --color-body-warm: #534D46;
+  --color-hairline-warm: #DDD6C8;
   --color-accent: #B84A27;
   --color-accent-hover: #9E3C1D;
   --color-accent-ink: #FFFDF9;
-  --color-accent-text-dark: #E07A56;
+  --color-accent-text-dark: #D96B43;
   --color-error: #ee0000;
   --color-error-deep: #c50000;
   --color-warning: #f5a623;
@@ -61,6 +65,36 @@
   --dur-slow: 500ms;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* 6 desaturated document card tints (light mode) */
+  --tint-invoice-bg: #EDE3D2;
+  --tint-invoice-border: #DED0B9;
+  --tint-quote-bg: #E0E8DF;
+  --tint-quote-border: #CAD7C8;
+  --tint-estimate-bg: #EFE0D8;
+  --tint-estimate-border: #DECAC0;
+  --tint-receipt-bg: #DFE6EC;
+  --tint-receipt-border: #C9D4DE;
+  --tint-po-bg: #EEE6CE;
+  --tint-po-border: #DED3B2;
+  --tint-credit-bg: #ECE0E3;
+  --tint-credit-border: #DBC9CE;
+}
+
+html.dark {
+  /* 6 desaturated document card tints (intentional dark mode) */
+  --tint-invoice-bg: #262018;
+  --tint-invoice-border: #3B3226;
+  --tint-quote-bg: #1A241B;
+  --tint-quote-border: #2B3B2D;
+  --tint-estimate-bg: #261C18;
+  --tint-estimate-border: #3A2B25;
+  --tint-receipt-bg: #192027;
+  --tint-receipt-border: #2A3642;
+  --tint-po-bg: #242116;
+  --tint-po-border: #383322;
+  --tint-credit-bg: #251B1E;
+  --tint-credit-border: #39292E;
 }
 
 /* Custom Base & Reset */
@@ -103,12 +137,12 @@ html {
 
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 
   .dark :focus-visible {
-    outline-color: #f4f4f5;
+    outline-color: var(--color-accent-text-dark);
   }
 
   button,
