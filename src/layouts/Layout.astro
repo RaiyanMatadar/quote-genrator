@@ -12,6 +12,7 @@ interface Props {
   breadcrumbTitle?: string;
   pageType?: "WebPage" | "AboutPage" | "ContactPage";
   noindex?: boolean;
+  preloadDisplayFont?: boolean;
 }
 
 const {
@@ -22,6 +23,7 @@ const {
   breadcrumbTitle,
   pageType = "WebPage",
   noindex = false,
+  preloadDisplayFont = false,
 } = Astro.props;
 
 const siteRoot = "https://quotegeneratorfree.com";
@@ -196,6 +198,16 @@ const jsonLd = noindex
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
 
+    {preloadDisplayFont && (
+      <link
+        rel="preload"
+        href="/fonts/fraunces-latin-wght-normal.woff2"
+        as="font"
+        type="font/woff2"
+        crossorigin
+      />
+    )}
+
     <!-- Favicon & PWA Icons -->
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -211,27 +223,11 @@ const jsonLd = noindex
       (function () {
         try {
           const stored = localStorage.getItem("theme");
-          const systemDark = window.matchMedia(
-            "(prefers-color-scheme: dark)",
-          ).matches;
-          if (stored === "dark" || (!stored && systemDark)) {
+          if (stored === "dark") {
             document.documentElement.classList.add("dark");
           } else {
             document.documentElement.classList.remove("dark");
           }
-
-          // Auto-respond to system theme changes if user hasn't explicitly set preference
-          window
-            .matchMedia("(prefers-color-scheme: dark)")
-            .addEventListener("change", (e) => {
-              if (!localStorage.getItem("theme")) {
-                if (e.matches) {
-                  document.documentElement.classList.add("dark");
-                } else {
-                  document.documentElement.classList.remove("dark");
-                }
-              }
-            });
 
           // Set initial website language and direction (stored preference -> browser language -> "en")
           const supported = new Set([
@@ -301,12 +297,12 @@ const jsonLd = noindex
     <meta name="application-name" content="Quote Generator Free" />
     <meta
       name="theme-color"
-      content="#09090b"
+      content="#111110"
       media="(prefers-color-scheme: dark)"
     />
     <meta
       name="theme-color"
-      content="#ffffff"
+      content="#F7F4EE"
       media="(prefers-color-scheme: light)"
     />
 
@@ -337,7 +333,7 @@ const jsonLd = noindex
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}
   </head>
-  <body id="top" class="bg-[#fafafa] dark:bg-[#09090b] text-[#171717] dark:text-[#ededed] min-h-screen flex flex-col font-sans selection:bg-neutral-900 dark:selection:bg-neutral-100 selection:text-white dark:selection:text-neutral-900">
+  <body id="top" class="bg-(--color-desk) dark:bg-(--color-desk-dark) text-(--color-ink-warm) dark:text-[#F5F2EC] min-h-screen flex flex-col font-sans selection:bg-neutral-900 dark:selection:bg-neutral-100 selection:text-white dark:selection:text-neutral-900">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-neutral-900 focus:text-white dark:focus:bg-white dark:focus:text-neutral-900 focus:text-xs focus:font-semibold focus:shadow-lg"
