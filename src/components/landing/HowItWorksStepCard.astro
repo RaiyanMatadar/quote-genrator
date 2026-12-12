@@ -1,0 +1,252 @@
+---
+// src/components/landing/HowItWorksStepCard.astro
+export interface StepTabVariant {
+  id: string;
+  label: string;
+  windowLabel: string;
+  lightSrc: string;
+  darkSrc: string;
+  alt: string;
+}
+
+interface Props {
+  stepNumber: number;
+  tabs: StepTabVariant[];
+  tablistLabel: string;
+}
+
+const { stepNumber, tabs, tablistLabel } = Astro.props;
+const cardId = `hiw-card-${stepNumber}`;
+---
+
+<div
+  id={cardId}
+  data-hiw-card
+  data-active-index="0"
+  class="hiw-card group relative rounded-2xl sm:rounded-3xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) p-3.5 sm:p-5 min-w-0"
+>
+  <!-- Pill Tabs Bar -->
+  <div
+    role="tablist"
+    aria-label={tablistLabel}
+    class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-3 sm:mb-4"
+  >
+    {tabs.map((tab, idx) => {
+      const isSelected = idx === 0;
+      const tabId = `hiw-tab-${stepNumber}-${tab.id}`;
+      const panelId = `hiw-panel-${stepNumber}-${tab.id}`;
+      return (
+        <button
+          id={tabId}
+          type="button"
+          role="tab"
+          aria-selected={isSelected ? "true" : "false"}
+          aria-controls={panelId}
+          tabindex={isSelected ? 0 : -1}
+          data-hiw-tab
+          data-tab-index={idx}
+          data-window-label={tab.windowLabel}
+          class="hiw-pill-tab min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap select-none cursor-pointer"
+        >
+          {tab.label}
+        </button>
+      );
+    })}
+  </div>
+
+  <!-- Inner Browser-Window Frame -->
+  <div class="rounded-xl sm:rounded-2xl overflow-hidden border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) shadow-whisper">
+    <!-- Window Chrome Bar -->
+    <div class="h-7 sm:h-8 px-3 border-b border-(--color-hairline-warm)/80 dark:border-(--color-hairline-dark) bg-(--color-surface-card)/55 dark:bg-(--color-surface-card-dark) flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+        <span class="w-2 h-2 rounded-full bg-(--color-hairline-warm-strong)/80 dark:bg-(--color-hairline-dark-strong)"></span>
+        <span class="w-2 h-2 rounded-full bg-(--color-hairline-warm-strong)/80 dark:bg-(--color-hairline-dark-strong)"></span>
+        <span class="w-2 h-2 rounded-full bg-(--color-hairline-warm-strong)/80 dark:bg-(--color-hairline-dark-strong)"></span>
+      </div>
+
+      <span
+        data-hiw-window-label
+        class="text-[10px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) truncate"
+      >
+        {tabs[0]?.windowLabel}
+      </span>
+
+      <span class="text-[10px] font-mono text-(--color-body-warm)/80 dark:text-(--color-body-dark)/80 tabular-nums shrink-0">
+        Step 0{stepNumber}
+      </span>
+    </div>
+
+    <!-- Fixed 16:9 Screenshot Stage (zero CLS across tabs & themes) -->
+    <div class="relative w-full aspect-video bg-(--color-desk) dark:bg-(--color-desk-dark) overflow-hidden">
+      {tabs.map((tab, idx) => {
+        const isSelected = idx === 0;
+        const tabId = `hiw-tab-${stepNumber}-${tab.id}`;
+        const panelId = `hiw-panel-${stepNumber}-${tab.id}`;
+        return (
+          <div
+            id={panelId}
+            role="tabpanel"
+            aria-labelledby={tabId}
+            aria-hidden={isSelected ? "false" : "true"}
+            data-hiw-panel
+            data-panel-index={idx}
+            data-active={isSelected ? "true" : "false"}
+            class="hiw-panel absolute inset-0 w-full h-full"
+          >
+            <img
+              src={tab.lightSrc}
+              alt={tab.alt}
+              width="1280"
+              height="720"
+              loading="lazy"
+              decoding="async"
+              class="hiw-img-light w-full h-full object-cover select-none"
+            />
+            <img
+              src={tab.darkSrc}
+              alt={tab.alt}
+              width="1280"
+              height="720"
+              loading="lazy"
+              decoding="async"
+              class="hiw-img-dark w-full h-full object-cover select-none"
+            />
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</div>
+
+<style>
+  .hiw-card {
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--color-accent) 9%, var(--color-sheet)),
+      color-mix(in srgb, var(--color-accent) 4%, var(--color-surface-card))
+    );
+    box-shadow:
+      0 2px 6px rgba(24, 22, 20, 0.04),
+      0 18px 36px -14px rgba(24, 22, 20, 0.12);
+    transition:
+      transform var(--dur-med) var(--ease-out-expo),
+      box-shadow var(--dur-med) var(--ease-out-expo),
+      border-color var(--dur-fast) var(--ease-smooth);
+  }
+
+  :global(html.dark) .hiw-card {
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--color-accent-text-dark) 11%, var(--color-sheet-dark)),
+      color-mix(in srgb, var(--color-accent-text-dark) 5%, var(--color-surface-card-dark))
+    );
+    box-shadow:
+      0 6px 14px rgba(0, 0, 0, 0.32),
+      0 22px 44px -14px rgba(0, 0, 0, 0.54);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hiw-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-hairline-warm-strong);
+      box-shadow:
+        0 6px 14px rgba(24, 22, 20, 0.06),
+        0 26px 48px -16px rgba(24, 22, 20, 0.18);
+    }
+
+    :global(html.dark) .hiw-card:hover {
+      border-color: var(--color-hairline-dark-strong);
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.44),
+        0 30px 56px -16px rgba(0, 0, 0, 0.66);
+    }
+  }
+
+  .hiw-pill-tab {
+    border-color: var(--color-hairline-warm-strong);
+    background-color: color-mix(in srgb, var(--color-sheet) 88%, transparent);
+    color: var(--color-body-warm);
+    transition:
+      background-color var(--dur-fast) var(--ease-smooth),
+      color var(--dur-fast) var(--ease-smooth),
+      border-color var(--dur-fast) var(--ease-smooth),
+      transform var(--dur-fast) var(--ease-ui);
+  }
+
+  :global(html.dark) .hiw-pill-tab {
+    border-color: var(--color-hairline-dark-strong);
+    background-color: color-mix(in srgb, var(--color-sheet-dark) 88%, transparent);
+    color: var(--color-body-dark);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hiw-pill-tab[aria-selected="false"]:hover {
+      border-color: var(--color-ink-warm);
+      color: var(--color-ink-warm);
+      background-color: var(--color-sheet);
+    }
+
+    :global(html.dark) .hiw-pill-tab[aria-selected="false"]:hover {
+      border-color: var(--color-ink-dark);
+      color: var(--color-ink-dark);
+      background-color: var(--color-surface-card-dark);
+    }
+  }
+
+  .hiw-pill-tab:active {
+    transform: scale(0.97);
+  }
+
+  .hiw-pill-tab[aria-selected="true"] {
+    background-color: var(--color-ink-warm);
+    border-color: var(--color-ink-warm);
+    color: var(--color-sheet);
+    box-shadow: var(--shadow-whisper);
+  }
+
+  :global(html.dark) .hiw-pill-tab[aria-selected="true"] {
+    background-color: var(--color-ink-dark);
+    border-color: var(--color-ink-dark);
+    color: var(--color-ink-warm);
+  }
+
+  .hiw-panel {
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 200ms var(--ease-ui);
+  }
+
+  .hiw-panel[data-active="true"] {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+  }
+
+  /* Theme-parity image swap with zero JS flash */
+  .hiw-img-dark {
+    display: none;
+  }
+
+  :global(html.dark) .hiw-img-light {
+    display: none;
+  }
+
+  :global(html.dark) .hiw-img-dark {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hiw-card,
+    .hiw-pill-tab,
+    .hiw-panel {
+      transition-duration: 120ms !important;
+      transform: none !important;
+    }
+
+    .hiw-card:hover,
+    .hiw-pill-tab:active {
+      transform: none !important;
+    }
+  }
+</style>
