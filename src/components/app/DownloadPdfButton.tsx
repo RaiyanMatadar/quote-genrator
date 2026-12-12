@@ -8,7 +8,6 @@ interface DownloadPdfButtonProps {
   ui: Pick<SiteUiDictionary, 'btnDownloadPdf' | 'generatingPdf' | 'pdfDownloaded'>;
   onClick: () => void;
   size?: 'sm' | 'md' | 'lg';
-  variant?: 'default' | 'inverted';
   fullWidth?: boolean;
   hideLabelOnXs?: boolean;
   className?: string;
@@ -31,7 +30,6 @@ export const DownloadPdfButton: React.FC<DownloadPdfButtonProps> = ({
   ui,
   onClick,
   size = 'md',
-  variant = 'default',
   fullWidth = false,
   hideLabelOnXs = false,
   className = '',
@@ -45,11 +43,8 @@ export const DownloadPdfButton: React.FC<DownloadPdfButtonProps> = ({
       ? ui.pdfDownloaded || 'PDF Downloaded!'
       : ui.btnDownloadPdf || 'Download PDF';
 
-  const colorClasses = isSuccess
-    ? 'bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
-    : variant === 'inverted'
-      ? 'bg-white text-neutral-900 hover:bg-neutral-100 shadow-md'
-      : 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-100 shadow-md shadow-neutral-900/15 dark:shadow-black/30 ring-1 ring-neutral-900/10 dark:ring-white/20';
+  const colorClasses =
+    'bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) shadow-whisper';
 
   const iconClass = ICON_SIZE_CLASSES[size];
 

@@ -2,28 +2,28 @@
 // src/components/landing/Hero.astro
 const SAMPLE_ROWS = [
   {
-    index: '01',
-    title: 'Brand Identity System',
-    meta: 'Logo lockups, typography & palette',
-    qty: '1 proj',
-    rate: '$1,850.00',
-    amount: '$1,850.00',
+    index: "01",
+    title: "Brand Identity System",
+    meta: "Logo lockups, typography & palette",
+    qty: "1 proj",
+    rate: "$1,850.00",
+    amount: "$1,850.00",
   },
   {
-    index: '02',
-    title: 'Web App Implementation',
-    meta: 'Responsive front-end & accessibility',
-    qty: '40 hrs',
-    rate: '$85.00',
-    amount: '$3,400.00',
+    index: "02",
+    title: "Web App Implementation",
+    meta: "Responsive front-end & accessibility",
+    qty: "40 hrs",
+    rate: "$85.00",
+    amount: "$3,400.00",
   },
   {
-    index: '03',
-    title: 'QA & Launch Checklist',
-    meta: 'Cross-browser verification & handoff',
-    qty: '1 set',
-    rate: '$750.00',
-    amount: '$750.00',
+    index: "03",
+    title: "QA & Launch Checklist",
+    meta: "Cross-browser verification & handoff",
+    qty: "1 set",
+    rate: "$750.00",
+    amount: "$750.00",
   },
 ];
 ---
@@ -43,7 +43,9 @@ const SAMPLE_ROWS = [
           class="font-serif font-semibold text-(--color-ink-warm) dark:text-[#F5F2EC] tracking-[-0.025em] leading-[1.06] text-[clamp(2.3rem,4.3vw,3.65rem)] max-w-[15ch] sm:max-w-[16ch]"
         >
           <span class="hero-line-mask block overflow-hidden">
-            <span class="hero-line-inner hero-line-1 block">Quotes and invoices,</span>
+            <span class="hero-line-inner hero-line-1 block">
+              Quotes and invoices,
+            </span>
           </span>
           <span class="hero-line-mask block overflow-hidden pb-2.5 -mb-2.5">
             <span class="hero-line-inner hero-line-2 block">
@@ -64,14 +66,16 @@ const SAMPLE_ROWS = [
                     stroke-linecap="round"
                   />
                 </svg>
-              </span>{' '}the software.
+              </span>{" "}
+              the software.
             </span>
           </span>
         </h1>
 
         <!-- 2. Subtext -->
         <p class="hero-stagger-1 mt-5 text-[16px] sm:text-[17px] text-(--color-body-warm) dark:text-[#B8B2A6] leading-[1.55] max-w-[46ch] text-pretty">
-          Type in your details, watch the page fill in beside you, and download the PDF. No account, no watermark. Everything stays in your browser.
+          Type in your details, watch the page fill in beside you, and download
+          the PDF. No account, no watermark. Everything stays in your browser.
         </p>
 
         <!-- 3. Buttons Row -->
@@ -89,7 +93,11 @@ const SAMPLE_ROWS = [
               stroke-width="2"
               aria-hidden="true"
             >
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+              />
             </svg>
           </a>
 
@@ -119,7 +127,10 @@ const SAMPLE_ROWS = [
 
       <!-- Right Column: Tilted Flat Paper Sheet (partially cropped by viewport edge) -->
       <div class="relative min-w-0 lg:pl-2">
-        <div id="hero-sheet-parallax" class="hero-sheet-parallax lg:-mr-16 xl:-mr-28 -mr-6 sm:mr-0">
+        <div
+          id="hero-sheet-parallax"
+          class="hero-sheet-parallax lg:-mr-16 xl:-mr-28 -mr-6 sm:mr-0"
+        >
           <div class="hero-sheet-entrance">
             <article
               aria-label="Sample invoice document preview"
@@ -201,7 +212,9 @@ const SAMPLE_ROWS = [
               <!-- Totals & Check Confirmation -->
               <div class="pt-3.5 border-t border-(--color-hairline-warm) dark:border-[#2D2B27] flex items-end justify-between gap-4">
                 <div class="text-[11px] text-(--color-body-warm) dark:text-[#B8B2A6] space-y-0.5">
-                  <p class="font-mono uppercase tracking-wider text-[10px]">Payment terms</p>
+                  <p class="font-mono uppercase tracking-wider text-[10px]">
+                    Payment terms
+                  </p>
                   <p>Net 15 · Bank transfer</p>
                 </div>
 
@@ -259,14 +272,28 @@ const SAMPLE_ROWS = [
     </div>
 
     <!-- Quiet Scroll Cue -->
-    <div id="hero-scroll-cue" class="hero-scroll-cue hidden lg:flex items-center gap-2 mt-8 text-xs text-(--color-body-warm) dark:text-[#B8B2A6] select-none">
+    <div
+      id="hero-scroll-cue"
+      class="hero-scroll-cue hidden lg:flex items-center gap-2 mt-8 text-xs text-(--color-body-warm) dark:text-[#B8B2A6] select-none"
+    >
       <a
         href="#editor"
         class="inline-flex items-center gap-2 py-1 hover:text-(--color-ink-warm) dark:hover:text-[#F5F2EC] transition-colors duration-150"
       >
         <span>Scroll to start</span>
-        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-5-5m5 5l5-5" />
+        <svg
+          class="w-3.5 h-3.5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 5v14m0 0l-5-5m5 5l5-5"
+          />
         </svg>
       </a>
     </div>
@@ -326,7 +353,7 @@ const SAMPLE_ROWS = [
     }
 
     :global(html.dark) .hero-secondary-btn:hover {
-      border-color: #B8B2A6;
+      border-color: #b8b2a6;
     }
   }
 
@@ -337,8 +364,7 @@ const SAMPLE_ROWS = [
   .hero-paper-sheet {
     transform: rotate(1.5deg);
     transform-origin: center center;
-    filter:
-      drop-shadow(0 4px 10px rgba(24, 23, 21, 0.06))
+    filter: drop-shadow(0 4px 10px rgba(24, 23, 21, 0.06))
       drop-shadow(0 18px 34px rgba(24, 23, 21, 0.09));
     transition:
       transform var(--dur-med) var(--ease-out-expo),
@@ -346,22 +372,19 @@ const SAMPLE_ROWS = [
   }
 
   :global(html.dark) .hero-paper-sheet {
-    filter:
-      drop-shadow(0 6px 14px rgba(0, 0, 0, 0.36))
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.36))
       drop-shadow(0 22px 42px rgba(0, 0, 0, 0.45));
   }
 
   @media (hover: hover) and (pointer: fine) {
     .hero-paper-sheet:hover {
       transform: translateY(-4px) rotate(1.5deg);
-      filter:
-        drop-shadow(0 8px 16px rgba(24, 23, 21, 0.08))
+      filter: drop-shadow(0 8px 16px rgba(24, 23, 21, 0.08))
         drop-shadow(0 24px 44px rgba(24, 23, 21, 0.14));
     }
 
     :global(html.dark) .hero-paper-sheet:hover {
-      filter:
-        drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45))
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45))
         drop-shadow(0 28px 52px rgba(0, 0, 0, 0.58));
     }
   }
@@ -448,7 +471,8 @@ const SAMPLE_ROWS = [
     }
 
     .hero-sheet-entrance {
-      animation: hero-sheet-slide-up var(--dur-slow) var(--ease-out-expo) 0ms both;
+      animation: hero-sheet-slide-up var(--dur-slow) var(--ease-out-expo) 0ms
+        both;
     }
 
     .hero-sheet-row-1 {
@@ -470,7 +494,8 @@ const SAMPLE_ROWS = [
     .hero-total-underline-path {
       stroke-dasharray: 160;
       stroke-dashoffset: 0;
-      animation: hero-stroke-draw var(--dur-med) var(--ease-out-expo) 1520ms both;
+      animation: hero-stroke-draw var(--dur-med) var(--ease-out-expo) 1520ms
+        both;
     }
 
     .hero-check-path {
@@ -487,7 +512,8 @@ const SAMPLE_ROWS = [
     .hero-paper-sheet,
     .hero-scroll-cue {
       transition-duration: 120ms !important;
-      transition-property: opacity, background-color, border-color, color !important;
+      transition-property:
+        opacity, background-color, border-color, color !important;
     }
 
     .hero-primary-btn:hover,
@@ -506,17 +532,17 @@ const SAMPLE_ROWS = [
 <script is:inline>
   // 1. Returning-user quiet line (read-only localStorage check)
   (function () {
-    const lineEl = document.getElementById('hero-quiet-line');
+    const lineEl = document.getElementById("hero-quiet-line");
     if (!lineEl) return;
     try {
-      const raw = window.localStorage.getItem('quote_history_list');
+      const raw = window.localStorage.getItem("quote_history_list");
       if (!raw) return;
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
         const n = parsed.length;
         lineEl.textContent =
           n === 1
-            ? 'Welcome back. You have 1 document saved here.'
+            ? "Welcome back. You have 1 document saved here."
             : `Welcome back. You have ${n} documents saved here.`;
       }
     } catch {
@@ -526,18 +552,20 @@ const SAMPLE_ROWS = [
 
   // 2. Total count-up (700ms tabular numerals after item rows appear)
   (function () {
-    const totalEl = document.getElementById('hero-sheet-total');
+    const totalEl = document.getElementById("hero-sheet-total");
     if (!totalEl) return;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (reducedMotion) return;
 
     const target = 6000;
     const duration = 700;
     const startDelay = 820;
-    const formatter = new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
+    const formatter = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
@@ -545,7 +573,7 @@ const SAMPLE_ROWS = [
     totalEl.textContent = formatter.format(0);
 
     setTimeout(() => {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         totalEl.textContent = formatter.format(target);
         return;
       }
@@ -569,37 +597,41 @@ const SAMPLE_ROWS = [
 
   // 3. Scroll cue hide on scroll
   (function () {
-    const cue = document.getElementById('hero-scroll-cue');
+    const cue = document.getElementById("hero-scroll-cue");
     if (!cue) return;
     let ticking = false;
 
     function syncCue() {
       ticking = false;
       const hidden = window.scrollY > 24;
-      cue.setAttribute('data-hidden', hidden ? 'true' : 'false');
+      cue.setAttribute("data-hidden", hidden ? "true" : "false");
     }
 
     syncCue();
     window.addEventListener(
-      'scroll',
+      "scroll",
       () => {
         if (!ticking) {
           ticking = true;
           requestAnimationFrame(syncCue);
         }
       },
-      { passive: true }
+      { passive: true },
     );
   })();
 
   // 4. Desktop-only subtle cursor follow on paper sheet (<= 6px, eased)
   (function () {
-    const hero = document.getElementById('hero-section');
-    const parallaxEl = document.getElementById('hero-sheet-parallax');
+    const hero = document.getElementById("hero-section");
+    const parallaxEl = document.getElementById("hero-sheet-parallax");
     if (!hero || !parallaxEl) return;
 
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (!finePointer || reducedMotion) return;
 
     let targetX = 0;
@@ -613,7 +645,10 @@ const SAMPLE_ROWS = [
       currentY += (targetY - currentY) * 0.12;
       parallaxEl.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
 
-      if (Math.abs(targetX - currentX) > 0.04 || Math.abs(targetY - currentY) > 0.04) {
+      if (
+        Math.abs(targetX - currentX) > 0.04 ||
+        Math.abs(targetY - currentY) > 0.04
+      ) {
         rafId = requestAnimationFrame(tick);
       } else {
         currentX = targetX;
@@ -630,7 +665,7 @@ const SAMPLE_ROWS = [
     }
 
     hero.addEventListener(
-      'mousemove',
+      "mousemove",
       (e) => {
         const rect = hero.getBoundingClientRect();
         const nx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
@@ -639,10 +674,10 @@ const SAMPLE_ROWS = [
         targetY = Math.max(-6, Math.min(6, ny * 6));
         scheduleTick();
       },
-      { passive: true }
+      { passive: true },
     );
 
-    hero.addEventListener('mouseleave', () => {
+    hero.addEventListener("mouseleave", () => {
       targetX = 0;
       targetY = 0;
       scheduleTick();

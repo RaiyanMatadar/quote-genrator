@@ -31,10 +31,10 @@ interface ToolbarProps {
 }
 
 const controlBase =
-  'h-9 min-w-0 text-xs rounded-md border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 px-2.5 transition-colors truncate';
+  'h-9 min-w-0 text-xs rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) px-2.5 transition-colors truncate';
 
 const ghostBtn =
-  'h-9 min-w-0 px-2.5 text-xs text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-md border border-neutral-200 dark:border-neutral-700 flex items-center justify-center gap-1.5 active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)]';
+  'h-9 min-w-0 px-3 text-xs text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) rounded-full border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) flex items-center justify-center gap-1.5 active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer';
 
 function isTemplateId(value: string): value is Branding['templateId'] {
   return TEMPLATES.some((t) => t.id === value);
@@ -75,7 +75,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
   };
 
   return (
-    <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-3 shadow-xs no-print transition-colors">
+    <div className="bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-2xl p-3 shadow-whisper no-print transition-colors">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         {/* Left group: Template, Colors, Currency, Website Language */}
         <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
@@ -101,8 +101,8 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
             ))}
           </select>
 
-          <div className="col-span-2 h-9 flex items-center gap-1.5 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-md px-2 sm:col-span-1">
-            <Palette className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400 shrink-0" />
+          <div className="col-span-2 h-9 flex items-center gap-1.5 bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl px-2 sm:col-span-1">
+            <Palette className="w-3.5 h-3.5 text-(--color-body-warm) dark:text-(--color-body-dark) shrink-0" />
             <div className="flex flex-1 items-center justify-between gap-0.5 sm:flex-none sm:justify-start">
               {ACCENT_COLORS.map((color) => (
                 <button
@@ -124,7 +124,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
                     style={{ backgroundColor: color.hex }}
                   >
                     {quote.branding.accentColor === color.hex && (
-                      <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
+                      <Check className="w-2.5 h-2.5 text-(--color-accent-ink) stroke-[3]" />
                     )}
                   </span>
                 </button>
@@ -155,7 +155,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
         </div>
 
         {/* Right group: History, New, Print */}
-        <div className="grid grid-cols-3 gap-2 border-t border-neutral-100 dark:border-neutral-800 pt-3 sm:flex sm:flex-wrap sm:items-center sm:justify-start lg:justify-end lg:border-t-0 lg:pt-0 shrink-0">
+        <div className="grid grid-cols-3 gap-2 border-t border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-faint) pt-3 sm:flex sm:flex-wrap sm:items-center sm:justify-start lg:justify-end lg:border-t-0 lg:pt-0 shrink-0">
           <button
             type="button"
             onClick={openHistory}
@@ -181,7 +181,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
           <button
             type="button"
             onClick={() => window.print()}
-            className="h-9 min-w-0 px-3 text-xs font-medium text-neutral-800 dark:text-neutral-200 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 border border-neutral-200 dark:border-neutral-700 sm:border-transparent rounded-md flex items-center justify-center gap-1.5 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)]"
+            className="h-9 min-w-0 px-3 text-xs font-medium text-(--color-ink-warm) dark:text-(--color-ink-dark) bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) hover:bg-(--color-hairline-warm) dark:hover:bg-(--color-hairline-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) sm:border-transparent rounded-full flex items-center justify-center gap-1.5 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">{ui.btnPrint}</span>

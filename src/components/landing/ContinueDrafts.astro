@@ -1,6 +1,6 @@
 ---
 // src/components/landing/ContinueDrafts.astro
-import { resolveDraftHref } from '../../data/quickStarts';
+import { resolveDraftHref } from "../../data/quickStarts";
 
 const defaultDraftHref = resolveDraftHref(false);
 ---
@@ -25,8 +25,19 @@ const defaultDraftHref = resolveDraftHref(false);
       class="inline-flex items-center gap-1.5 min-h-[44px] py-2 text-sm font-medium text-(--color-body-warm) dark:text-[#B5AEA3] hover:text-(--color-ink-warm) dark:hover:text-[#F4EFE6] underline decoration-(--color-hairline-warm) dark:decoration-[#3A3530] hover:decoration-current underline-offset-4 whitespace-nowrap transition-colors duration-150"
     >
       <span>My Documents</span>
-      <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+      <svg
+        class="w-3.5 h-3.5 shrink-0"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="1.75"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+        />
       </svg>
     </a>
   </div>
@@ -76,7 +87,7 @@ const defaultDraftHref = resolveDraftHref(false);
   }
 
   :global(.draft-open-link)::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
@@ -160,7 +171,8 @@ const defaultDraftHref = resolveDraftHref(false);
     :global(.draft-open-arrow),
     :global(.draft-discard-btn) {
       transition-duration: 120ms !important;
-      transition-property: opacity, background-color, border-color, color !important;
+      transition-property:
+        opacity, background-color, border-color, color !important;
     }
 
     :global(.draft-chip-card:hover),
@@ -177,25 +189,30 @@ const defaultDraftHref = resolveDraftHref(false);
 
 <script is:inline>
   (function () {
-    const section = document.getElementById('continue-drafts-section');
-    const grid = document.getElementById('continue-drafts-grid');
+    const section = document.getElementById("continue-drafts-section");
+    const grid = document.getElementById("continue-drafts-grid");
     if (!section || !grid) return;
 
-    const draftHref = section.getAttribute('data-draft-href') || '/#editor';
-    const HISTORY_KEY = 'quote_history_list';
-    const CURRENT_KEY = 'quote_current_draft';
+    const draftHref = section.getAttribute("data-draft-href") || "/#editor";
+    const HISTORY_KEY = "quote_history_list";
+    const CURRENT_KEY = "quote_current_draft";
 
-    const DEFAULT_CLIENT_NAMES = new Set(['', 'unnamed client', 'nexus horizon corp', 'client name']);
-    const DEFAULT_FROM_NAME = 'acme studio & labs';
+    const DEFAULT_CLIENT_NAMES = new Set([
+      "",
+      "unnamed client",
+      "nexus horizon corp",
+      "client name",
+    ]);
+    const DEFAULT_FROM_NAME = "acme studio & labs";
     const DEFAULT_ITEM_DESCS = new Set([
-      'brand identity & design system',
-      'web application development',
-      'cloud infrastructure & deployment setup',
+      "brand identity & design system",
+      "web application development",
+      "cloud infrastructure & deployment setup",
     ]);
     const TILTS = [
-      ['-1.8deg', '-0.4deg'],
-      ['1.6deg', '0.3deg'],
-      ['-1.2deg', '-0.2deg'],
+      ["-1.8deg", "-0.4deg"],
+      ["1.6deg", "0.3deg"],
+      ["-1.2deg", "-0.2deg"],
     ];
 
     function safeJsonParse(raw) {
@@ -208,31 +225,37 @@ const defaultDraftHref = resolveDraftHref(false);
     }
 
     function normalizeDocType(value) {
-      return value === 'invoice' ? 'invoice' : 'quotation';
+      return value === "invoice" ? "invoice" : "quotation";
     }
 
     function isRealClientName(raw) {
-      const trimmed = typeof raw === 'string' ? raw.trim() : '';
-      return Boolean(trimmed && !DEFAULT_CLIENT_NAMES.has(trimmed.toLowerCase()));
+      const trimmed = typeof raw === "string" ? raw.trim() : "";
+      return Boolean(
+        trimmed && !DEFAULT_CLIENT_NAMES.has(trimmed.toLowerCase()),
+      );
     }
 
     function formatShortMoney(amount, currencyCode) {
-      if (typeof amount !== 'number' || !Number.isFinite(amount) || amount <= 0) {
-        return '';
+      if (
+        typeof amount !== "number" ||
+        !Number.isFinite(amount) ||
+        amount <= 0
+      ) {
+        return "";
       }
       try {
-        return new Intl.NumberFormat('en-US', {
-          style: 'currency',
-          currency: currencyCode || 'USD',
+        return new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: currencyCode || "USD",
           maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
         }).format(amount);
       } catch {
-        return `$${Math.round(amount).toLocaleString('en-US')}`;
+        return `$${Math.round(amount).toLocaleString("en-US")}`;
       }
     }
 
     function formatHumanTitle(docType, rawClientName, formattedAmount) {
-      const typeLabel = docType === 'invoice' ? 'Invoice' : 'Quote';
+      const typeLabel = docType === "invoice" ? "Invoice" : "Quote";
       if (isRealClientName(rawClientName)) {
         return `${typeLabel} for ${rawClientName.trim()}`;
       }
@@ -243,49 +266,69 @@ const defaultDraftHref = resolveDraftHref(false);
     }
 
     function formatRelativeEdited(isoOrDate) {
-      const ts = Date.parse(isoOrDate || '');
-      if (Number.isNaN(ts)) return 'Edited recently';
+      const ts = Date.parse(isoOrDate || "");
+      if (Number.isNaN(ts)) return "Edited recently";
       const diffSec = Math.round((ts - Date.now()) / 1000);
       const absSec = Math.abs(diffSec);
-      if (absSec < 60) return 'Edited just now';
+      if (absSec < 60) return "Edited just now";
 
-      const rtf = typeof Intl !== 'undefined' && Intl.RelativeTimeFormat
-        ? new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
-        : null;
+      const rtf =
+        typeof Intl !== "undefined" && Intl.RelativeTimeFormat
+          ? new Intl.RelativeTimeFormat("en", { numeric: "auto" })
+          : null;
 
       if (!rtf) {
         const mins = Math.max(1, Math.round(absSec / 60));
-        return mins < 60 ? `Edited ${mins}m ago` : `Edited ${Math.round(mins / 60)}h ago`;
+        return mins < 60
+          ? `Edited ${mins}m ago`
+          : `Edited ${Math.round(mins / 60)}h ago`;
       }
 
       if (absSec < 3600) {
-        return `Edited ${rtf.format(Math.round(diffSec / 60), 'minute')}`;
+        return `Edited ${rtf.format(Math.round(diffSec / 60), "minute")}`;
       }
       const DAY_SEC = 86_400;
       if (absSec < DAY_SEC) {
-        return `Edited ${rtf.format(Math.round(diffSec / 3600), 'hour')}`;
+        return `Edited ${rtf.format(Math.round(diffSec / 3600), "hour")}`;
       }
       if (absSec < DAY_SEC * 30) {
-        return `Edited ${rtf.format(Math.round(diffSec / DAY_SEC), 'day')}`;
+        return `Edited ${rtf.format(Math.round(diffSec / DAY_SEC), "day")}`;
       }
-      return `Edited ${rtf.format(Math.round(diffSec / (DAY_SEC * 30)), 'month')}`;
+      return `Edited ${rtf.format(Math.round(diffSec / (DAY_SEC * 30)), "month")}`;
     }
 
     function inspectFullDraftContent(full) {
-      if (!full || typeof full !== 'object') {
-        return { hasRealClient: false, hasRealItems: false, hasRealFrom: false };
+      if (!full || typeof full !== "object") {
+        return {
+          hasRealClient: false,
+          hasRealItems: false,
+          hasRealFrom: false,
+        };
       }
-      const client = full.to && typeof full.to.name === 'string' ? full.to.name : '';
-      const fromName = full.from && typeof full.from.name === 'string' ? full.from.name.trim() : '';
+      const client =
+        full.to && typeof full.to.name === "string" ? full.to.name : "";
+      const fromName =
+        full.from && typeof full.from.name === "string"
+          ? full.from.name.trim()
+          : "";
       const items = Array.isArray(full.items) ? full.items : [];
       const hasRealItems =
         items.length > 0 &&
         (items.length !== 3 ||
-          items.some((it) => !DEFAULT_ITEM_DESCS.has(String((it && it.description) || '').trim().toLowerCase())));
+          items.some(
+            (it) =>
+              !DEFAULT_ITEM_DESCS.has(
+                String((it && it.description) || "")
+                  .trim()
+                  .toLowerCase(),
+              ),
+          ));
       return {
         hasRealClient: isRealClientName(client),
         hasRealItems,
-        hasRealFrom: Boolean(fromName && fromName.toLowerCase() !== DEFAULT_FROM_NAME),
+        hasRealFrom: Boolean(
+          fromName && fromName.toLowerCase() !== DEFAULT_FROM_NAME,
+        ),
       };
     }
 
@@ -300,33 +343,54 @@ const defaultDraftHref = resolveDraftHref(false);
         if (Array.isArray(historyList)) {
           for (let i = 0; i < historyList.length; i++) {
             const entry = historyList[i];
-            if (!entry || typeof entry !== 'object' || !entry.id || seenIds.has(entry.id)) continue;
+            if (
+              !entry ||
+              typeof entry !== "object" ||
+              !entry.id ||
+              seenIds.has(entry.id)
+            )
+              continue;
             seenIds.add(entry.id);
 
-            const fullDraft = safeJsonParse(window.localStorage.getItem(`quote_draft_${entry.id}`));
+            const fullDraft = safeJsonParse(
+              window.localStorage.getItem(`quote_draft_${entry.id}`),
+            );
             const fullInspection = inspectFullDraftContent(fullDraft);
             const docType = normalizeDocType(entry.documentType);
-            const clientName = typeof entry.clientName === 'string' ? entry.clientName.trim() : '';
-            const total = typeof entry.total === 'number' ? entry.total : 0;
-            const currency = typeof entry.currency === 'string' ? entry.currency : 'USD';
+            const clientName =
+              typeof entry.clientName === "string"
+                ? entry.clientName.trim()
+                : "";
+            const total = typeof entry.total === "number" ? entry.total : 0;
+            const currency =
+              typeof entry.currency === "string" ? entry.currency : "USD";
 
-            const hasClient = isRealClientName(clientName) || fullInspection.hasRealClient;
+            const hasClient =
+              isRealClientName(clientName) || fullInspection.hasRealClient;
             const hasAmount = total > 0;
-            const hasContent = hasClient || fullInspection.hasRealItems || fullInspection.hasRealFrom || hasAmount;
+            const hasContent =
+              hasClient ||
+              fullInspection.hasRealItems ||
+              fullInspection.hasRealFrom ||
+              hasAmount;
 
             if (!hasContent) continue;
 
             candidates.push({
               id: String(entry.id),
-              source: 'history',
+              source: "history",
               documentType: docType,
-              clientName: hasClient ? clientName : '',
+              clientName: hasClient ? clientName : "",
               total,
               currency,
               formattedAmount: formatShortMoney(total, currency),
-              humanTitle: formatHumanTitle(docType, clientName, formatShortMoney(total, currency)),
+              humanTitle: formatHumanTitle(
+                docType,
+                clientName,
+                formatShortMoney(total, currency),
+              ),
               relativeTime: formatRelativeEdited(entry.lastUpdated),
-              lastUpdatedMs: Date.parse(entry.lastUpdated || '') || 0,
+              lastUpdatedMs: Date.parse(entry.lastUpdated || "") || 0,
             });
           }
         }
@@ -334,26 +398,40 @@ const defaultDraftHref = resolveDraftHref(false);
         const current = safeJsonParse(window.localStorage.getItem(CURRENT_KEY));
         if (current && current.id && !seenIds.has(current.id)) {
           const inspection = inspectFullDraftContent(current);
-          const total = current.financials && typeof current.financials.total === 'number'
-            ? current.financials.total
-            : 0;
-          if (inspection.hasRealClient || inspection.hasRealItems || inspection.hasRealFrom) {
+          const total =
+            current.financials && typeof current.financials.total === "number"
+              ? current.financials.total
+              : 0;
+          if (
+            inspection.hasRealClient ||
+            inspection.hasRealItems ||
+            inspection.hasRealFrom
+          ) {
             seenIds.add(current.id);
             const docType = normalizeDocType(current.documentType);
-            const clientName = current.to && typeof current.to.name === 'string' ? current.to.name.trim() : '';
-            const currency = typeof current.currency === 'string' ? current.currency : 'USD';
+            const clientName =
+              current.to && typeof current.to.name === "string"
+                ? current.to.name.trim()
+                : "";
+            const currency =
+              typeof current.currency === "string" ? current.currency : "USD";
             const formattedAmount = formatShortMoney(total, currency);
             candidates.push({
               id: String(current.id),
-              source: 'current',
+              source: "current",
               documentType: docType,
-              clientName: inspection.hasRealClient ? clientName : '',
+              clientName: inspection.hasRealClient ? clientName : "",
               total,
               currency,
               formattedAmount,
-              humanTitle: formatHumanTitle(docType, clientName, formattedAmount),
+              humanTitle: formatHumanTitle(
+                docType,
+                clientName,
+                formattedAmount,
+              ),
               relativeTime: formatRelativeEdited(current.lastUpdated),
-              lastUpdatedMs: Date.parse(current.lastUpdated || '') || Date.now(),
+              lastUpdatedMs:
+                Date.parse(current.lastUpdated || "") || Date.now(),
             });
           }
         }
@@ -378,14 +456,16 @@ const defaultDraftHref = resolveDraftHref(false);
 
     function removeDraftFromStorage(chip) {
       try {
-        if (chip.source === 'current') {
+        if (chip.source === "current") {
           window.localStorage.removeItem(CURRENT_KEY);
           return;
         }
         const historyRaw = window.localStorage.getItem(HISTORY_KEY);
         const historyList = safeJsonParse(historyRaw);
         if (Array.isArray(historyList)) {
-          const next = historyList.filter((item) => item && item.id !== chip.id);
+          const next = historyList.filter(
+            (item) => item && item.id !== chip.id,
+          );
           window.localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
         }
         window.localStorage.removeItem(`quote_draft_${chip.id}`);
@@ -395,42 +475,49 @@ const defaultDraftHref = resolveDraftHref(false);
     }
 
     function buildCompactPaper(chip, index, isSingle) {
-      const paper = document.createElement('div');
+      const paper = document.createElement("div");
       const [tilt, tiltHover] = TILTS[index % TILTS.length];
-      paper.style.setProperty('--draft-tilt', tilt);
-      paper.style.setProperty('--draft-tilt-hover', tiltHover);
-      paper.setAttribute('aria-hidden', 'true');
+      paper.style.setProperty("--draft-tilt", tilt);
+      paper.style.setProperty("--draft-tilt-hover", tiltHover);
+      paper.setAttribute("aria-hidden", "true");
       paper.className = isSingle
-        ? 'draft-thumb-paper w-[84px] sm:w-[96px] shrink-0 bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#DFD8CB] dark:border-[#3D3731] rounded-[3px] p-2 text-[#181614] dark:text-[#EDE7DC] select-none'
-        : 'draft-thumb-paper w-[74px] sm:w-[82px] shrink-0 bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#DFD8CB] dark:border-[#3D3731] rounded-[3px] p-2 text-[#181614] dark:text-[#EDE7DC] select-none';
+        ? "draft-thumb-paper w-[84px] sm:w-[96px] shrink-0 bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#DFD8CB] dark:border-[#3D3731] rounded-[3px] p-2 text-[#181614] dark:text-[#EDE7DC] select-none"
+        : "draft-thumb-paper w-[74px] sm:w-[82px] shrink-0 bg-(--color-paper) dark:bg-(--color-paper-dark) border border-[#DFD8CB] dark:border-[#3D3731] rounded-[3px] p-2 text-[#181614] dark:text-[#EDE7DC] select-none";
 
-      const head = document.createElement('div');
-      head.className = 'flex items-center justify-between gap-1 pb-1 border-b border-[#EAE4D8] dark:border-[#3C3630]';
+      const head = document.createElement("div");
+      head.className =
+        "flex items-center justify-between gap-1 pb-1 border-b border-[#EAE4D8] dark:border-[#3C3630]";
 
-      const typeBadge = document.createElement('span');
-      typeBadge.className = 'text-[6.5px] font-semibold tracking-wider uppercase';
-      typeBadge.textContent = chip.documentType === 'invoice' ? 'INV' : 'QUO';
+      const typeBadge = document.createElement("span");
+      typeBadge.className =
+        "text-[6.5px] font-semibold tracking-wider uppercase";
+      typeBadge.textContent = chip.documentType === "invoice" ? "INV" : "QUO";
 
-      const dot = document.createElement('span');
-      dot.className = 'h-1 w-5 rounded-full bg-[#534D46]/35 dark:bg-[#B5AEA3]/35';
+      const dot = document.createElement("span");
+      dot.className =
+        "h-1 w-5 rounded-full bg-[#534D46]/35 dark:bg-[#B5AEA3]/35";
 
       head.appendChild(typeBadge);
       head.appendChild(dot);
 
-      const mid = document.createElement('div');
-      mid.className = 'py-1.5 space-y-1';
-      const l1 = document.createElement('span');
-      l1.className = 'block h-1 w-full rounded-full bg-[#181614]/45 dark:bg-[#EDE7DC]/45';
-      const l2 = document.createElement('span');
-      l2.className = 'block h-1 w-3/4 rounded-full bg-[#181614]/30 dark:bg-[#EDE7DC]/30';
+      const mid = document.createElement("div");
+      mid.className = "py-1.5 space-y-1";
+      const l1 = document.createElement("span");
+      l1.className =
+        "block h-1 w-full rounded-full bg-[#181614]/45 dark:bg-[#EDE7DC]/45";
+      const l2 = document.createElement("span");
+      l2.className =
+        "block h-1 w-3/4 rounded-full bg-[#181614]/30 dark:bg-[#EDE7DC]/30";
       mid.appendChild(l1);
       mid.appendChild(l2);
 
-      const foot = document.createElement('div');
-      foot.className = 'pt-1 border-t border-[#EAE4D8] dark:border-[#3C3630] flex items-center justify-between';
-      const totalVal = document.createElement('span');
-      totalVal.className = 'text-[8px] font-bold font-mono tabular-nums ml-auto';
-      totalVal.textContent = chip.formattedAmount || 'Draft';
+      const foot = document.createElement("div");
+      foot.className =
+        "pt-1 border-t border-[#EAE4D8] dark:border-[#3C3630] flex items-center justify-between";
+      const totalVal = document.createElement("span");
+      totalVal.className =
+        "text-[8px] font-bold font-mono tabular-nums ml-auto";
+      totalVal.textContent = chip.formattedAmount || "Draft";
 
       foot.appendChild(totalVal);
 
@@ -441,72 +528,75 @@ const defaultDraftHref = resolveDraftHref(false);
     }
 
     function createDiscardIcon() {
-      const svgNS = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(svgNS, 'svg');
-      svg.setAttribute('class', 'w-4 h-4');
-      svg.setAttribute('fill', 'none');
-      svg.setAttribute('viewBox', '0 0 24 24');
-      svg.setAttribute('stroke', 'currentColor');
-      svg.setAttribute('stroke-width', '1.75');
-      svg.setAttribute('aria-hidden', 'true');
-      svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />';
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("class", "w-4 h-4");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "1.75");
+      svg.setAttribute("aria-hidden", "true");
+      svg.innerHTML =
+        '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />';
       return svg;
     }
 
     function createArrowIcon() {
-      const svgNS = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(svgNS, 'svg');
-      svg.setAttribute('class', 'draft-open-arrow w-3.5 h-3.5 shrink-0');
-      svg.setAttribute('fill', 'none');
-      svg.setAttribute('viewBox', '0 0 24 24');
-      svg.setAttribute('stroke', 'currentColor');
-      svg.setAttribute('stroke-width', '1.75');
-      svg.setAttribute('aria-hidden', 'true');
-      svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />';
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("class", "draft-open-arrow w-3.5 h-3.5 shrink-0");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "1.75");
+      svg.setAttribute("aria-hidden", "true");
+      svg.innerHTML =
+        '<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />';
       return svg;
     }
 
     function buildChipElement(chip, index, totalCount) {
       const isSingle = totalCount === 1;
-      const shell = document.createElement('div');
+      const shell = document.createElement("div");
       shell.className = isSingle
-        ? 'draft-chip-shell w-full'
-        : 'draft-chip-shell w-[84%] sm:w-[48%] shrink-0 snap-start lg:w-auto lg:shrink';
-      shell.setAttribute('data-draft-id', chip.id);
+        ? "draft-chip-shell w-full"
+        : "draft-chip-shell w-[84%] sm:w-[48%] shrink-0 snap-start lg:w-auto lg:shrink";
+      shell.setAttribute("data-draft-id", chip.id);
 
-      const inner = document.createElement('div');
-      inner.className = 'draft-chip-inner p-0.5 -m-0.5';
+      const inner = document.createElement("div");
+      inner.className = "draft-chip-inner p-0.5 -m-0.5";
 
-      const card = document.createElement('article');
+      const card = document.createElement("article");
       card.className =
-        'draft-chip-card group h-full rounded-xl border border-(--color-hairline-warm) dark:border-[#302C27] bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) p-[var(--space-3)] md:px-[var(--space-4)] md:py-[var(--space-3)] flex items-center gap-[var(--space-3)] min-h-[84px] overflow-hidden';
+        "draft-chip-card group h-full rounded-xl border border-(--color-hairline-warm) dark:border-[#302C27] bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) p-[var(--space-3)] md:px-[var(--space-4)] md:py-[var(--space-3)] flex items-center gap-[var(--space-3)] min-h-[84px] overflow-hidden";
 
       // Left: Compact tilted paper thumbnail
       const paperEl = buildCompactPaper(chip, index, isSingle);
 
       // Center: Title + Time + inline Open arrow (whole card stretched link)
-      const metaWrap = document.createElement('div');
-      metaWrap.className = 'min-w-0 flex-1';
+      const metaWrap = document.createElement("div");
+      metaWrap.className = "min-w-0 flex-1";
 
-      const titleEl = document.createElement('h3');
+      const titleEl = document.createElement("h3");
       titleEl.className = isSingle
-        ? 'font-serif font-semibold text-base sm:text-lg leading-tight text-(--color-ink-warm) dark:text-[#F4EFE6] truncate'
-        : 'font-serif font-semibold text-[15px] sm:text-base leading-tight text-(--color-ink-warm) dark:text-[#F4EFE6] truncate';
+        ? "font-serif font-semibold text-base sm:text-lg leading-tight text-(--color-ink-warm) dark:text-[#F4EFE6] truncate"
+        : "font-serif font-semibold text-[15px] sm:text-base leading-tight text-(--color-ink-warm) dark:text-[#F4EFE6] truncate";
       titleEl.textContent = chip.humanTitle;
-      titleEl.setAttribute('title', chip.humanTitle);
+      titleEl.setAttribute("title", chip.humanTitle);
 
-      const subRow = document.createElement('div');
-      subRow.className = 'mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-(--color-body-warm) dark:text-[#B5AEA3]';
+      const subRow = document.createElement("div");
+      subRow.className =
+        "mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-(--color-body-warm) dark:text-[#B5AEA3]";
 
-      const timeEl = document.createElement('span');
-      timeEl.className = 'tabular-nums truncate';
+      const timeEl = document.createElement("span");
+      timeEl.className = "tabular-nums truncate";
       timeEl.textContent = chip.relativeTime;
 
-      const openLink = document.createElement('a');
+      const openLink = document.createElement("a");
       openLink.href = draftHref;
       openLink.className =
-        'draft-open-link inline-flex items-center gap-1 font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] select-none';
-      openLink.setAttribute('aria-label', `Open ${chip.humanTitle}`);
+        "draft-open-link inline-flex items-center gap-1 font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] select-none";
+      openLink.setAttribute("aria-label", `Open ${chip.humanTitle}`);
       openLink.appendChild(createArrowIcon());
 
       subRow.appendChild(timeEl);
@@ -516,68 +606,73 @@ const defaultDraftHref = resolveDraftHref(false);
       metaWrap.appendChild(subRow);
 
       // Right: Small Discard icon button with inline confirmation
-      const discardWrap = document.createElement('div');
-      discardWrap.className = 'relative z-10 flex items-center gap-1 shrink-0';
+      const discardWrap = document.createElement("div");
+      discardWrap.className = "relative z-10 flex items-center gap-1 shrink-0";
 
-      const discardBtn = document.createElement('button');
-      discardBtn.type = 'button';
+      const discardBtn = document.createElement("button");
+      discardBtn.type = "button";
       discardBtn.className =
-        'draft-discard-btn min-w-[44px] min-h-[44px] -mr-2 inline-flex items-center justify-center rounded-lg text-(--color-body-warm) dark:text-[#B5AEA3] hover:text-(--color-ink-warm) dark:hover:text-[#F4EFE6] hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer select-none';
-      discardBtn.setAttribute('aria-label', `Discard ${chip.humanTitle}`);
-      discardBtn.setAttribute('title', 'Discard draft');
+        "draft-discard-btn min-w-[44px] min-h-[44px] -mr-2 inline-flex items-center justify-center rounded-lg text-(--color-body-warm) dark:text-[#B5AEA3] hover:text-(--color-ink-warm) dark:hover:text-[#F4EFE6] hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer select-none";
+      discardBtn.setAttribute("aria-label", `Discard ${chip.humanTitle}`);
+      discardBtn.setAttribute("title", "Discard draft");
       discardBtn.appendChild(createDiscardIcon());
 
-      const confirmGroup = document.createElement('div');
+      const confirmGroup = document.createElement("div");
       confirmGroup.className =
-        'hidden items-center gap-1 rounded-lg bg-(--color-paper) dark:bg-(--color-paper-dark) border border-(--color-hairline-warm) dark:border-[#3D3731] p-1 shadow-sm';
+        "hidden items-center gap-1 rounded-lg bg-(--color-paper) dark:bg-(--color-paper-dark) border border-(--color-hairline-warm) dark:border-[#3D3731] p-1 shadow-sm";
 
-      const confirmBtn = document.createElement('button');
-      confirmBtn.type = 'button';
+      const confirmBtn = document.createElement("button");
+      confirmBtn.type = "button";
       confirmBtn.className =
-        'min-h-[36px] px-2 inline-flex items-center justify-center rounded-md text-xs font-semibold text-(--color-error-deep) dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer select-none';
-      confirmBtn.textContent = 'Remove';
-      confirmBtn.setAttribute('aria-label', `Confirm removing ${chip.humanTitle}`);
+        "min-h-[36px] px-2 inline-flex items-center justify-center rounded-md text-xs font-semibold text-(--color-error-deep) dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer select-none";
+      confirmBtn.textContent = "Remove";
+      confirmBtn.setAttribute(
+        "aria-label",
+        `Confirm removing ${chip.humanTitle}`,
+      );
 
-      const cancelBtn = document.createElement('button');
-      cancelBtn.type = 'button';
+      const cancelBtn = document.createElement("button");
+      cancelBtn.type = "button";
       cancelBtn.className =
-        'min-h-[36px] px-2 inline-flex items-center justify-center rounded-md text-xs font-medium text-(--color-body-warm) dark:text-[#B5AEA3] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer select-none';
-      cancelBtn.textContent = 'Cancel';
+        "min-h-[36px] px-2 inline-flex items-center justify-center rounded-md text-xs font-medium text-(--color-body-warm) dark:text-[#B5AEA3] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer select-none";
+      cancelBtn.textContent = "Cancel";
 
       confirmGroup.appendChild(confirmBtn);
       confirmGroup.appendChild(cancelBtn);
 
-      discardBtn.addEventListener('click', (e) => {
+      discardBtn.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
-        discardBtn.classList.add('hidden');
-        confirmGroup.classList.remove('hidden');
-        confirmGroup.classList.add('flex');
+        discardBtn.classList.add("hidden");
+        confirmGroup.classList.remove("hidden");
+        confirmGroup.classList.add("flex");
         confirmBtn.focus();
       });
 
-      cancelBtn.addEventListener('click', (e) => {
+      cancelBtn.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
-        confirmGroup.classList.add('hidden');
-        confirmGroup.classList.remove('flex');
-        discardBtn.classList.remove('hidden');
+        confirmGroup.classList.add("hidden");
+        confirmGroup.classList.remove("flex");
+        discardBtn.classList.remove("hidden");
         discardBtn.focus();
       });
 
-      confirmBtn.addEventListener('click', (e) => {
+      confirmBtn.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
         removeDraftFromStorage(chip);
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        shell.setAttribute('data-collapsing', 'true');
+        const reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        shell.setAttribute("data-collapsing", "true");
         const delay = reduced ? 130 : 230;
         setTimeout(() => {
           shell.remove();
           if (grid.children.length === 0) {
             section.hidden = true;
           } else if (grid.children.length === 1) {
-            grid.className = 'grid grid-cols-1 max-w-xl items-stretch';
+            grid.className = "grid grid-cols-1 max-w-xl items-stretch";
           }
         }, delay);
       });
@@ -601,10 +696,10 @@ const defaultDraftHref = resolveDraftHref(false);
     }
 
     if (drafts.length === 1) {
-      grid.className = 'grid grid-cols-1 max-w-xl items-stretch';
+      grid.className = "grid grid-cols-1 max-w-xl items-stretch";
     } else if (drafts.length === 2) {
       grid.className =
-        'drafts-scroll-track flex overflow-x-auto snap-x snap-mandatory gap-[var(--space-3)] -mx-4 px-4 pb-0.5 lg:grid lg:grid-cols-2 lg:max-w-3xl lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible items-stretch';
+        "drafts-scroll-track flex overflow-x-auto snap-x snap-mandatory gap-[var(--space-3)] -mx-4 px-4 pb-0.5 lg:grid lg:grid-cols-2 lg:max-w-3xl lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible items-stretch";
     }
 
     for (let i = 0; i < drafts.length; i++) {
@@ -612,8 +707,13 @@ const defaultDraftHref = resolveDraftHref(false);
     }
     section.hidden = false;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (typeof IntersectionObserver !== 'undefined' && typeof Element.prototype.animate === 'function') {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (
+      typeof IntersectionObserver !== "undefined" &&
+      typeof Element.prototype.animate === "function"
+    ) {
       const shells = Array.from(grid.children);
       const observer = new IntersectionObserver(
         (entries) => {
@@ -623,26 +723,26 @@ const defaultDraftHref = resolveDraftHref(false);
             if (reducedMotion) {
               el.animate([{ opacity: 0 }, { opacity: 1 }], {
                 duration: 130,
-                easing: 'ease-out',
-                fill: 'backwards',
+                easing: "ease-out",
+                fill: "backwards",
               });
             } else {
               el.animate(
                 [
-                  { opacity: 0, transform: 'translateY(8px)' },
-                  { opacity: 1, transform: 'translateY(0)' },
+                  { opacity: 0, transform: "translateY(8px)" },
+                  { opacity: 1, transform: "translateY(0)" },
                 ],
                 {
                   duration: 240,
                   delay: idx * 60,
-                  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                  fill: 'backwards',
-                }
+                  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                  fill: "backwards",
+                },
               );
             }
           });
         },
-        { threshold: 0.1 }
+        { threshold: 0.1 },
       );
       observer.observe(section);
     }

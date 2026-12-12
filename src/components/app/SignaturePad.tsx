@@ -131,34 +131,34 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
   };
 
   return (
-    <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5 shadow-xs space-y-4">
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
+    <div className="bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-2xl p-4 sm:p-5 shadow-whisper space-y-4">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs font-mono uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark) font-medium flex items-center gap-1.5">
           <PenTool className="w-3.5 h-3.5" /> {labels.signatureTitle || 'Client Acceptance & Signature'}
         </span>
-        <label className="inline-flex items-center gap-1.5 min-h-[24px] text-xs text-neutral-700 dark:text-neutral-300 cursor-pointer">
+        <label className="inline-flex items-center gap-1.5 min-h-[24px] text-xs text-(--color-body-warm) dark:text-(--color-body-dark) cursor-pointer">
           <input
             type="checkbox"
             checked={signature.enabled}
             onChange={(e) => onChange({ ...signature, enabled: e.target.checked })}
-            className="rounded border-neutral-300 dark:border-neutral-700 text-neutral-900 w-4 h-4"
+            className="rounded border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) accent-(--color-accent) w-4 h-4"
           />
           <span>{labels.includeSignature || 'Include Signature Section'}</span>
         </label>
       </div>
 
       {signature.enabled && (
-        <div className="space-y-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+        <div className="space-y-4 pt-3 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">
           {/* Method tabs: Drawn vs Typed */}
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               aria-pressed={signature.type === 'typed'}
               onClick={() => onChange({ ...signature, type: 'typed' })}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md flex items-center gap-1.5 active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] ${
+              className={`min-h-[36px] px-3.5 py-1.5 text-xs font-medium rounded-full flex items-center gap-1.5 active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
                 signature.type === 'typed'
-                  ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900'
-                  : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-700'
+                  ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm)'
+                  : 'bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-(--color-hairline-warm)/60 dark:hover:bg-(--color-hairline-dark)'
               }`}
             >
               <Type className="w-3.5 h-3.5" /> {labels.typeName || 'Type Name'}
@@ -167,10 +167,10 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
               type="button"
               aria-pressed={signature.type === 'drawn'}
               onClick={() => onChange({ ...signature, type: 'drawn' })}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md flex items-center gap-1.5 active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] ${
+              className={`min-h-[36px] px-3.5 py-1.5 text-xs font-medium rounded-full flex items-center gap-1.5 active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
                 signature.type === 'drawn'
-                  ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900'
-                  : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-700'
+                  ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm)'
+                  : 'bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-(--color-hairline-warm)/60 dark:hover:bg-(--color-hairline-dark)'
               }`}
             >
               <PenTool className="w-3.5 h-3.5" /> {labels.drawSignature || 'Draw Signature'}
@@ -179,7 +179,7 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
 
           {signature.type === 'drawn' ? (
             <div className="space-y-2">
-              <div className="relative border border-neutral-300 dark:border-neutral-700 rounded-md bg-white overflow-hidden shadow-2xs">
+              <div className="relative border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl bg-white overflow-hidden shadow-whisper">
                 <canvas
                   ref={canvasRef}
                   width={600}
@@ -197,12 +197,12 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
                 <button
                   type="button"
                   onClick={clearCanvas}
-                  className="absolute bottom-2 right-2 text-xs text-neutral-600 hover:text-neutral-900 bg-white/95 border border-neutral-200 px-2.5 py-1 rounded shadow-xs flex items-center gap-1"
+                  className="absolute bottom-2 right-2 text-xs text-(--color-body-warm) hover:text-(--color-ink-warm) bg-(--color-sheet)/95 border border-(--color-hairline-warm) px-2.5 py-1 rounded-full shadow-whisper flex items-center gap-1 cursor-pointer"
                 >
                   <Eraser className="w-3 h-3" /> {labels.clear || 'Clear'}
                 </button>
               </div>
-              <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
+              <p className="text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark)">
                 {labels.drawHint || 'Sign with your mouse, trackpad, or finger on touch screens.'}
               </p>
             </div>
@@ -214,11 +214,11 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
                 placeholder={labels.typePlaceholder || 'Enter authorized signatory name...'}
                 value={signature.typedName || ''}
                 onChange={(e) => onChange({ ...signature, typedName: e.target.value })}
-                className="w-full text-sm px-3 py-2 border border-neutral-200 dark:border-neutral-700 rounded-md bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 focus:border-neutral-900 dark:focus:border-neutral-400"
+                className="w-full text-sm px-3 py-2 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark) transition-colors"
               />
               {signature.typedName && (
-                <div className="p-3 bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-100 dark:border-neutral-800 rounded text-center">
-                  <span className="font-serif italic text-2xl tracking-wide text-neutral-900 dark:text-neutral-100">
+                <div className="p-3 bg-(--color-surface-card)/60 dark:bg-(--color-surface-card-dark)/60 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl text-center">
+                  <span className="font-serif italic text-2xl tracking-wide text-(--color-ink-warm) dark:text-(--color-ink-dark)">
                     {signature.typedName}
                   </span>
                 </div>
@@ -228,7 +228,7 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div>
-              <label htmlFor="sig-signer-title" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+              <label htmlFor="sig-signer-title" className="text-[11px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) block mb-1">
                 {labels.signerTitle || 'Signer Title / Role'}
               </label>
               <input
@@ -237,11 +237,11 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
                 placeholder="e.g. Managing Director"
                 value={signature.signerTitle || ''}
                 onChange={(e) => onChange({ ...signature, signerTitle: e.target.value })}
-                className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 rounded-md bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100"
+                className="w-full text-xs px-2.5 py-1.5 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark) transition-colors"
               />
             </div>
             <div>
-              <label htmlFor="sig-signed-date" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+              <label htmlFor="sig-signed-date" className="text-[11px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) block mb-1">
                 {labels.signedDate || 'Signed Date'}
               </label>
               <input
@@ -249,13 +249,13 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
                 type="date"
                 value={signature.signedDate || ''}
                 onChange={(e) => onChange({ ...signature, signedDate: e.target.value })}
-                className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 rounded-md bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 font-mono"
+                className="w-full text-xs px-2.5 py-1.5 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) font-mono focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark) transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="sig-statement" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+            <label htmlFor="sig-statement" className="text-[11px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) block mb-1">
               {labels.statement || 'Acceptance Statement'}
             </label>
             <textarea
@@ -263,7 +263,7 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
               rows={2}
               value={signature.declarationText || ''}
               onChange={(e) => onChange({ ...signature, declarationText: e.target.value })}
-              className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 rounded-md bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 resize-none"
+              className="w-full text-xs px-2.5 py-1.5 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-body-warm) dark:text-(--color-body-dark) focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark) transition-colors resize-none"
             />
           </div>
         </div>

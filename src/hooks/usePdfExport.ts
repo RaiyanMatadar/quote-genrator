@@ -116,7 +116,7 @@ export function usePdfExport({
             particleCount: 50,
             spread: 60,
             origin: { y: 0.8 },
-            colors: ['#0070f3', '#171717', '#50e3c2', '#7928ca'],
+            colors: ['#B84A27', '#D96B43', '#384C37', '#181614'],
           });
         }
       } catch {

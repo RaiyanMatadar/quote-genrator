@@ -34,7 +34,7 @@ export const MobileActionBar: React.FC<MobileActionBarProps> = React.memo(({
 
   return (
     <div
-      className="lg:hidden fixed bottom-0 left-0 right-0 w-full z-50 m-0 border-t border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-950/95 backdrop-blur-md shadow-[0_-6px_20px_-6px_rgba(0,0,0,0.08)] dark:shadow-[0_-6px_20px_-6px_rgba(0,0,0,0.45)] pb-[env(safe-area-inset-bottom)] no-print"
+      className="lg:hidden fixed bottom-0 left-0 right-0 w-full z-50 m-0 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet)/95 dark:bg-(--color-sheet-dark)/95 backdrop-blur-md shadow-[0_-6px_20px_-6px_rgba(24,22,20,0.08)] dark:shadow-[0_-6px_20px_-6px_rgba(0,0,0,0.45)] pb-[env(safe-area-inset-bottom)] no-print"
     >
       <div className="max-w-xl mx-auto px-3 py-2.5 flex items-center gap-2">
         {activeTab === 'editor' ? (
@@ -44,7 +44,7 @@ export const MobileActionBar: React.FC<MobileActionBarProps> = React.memo(({
             aria-label={ui.livePreview || 'Live Preview'}
             aria-haspopup="dialog"
             aria-expanded={isModalOpen}
-            className="h-11 px-4 rounded-full border border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-200 dark:hover:bg-neutral-700 active:scale-[0.98] text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
+            className="h-11 px-4 rounded-full border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:bg-(--color-hairline-warm)/60 dark:hover:bg-(--color-hairline-dark) active:scale-[0.98] text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
           >
             <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{ui.livePreview || 'Preview'}</span>
@@ -53,7 +53,7 @@ export const MobileActionBar: React.FC<MobileActionBarProps> = React.memo(({
           <button
             type="button"
             onClick={onSwitchToEdit}
-            className="h-11 px-4 rounded-full border border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-200 dark:hover:bg-neutral-700 active:scale-[0.98] text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
+            className="h-11 px-4 rounded-full border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:bg-(--color-hairline-warm)/60 dark:hover:bg-(--color-hairline-dark) active:scale-[0.98] text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
           >
             <Edit3 className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{isInvoice ? ui.tabEditInvoice : ui.tabEdit}</span>

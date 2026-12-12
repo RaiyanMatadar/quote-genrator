@@ -232,7 +232,7 @@ export const QuoteApp: React.FC = () => {
   return (
     <div
       ref={workspaceRef}
-      className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-24 lg:pb-6"
+      className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-24 lg:pb-6"
     >
       <div className="space-y-4 sm:space-y-6">
         {/* Top Toolbar */}
@@ -251,14 +251,14 @@ export const QuoteApp: React.FC = () => {
         />
 
       {/* Mobile Tab Switcher (<lg) */}
-      <div className="lg:hidden flex border border-neutral-200 dark:border-neutral-800 rounded-lg p-1 bg-white dark:bg-neutral-900 shadow-2xs no-print">
+      <div className="lg:hidden flex border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-xl p-1 bg-(--color-sheet) dark:bg-(--color-sheet-dark) shadow-whisper no-print">
         <button
           type="button"
           onClick={() => setActiveTab('editor')}
-          className={`flex-1 py-2 text-xs font-semibold rounded-md flex items-center justify-center gap-1.5 transition-colors ${
+          className={`flex-1 min-h-[44px] py-2 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-colors ${
             activeTab === 'editor'
-              ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 shadow-xs'
-              : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+              ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm) shadow-whisper'
+              : 'text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)'
           }`}
         >
           <Edit3 className="w-3.5 h-3.5" /> {isInvoice ? ui.tabEditInvoice : ui.tabEdit}
@@ -266,10 +266,10 @@ export const QuoteApp: React.FC = () => {
         <button
           type="button"
           onClick={() => setActiveTab('preview')}
-          className={`flex-1 py-2 text-xs font-semibold rounded-md flex items-center justify-center gap-1.5 transition-colors ${
+          className={`flex-1 min-h-[44px] py-2 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-colors ${
             activeTab === 'preview'
-              ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 shadow-xs'
-              : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+              ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm) shadow-whisper'
+              : 'text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)'
           }`}
         >
           <Eye className="w-3.5 h-3.5" /> {ui.tabPreview}
@@ -285,11 +285,11 @@ export const QuoteApp: React.FC = () => {
           }`}
         >
           <div className="flex items-center justify-between no-print px-1">
-            <span className="text-[11px] font-mono text-neutral-600 dark:text-neutral-400 uppercase tracking-widest">
+            <span className="text-[11px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) uppercase tracking-widest">
               {isInvoice ? ui.invoiceFormEditorTitle : ui.formEditorTitle}
             </span>
-            <span className="text-[11px] font-mono text-neutral-600 dark:text-neutral-400 flex items-center gap-1">
-              <CheckCircle2 className="w-3 h-3 text-emerald-500" />{' '}
+            <span className="text-[11px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) flex items-center gap-1">
+              <CheckCircle2 className="w-3 h-3 text-(--color-positive) dark:text-(--color-positive-dark)" />{' '}
               {saveStatus === 'Ready'
                 ? ui.statusReady
                 : saveStatus === 'Saving...'
@@ -339,10 +339,10 @@ export const QuoteApp: React.FC = () => {
       {/* Mobile Post-Download Next-Step Bar (shown above sticky bar when on Editor tab) */}
       {hasDownloaded && activeTab === 'editor' && isWorkspaceVisible && !isFullViewerOpen && (
         <div
-          className="lg:hidden fixed inset-x-3 z-25 no-print"
+          className="lg:hidden fixed inset-x-3 z-30 no-print"
           style={{ bottom: 'calc(4.65rem + env(safe-area-inset-bottom, 0px))' }}
         >
-          <div className="max-w-xl mx-auto shadow-xl rounded-xl">
+          <div className="max-w-xl mx-auto">
             <PostDownloadBar
               isInvoice={isInvoice}
               isExporting={exportStatus === 'generating'}

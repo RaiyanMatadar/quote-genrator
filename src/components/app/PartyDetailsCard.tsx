@@ -24,7 +24,7 @@ interface PartyDetailsCardProps {
 }
 
 const inputBase =
-  'w-full min-w-0 text-xs px-2 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900';
+  'w-full min-w-0 text-xs px-2.5 py-1.5 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-xl placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 transition-colors focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark)';
 
 export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
   kind,
@@ -41,19 +41,19 @@ export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
   const nameErrorId = `party-${kind}-name-error`;
 
   return (
-    <div className="min-w-0 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-2.5 sm:p-4 shadow-xs space-y-2 sm:space-y-3">
+    <div className="min-w-0 bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-2xl p-3 sm:p-4 shadow-whisper space-y-2 sm:space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-1">
-        <span className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5 min-w-0">
+        <span className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark) font-medium flex items-center gap-1.5 min-w-0">
           {icon}
           <span className="truncate">{title}</span>
         </span>
         {kind === 'to' && (
-          <label className="inline-flex items-center gap-1.5 min-h-[24px] px-1 text-[10px] sm:text-[11px] text-neutral-500 dark:text-neutral-400 cursor-pointer shrink-0">
+          <label className="inline-flex items-center gap-1.5 min-h-[24px] px-1 text-[10px] sm:text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) cursor-pointer shrink-0">
             <input
               type="checkbox"
               checked={Boolean(party.hasShippingAddress)}
               onChange={(e) => onFieldChange('hasShippingAddress', e.target.checked)}
-              className="rounded border-neutral-300 dark:border-neutral-700 text-neutral-900 w-4 h-4"
+              className="rounded border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) accent-(--color-accent) w-4 h-4"
             />
             <span>{ui.shipToToggle}</span>
           </label>
@@ -70,14 +70,14 @@ export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
           placeholder={namePlaceholder}
           value={party.name}
           onChange={(e) => onFieldChange('name', e.target.value)}
-          className={`w-full min-w-0 font-semibold text-xs sm:text-sm px-2 sm:px-3 py-1.5 border bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md transition-colors ${
+          className={`w-full min-w-0 font-semibold text-xs sm:text-sm px-2.5 sm:px-3 py-1.5 border bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 rounded-xl transition-colors ${
             nameError
-              ? 'border-amber-500 ring-2 ring-amber-500/20 dark:border-amber-400 dark:ring-amber-400/20 focus:border-amber-600'
-              : 'border-neutral-200 dark:border-neutral-700 focus:border-neutral-900'
+              ? 'border-(--color-error) ring-2 ring-(--color-error)/20 dark:border-(--color-error-text-dark) dark:ring-(--color-error-text-dark)/20 focus:border-(--color-error)'
+              : 'border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark)'
           }`}
         />
         {nameError && (
-          <p id={nameErrorId} role="alert" className="text-[11px] font-medium text-amber-700 dark:text-amber-300 mt-1">
+          <p id={nameErrorId} role="alert" className="text-[11px] font-medium text-(--color-error-deep) dark:text-(--color-error-text-dark) mt-1">
             {nameError}
           </p>
         )}
@@ -126,10 +126,10 @@ export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
       </div>
 
       {kind === 'to' && party.hasShippingAddress && (
-        <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800">
+        <div className="pt-2 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft)">
           <label
             htmlFor="ship-to-address"
-            className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 uppercase block mb-1"
+            className="text-[10px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) uppercase block mb-1"
           >
             {ui.shippingDestination}
           </label>
@@ -139,7 +139,7 @@ export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
             placeholder="Specific site or delivery address..."
             value={party.shipToAddress || ''}
             onChange={(e) => onFieldChange('shipToAddress', e.target.value)}
-            className="w-full min-w-0 text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md"
+            className={`${inputBase} resize-none`}
           />
         </div>
       )}

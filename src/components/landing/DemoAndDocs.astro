@@ -1,15 +1,18 @@
 ---
 // src/components/landing/DemoAndDocs.astro
-import fs from 'node:fs';
-import path from 'node:path';
-import { DEMO_VIDEO } from '../../data/demoVideo';
-import { GENERATOR_FALLBACK_HREF, MY_DOCUMENTS_HREF } from '../../data/quickStarts';
+import fs from "node:fs";
+import path from "node:path";
+import { DEMO_VIDEO } from "../../data/demoVideo";
+import {
+  GENERATOR_FALLBACK_HREF,
+  MY_DOCUMENTS_HREF,
+} from "../../data/quickStarts";
 
 function resolvePublicFile(publicUrlPath: string | undefined): boolean {
-  if (!publicUrlPath || !publicUrlPath.startsWith('/')) return false;
+  if (!publicUrlPath || !publicUrlPath.startsWith("/")) return false;
   try {
-    const cleanRel = publicUrlPath.replace(/^\/+/, '');
-    const absPath = path.join(process.cwd(), 'public', cleanRel);
+    const cleanRel = publicUrlPath.replace(/^\/+/, "");
+    const absPath = path.join(process.cwd(), "public", cleanRel);
     return fs.existsSync(absPath);
   } catch {
     return false;
@@ -22,15 +25,15 @@ const hasCaptionsFile = resolvePublicFile(DEMO_VIDEO.captionsSrc);
 
 const BENEFIT_ITEMS = [
   {
-    label: 'Reopen recent documents',
+    label: "Reopen recent documents",
     icon: '<circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" />',
   },
   {
-    label: 'Duplicate your last invoice in one click',
+    label: "Duplicate your last invoice in one click",
     icon: '<rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />',
   },
   {
-    label: 'Stays on this device, nothing uploaded',
+    label: "Stays on this device, nothing uploaded",
     icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" />',
   },
 ];
@@ -39,13 +42,16 @@ const BENEFIT_ITEMS = [
 <section
   id="demo-and-docs-section"
   data-my-documents-href={MY_DOCUMENTS_HREF}
-  data-has-video={hasVideoFile ? 'true' : 'false'}
+  data-has-video={hasVideoFile ? "true" : "false"}
   aria-label="Product walkthrough and saved documents overview"
   class="mt-[var(--space-8)] md:mt-[var(--space-12)] no-print"
 >
   <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)] gap-[var(--space-6)] lg:gap-[var(--space-8)] items-stretch">
     <!-- Left Column (~55% desktop): Demo Video -->
-    <div id="demo-col" class="demo-reveal-col min-w-0 flex flex-col justify-between gap-[var(--space-4)]">
+    <div
+      id="demo-col"
+      class="demo-reveal-col min-w-0 flex flex-col justify-between gap-[var(--space-4)]"
+    >
       <div class="min-w-0">
         <h2
           id="demo-video-heading"
@@ -100,7 +106,10 @@ const BENEFIT_ITEMS = [
               class="w-full h-full object-cover"
             />
           ) : (
-            <div class="w-full h-full p-3 sm:p-4 flex flex-col pointer-events-none select-none" aria-hidden="true">
+            <div
+              class="w-full h-full p-3 sm:p-4 flex flex-col pointer-events-none select-none"
+              aria-hidden="true"
+            >
               <div class="flex-1 rounded-xl border border-(--color-hairline-warm) dark:border-[#2F2B26] bg-(--color-sheet) dark:bg-(--color-sheet-dark) overflow-hidden flex flex-col">
                 {/* Chrome Bar */}
                 <div class="h-7 sm:h-8 px-3 border-b border-(--color-hairline-warm) dark:border-[#2C2824] flex items-center justify-between gap-2 bg-(--color-surface-card)/45 dark:bg-[#201D1A]">
@@ -142,12 +151,20 @@ const BENEFIT_ITEMS = [
 
                       <div class="space-y-1">
                         <div class="flex items-center justify-between gap-2 rounded-md border border-(--color-hairline-warm)/80 dark:border-[#342F2A] bg-(--color-paper) dark:bg-(--color-paper-dark) px-2 py-1">
-                          <span class="min-w-0 text-[9px] text-(--color-body-warm) dark:text-[#B5AEA3] truncate">Brand Identity System</span>
-                          <span class="shrink-0 text-[9px] font-mono font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] tabular-nums">$1,850</span>
+                          <span class="min-w-0 text-[9px] text-(--color-body-warm) dark:text-[#B5AEA3] truncate">
+                            Brand Identity System
+                          </span>
+                          <span class="shrink-0 text-[9px] font-mono font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] tabular-nums">
+                            $1,850
+                          </span>
                         </div>
                         <div class="flex items-center justify-between gap-2 rounded-md border border-(--color-hairline-warm)/80 dark:border-[#342F2A] bg-(--color-paper) dark:bg-(--color-paper-dark) px-2 py-1">
-                          <span class="min-w-0 text-[9px] text-(--color-body-warm) dark:text-[#B5AEA3] truncate">Web App Build</span>
-                          <span class="shrink-0 text-[9px] font-mono font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] tabular-nums">$3,400</span>
+                          <span class="min-w-0 text-[9px] text-(--color-body-warm) dark:text-[#B5AEA3] truncate">
+                            Web App Build
+                          </span>
+                          <span class="shrink-0 text-[9px] font-mono font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] tabular-nums">
+                            $3,400
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -156,7 +173,9 @@ const BENEFIT_ITEMS = [
                       <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-(--color-accent) text-(--color-accent-ink) text-[9px] font-semibold">
                         Download PDF
                       </span>
-                      <span class="text-[9px] text-(--color-body-warm) dark:text-[#B5AEA3]">Saved locally</span>
+                      <span class="text-[9px] text-(--color-body-warm) dark:text-[#B5AEA3]">
+                        Saved locally
+                      </span>
                     </div>
                   </div>
 
@@ -180,7 +199,9 @@ const BENEFIT_ITEMS = [
                       </div>
 
                       <div class="pt-1.5 border-t border-(--color-hairline-warm) dark:border-[#3D3731] flex items-baseline justify-between">
-                        <span class="text-[8px] uppercase tracking-wider text-(--color-body-warm) dark:text-[#B5AEA3]">Total</span>
+                        <span class="text-[8px] uppercase tracking-wider text-(--color-body-warm) dark:text-[#B5AEA3]">
+                          Total
+                        </span>
                         <span class="text-[11px] sm:text-xs font-serif font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] tabular-nums">
                           $5,775
                         </span>
@@ -224,7 +245,10 @@ const BENEFIT_ITEMS = [
             class="absolute inset-0 z-30 flex flex-col justify-between p-4 sm:p-6 bg-(--color-sheet) dark:bg-(--color-sheet-dark)"
           >
             <div class="flex items-center justify-between gap-3">
-              <span id="demo-fallback-step-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-xs font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6]">
+              <span
+                id="demo-fallback-step-badge"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-xs font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6]"
+              >
                 Step 1 of 3
               </span>
               <button
@@ -233,17 +257,34 @@ const BENEFIT_ITEMS = [
                 aria-label="Pause and close walkthrough"
                 class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-(--color-hairline-warm) dark:border-[#35302B] text-(--color-body-warm) dark:text-[#B5AEA3] hover:text-(--color-ink-warm) dark:hover:text-[#F4EFE6] cursor-pointer"
               >
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 </svg>
               </button>
             </div>
 
             <div class="my-auto py-2">
-              <p id="demo-fallback-title" class="font-serif font-semibold text-lg sm:text-xl text-(--color-ink-warm) dark:text-[#F4EFE6]">
+              <p
+                id="demo-fallback-title"
+                class="font-serif font-semibold text-lg sm:text-xl text-(--color-ink-warm) dark:text-[#F4EFE6]"
+              >
                 Type client & line items on the left
               </p>
-              <p id="demo-fallback-desc" class="mt-1 text-xs sm:text-sm text-(--color-body-warm) dark:text-[#B5AEA3]">
+              <p
+                id="demo-fallback-desc"
+                class="mt-1 text-xs sm:text-sm text-(--color-body-warm) dark:text-[#B5AEA3]"
+              >
                 Changes save automatically to your browser as you type.
               </p>
             </div>
@@ -279,14 +320,18 @@ const BENEFIT_ITEMS = [
           Your documents, ready next month
         </h2>
         <p class="mt-1.5 text-sm leading-relaxed text-(--color-body-warm) dark:text-[#B5AEA3] text-pretty">
-          Everything you make is saved on this device. Come back later, reopen an old one, or duplicate your last invoice.
+          Everything you make is saved on this device. Come back later, reopen
+          an old one, or duplicate your last invoice.
         </p>
 
         <!-- 3 Benefit Rows -->
         <ul class="mt-[var(--space-3)] space-y-2">
           {BENEFIT_ITEMS.map((benefit) => (
             <li class="flex items-center gap-2.5 text-[13px] font-medium text-(--color-ink-warm) dark:text-[#ECE6DC]">
-              <span class="w-6 h-6 rounded-md bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) border border-(--color-hairline-warm) dark:border-[#342F2A] flex items-center justify-center text-(--color-body-warm) dark:text-[#B5AEA3] shrink-0" aria-hidden="true">
+              <span
+                class="w-6 h-6 rounded-md bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) border border-(--color-hairline-warm) dark:border-[#342F2A] flex items-center justify-center text-(--color-body-warm) dark:text-[#B5AEA3] shrink-0"
+                aria-hidden="true"
+              >
                 <svg
                   class="w-3.5 h-3.5"
                   fill="none"
@@ -350,7 +395,11 @@ const BENEFIT_ITEMS = [
             stroke-width="2"
             aria-hidden="true"
           >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+            />
           </svg>
         </a>
 
@@ -402,21 +451,22 @@ const BENEFIT_ITEMS = [
       border-color var(--dur-fast) var(--ease-smooth);
   }
 
-  .my-docs-secondary-btn[aria-disabled='true'] {
+  .my-docs-secondary-btn[aria-disabled="true"] {
     opacity: 0.55;
     cursor: not-allowed;
   }
 
-  .my-docs-secondary-btn[aria-disabled='true']:hover + .my-docs-tooltip,
-  .my-docs-secondary-btn[aria-disabled='true']:focus-visible + .my-docs-tooltip {
+  .my-docs-secondary-btn[aria-disabled="true"]:hover + .my-docs-tooltip,
+  .my-docs-secondary-btn[aria-disabled="true"]:focus-visible
+    + .my-docs-tooltip {
     opacity: 1;
   }
 
-  .my-docs-secondary-btn:not([aria-disabled='true']) {
+  .my-docs-secondary-btn:not([aria-disabled="true"]) {
     cursor: pointer;
   }
 
-  .my-docs-secondary-btn:not([aria-disabled='true']) + .my-docs-tooltip {
+  .my-docs-secondary-btn:not([aria-disabled="true"]) + .my-docs-tooltip {
     display: none;
   }
 
@@ -434,14 +484,15 @@ const BENEFIT_ITEMS = [
       transform: translateX(3px);
     }
 
-    .my-docs-secondary-btn:not([aria-disabled='true']):hover {
+    .my-docs-secondary-btn:not([aria-disabled="true"]):hover {
       background-color: var(--color-surface-card);
       border-color: #cfc5b3;
     }
 
-    :global(html.dark) .my-docs-secondary-btn:not([aria-disabled='true']):hover {
+    :global(html.dark)
+      .my-docs-secondary-btn:not([aria-disabled="true"]):hover {
       background-color: #292521;
-      border-color: #49423B;
+      border-color: #49423b;
     }
   }
 
@@ -450,7 +501,7 @@ const BENEFIT_ITEMS = [
   }
 
   .my-docs-primary-btn:active,
-  .my-docs-secondary-btn:not([aria-disabled='true']):active {
+  .my-docs-secondary-btn:not([aria-disabled="true"]):active {
     transform: scale(0.97);
   }
 
@@ -494,66 +545,74 @@ const BENEFIT_ITEMS = [
 
 <script is:inline>
   (function () {
-    const section = document.getElementById('demo-and-docs-section');
+    const section = document.getElementById("demo-and-docs-section");
     if (!section) return;
 
-    const myDocsHref = section.getAttribute('data-my-documents-href') || '/#editor';
-    const hasVideo = section.getAttribute('data-has-video') === 'true';
+    const myDocsHref =
+      section.getAttribute("data-my-documents-href") || "/#editor";
+    const hasVideo = section.getAttribute("data-has-video") === "true";
 
     // 1. Video / Walkthrough Play + Out-of-View Auto-Pause
-    const videoEl = document.getElementById('demo-video-element');
-    const posterOverlay = document.getElementById('demo-poster-overlay');
-    const playBtn = document.getElementById('demo-play-btn');
-    const fallbackPlayer = document.getElementById('demo-fallback-player');
-    const fallbackClose = document.getElementById('demo-fallback-close');
+    const videoEl = document.getElementById("demo-video-element");
+    const posterOverlay = document.getElementById("demo-poster-overlay");
+    const playBtn = document.getElementById("demo-play-btn");
+    const fallbackPlayer = document.getElementById("demo-fallback-player");
+    const fallbackClose = document.getElementById("demo-fallback-close");
 
     if (playBtn && posterOverlay) {
       if (hasVideo && videoEl) {
-        playBtn.addEventListener('click', () => {
+        playBtn.addEventListener("click", () => {
           posterOverlay.hidden = true;
           videoEl.controls = true;
           const playPromise = videoEl.play();
-          if (playPromise && typeof playPromise.catch === 'function') {
+          if (playPromise && typeof playPromise.catch === "function") {
             playPromise.catch(() => {
               // Keep native controls visible if browser requires another gesture
             });
           }
         });
 
-        if (typeof IntersectionObserver !== 'undefined') {
+        if (typeof IntersectionObserver !== "undefined") {
           const videoObserver = new IntersectionObserver(
             (entries) => {
               const entry = entries[0];
-              if (entry && !entry.isIntersecting && !videoEl.paused && !videoEl.ended) {
+              if (
+                entry &&
+                !entry.isIntersecting &&
+                !videoEl.paused &&
+                !videoEl.ended
+              ) {
                 videoEl.pause();
               }
             },
-            { threshold: 0.2 }
+            { threshold: 0.2 },
           );
           videoObserver.observe(videoEl);
         }
       } else if (fallbackPlayer) {
         const STEPS = [
           {
-            badge: 'Step 1 of 3',
-            title: 'Type client & line items on the left',
-            desc: 'Changes save automatically to your browser as you type.',
+            badge: "Step 1 of 3",
+            title: "Type client & line items on the left",
+            desc: "Changes save automatically to your browser as you type.",
           },
           {
-            badge: 'Step 2 of 3',
-            title: 'Watch the A4 sheet update live beside you',
-            desc: 'Taxes, subtotals, and page breaks update on every keystroke.',
+            badge: "Step 2 of 3",
+            title: "Watch the A4 sheet update live beside you",
+            desc: "Taxes, subtotals, and page breaks update on every keystroke.",
           },
           {
-            badge: 'Step 3 of 3',
-            title: 'Download the clean PDF in one click',
-            desc: 'No watermark, no account, and nothing leaves this device.',
+            badge: "Step 3 of 3",
+            title: "Download the clean PDF in one click",
+            desc: "No watermark, no account, and nothing leaves this device.",
           },
         ];
-        const badgeEl = document.getElementById('demo-fallback-step-badge');
-        const titleEl = document.getElementById('demo-fallback-title');
-        const descEl = document.getElementById('demo-fallback-desc');
-        const dotEls = Array.from(fallbackPlayer.querySelectorAll('.demo-step-dot'));
+        const badgeEl = document.getElementById("demo-fallback-step-badge");
+        const titleEl = document.getElementById("demo-fallback-title");
+        const descEl = document.getElementById("demo-fallback-desc");
+        const dotEls = Array.from(
+          fallbackPlayer.querySelectorAll(".demo-step-dot"),
+        );
         let stepTimer = null;
         let stepIdx = 0;
 
@@ -564,9 +623,11 @@ const BENEFIT_ITEMS = [
           if (descEl) descEl.textContent = step.desc;
           dotEls.forEach((dot, dIdx) => {
             if (dIdx === i) {
-              dot.className = 'demo-step-dot w-6 h-1.5 rounded-full bg-(--color-accent)';
+              dot.className =
+                "demo-step-dot w-6 h-1.5 rounded-full bg-(--color-accent)";
             } else {
-              dot.className = 'demo-step-dot w-4 h-1.5 rounded-full bg-(--color-hairline-warm) dark:bg-[#38332D]';
+              dot.className =
+                "demo-step-dot w-4 h-1.5 rounded-full bg-(--color-hairline-warm) dark:bg-[#38332D]";
             }
           });
         }
@@ -580,13 +641,15 @@ const BENEFIT_ITEMS = [
           posterOverlay.hidden = false;
         }
 
-        playBtn.addEventListener('click', () => {
+        playBtn.addEventListener("click", () => {
           stepIdx = 0;
           renderFallbackStep(stepIdx);
           posterOverlay.hidden = true;
           fallbackPlayer.hidden = false;
           if (stepTimer) clearInterval(stepTimer);
-          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const reduced = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
           if (!reduced) {
             stepTimer = setInterval(() => {
               stepIdx = (stepIdx + 1) % STEPS.length;
@@ -596,10 +659,10 @@ const BENEFIT_ITEMS = [
         });
 
         if (fallbackClose) {
-          fallbackClose.addEventListener('click', stopFallback);
+          fallbackClose.addEventListener("click", stopFallback);
         }
 
-        if (typeof IntersectionObserver !== 'undefined') {
+        if (typeof IntersectionObserver !== "undefined") {
           const fallbackObserver = new IntersectionObserver(
             (entries) => {
               const entry = entries[0];
@@ -607,7 +670,7 @@ const BENEFIT_ITEMS = [
                 stopFallback();
               }
             },
-            { threshold: 0.2 }
+            { threshold: 0.2 },
           );
           fallbackObserver.observe(fallbackPlayer);
         }
@@ -615,18 +678,23 @@ const BENEFIT_ITEMS = [
     }
 
     // 2. Recent Documents + Duplicate logic (reusing existing localStorage keys)
-    const HISTORY_KEY = 'quote_history_list';
-    const CURRENT_KEY = 'quote_current_draft';
-    const emptyStateEl = document.getElementById('my-docs-empty-state');
-    const recentListEl = document.getElementById('my-docs-recent-list');
-    const duplicateLastBtn = document.getElementById('my-docs-duplicate-last');
+    const HISTORY_KEY = "quote_history_list";
+    const CURRENT_KEY = "quote_current_draft";
+    const emptyStateEl = document.getElementById("my-docs-empty-state");
+    const recentListEl = document.getElementById("my-docs-recent-list");
+    const duplicateLastBtn = document.getElementById("my-docs-duplicate-last");
 
-    const DEFAULT_CLIENT_NAMES = new Set(['', 'unnamed client', 'nexus horizon corp', 'client name']);
-    const DEFAULT_FROM_NAME = 'acme studio & labs';
+    const DEFAULT_CLIENT_NAMES = new Set([
+      "",
+      "unnamed client",
+      "nexus horizon corp",
+      "client name",
+    ]);
+    const DEFAULT_FROM_NAME = "acme studio & labs";
     const DEFAULT_ITEM_DESCS = new Set([
-      'brand identity & design system',
-      'web application development',
-      'cloud infrastructure & deployment setup',
+      "brand identity & design system",
+      "web application development",
+      "cloud infrastructure & deployment setup",
     ]);
 
     function safeJsonParse(raw) {
@@ -639,49 +707,72 @@ const BENEFIT_ITEMS = [
     }
 
     function normalizeDocType(value) {
-      return value === 'invoice' ? 'invoice' : 'quotation';
+      return value === "invoice" ? "invoice" : "quotation";
     }
 
     function isRealClientName(raw) {
-      const trimmed = typeof raw === 'string' ? raw.trim() : '';
-      return Boolean(trimmed && !DEFAULT_CLIENT_NAMES.has(trimmed.toLowerCase()));
+      const trimmed = typeof raw === "string" ? raw.trim() : "";
+      return Boolean(
+        trimmed && !DEFAULT_CLIENT_NAMES.has(trimmed.toLowerCase()),
+      );
     }
 
     function inspectFullDraft(full) {
-      if (!full || typeof full !== 'object') {
-        return { hasRealClient: false, hasRealItems: false, hasRealFrom: false };
+      if (!full || typeof full !== "object") {
+        return {
+          hasRealClient: false,
+          hasRealItems: false,
+          hasRealFrom: false,
+        };
       }
-      const client = full.to && typeof full.to.name === 'string' ? full.to.name : '';
-      const fromName = full.from && typeof full.from.name === 'string' ? full.from.name.trim() : '';
+      const client =
+        full.to && typeof full.to.name === "string" ? full.to.name : "";
+      const fromName =
+        full.from && typeof full.from.name === "string"
+          ? full.from.name.trim()
+          : "";
       const items = Array.isArray(full.items) ? full.items : [];
       const hasRealItems =
         items.length > 0 &&
         (items.length !== 3 ||
-          items.some((it) => !DEFAULT_ITEM_DESCS.has(String((it && it.description) || '').trim().toLowerCase())));
+          items.some(
+            (it) =>
+              !DEFAULT_ITEM_DESCS.has(
+                String((it && it.description) || "")
+                  .trim()
+                  .toLowerCase(),
+              ),
+          ));
       return {
         hasRealClient: isRealClientName(client),
         hasRealItems,
-        hasRealFrom: Boolean(fromName && fromName.toLowerCase() !== DEFAULT_FROM_NAME),
+        hasRealFrom: Boolean(
+          fromName && fromName.toLowerCase() !== DEFAULT_FROM_NAME,
+        ),
       };
     }
 
     function formatShortMoney(amount, currencyCode) {
-      if (typeof amount !== 'number' || !Number.isFinite(amount) || amount <= 0) {
-        return '';
+      if (
+        typeof amount !== "number" ||
+        !Number.isFinite(amount) ||
+        amount <= 0
+      ) {
+        return "";
       }
       try {
-        return new Intl.NumberFormat('en-US', {
-          style: 'currency',
-          currency: currencyCode || 'USD',
+        return new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: currencyCode || "USD",
           maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
         }).format(amount);
       } catch {
-        return `$${Math.round(amount).toLocaleString('en-US')}`;
+        return `$${Math.round(amount).toLocaleString("en-US")}`;
       }
     }
 
     function formatHumanTitle(docType, rawClientName, formattedAmount) {
-      const typeLabel = docType === 'invoice' ? 'Invoice' : 'Quote';
+      const typeLabel = docType === "invoice" ? "Invoice" : "Quote";
       if (isRealClientName(rawClientName)) {
         return `${typeLabel} for ${rawClientName.trim()}`;
       }
@@ -692,32 +783,35 @@ const BENEFIT_ITEMS = [
     }
 
     function formatRelativeEdited(isoOrDate) {
-      const ts = Date.parse(isoOrDate || '');
-      if (Number.isNaN(ts)) return 'Edited recently';
+      const ts = Date.parse(isoOrDate || "");
+      if (Number.isNaN(ts)) return "Edited recently";
       const diffSec = Math.round((ts - Date.now()) / 1000);
       const absSec = Math.abs(diffSec);
-      if (absSec < 60) return 'Edited just now';
+      if (absSec < 60) return "Edited just now";
 
-      const rtf = typeof Intl !== 'undefined' && Intl.RelativeTimeFormat
-        ? new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
-        : null;
+      const rtf =
+        typeof Intl !== "undefined" && Intl.RelativeTimeFormat
+          ? new Intl.RelativeTimeFormat("en", { numeric: "auto" })
+          : null;
 
       if (!rtf) {
         const mins = Math.max(1, Math.round(absSec / 60));
-        return mins < 60 ? `Edited ${mins}m ago` : `Edited ${Math.round(mins / 60)}h ago`;
+        return mins < 60
+          ? `Edited ${mins}m ago`
+          : `Edited ${Math.round(mins / 60)}h ago`;
       }
 
       if (absSec < 3600) {
-        return `Edited ${rtf.format(Math.round(diffSec / 60), 'minute')}`;
+        return `Edited ${rtf.format(Math.round(diffSec / 60), "minute")}`;
       }
       const DAY_SEC = 86_400;
       if (absSec < DAY_SEC) {
-        return `Edited ${rtf.format(Math.round(diffSec / 3600), 'hour')}`;
+        return `Edited ${rtf.format(Math.round(diffSec / 3600), "hour")}`;
       }
       if (absSec < DAY_SEC * 30) {
-        return `Edited ${rtf.format(Math.round(diffSec / DAY_SEC), 'day')}`;
+        return `Edited ${rtf.format(Math.round(diffSec / DAY_SEC), "day")}`;
       }
-      return `Edited ${rtf.format(Math.round(diffSec / (DAY_SEC * 30)), 'month')}`;
+      return `Edited ${rtf.format(Math.round(diffSec / (DAY_SEC * 30)), "month")}`;
     }
 
     function collectRecentDocs() {
@@ -726,36 +820,61 @@ const BENEFIT_ITEMS = [
       const seenSignatures = new Set();
 
       try {
-        const historyList = safeJsonParse(window.localStorage.getItem(HISTORY_KEY));
+        const historyList = safeJsonParse(
+          window.localStorage.getItem(HISTORY_KEY),
+        );
         if (Array.isArray(historyList)) {
           for (let i = 0; i < historyList.length; i++) {
             const entry = historyList[i];
-            if (!entry || typeof entry !== 'object' || !entry.id || seenIds.has(entry.id)) continue;
+            if (
+              !entry ||
+              typeof entry !== "object" ||
+              !entry.id ||
+              seenIds.has(entry.id)
+            )
+              continue;
             seenIds.add(entry.id);
 
-            const fullDraft = safeJsonParse(window.localStorage.getItem(`quote_draft_${entry.id}`));
+            const fullDraft = safeJsonParse(
+              window.localStorage.getItem(`quote_draft_${entry.id}`),
+            );
             const fullInspection = inspectFullDraft(fullDraft);
             const docType = normalizeDocType(entry.documentType);
-            const clientName = typeof entry.clientName === 'string' ? entry.clientName.trim() : '';
-            const total = typeof entry.total === 'number' ? entry.total : 0;
-            const currency = typeof entry.currency === 'string' ? entry.currency : 'USD';
+            const clientName =
+              typeof entry.clientName === "string"
+                ? entry.clientName.trim()
+                : "";
+            const total = typeof entry.total === "number" ? entry.total : 0;
+            const currency =
+              typeof entry.currency === "string" ? entry.currency : "USD";
 
-            const hasClient = isRealClientName(clientName) || fullInspection.hasRealClient;
+            const hasClient =
+              isRealClientName(clientName) || fullInspection.hasRealClient;
             const hasAmount = total > 0;
-            if (!(hasClient || fullInspection.hasRealItems || fullInspection.hasRealFrom || hasAmount)) continue;
+            if (!(
+              hasClient ||
+              fullInspection.hasRealItems ||
+              fullInspection.hasRealFrom ||
+              hasAmount
+            ))
+              continue;
 
             const formattedAmount = formatShortMoney(total, currency);
             candidates.push({
               id: String(entry.id),
-              source: 'history',
+              source: "history",
               documentType: docType,
-              clientName: hasClient ? clientName : '',
+              clientName: hasClient ? clientName : "",
               total,
               currency,
               formattedAmount,
-              humanTitle: formatHumanTitle(docType, clientName, formattedAmount),
+              humanTitle: formatHumanTitle(
+                docType,
+                clientName,
+                formattedAmount,
+              ),
               relativeTime: formatRelativeEdited(entry.lastUpdated),
-              lastUpdatedMs: Date.parse(entry.lastUpdated || '') || 0,
+              lastUpdatedMs: Date.parse(entry.lastUpdated || "") || 0,
             });
           }
         }
@@ -763,26 +882,40 @@ const BENEFIT_ITEMS = [
         const current = safeJsonParse(window.localStorage.getItem(CURRENT_KEY));
         if (current && current.id && !seenIds.has(current.id)) {
           const inspection = inspectFullDraft(current);
-          const total = current.financials && typeof current.financials.total === 'number'
-            ? current.financials.total
-            : 0;
-          if (inspection.hasRealClient || inspection.hasRealItems || inspection.hasRealFrom) {
+          const total =
+            current.financials && typeof current.financials.total === "number"
+              ? current.financials.total
+              : 0;
+          if (
+            inspection.hasRealClient ||
+            inspection.hasRealItems ||
+            inspection.hasRealFrom
+          ) {
             seenIds.add(current.id);
             const docType = normalizeDocType(current.documentType);
-            const clientName = current.to && typeof current.to.name === 'string' ? current.to.name.trim() : '';
-            const currency = typeof current.currency === 'string' ? current.currency : 'USD';
+            const clientName =
+              current.to && typeof current.to.name === "string"
+                ? current.to.name.trim()
+                : "";
+            const currency =
+              typeof current.currency === "string" ? current.currency : "USD";
             const formattedAmount = formatShortMoney(total, currency);
             candidates.push({
               id: String(current.id),
-              source: 'current',
+              source: "current",
               documentType: docType,
-              clientName: inspection.hasRealClient ? clientName : '',
+              clientName: inspection.hasRealClient ? clientName : "",
               total,
               currency,
               formattedAmount,
-              humanTitle: formatHumanTitle(docType, clientName, formattedAmount),
+              humanTitle: formatHumanTitle(
+                docType,
+                clientName,
+                formattedAmount,
+              ),
               relativeTime: formatRelativeEdited(current.lastUpdated),
-              lastUpdatedMs: Date.parse(current.lastUpdated || '') || Date.now(),
+              lastUpdatedMs:
+                Date.parse(current.lastUpdated || "") || Date.now(),
             });
           }
         }
@@ -818,15 +951,17 @@ const BENEFIT_ITEMS = [
     }
 
     function loadSourcePayload(doc) {
-      if (doc.source === 'current') {
+      if (doc.source === "current") {
         return safeJsonParse(window.localStorage.getItem(CURRENT_KEY));
       }
-      return safeJsonParse(window.localStorage.getItem(`quote_draft_${doc.id}`));
+      return safeJsonParse(
+        window.localStorage.getItem(`quote_draft_${doc.id}`),
+      );
     }
 
     function openDocument(doc) {
       const payload = loadSourcePayload(doc);
-      if (payload && typeof payload === 'object') {
+      if (payload && typeof payload === "object") {
         try {
           window.localStorage.setItem(CURRENT_KEY, JSON.stringify(payload));
         } catch {
@@ -838,7 +973,7 @@ const BENEFIT_ITEMS = [
 
     function duplicateDocument(doc) {
       const payload = loadSourcePayload(doc);
-      if (!payload || typeof payload !== 'object') {
+      if (!payload || typeof payload !== "object") {
         navigateToDocuments();
         return;
       }
@@ -846,78 +981,100 @@ const BENEFIT_ITEMS = [
       try {
         const now = new Date();
         const yyyy = now.getFullYear();
-        const mm = String(now.getMonth() + 1).padStart(2, '0');
-        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
         const valid = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
         const vY = valid.getFullYear();
-        const vM = String(valid.getMonth() + 1).padStart(2, '0');
-        const vD = String(valid.getDate()).padStart(2, '0');
+        const vM = String(valid.getMonth() + 1).padStart(2, "0");
+        const vD = String(valid.getDate()).padStart(2, "0");
 
         const clone = structuredClone(payload);
-        clone.id = 'quote-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+        clone.id =
+          "quote-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
         clone.lastUpdated = now.toISOString();
-        if (clone.meta && typeof clone.meta === 'object') {
-          const prevNum = String(clone.meta.quoteNumber || '').trim();
-          clone.meta.quoteNumber = prevNum ? `${prevNum}-COPY` : 'COPY-01';
+        if (clone.meta && typeof clone.meta === "object") {
+          const prevNum = String(clone.meta.quoteNumber || "").trim();
+          clone.meta.quoteNumber = prevNum ? `${prevNum}-COPY` : "COPY-01";
           clone.meta.issueDate = `${yyyy}-${mm}-${dd}`;
           clone.meta.validUntil = `${vY}-${vM}-${vD}`;
         }
 
-        const existingHistory = safeJsonParse(window.localStorage.getItem(HISTORY_KEY));
-        const historyArr = Array.isArray(existingHistory) ? existingHistory : [];
+        const existingHistory = safeJsonParse(
+          window.localStorage.getItem(HISTORY_KEY),
+        );
+        const historyArr = Array.isArray(existingHistory)
+          ? existingHistory
+          : [];
         const newSummary = {
           id: clone.id,
           documentType: normalizeDocType(clone.documentType),
-          quoteNumber: (clone.meta && clone.meta.quoteNumber) || 'COPY-01',
-          clientName: (clone.to && clone.to.name) || 'Unnamed Client',
-          total: (clone.financials && typeof clone.financials.total === 'number' ? clone.financials.total : 0),
-          currency: clone.currency || 'USD',
+          quoteNumber: (clone.meta && clone.meta.quoteNumber) || "COPY-01",
+          clientName: (clone.to && clone.to.name) || "Unnamed Client",
+          total:
+            clone.financials && typeof clone.financials.total === "number"
+              ? clone.financials.total
+              : 0,
+          currency: clone.currency || "USD",
           lastUpdated: clone.lastUpdated,
         };
 
-        const updatedHistory = [newSummary, ...historyArr.filter((item) => item && item.id !== clone.id)].slice(0, 20);
-        window.localStorage.setItem(HISTORY_KEY, JSON.stringify(updatedHistory));
-        window.localStorage.setItem(`quote_draft_${clone.id}`, JSON.stringify(clone));
+        const updatedHistory = [
+          newSummary,
+          ...historyArr.filter((item) => item && item.id !== clone.id),
+        ].slice(0, 20);
+        window.localStorage.setItem(
+          HISTORY_KEY,
+          JSON.stringify(updatedHistory),
+        );
+        window.localStorage.setItem(
+          `quote_draft_${clone.id}`,
+          JSON.stringify(clone),
+        );
         window.localStorage.setItem(CURRENT_KEY, JSON.stringify(clone));
       } catch {
         // Ignore storage errors
       }
 
-      window.location.hash = 'editor';
+      window.location.hash = "editor";
       window.location.reload();
     }
 
     function buildMiniThumb(doc) {
-      const thumb = document.createElement('div');
-      thumb.setAttribute('aria-hidden', 'true');
-      thumb.style.transform = doc.documentType === 'invoice' ? 'rotate(-1.5deg)' : 'rotate(1.4deg)';
+      const thumb = document.createElement("div");
+      thumb.setAttribute("aria-hidden", "true");
+      thumb.style.transform =
+        doc.documentType === "invoice" ? "rotate(-1.5deg)" : "rotate(1.4deg)";
       thumb.className =
-        'w-[48px] shrink-0 rounded-[3px] border border-[#DFD8CB] dark:border-[#3D3731] bg-(--color-paper) dark:bg-(--color-paper-dark) p-1.5 text-[#181614] dark:text-[#EDE7DC] shadow-[0_2px_6px_rgba(24,22,20,0.08)] select-none';
+        "w-[48px] shrink-0 rounded-[3px] border border-[#DFD8CB] dark:border-[#3D3731] bg-(--color-paper) dark:bg-(--color-paper-dark) p-1.5 text-[#181614] dark:text-[#EDE7DC] shadow-[0_2px_6px_rgba(24,22,20,0.08)] select-none";
 
-      const top = document.createElement('div');
-      top.className = 'flex items-center justify-between pb-1 border-b border-[#EAE4D8] dark:border-[#3C3630]';
-      const tag = document.createElement('span');
-      tag.className = 'text-[6px] font-bold tracking-wider uppercase';
-      tag.textContent = doc.documentType === 'invoice' ? 'INV' : 'QUO';
-      const bar = document.createElement('span');
-      bar.className = 'h-1 w-3 rounded-full bg-[#534D46]/35 dark:bg-[#B5AEA3]/35';
+      const top = document.createElement("div");
+      top.className =
+        "flex items-center justify-between pb-1 border-b border-[#EAE4D8] dark:border-[#3C3630]";
+      const tag = document.createElement("span");
+      tag.className = "text-[6px] font-bold tracking-wider uppercase";
+      tag.textContent = doc.documentType === "invoice" ? "INV" : "QUO";
+      const bar = document.createElement("span");
+      bar.className =
+        "h-1 w-3 rounded-full bg-[#534D46]/35 dark:bg-[#B5AEA3]/35";
       top.appendChild(tag);
       top.appendChild(bar);
 
-      const mid = document.createElement('div');
-      mid.className = 'py-1 space-y-0.5';
-      const l1 = document.createElement('span');
-      l1.className = 'block h-0.5 w-full rounded-full bg-[#181614]/40 dark:bg-[#EDE7DC]/40';
-      const l2 = document.createElement('span');
-      l2.className = 'block h-0.5 w-3/4 rounded-full bg-[#181614]/25 dark:bg-[#EDE7DC]/25';
+      const mid = document.createElement("div");
+      mid.className = "py-1 space-y-0.5";
+      const l1 = document.createElement("span");
+      l1.className =
+        "block h-0.5 w-full rounded-full bg-[#181614]/40 dark:bg-[#EDE7DC]/40";
+      const l2 = document.createElement("span");
+      l2.className =
+        "block h-0.5 w-3/4 rounded-full bg-[#181614]/25 dark:bg-[#EDE7DC]/25";
       mid.appendChild(l1);
       mid.appendChild(l2);
 
-      const foot = document.createElement('div');
-      foot.className = 'pt-0.5 text-right';
-      const amt = document.createElement('span');
-      amt.className = 'text-[7px] font-mono font-bold tabular-nums';
-      amt.textContent = doc.formattedAmount || 'Saved';
+      const foot = document.createElement("div");
+      foot.className = "pt-0.5 text-right";
+      const amt = document.createElement("span");
+      amt.className = "text-[7px] font-mono font-bold tabular-nums";
+      amt.textContent = doc.formattedAmount || "Saved";
       foot.appendChild(amt);
 
       thumb.appendChild(top);
@@ -927,26 +1084,28 @@ const BENEFIT_ITEMS = [
     }
 
     function buildRecentRow(doc) {
-      const row = document.createElement('article');
+      const row = document.createElement("article");
       row.className =
-        'my-doc-row-card rounded-xl border border-(--color-hairline-warm) dark:border-[#302C27] bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) p-2.5 sm:px-3 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3';
+        "my-doc-row-card rounded-xl border border-(--color-hairline-warm) dark:border-[#302C27] bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) p-2.5 sm:px-3 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3";
 
-      const leftGroup = document.createElement('div');
-      leftGroup.className = 'min-w-0 w-full sm:w-auto flex items-center gap-3 sm:flex-1';
+      const leftGroup = document.createElement("div");
+      leftGroup.className =
+        "min-w-0 w-full sm:w-auto flex items-center gap-3 sm:flex-1";
 
       const thumb = buildMiniThumb(doc);
 
-      const textGroup = document.createElement('div');
-      textGroup.className = 'min-w-0 flex-1';
+      const textGroup = document.createElement("div");
+      textGroup.className = "min-w-0 flex-1";
 
-      const title = document.createElement('h3');
+      const title = document.createElement("h3");
       title.className =
-        'font-serif font-semibold text-sm sm:text-[15px] leading-tight text-(--color-ink-warm) dark:text-[#F4EFE6] truncate';
+        "font-serif font-semibold text-sm sm:text-[15px] leading-tight text-(--color-ink-warm) dark:text-[#F4EFE6] truncate";
       title.textContent = doc.humanTitle;
-      title.setAttribute('title', doc.humanTitle);
+      title.setAttribute("title", doc.humanTitle);
 
-      const time = document.createElement('p');
-      time.className = 'mt-0.5 text-xs text-(--color-body-warm) dark:text-[#B5AEA3] tabular-nums truncate';
+      const time = document.createElement("p");
+      time.className =
+        "mt-0.5 text-xs text-(--color-body-warm) dark:text-[#B5AEA3] tabular-nums truncate";
       time.textContent = doc.relativeTime;
 
       textGroup.appendChild(title);
@@ -954,29 +1113,30 @@ const BENEFIT_ITEMS = [
       leftGroup.appendChild(thumb);
       leftGroup.appendChild(textGroup);
 
-      const actions = document.createElement('div');
-      actions.className = 'flex items-center justify-end gap-2 w-full sm:w-auto shrink-0';
+      const actions = document.createElement("div");
+      actions.className =
+        "flex items-center justify-end gap-2 w-full sm:w-auto shrink-0";
 
-      const openLink = document.createElement('a');
+      const openLink = document.createElement("a");
       openLink.href = myDocsHref;
       openLink.className =
-        'min-h-[44px] lg:min-h-[40px] inline-flex items-center justify-center px-3 rounded-lg border border-(--color-hairline-warm) dark:border-[#3D3731] bg-(--color-sheet) dark:bg-(--color-sheet-dark) hover:border-(--color-ink-warm)/40 dark:hover:border-[#6A6258] text-xs font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] transition-colors duration-150 select-none';
-      openLink.textContent = 'Open';
-      openLink.setAttribute('aria-label', `Open ${doc.humanTitle}`);
-      openLink.addEventListener('click', (e) => {
-        if (doc.source === 'history') {
+        "min-h-[44px] lg:min-h-[40px] inline-flex items-center justify-center px-3 rounded-lg border border-(--color-hairline-warm) dark:border-[#3D3731] bg-(--color-sheet) dark:bg-(--color-sheet-dark) hover:border-(--color-ink-warm)/40 dark:hover:border-[#6A6258] text-xs font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] transition-colors duration-150 select-none";
+      openLink.textContent = "Open";
+      openLink.setAttribute("aria-label", `Open ${doc.humanTitle}`);
+      openLink.addEventListener("click", (e) => {
+        if (doc.source === "history") {
           e.preventDefault();
           openDocument(doc);
         }
       });
 
-      const dupBtn = document.createElement('button');
-      dupBtn.type = 'button';
+      const dupBtn = document.createElement("button");
+      dupBtn.type = "button";
       dupBtn.className =
-        'min-h-[44px] lg:min-h-[40px] inline-flex items-center justify-center px-3 rounded-lg border border-transparent hover:bg-black/5 dark:hover:bg-white/10 text-xs font-semibold text-(--color-body-warm) dark:text-[#B5AEA3] hover:text-(--color-ink-warm) dark:hover:text-[#F4EFE6] transition-colors duration-150 cursor-pointer select-none';
-      dupBtn.textContent = 'Duplicate';
-      dupBtn.setAttribute('aria-label', `Duplicate ${doc.humanTitle}`);
-      dupBtn.addEventListener('click', () => duplicateDocument(doc));
+        "min-h-[44px] lg:min-h-[40px] inline-flex items-center justify-center px-3 rounded-lg border border-transparent hover:bg-black/5 dark:hover:bg-white/10 text-xs font-semibold text-(--color-body-warm) dark:text-[#B5AEA3] hover:text-(--color-ink-warm) dark:hover:text-[#F4EFE6] transition-colors duration-150 cursor-pointer select-none";
+      dupBtn.textContent = "Duplicate";
+      dupBtn.setAttribute("aria-label", `Duplicate ${doc.humanTitle}`);
+      dupBtn.addEventListener("click", () => duplicateDocument(doc));
 
       actions.appendChild(openLink);
       actions.appendChild(dupBtn);
@@ -995,25 +1155,30 @@ const BENEFIT_ITEMS = [
       }
 
       if (duplicateLastBtn) {
-        duplicateLastBtn.removeAttribute('aria-disabled');
-        duplicateLastBtn.removeAttribute('title');
-        duplicateLastBtn.removeAttribute('aria-describedby');
-        duplicateLastBtn.addEventListener('click', () => {
+        duplicateLastBtn.removeAttribute("aria-disabled");
+        duplicateLastBtn.removeAttribute("title");
+        duplicateLastBtn.removeAttribute("aria-describedby");
+        duplicateLastBtn.addEventListener("click", () => {
           duplicateDocument(recentDocs[0]);
         });
       }
     } else if (duplicateLastBtn) {
-      duplicateLastBtn.addEventListener('click', (e) => {
-        if (duplicateLastBtn.getAttribute('aria-disabled') === 'true') {
+      duplicateLastBtn.addEventListener("click", (e) => {
+        if (duplicateLastBtn.getAttribute("aria-disabled") === "true") {
           e.preventDefault();
         }
       });
     }
 
     // 3. Entrance motion (once on scroll into view, reduced-motion safe)
-    if (typeof IntersectionObserver !== 'undefined' && typeof Element.prototype.animate === 'function') {
-      const cols = Array.from(section.querySelectorAll('.demo-reveal-col'));
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (
+      typeof IntersectionObserver !== "undefined" &&
+      typeof Element.prototype.animate === "function"
+    ) {
+      const cols = Array.from(section.querySelectorAll(".demo-reveal-col"));
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       const revealObserver = new IntersectionObserver(
         (entries) => {
           if (!entries.some((e) => e.isIntersecting)) return;
@@ -1022,26 +1187,26 @@ const BENEFIT_ITEMS = [
             if (reducedMotion) {
               el.animate([{ opacity: 0 }, { opacity: 1 }], {
                 duration: 120,
-                easing: 'ease-out',
-                fill: 'backwards',
+                easing: "ease-out",
+                fill: "backwards",
               });
             } else {
               el.animate(
                 [
-                  { opacity: 0, transform: 'translateY(8px)' },
-                  { opacity: 1, transform: 'translateY(0)' },
+                  { opacity: 0, transform: "translateY(8px)" },
+                  { opacity: 1, transform: "translateY(0)" },
                 ],
                 {
                   duration: 240,
                   delay: idx * 70,
-                  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                  fill: 'backwards',
-                }
+                  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                  fill: "backwards",
+                },
               );
             }
           });
         },
-        { threshold: 0.08 }
+        { threshold: 0.08 },
       );
       revealObserver.observe(section);
     }

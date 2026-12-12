@@ -1,6 +1,6 @@
 ---
 name: verify-quote-generator
-description: "Verify builds, Astro/TypeScript types, static routes, and live browser UI behavior for Quote Generator Free (Astro 7 + React 19 + Tailwind CSS v4). Use after any code change to run typechecks, production builds, route audits, and real-browser CDP tests."
+description: "Use after any code or style change to `.astro`, `.ts`, `.tsx`, or `.css` files, or when asked to test, typecheck, build, lint, audit static routes, or verify the live Quote Generator Free UI (Astro 7 + React 19 + Tailwind CSS v4), PDF preview, drafts, i18n, or dark/light mode in a real browser."
 ---
 
 # Verify Quote Generator Free

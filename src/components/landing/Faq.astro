@@ -19,22 +19,22 @@ const faqJsonLd = {
 <!-- Structured Data: FAQPage JSON-LD for Search Engines -->
 <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd, null, 2)} />
 
-<section id="faq" class="py-16 sm:py-24 bg-white dark:bg-[#09090b] border-t border-neutral-200 dark:border-neutral-800 transition-colors no-print">
+<section id="faq" class="py-16 sm:py-24 bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) border-t border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-faint) transition-colors no-print">
   <div class="max-w-4xl mx-auto px-4 sm:px-6">
     <!-- Section Header -->
     <div class="text-center space-y-3 mb-10 sm:mb-12">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium tracking-wide bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700">
-        <svg class="w-3.5 h-3.5 text-neutral-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium tracking-wide bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-body-warm) dark:text-(--color-body-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">
+        <svg class="w-3.5 h-3.5 text-(--color-body-warm) dark:text-(--color-body-dark)" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <span data-i18n="faqEyebrow">Got Questions?</span>
       </div>
 
-      <h2 data-i18n="faqTitle" class="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-950 dark:text-white">
+      <h2 data-i18n="faqTitle" class="font-serif font-semibold text-[clamp(1.35rem,2.15vw,1.75rem)] tracking-[-0.02em] leading-[1.12] text-(--color-ink-warm) dark:text-(--color-ink-dark)">
         Frequently Asked Questions
       </h2>
 
-      <p class="text-sm text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+      <p class="text-sm text-(--color-body-warm) dark:text-(--color-body-dark) max-w-2xl mx-auto leading-relaxed">
         Everything you need to know about our free online quote and invoice generator, tax calculations, PDF exports, and browser privacy.
       </p>
 
@@ -43,15 +43,15 @@ const faqJsonLd = {
         <button
           type="button"
           id="faq-expand-all"
-          class="text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white underline underline-offset-4 transition-colors cursor-pointer"
+          class="min-h-[36px] px-1.5 py-1 rounded-md text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) underline underline-offset-4 transition-colors cursor-pointer"
         >
           Expand all
         </button>
-        <span class="text-neutral-300 dark:text-neutral-700">•</span>
+        <span class="text-(--color-hairline-warm) dark:text-(--color-hairline-dark)">•</span>
         <button
           type="button"
           id="faq-collapse-all"
-          class="text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white underline underline-offset-4 transition-colors cursor-pointer"
+          class="min-h-[36px] px-1.5 py-1 rounded-md text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) underline underline-offset-4 transition-colors cursor-pointer"
         >
           Collapse all
         </button>
@@ -59,7 +59,7 @@ const faqJsonLd = {
     </div>
 
     <!-- FAQ Accordion List -->
-    <div class="divide-y divide-neutral-200 dark:divide-neutral-800 border-y border-neutral-200 dark:border-neutral-800">
+    <div class="divide-y divide-(--color-hairline-warm) dark:divide-(--color-hairline-dark) border-y border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">
       {faqs.map((faq, index) => (
         <details
           class="faq-item group py-5 transition-colors duration-150"
@@ -68,14 +68,14 @@ const faqJsonLd = {
         >
           <summary class="flex justify-between items-start gap-4 cursor-pointer list-none text-left rounded-md py-1">
             <div class="space-y-1 pr-2">
-              <span class="inline-block text-[10px] font-mono font-medium uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
+              <span class="inline-block text-[10px] font-mono font-medium uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark)">
                 {faq.category}
               </span>
-              <h3 class="text-sm sm:text-base font-semibold text-neutral-900 dark:text-white group-hover:text-neutral-600 dark:group-hover:text-neutral-200 transition-colors">
+              <h3 class="text-sm sm:text-base font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) group-hover:text-(--color-body-warm) dark:group-hover:text-(--color-ink-dark)/90 transition-colors">
                 {faq.question}
               </h3>
             </div>
-            <span class="mt-1 shrink-0 w-6 h-6 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-500 dark:text-neutral-400 group-hover:bg-neutral-200 dark:group-hover:bg-neutral-700 transition-colors">
+            <span class="mt-1 shrink-0 w-6 h-6 rounded-full bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) flex items-center justify-center text-(--color-body-warm) dark:text-(--color-body-dark) group-hover:bg-(--color-surface-card) dark:group-hover:bg-(--color-surface-card-dark) transition-colors">
               <svg
                 class="w-3.5 h-3.5 transition-transform duration-200 group-open:rotate-180"
                 fill="none"
@@ -89,7 +89,7 @@ const faqJsonLd = {
             </span>
           </summary>
           <div
-            class="faq-answer mt-3 pl-0 sm:pl-1 pr-6 sm:pr-8 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300 font-normal space-y-2 [&>p]:leading-relaxed [&>ul]:space-y-1.5 [&>ol]:space-y-1.5"
+            class="faq-answer mt-3 pl-0 sm:pl-1 pr-6 sm:pr-8 text-sm leading-relaxed text-(--color-body-warm) dark:text-(--color-body-dark) font-normal space-y-2 [&>p]:leading-relaxed [&>ul]:space-y-1.5 [&>ol]:space-y-1.5"
             set:html={faq.answerHtml}
           />
         </details>
@@ -97,17 +97,17 @@ const faqJsonLd = {
     </div>
 
     <!-- Helpful Bottom Callout -->
-    <div class="mt-12 p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 text-center space-y-3">
-      <p class="text-base font-semibold text-neutral-900 dark:text-white">
+    <div class="mt-12 p-6 rounded-2xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) text-center space-y-3 shadow-whisper">
+      <p class="text-base font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
         Send Your First Quote or Invoice in Seconds
       </p>
-      <p class="text-sm text-neutral-600 dark:text-neutral-400 max-w-md mx-auto">
+      <p class="text-sm text-(--color-body-warm) dark:text-(--color-body-dark) max-w-md mx-auto">
         No account setup, no credit cards, and no paywalls. Create, calculate, and download a professional PDF quote or invoice in seconds.
       </p>
       <div class="pt-1">
         <a
           href="#editor"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 hover:bg-neutral-800 dark:hover:bg-neutral-100 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] shadow-sm"
+          class="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) active:scale-[0.98] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] shadow-whisper"
         >
           <span>Create a Quote or Invoice</span>
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

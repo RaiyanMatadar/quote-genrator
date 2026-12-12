@@ -2,37 +2,79 @@
 // src/components/landing/HowItWorks.astro
 ---
 
-<section class="py-16 bg-neutral-50/70 dark:bg-[#121215]/50 border-t border-neutral-200 dark:border-neutral-800 transition-colors no-print">
+<section class="py-16 bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) border-t border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-faint) transition-colors no-print">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
     <div class="text-center max-w-xl mx-auto space-y-2">
-      <span data-i18n="howSubtitle" class="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 font-medium">Simple 3-Step Workflow</span>
-      <h2 data-i18n="howTitle" class="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-950 dark:text-white">
+      <span
+        data-i18n="howSubtitle"
+        class="text-xs font-mono uppercase tracking-widest text-(--color-body-warm) dark:text-(--color-body-dark) font-medium"
+      >
+        Simple 3-Step Workflow
+      </span>
+      <h2
+        data-i18n="howTitle"
+        class="font-serif font-semibold text-[clamp(1.35rem,2.15vw,1.75rem)] tracking-[-0.02em] leading-[1.12] text-(--color-ink-warm) dark:text-(--color-ink-dark)"
+      >
         How to create quotes &amp; invoices in minutes
       </h2>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div class="bg-white dark:bg-neutral-900 p-6 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-2xs space-y-3">
-        <span class="text-2xl font-mono font-bold text-neutral-500 dark:text-neutral-400">01</span>
-        <h3 data-i18n="step1Title" class="text-sm font-semibold text-neutral-950 dark:text-white">Fill in Details & Logo</h3>
-        <p data-i18n="step1Desc" class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-          Choose Quotation or Invoice, enter your company and client details, upload your logo, and set the document number and dates.
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-[var(--space-6)]">
+      <div class="bg-(--color-sheet) dark:bg-(--color-sheet-dark) p-6 rounded-2xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-whisper space-y-3">
+        <span class="text-2xl font-mono font-bold text-(--color-body-warm) dark:text-(--color-body-dark)">
+          01
+        </span>
+        <h3
+          data-i18n="step1Title"
+          class="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)"
+        >
+          Fill in Details & Logo
+        </h3>
+        <p
+          data-i18n="step1Desc"
+          class="text-sm text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed"
+        >
+          Choose Quotation or Invoice, enter your company and client details,
+          upload your logo, and set the document number and dates.
         </p>
       </div>
 
-      <div class="bg-white dark:bg-neutral-900 p-6 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-2xs space-y-3">
-        <span class="text-2xl font-mono font-bold text-neutral-500 dark:text-neutral-400">02</span>
-        <h3 data-i18n="step2Title" class="text-sm font-semibold text-neutral-950 dark:text-white">Add Items, Discounts & Taxes</h3>
-        <p data-i18n="step2Desc" class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-          List your products or services, set quantities, units, and rates. Apply percentage or fixed discounts, multi-tax rows, shipping, and amounts paid.
+      <div class="bg-(--color-sheet) dark:bg-(--color-sheet-dark) p-6 rounded-2xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-whisper space-y-3">
+        <span class="text-2xl font-mono font-bold text-(--color-body-warm) dark:text-(--color-body-dark)">
+          02
+        </span>
+        <h3
+          data-i18n="step2Title"
+          class="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)"
+        >
+          Add Items, Discounts & Taxes
+        </h3>
+        <p
+          data-i18n="step2Desc"
+          class="text-sm text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed"
+        >
+          List your products or services, set quantities, units, and rates.
+          Apply percentage or fixed discounts, multi-tax rows, shipping, and
+          amounts paid.
         </p>
       </div>
 
-      <div class="bg-white dark:bg-neutral-900 p-6 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-2xs space-y-3">
-        <span class="text-2xl font-mono font-bold text-neutral-500 dark:text-neutral-400">03</span>
-        <h3 data-i18n="step3Title" class="text-sm font-semibold text-neutral-950 dark:text-white">Preview & Download PDF</h3>
-        <p data-i18n="step3Desc" class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-          Pick your favorite designer template, inspect the real-time A4 preview, and click Download PDF or Print for instant vector export.
+      <div class="bg-(--color-sheet) dark:bg-(--color-sheet-dark) p-6 rounded-2xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-whisper space-y-3">
+        <span class="text-2xl font-mono font-bold text-(--color-body-warm) dark:text-(--color-body-dark)">
+          03
+        </span>
+        <h3
+          data-i18n="step3Title"
+          class="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)"
+        >
+          Preview & Download PDF
+        </h3>
+        <p
+          data-i18n="step3Desc"
+          class="text-sm text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed"
+        >
+          Pick your favorite designer template, inspect the real-time A4
+          preview, and click Download PDF or Print for instant vector export.
         </p>
       </div>
     </div>

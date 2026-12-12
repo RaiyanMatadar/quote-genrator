@@ -46,18 +46,16 @@ export const PostDownloadBar: React.FC<PostDownloadBarProps> = ({
     <div
       role="region"
       aria-label={ui.pdfDownloaded || 'PDF Downloaded!'}
-      className={`rounded-xl border px-3.5 py-3 text-xs ui-panel-enter no-print ${
+      className={`rounded-2xl border px-3.5 py-3 text-xs ui-panel-enter no-print ${
         isDarkModal
-          ? 'bg-neutral-900/95 border-emerald-500/30 text-neutral-100 shadow-2xl backdrop-blur-md'
-          : 'bg-emerald-50/80 dark:bg-emerald-950/25 border-emerald-200 dark:border-emerald-900/60 text-neutral-900 dark:text-neutral-100'
+          ? 'bg-(--color-viewer-panel)/95 border-(--color-hairline-dark) text-(--color-ink-dark) shadow-lift backdrop-blur-md'
+          : 'bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) shadow-lift'
       }`}
     >
       <div className="flex items-start justify-between gap-2 mb-2.5">
         <div className="flex items-center gap-2 min-w-0">
           <CheckCircle2
-            className={`w-4 h-4 shrink-0 ${
-              isDarkModal ? 'text-emerald-400' : 'text-emerald-600 dark:text-emerald-400'
-            }`}
+            className="w-4 h-4 shrink-0 text-(--color-accent) dark:text-(--color-accent-text-dark)"
             aria-hidden="true"
           />
           <div className="min-w-0">
@@ -67,7 +65,7 @@ export const PostDownloadBar: React.FC<PostDownloadBarProps> = ({
             {fileName && (
               <p
                 className={`text-[11px] font-mono truncate mt-0.5 ${
-                  isDarkModal ? 'text-neutral-400' : 'text-neutral-600 dark:text-neutral-400'
+                  isDarkModal ? 'text-(--color-body-dark)' : 'text-(--color-body-warm) dark:text-(--color-body-dark)'
                 }`}
               >
                 {fileName}
@@ -80,10 +78,10 @@ export const PostDownloadBar: React.FC<PostDownloadBarProps> = ({
           type="button"
           onClick={onDismiss}
           aria-label={ui.close || 'Close'}
-          className={`p-1 rounded-md transition-colors shrink-0 ${
+          className={`p-1 rounded-full transition-colors shrink-0 cursor-pointer ${
             isDarkModal
-              ? 'text-neutral-400 hover:text-white hover:bg-white/10'
-              : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-emerald-100/70 dark:hover:bg-emerald-900/40'
+              ? 'text-(--color-body-dark) hover:text-(--color-ink-dark) hover:bg-(--color-ink-dark)/10'
+              : 'text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark)'
           }`}
         >
           <X className="w-3.5 h-3.5" aria-hidden="true" />
@@ -95,10 +93,10 @@ export const PostDownloadBar: React.FC<PostDownloadBarProps> = ({
           type="button"
           onClick={onDownloadAgain}
           disabled={isExporting}
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11px] font-semibold border active:scale-[0.98] disabled:opacity-50 transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold border active:scale-[0.98] disabled:opacity-50 transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
             isDarkModal
-              ? 'bg-white text-neutral-900 border-transparent hover:bg-neutral-100'
-              : 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100/60 dark:hover:bg-neutral-800'
+              ? 'bg-(--color-sheet) text-(--color-ink-warm) border-transparent hover:bg-(--color-hairline-warm)/60'
+              : 'bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark)'
           }`}
         >
           <RotateCw className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -108,10 +106,10 @@ export const PostDownloadBar: React.FC<PostDownloadBarProps> = ({
         <button
           type="button"
           onClick={onCreateAnother}
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11px] font-medium border active:scale-[0.98] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium border active:scale-[0.98] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
             isDarkModal
-              ? 'bg-white/10 text-white border-white/15 hover:bg-white/20'
-              : 'bg-white/80 dark:bg-neutral-900/80 text-neutral-700 dark:text-neutral-200 border-neutral-200 dark:border-neutral-700 hover:bg-white dark:hover:bg-neutral-800'
+              ? 'bg-(--color-viewer-chip) text-(--color-ink-dark) border-(--color-hairline-dark-soft) hover:bg-(--color-hairline-dark-soft)'
+              : 'bg-(--color-surface-card)/80 dark:bg-(--color-surface-card-dark)/80 text-(--color-body-warm) dark:text-(--color-body-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark)'
           }`}
         >
           <FilePlus2 className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -121,10 +119,10 @@ export const PostDownloadBar: React.FC<PostDownloadBarProps> = ({
         <button
           type="button"
           onClick={onSwitchType}
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11px] font-medium border active:scale-[0.98] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium border active:scale-[0.98] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
             isDarkModal
-              ? 'bg-white/10 text-white border-white/15 hover:bg-white/20'
-              : 'bg-white/80 dark:bg-neutral-900/80 text-neutral-700 dark:text-neutral-200 border-neutral-200 dark:border-neutral-700 hover:bg-white dark:hover:bg-neutral-800'
+              ? 'bg-(--color-viewer-chip) text-(--color-ink-dark) border-(--color-hairline-dark-soft) hover:bg-(--color-hairline-dark-soft)'
+              : 'bg-(--color-surface-card)/80 dark:bg-(--color-surface-card-dark)/80 text-(--color-body-warm) dark:text-(--color-body-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark)'
           }`}
         >
           <ArrowLeftRight className="w-3 h-3 shrink-0" aria-hidden="true" />

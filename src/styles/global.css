@@ -27,15 +27,35 @@
   --color-ink-warm: #181614;
   --color-body-warm: #534D46;
   --color-hairline-warm: #DDD6C8;
+  --color-hairline-warm-strong: #B9B0A1;
   --color-accent: #B84A27;
   --color-accent-hover: #9E3C1D;
   --color-accent-ink: #FFFDF9;
   --color-accent-text-dark: #D96B43;
+  --color-ink-dark: #F4EFE6;
+  --color-body-dark: #B5AEA3;
+  --color-hairline-dark: #302C27;
+  --color-hairline-dark-soft: #342F2A;
+  --color-hairline-dark-faint: #24221F;
+  --color-hairline-dark-strong: #4A433B;
+  --color-positive: #384C37;
+  --color-positive-dark: #B4CCB2;
+  --color-positive-soft: #E0E8DF;
+  --color-positive-border: #CAD7C8;
+  --color-positive-soft-dark: #1A241B;
+  --color-positive-border-dark: #2B3B2D;
   --color-error: #ee0000;
   --color-error-deep: #c50000;
+  --color-error-text-dark: #F87171;
   --color-warning: #f5a623;
   --color-warning-soft: #ffefcf;
   --color-warning-deep: #ab570a;
+  --color-warning-soft-dark: #2E2517;
+  --color-warning-dark: #E8B970;
+  --color-viewer-shell: #14120F;
+  --color-viewer-panel: #1A1917;
+  --color-viewer-canvas: #24211D;
+  --color-viewer-chip: #2B2723;
   --color-violet: #7928ca;
   --color-violet-soft: #d8ccf1;
   --color-cyan: #50e3c2;
@@ -57,6 +77,9 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  --shadow-whisper: 0 1px 2px rgba(24, 22, 20, 0.04);
+  --shadow-lift: 0 8px 24px -8px rgba(24, 22, 20, 0.18);
 }
 
 :root {
@@ -177,99 +200,101 @@ html.theme-animating .hero-paper-sheet {
 /* Dark Mode Theme */
 html.dark {
   background-color: var(--color-desk-dark);
-  color: #F5F2EC;
+  color: var(--color-ink-dark);
   color-scheme: dark;
 }
 
 html.dark body {
   background-color: var(--color-desk-dark);
-  color: #F5F2EC;
+  color: var(--color-ink-dark);
 }
 
 /* Modern Cross-Browser Select and Option Styling */
-select {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  background-color: var(--color-canvas-elevated);
-  color: var(--color-ink);
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-sm);
-  padding: 0.375rem 2rem 0.375rem 0.75rem;
-  font-size: 0.75rem;
-  line-height: 1.25rem;
-  font-weight: 500;
-  font-family: var(--font-sans);
-  cursor: pointer;
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23737373' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
-  background-position: right 0.5rem center;
-  background-repeat: no-repeat;
-  background-size: 1.15em 1.15em;
-  box-sizing: border-box;
-  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-}
+@layer base {
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: var(--color-sheet);
+    color: var(--color-ink-warm);
+    border: 1px solid var(--color-hairline-warm);
+    border-radius: var(--radius-sm);
+    padding: 0.375rem 2rem 0.375rem 0.75rem;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%237A7368' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.15em 1.15em;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  }
 
-select:hover {
-  border-color: #8f8f8f;
-  background-color: #f7f7f8;
-}
+  select:hover {
+    border-color: var(--color-hairline-warm-strong);
+    background-color: var(--color-surface-card);
+  }
 
-select:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
-  border-color: var(--color-ink);
-}
+  select:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-color: var(--color-accent);
+  }
 
-select:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  pointer-events: none;
-}
+  select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
 
-html.dark select {
-  background-color: #18181b;
-  color: #f4f4f5;
-  border-color: #27272a;
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23a1a1aa' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
-}
+  html.dark select {
+    background-color: var(--color-sheet-dark);
+    color: var(--color-ink-dark);
+    border-color: var(--color-hairline-dark-soft);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23A69D90' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  }
 
-html.dark select:hover {
-  border-color: #3f3f46;
-  background-color: #202024;
-}
+  html.dark select:hover {
+    border-color: var(--color-hairline-dark-strong);
+    background-color: var(--color-surface-card-dark);
+  }
 
-html.dark select:focus-visible {
-  outline-color: #f4f4f5;
-  border-color: #f4f4f5;
-}
+  html.dark select:focus-visible {
+    outline-color: var(--color-accent-text-dark);
+    border-color: var(--color-accent-text-dark);
+  }
 
-/* Cross-browser styling for options dropdown menu */
-select option {
-  background-color: #ffffff;
-  color: #171717;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.75rem;
-  font-family: var(--font-sans);
-}
+  /* Cross-browser styling for options dropdown menu */
+  select option {
+    background-color: var(--color-sheet);
+    color: var(--color-ink-warm);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    font-family: var(--font-sans);
+  }
 
-select option:checked {
-  background-color: #f4f4f5;
-  font-weight: 600;
-}
+  select option:checked {
+    background-color: var(--color-surface-card);
+    font-weight: 600;
+  }
 
-html.dark select option {
-  background-color: #18181b;
-  color: #f4f4f5;
-}
+  html.dark select option {
+    background-color: var(--color-sheet-dark);
+    color: var(--color-ink-dark);
+  }
 
-html.dark select option:checked {
-  background-color: #27272a;
-  color: #ffffff;
+  html.dark select option:checked {
+    background-color: var(--color-surface-card-dark);
+    color: var(--color-ink-dark);
+  }
 }
 
 /* Vercel Mesh Gradient for Hero */
 .hero-mesh-gradient {
-  background: 
+  background:
     radial-gradient(circle at 50% 0%, rgba(0, 223, 216, 0.15), transparent 45%),
     radial-gradient(circle at 20% 20%, rgba(0, 124, 240, 0.12), transparent 40%),
     radial-gradient(circle at 80% 20%, rgba(121, 40, 202, 0.14), transparent 45%),
@@ -278,7 +303,7 @@ html.dark select option:checked {
 }
 
 .dark .hero-mesh-gradient {
-  background: 
+  background:
     radial-gradient(circle at 50% 0%, rgba(0, 223, 216, 0.08), transparent 45%),
     radial-gradient(circle at 20% 20%, rgba(0, 124, 240, 0.08), transparent 40%),
     radial-gradient(circle at 80% 20%, rgba(121, 40, 202, 0.09), transparent 45%),
@@ -300,6 +325,7 @@ html.dark select option:checked {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -310,6 +336,7 @@ html.dark select option:checked {
     opacity: 0;
     transform: translateY(6px) scale(0.98);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -321,6 +348,7 @@ html.dark select option:checked {
     opacity: 0;
     transform: translateY(10px) scale(0.98);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);

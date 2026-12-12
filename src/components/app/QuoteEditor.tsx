@@ -21,6 +21,17 @@ const PAYMENT_STATUS_LABEL_KEY: Record<PaymentStatusKey, keyof Pick<SiteUiDictio
   unpaid: 'statusUnpaid',
 };
 
+const editorCard =
+  'bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-2xl p-4 sm:p-5 shadow-whisper';
+
+const editorLabel =
+  'text-[11px] font-mono uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark) font-medium block mb-1';
+
+const editorInputChrome =
+  'w-full border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-xl placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 transition-colors focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark)';
+
+const editorInput = `${editorInputChrome} text-xs px-2.5 py-1.5`;
+
 interface QuoteEditorProps {
   quote: QuoteData;
   ui: SiteUiDictionary;
@@ -132,26 +143,26 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
   const paymentStatusLabel = ui[PAYMENT_STATUS_LABEL_KEY[paymentStatus]];
 
   return (
-    <div className="space-y-6 text-xs text-neutral-800 dark:text-neutral-200">
+    <div className="space-y-6 text-xs text-(--color-body-warm) dark:text-(--color-body-dark)">
       {/* 0. Document Type Selector */}
-      <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-3 sm:p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium">
+      <div className="bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-2xl p-3.5 sm:p-4 shadow-whisper flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <span className="text-xs font-mono uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark) font-medium">
           {ui.docTypeLabel}
         </span>
         <div
           role="radiogroup"
           aria-label={ui.docTypeLabel}
-          className="grid grid-cols-2 sm:inline-flex rounded-lg border border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 p-1 gap-1"
+          className="grid grid-cols-2 sm:inline-flex rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/50 dark:bg-(--color-surface-card-dark)/50 p-1 gap-1"
         >
           <button
             type="button"
             role="radio"
             aria-checked={!isInvoice}
             onClick={() => onDocumentTypeChange('quotation')}
-            className={`px-3.5 py-1.5 rounded-sm text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-[background-color,color,box-shadow,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
-              !isInvoice
-                ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-xs'
-                : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+            className={`min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-[background-color,color,box-shadow,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
+                !isInvoice
+                  ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm) shadow-whisper'
+                  : 'text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)'
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
@@ -162,10 +173,10 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
             role="radio"
             aria-checked={isInvoice}
             onClick={() => onDocumentTypeChange('invoice')}
-            className={`px-3.5 py-1.5 rounded-sm text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-[background-color,color,box-shadow,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
+            className={`min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-[background-color,color,box-shadow,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
               isInvoice
-                ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-xs'
-                : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+                ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm) shadow-whisper'
+                : 'text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)'
             }`}
           >
             <Receipt className="w-3.5 h-3.5" />
@@ -175,7 +186,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
       </div>
 
       {/* 1. Header & Logo */}
-      <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
+      <div className={`${editorCard} space-y-4`}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <LogoUploader
             branding={quote.branding}
@@ -185,7 +196,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
 
           <div className="space-y-3">
             <div>
-              <label htmlFor="doc-title" className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium block mb-1">
+              <label htmlFor="doc-title" className={editorLabel}>
                 {ui.docTitleLabel}
               </label>
               <input
@@ -194,13 +205,13 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                 value={quote.meta.title}
                 onChange={(e) => updateMeta('title', e.target.value)}
                 placeholder={isInvoice ? 'INVOICE' : 'QUOTATION'}
-                className="w-full text-base font-bold px-3 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900 dark:focus:border-neutral-400"
+                className={`${editorInputChrome} text-base font-bold px-3 py-2`}
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="doc-number" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+                <label htmlFor="doc-number" className={editorLabel}>
                   {isInvoice ? ui.invoiceNumberLabel : ui.quoteNumberLabel}
                 </label>
                 <input
@@ -210,20 +221,20 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                   onChange={(e) => updateMeta('quoteNumber', e.target.value)}
                   aria-invalid={Boolean(validationErrors?.quoteNumber)}
                   aria-describedby={validationErrors?.quoteNumber ? 'doc-number-error' : undefined}
-                  className={`w-full font-mono text-xs px-2.5 py-1.5 border bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md transition-colors ${
+                  className={`w-full font-mono text-xs px-2.5 py-1.5 border bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 rounded-xl transition-colors ${
                     validationErrors?.quoteNumber
-                      ? 'border-amber-500 ring-2 ring-amber-500/20 dark:border-amber-400 dark:ring-amber-400/20 focus:border-amber-600'
-                      : 'border-neutral-200 dark:border-neutral-700 focus:border-neutral-900'
+                      ? 'border-(--color-error) ring-2 ring-(--color-error)/20 dark:border-(--color-error-text-dark) dark:ring-(--color-error-text-dark)/20 focus:border-(--color-error)'
+                      : 'border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark)'
                   }`}
                 />
                 {validationErrors?.quoteNumber && (
-                  <p id="doc-number-error" role="alert" className="text-[11px] font-medium text-amber-700 dark:text-amber-300 mt-1">
+                  <p id="doc-number-error" role="alert" className="text-[11px] font-medium text-(--color-error-deep) dark:text-(--color-error-text-dark) mt-1">
                     {validationErrors.quoteNumber}
                   </p>
                 )}
               </div>
               <div>
-                <label htmlFor="doc-po" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+                <label htmlFor="doc-po" className={editorLabel}>
                   {ui.poNumberLabel}
                 </label>
                 <input
@@ -232,14 +243,14 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                   placeholder="Optional PO#"
                   value={quote.meta.poNumber || ''}
                   onChange={(e) => updateMeta('poNumber', e.target.value)}
-                  className="w-full font-mono text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+                  className={`${editorInput} font-mono`}
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="doc-issue-date" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+                <label htmlFor="doc-issue-date" className={editorLabel}>
                   {ui.dateLabel}
                 </label>
                 <input
@@ -247,11 +258,11 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                   type="date"
                   value={quote.meta.issueDate}
                   onChange={(e) => updateMeta('issueDate', e.target.value)}
-                  className="w-full font-mono text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+                  className={`${editorInput} font-mono`}
                 />
               </div>
               <div>
-                <label htmlFor="doc-due-date" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+                <label htmlFor="doc-due-date" className={editorLabel}>
                   {isInvoice ? ui.dueDateLabel : ui.validUntilLabel}
                 </label>
                 <input
@@ -259,7 +270,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                   type="date"
                   value={quote.meta.validUntil || ''}
                   onChange={(e) => updateMeta('validUntil', e.target.value)}
-                  className="w-full font-mono text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md focus:border-neutral-900"
+                  className={`${editorInput} font-mono`}
                 />
               </div>
             </div>
@@ -293,7 +304,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
       </div>
 
       {/* 3. Line Items Editor */}
-      <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 sm:p-5 shadow-xs">
+      <div className={editorCard}>
         <LineItemsEditor
           items={quote.items}
           currency={quote.currency}
@@ -318,14 +329,14 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
       />
 
       {/* 5. Notes & Terms & Payment Wire Info */}
-      <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
-        <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
+      <div className={`${editorCard} space-y-4`}>
+        <span className="text-xs font-mono uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark) font-medium flex items-center gap-1.5">
           <CreditCard className="w-3.5 h-3.5" /> {isInvoice ? ui.notesAndTermsTitle : ui.notesOnlyTitle}
         </span>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="doc-notes" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+            <label htmlFor="doc-notes" className={editorLabel}>
               {ui.notesLabel}
             </label>
             <textarea
@@ -334,12 +345,12 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
               placeholder={ui.notesPlaceholder}
               value={quote.payment.notes}
               onChange={(e) => updatePayment('notes', e.target.value)}
-              className="w-full text-xs p-2.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md"
+              className={`${editorInputChrome} text-xs p-2.5`}
             />
           </div>
 
           <div>
-            <label htmlFor="doc-terms" className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 block mb-1">
+            <label htmlFor="doc-terms" className={editorLabel}>
               {ui.termsLabel}
             </label>
             <textarea
@@ -348,66 +359,66 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
               placeholder={ui.termsPlaceholder}
               value={quote.payment.terms}
               onChange={(e) => updatePayment('terms', e.target.value)}
-              className="w-full text-xs p-2.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md"
+              className={`${editorInputChrome} text-xs p-2.5`}
             />
           </div>
         </div>
 
         {isInvoice && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">
             <div>
-              <label htmlFor="bank-name" className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 block mb-0.5">{ui.bankNameLabel}</label>
+              <label htmlFor="bank-name" className={editorLabel}>{ui.bankNameLabel}</label>
               <input
                 id="bank-name"
                 type="text"
                 placeholder="e.g. Chase / Barclays"
                 value={quote.payment.bankName}
                 onChange={(e) => updatePayment('bankName', e.target.value)}
-                className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md"
+                className={editorInput}
               />
             </div>
             <div>
-              <label htmlFor="account-name" className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 block mb-0.5">Account Holder Name</label>
+              <label htmlFor="account-name" className={editorLabel}>Account Holder Name</label>
               <input
                 id="account-name"
                 type="text"
                 placeholder="e.g. Acme Studio Design Inc."
                 value={quote.payment.accountName}
                 onChange={(e) => updatePayment('accountName', e.target.value)}
-                className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md"
+                className={editorInput}
               />
             </div>
             <div>
-              <label htmlFor="account-number" className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 block mb-0.5">{ui.accountNumberLabel}</label>
+              <label htmlFor="account-number" className={editorLabel}>{ui.accountNumberLabel}</label>
               <input
                 id="account-number"
                 type="text"
                 placeholder="e.g. 123456789"
                 value={quote.payment.accountNumber}
                 onChange={(e) => updatePayment('accountNumber', e.target.value)}
-                className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md font-mono"
+                className={`${editorInput} font-mono`}
               />
             </div>
             <div>
-              <label htmlFor="iban-swift" className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 block mb-0.5">IBAN / SWIFT</label>
+              <label htmlFor="iban-swift" className={editorLabel}>IBAN / SWIFT</label>
               <input
                 id="iban-swift"
                 type="text"
                 placeholder="e.g. SVNBUS33XXX"
                 value={quote.payment.ibanSwift}
                 onChange={(e) => updatePayment('ibanSwift', e.target.value)}
-                className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md font-mono"
+                className={`${editorInput} font-mono`}
               />
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor="payment-link" className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 block mb-0.5">{ui.paymentLinkLabel}</label>
+              <label htmlFor="payment-link" className={editorLabel}>{ui.paymentLinkLabel}</label>
               <input
                 id="payment-link"
                 type="text"
                 placeholder="https://pay.yoursite.com"
                 value={quote.payment.paymentLink}
                 onChange={(e) => updatePayment('paymentLink', e.target.value)}
-                className="w-full text-xs px-2.5 py-1.5 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-md"
+                className={editorInput}
               />
             </div>
           </div>
@@ -433,12 +444,12 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
       />
 
       {/* 7. End-of-Form Primary Download CTA */}
-      <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+      <div className={`${editorCard} flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print`}>
         <div className="space-y-0.5">
-          <p className="text-sm font-semibold text-neutral-900 dark:text-white">
+          <p className="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
             {ui.readyToDownloadTitle || 'Ready to save your document?'}
           </p>
-          <p className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
+          <p className="text-[11px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark)">
             {ui.noSignupInstantHint || 'Instant download · No sign-up required'}
           </p>
         </div>

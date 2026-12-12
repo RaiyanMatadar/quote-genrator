@@ -20,6 +20,12 @@ interface LineItemRowActionsProps {
   onDelete: (index: number) => void;
 }
 
+const rowAction =
+  'p-1.5 rounded-full text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) disabled:opacity-20 transition-[background-color,color] duration-150 ease-[var(--ease-ui)] cursor-pointer disabled:cursor-default';
+
+const tableInput =
+  'w-full text-xs border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-lg px-1.5 py-1.5 placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 transition-colors focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark)';
+
 const LineItemRowActions: React.FC<LineItemRowActionsProps> = ({
   index,
   totalCount,
@@ -27,14 +33,14 @@ const LineItemRowActions: React.FC<LineItemRowActionsProps> = ({
   onDuplicate,
   onDelete,
 }) => (
-  <div className="flex items-center justify-end gap-1">
+  <div className="flex items-center justify-end gap-0.5">
     <button
       type="button"
       onClick={() => onMove(index, 'up')}
       disabled={index === 0}
       title="Move up"
       aria-label={`Move item ${index + 1} up`}
-      className="p-1.5 hover:text-neutral-900 dark:hover:text-white disabled:opacity-20 text-neutral-500 dark:text-neutral-400"
+      className={rowAction}
     >
       <ChevronUp className="w-3.5 h-3.5" />
     </button>
@@ -44,7 +50,7 @@ const LineItemRowActions: React.FC<LineItemRowActionsProps> = ({
       disabled={index === totalCount - 1}
       title="Move down"
       aria-label={`Move item ${index + 1} down`}
-      className="p-1.5 hover:text-neutral-900 dark:hover:text-white disabled:opacity-20 text-neutral-500 dark:text-neutral-400"
+      className={rowAction}
     >
       <ChevronDown className="w-3.5 h-3.5" />
     </button>
@@ -53,7 +59,7 @@ const LineItemRowActions: React.FC<LineItemRowActionsProps> = ({
       onClick={() => onDuplicate(index)}
       title="Duplicate row"
       aria-label={`Duplicate item ${index + 1}`}
-      className="p-1.5 hover:text-neutral-900 dark:hover:text-white text-neutral-500 dark:text-neutral-400"
+      className={rowAction}
     >
       <Copy className="w-3.5 h-3.5" />
     </button>
@@ -62,7 +68,7 @@ const LineItemRowActions: React.FC<LineItemRowActionsProps> = ({
       onClick={() => onDelete(index)}
       title="Delete row"
       aria-label={`Delete item ${index + 1}`}
-      className="p-1.5 text-red-500 hover:text-red-700"
+      className="p-1.5 rounded-full text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-error-deep) dark:hover:text-(--color-error-text-dark) hover:bg-(--color-error)/10 transition-[background-color,color] duration-150 ease-[var(--ease-ui)] cursor-pointer"
     >
       <Trash2 className="w-3.5 h-3.5" />
     </button>
@@ -133,38 +139,38 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs font-mono uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark) font-medium">
           {ui.lineItemsTitle} ({items.length})
         </span>
         <button
           type="button"
           onClick={addItem}
-          className="text-xs font-medium text-neutral-900 dark:text-neutral-100 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 px-2.5 py-1 rounded-md flex items-center gap-1 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)]"
+          className="min-h-[32px] text-xs font-medium text-(--color-ink-warm) dark:text-(--color-ink-dark) bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) hover:bg-(--color-hairline-warm)/60 dark:hover:bg-(--color-hairline-dark) px-3 py-1 rounded-full flex items-center gap-1 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" /> {ui.btnAddItem}
         </button>
       </div>
 
       {/* Desktop Table View */}
-      <div className="hidden sm:block border border-neutral-200 dark:border-neutral-800 rounded-md overflow-hidden bg-white dark:bg-neutral-900">
+      <div className="hidden sm:block border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-xl overflow-x-auto bg-(--color-sheet) dark:bg-(--color-sheet-dark)">
         <table className="w-full text-left text-xs">
-          <thead className="bg-neutral-50/80 dark:bg-neutral-800/60 border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400 font-mono text-[11px]">
+          <thead className="bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) text-(--color-body-warm) dark:text-(--color-body-dark) font-mono text-[11px]">
             <tr>
               <th className="py-2 pl-3 pr-1 w-8">{ui.colIndex}</th>
-              <th className="py-2 px-2">{ui.colDescription}</th>
-              <th className="py-2 px-2 w-20">{ui.colQty}</th>
-              <th className="py-2 px-2 w-20">{ui.colUnit}</th>
-              <th className="py-2 px-2 w-28">{ui.colRate}</th>
-              <th className="py-2 px-2 w-28 text-right">{ui.colAmount}</th>
-              <th className="py-2 px-2 w-16 text-center">{ui.colTax}</th>
-              <th className="py-2 pr-3 pl-1 w-20 text-right">{ui.colActions}</th>
+              <th className="py-2 px-2 min-w-[165px]">{ui.colDescription}</th>
+              <th className="py-2 px-1.5 w-[68px]">{ui.colQty}</th>
+              <th className="py-2 px-1.5 w-[74px]">{ui.colUnit}</th>
+              <th className="py-2 px-1.5 w-[84px]">{ui.colRate}</th>
+              <th className="py-2 px-2 w-24 text-right">{ui.colAmount}</th>
+              <th className="py-2 px-1 w-9 text-center">{ui.colTax}</th>
+              <th className="py-2 pr-3 pl-1 w-[78px] text-right">{ui.colActions}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60">
+          <tbody className="divide-y divide-(--color-hairline-warm) dark:divide-(--color-hairline-dark)">
             {items.map((item, idx) => (
-              <tr key={item.id} className="hover:bg-neutral-50/50 dark:hover:bg-neutral-800/30 group">
-                <td className="py-2 pl-3 pr-1 text-neutral-400 font-mono tabular-nums text-[11px]">{idx + 1}</td>
+              <tr key={item.id} className="hover:bg-(--color-surface-card)/50 dark:hover:bg-(--color-surface-card-dark)/50 group">
+                <td className="py-2 pl-3 pr-1 text-(--color-body-warm) dark:text-(--color-body-dark) font-mono tabular-nums text-[11px]">{idx + 1}</td>
                 <td className="py-2 px-2">
                   <input
                     id={idx === 0 ? 'line-item-0-description' : undefined}
@@ -175,9 +181,9 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
                     placeholder={ui.itemPlaceholder}
                     value={item.description}
                     onChange={(e) => handleItemChange(idx, 'description', e.target.value)}
-                    className={`w-full font-medium text-neutral-900 dark:text-neutral-100 rounded px-1.5 py-1 text-xs placeholder:text-neutral-400 dark:placeholder:text-neutral-500 transition-colors ${
+                    className={`w-full font-medium text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-lg px-1.5 py-1 text-xs placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 transition-colors ${
                       itemsError && idx === 0
-                        ? 'border border-amber-500 ring-2 ring-amber-500/20 dark:border-amber-400 dark:ring-amber-400/20 bg-amber-50/40 dark:bg-amber-950/20'
+                        ? 'border border-(--color-error) ring-2 ring-(--color-error)/20 dark:border-(--color-error-text-dark) dark:ring-(--color-error-text-dark)/20 bg-(--color-error)/5 dark:bg-(--color-error-text-dark)/10'
                         : 'border-0 bg-transparent'
                     }`}
                   />
@@ -187,7 +193,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
                     placeholder={ui.detailsPlaceholder}
                     value={item.details || ''}
                     onChange={(e) => handleItemChange(idx, 'details', e.target.value)}
-                    className="w-full text-[11px] text-neutral-600 dark:text-neutral-400 border-0 rounded px-1 py-1 mt-0.5 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 bg-transparent"
+                    className="w-full text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) border-0 rounded-lg px-1.5 py-1 mt-0.5 placeholder:text-(--color-body-warm)/70 dark:placeholder:text-(--color-body-dark)/60 bg-transparent"
                   />
                 </td>
                 <td className="py-2 px-2">
@@ -198,7 +204,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
                     aria-label={`Item ${idx + 1} ${ui.colQty}`}
                     value={item.quantity === 0 ? '' : item.quantity}
                     onChange={(e) => handleItemChange(idx, 'quantity', e.target.value)}
-                    className="w-full text-xs font-mono tabular-nums border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 rounded px-1.5 py-1.5 text-right focus:border-neutral-900 dark:focus:border-neutral-400"
+                    className={`${tableInput} font-mono tabular-nums text-right`}
                   />
                 </td>
                 <td className="py-2 px-2">
@@ -208,7 +214,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
                     placeholder="hrs/pcs"
                     value={item.unit || ''}
                     onChange={(e) => handleItemChange(idx, 'unit', e.target.value)}
-                    className="w-full text-xs border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 rounded px-1.5 py-1.5 focus:border-neutral-900 dark:focus:border-neutral-400"
+                    className={tableInput}
                   />
                 </td>
                 <td className="py-2 px-2">
@@ -219,10 +225,10 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
                     aria-label={`Item ${idx + 1} ${ui.colRate}`}
                     value={item.rate === 0 ? '' : item.rate}
                     onChange={(e) => handleItemChange(idx, 'rate', e.target.value)}
-                    className="w-full text-xs font-mono tabular-nums border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 rounded px-1.5 py-1.5 text-right focus:border-neutral-900 dark:focus:border-neutral-400"
+                    className={`${tableInput} font-mono tabular-nums text-right`}
                   />
                 </td>
-                <td className="py-2 px-2 text-right font-mono tabular-nums font-medium text-neutral-900 dark:text-neutral-100">
+                <td className="py-2 px-2 text-right font-mono tabular-nums font-medium text-(--color-ink-warm) dark:text-(--color-ink-dark)">
                   {formatMoney(item.amount, currency)}
                 </td>
                 <td className="py-2 px-2 text-center">
@@ -233,7 +239,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
                       aria-label={`Include item ${idx + 1} in tax calculation`}
                       checked={item.isTaxable !== false}
                       onChange={(e) => handleItemChange(idx, 'isTaxable', e.target.checked)}
-                      className="rounded border-neutral-300 dark:border-neutral-700 text-neutral-900 w-4 h-4 cursor-pointer"
+                      className="rounded border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) accent-(--color-accent) w-4 h-4 cursor-pointer"
                     />
                   </label>
                 </td>
@@ -257,9 +263,9 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
       {/* Mobile Stacked Card View */}
       <div className="sm:hidden space-y-2.5">
         {items.map((item, idx) => (
-          <div key={item.id} className="border border-neutral-200 dark:border-neutral-800 rounded-md p-3 bg-white dark:bg-neutral-900 space-y-2">
+          <div key={item.id} className="border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-xl p-3 bg-(--color-sheet) dark:bg-(--color-sheet-dark) space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">#{idx + 1}</span>
+              <span className="text-[11px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark)">#{idx + 1}</span>
               <LineItemRowActions
                 index={idx}
                 totalCount={items.length}
@@ -278,10 +284,10 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
               placeholder={ui.itemPlaceholder}
               value={item.description}
               onChange={(e) => handleItemChange(idx, 'description', e.target.value)}
-              className={`w-full text-xs font-medium border rounded p-1.5 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white transition-colors ${
+              className={`w-full text-xs font-medium text-(--color-ink-warm) dark:text-(--color-ink-dark) border rounded-lg p-2 bg-(--color-sheet) dark:bg-(--color-sheet-dark) placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 transition-colors ${
                 itemsError && idx === 0
-                  ? 'border-amber-500 ring-2 ring-amber-500/20 dark:border-amber-400 dark:ring-amber-400/20'
-                  : 'border-neutral-200 dark:border-neutral-700'
+                  ? 'border-(--color-error) ring-2 ring-(--color-error)/20 dark:border-(--color-error-text-dark) dark:ring-(--color-error-text-dark)/20 focus:border-(--color-error)'
+                  : 'border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark)'
               }`}
             />
             <input
@@ -290,12 +296,12 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
               placeholder={ui.detailsPlaceholder}
               value={item.details || ''}
               onChange={(e) => handleItemChange(idx, 'details', e.target.value)}
-              className="w-full text-[11px] text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-700 rounded p-1.5 bg-white dark:bg-neutral-800"
+              className="w-full text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-lg p-2 bg-(--color-sheet) dark:bg-(--color-sheet-dark) placeholder:text-(--color-body-warm)/70 dark:placeholder:text-(--color-body-dark)/60 transition-colors focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark)"
             />
 
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div>
-                <label htmlFor={`mobile-qty-${item.id}`} className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 block mb-0.5">{ui.colQty}</label>
+                <label htmlFor={`mobile-qty-${item.id}`} className="text-[10px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) block mb-0.5">{ui.colQty}</label>
                 <input
                   id={`mobile-qty-${item.id}`}
                   type="number"
@@ -303,22 +309,22 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
                   step="any"
                   value={item.quantity === 0 ? '' : item.quantity}
                   onChange={(e) => handleItemChange(idx, 'quantity', e.target.value)}
-                  className="w-full text-xs font-mono tabular-nums border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded p-1.5 text-right"
+                  className={`${tableInput} font-mono tabular-nums text-right`}
                 />
               </div>
               <div>
-                <label htmlFor={`mobile-unit-${item.id}`} className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 block mb-0.5">{ui.colUnit}</label>
+                <label htmlFor={`mobile-unit-${item.id}`} className="text-[10px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) block mb-0.5">{ui.colUnit}</label>
                 <input
                   id={`mobile-unit-${item.id}`}
                   type="text"
                   placeholder="hrs/pcs"
                   value={item.unit || ''}
                   onChange={(e) => handleItemChange(idx, 'unit', e.target.value)}
-                  className="w-full text-xs border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded p-1.5"
+                  className={tableInput}
                 />
               </div>
               <div>
-                <label htmlFor={`mobile-rate-${item.id}`} className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 block mb-0.5">{ui.colRate}</label>
+                <label htmlFor={`mobile-rate-${item.id}`} className="text-[10px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) block mb-0.5">{ui.colRate}</label>
                 <input
                   id={`mobile-rate-${item.id}`}
                   type="number"
@@ -326,23 +332,23 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
                   step="any"
                   value={item.rate === 0 ? '' : item.rate}
                   onChange={(e) => handleItemChange(idx, 'rate', e.target.value)}
-                  className="w-full text-xs font-mono tabular-nums border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white rounded p-1.5 text-right"
+                  className={`${tableInput} font-mono tabular-nums text-right`}
                 />
               </div>
               <div className="flex flex-col justify-between">
-                <span className="text-[10px] font-mono text-neutral-400 block mb-0.5">{ui.colAmount}</span>
+                <span className="text-[10px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) block mb-0.5">{ui.colAmount}</span>
                 <div className="flex items-center justify-between gap-2 py-1">
-                  <label className="inline-flex items-center gap-1 text-[10px] text-neutral-500 dark:text-neutral-400 cursor-pointer">
+                  <label className="inline-flex items-center gap-1 text-[10px] text-(--color-body-warm) dark:text-(--color-body-dark) cursor-pointer">
                     <input
                       type="checkbox"
                       aria-label={`Include item ${idx + 1} in tax calculation`}
                       checked={item.isTaxable !== false}
                       onChange={(e) => handleItemChange(idx, 'isTaxable', e.target.checked)}
-                      className="rounded border-neutral-300 dark:border-neutral-700 text-neutral-900 w-3.5 h-3.5"
+                      className="rounded border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) accent-(--color-accent) w-3.5 h-3.5"
                     />
                     <span>{ui.colTax}</span>
                   </label>
-                  <span className="text-xs font-mono tabular-nums font-medium text-neutral-900 dark:text-white">
+                  <span className="text-xs font-mono tabular-nums font-medium text-(--color-ink-warm) dark:text-(--color-ink-dark)">
                     {formatMoney(item.amount, currency)}
                   </span>
                 </div>
@@ -353,7 +359,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
       </div>
 
       {itemsError && (
-        <p id="line-items-error" role="alert" className="text-[11px] font-medium text-amber-700 dark:text-amber-300">
+        <p id="line-items-error" role="alert" className="text-[11px] font-medium text-(--color-error-deep) dark:text-(--color-error-text-dark)">
           {itemsError}
         </p>
       )}
@@ -361,7 +367,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({ items, currenc
       <button
         type="button"
         onClick={addItem}
-        className="w-full py-2 border border-dashed border-neutral-300 dark:border-neutral-700 hover:border-neutral-400 dark:hover:border-neutral-600 rounded-md text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white flex items-center justify-center gap-1.5 active:scale-[0.99] transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-ui)] bg-neutral-50/50 dark:bg-neutral-800/30"
+        className="w-full py-2.5 border border-dashed border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) hover:border-(--color-ink-warm)/40 dark:hover:border-(--color-hairline-dark-strong) rounded-xl text-xs font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) flex items-center justify-center gap-1.5 active:scale-[0.99] transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-ui)] bg-(--color-surface-card)/50 dark:bg-(--color-surface-card-dark)/50 cursor-pointer"
       >
         <Plus className="w-3.5 h-3.5" /> {ui.btnAddAnotherItem}
       </button>

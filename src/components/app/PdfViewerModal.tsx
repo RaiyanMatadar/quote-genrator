@@ -107,11 +107,11 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
       role="dialog"
       aria-modal="true"
       aria-label="Full-Page PDF Viewer"
-      className="fixed inset-0 z-50 bg-[#1e1f20]/95 backdrop-blur-md flex flex-col text-white ui-backdrop-enter focus:outline-none"
+      className="fixed inset-0 z-50 bg-(--color-viewer-shell)/95 backdrop-blur-md flex flex-col text-(--color-ink-dark) ui-backdrop-enter focus:outline-none"
     >
       {/* Top Bar */}
       <header
-        className="min-h-14 bg-[#1e1f20] border-b border-white/10 px-3 sm:px-6 flex items-center justify-between gap-2 shrink-0 z-30 shadow-md"
+        className="min-h-14 bg-(--color-viewer-panel) border-b border-(--color-hairline-dark) px-3 sm:px-6 flex items-center justify-between gap-2 shrink-0 z-30 shadow-lift"
         style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
       >
         <div className="flex items-center gap-3 min-w-0">
@@ -120,22 +120,22 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
             onClick={onClose}
             title="Close viewer (Esc)"
             aria-label={ui.close || 'Close PDF viewer'}
-            className="p-2 text-neutral-300 hover:text-white hover:bg-white/10 rounded-full transition-colors shrink-0"
+            className="p-2 text-(--color-body-dark) hover:text-(--color-ink-dark) hover:bg-(--color-ink-dark)/10 rounded-full transition-colors shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <div className="flex items-center gap-2 truncate">
-            <div className="p-1.5 rounded-md bg-neutral-800 text-neutral-300 shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="p-1.5 rounded-lg bg-(--color-viewer-chip) text-(--color-body-dark) shrink-0">
               <FileText className="w-4 h-4" />
             </div>
 
-            <div className="truncate">
+            <div className="min-w-0">
               <h2 className="text-xs sm:text-sm font-semibold truncate leading-tight">
                 {quote.meta.quoteNumber || 'Quotation'}
               </h2>
 
-              <p className="text-[10px] text-neutral-400 font-mono truncate">
+              <p className="text-[10px] text-(--color-body-dark) font-mono truncate">
                 {quote.meta.title || (getDocumentType(quote) === 'invoice' ? 'INVOICE' : 'QUOTATION')} · {quote.to.name || 'Client Draft'}
               </p>
             </div>
@@ -143,18 +143,18 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
         </div>
 
         {/* Desktop Zoom Controls */}
-        <div className="hidden md:flex items-center gap-1 bg-[#28292a] border border-white/10 px-3 py-1 rounded-full shadow-inner text-xs">
+        <div className="hidden md:flex items-center gap-1 bg-(--color-viewer-chip) border border-(--color-hairline-dark) px-3 py-1 rounded-full text-xs">
           <button
             type="button"
             onClick={() => zoomBy(-0.15)}
             title="Zoom out (-)"
             aria-label={ui.zoomOut || 'Zoom out'}
-            className="p-1 text-neutral-300 hover:text-white hover:bg-white/10 active:scale-[0.97] rounded-md transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)]"
+            className="p-1 text-(--color-body-dark) hover:text-(--color-ink-dark) hover:bg-(--color-ink-dark)/10 active:scale-[0.97] rounded-full transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
           >
             <ZoomOut className="w-4 h-4" />
           </button>
 
-          <span className="w-14 text-center font-mono tabular-nums text-[11px] font-semibold text-neutral-200">
+          <span className="w-14 text-center font-mono tabular-nums text-[11px] font-semibold text-(--color-ink-dark)">
             {Math.round(scale * 100)}%
           </span>
 
@@ -163,18 +163,18 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
             onClick={() => zoomBy(0.15)}
             title="Zoom in (+)"
             aria-label={ui.zoomIn || 'Zoom in'}
-            className="p-1 text-neutral-300 hover:text-white hover:bg-white/10 active:scale-[0.97] rounded-md transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)]"
+            className="p-1 text-(--color-body-dark) hover:text-(--color-ink-dark) hover:bg-(--color-ink-dark)/10 active:scale-[0.97] rounded-full transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
           >
             <ZoomIn className="w-4 h-4" />
           </button>
 
-          <div className="w-px h-3.5 bg-white/10 mx-1" />
+          <div className="w-px h-3.5 bg-(--color-hairline-dark-strong) mx-1" />
 
           <button
             type="button"
             onClick={resetToFit}
             title="Reset zoom (0)"
-            className="px-2 py-0.5 text-[11px] font-mono text-neutral-300 hover:text-white hover:bg-white/10 active:scale-[0.97] rounded transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] flex items-center gap-1"
+            className="px-2 py-0.5 text-[11px] font-mono text-(--color-body-dark) hover:text-(--color-ink-dark) hover:bg-(--color-ink-dark)/10 active:scale-[0.97] rounded-full transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] flex items-center gap-1 cursor-pointer"
           >
             <RotateCcw className="w-3 h-3" />
             <span>Fit</span>
@@ -188,7 +188,7 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
             onClick={() => window.print()}
             title={ui.btnPrint || 'Print'}
             aria-label={ui.btnPrint || 'Print'}
-            className="p-2 text-neutral-300 hover:text-white hover:bg-white/10 active:scale-[0.97] rounded-full transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)]"
+            className="p-2 text-(--color-body-dark) hover:text-(--color-ink-dark) hover:bg-(--color-ink-dark)/10 active:scale-[0.97] rounded-full transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
           >
             <Printer className="w-4 h-4" />
           </button>
@@ -198,7 +198,6 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
             ui={ui}
             onClick={onDownloadPdf}
             size="sm"
-            variant="inverted"
             hideLabelOnXs
           />
         </div>
@@ -209,13 +208,13 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
         ref={viewportRef}
         {...viewportHandlers}
         style={{ touchAction: 'none' }}
-        className={`flex-1 relative overflow-hidden bg-[#2b2c2f] select-none ${
+        className={`flex-1 relative overflow-hidden bg-(--color-viewer-canvas) select-none ${
           isDragging ? 'cursor-grabbing' : isZoomedIn ? 'cursor-grab' : 'cursor-zoom-in'
         }`}
       >
         {/* Mobile Controls */}
         <div
-          className="md:hidden fixed left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/15 shadow-2xl text-xs"
+          className="md:hidden fixed left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-(--color-viewer-shell)/90 backdrop-blur-md border border-(--color-hairline-dark) shadow-lift text-xs"
           style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
           onPointerDown={(e) => e.stopPropagation()}
         >
@@ -223,7 +222,7 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
             type="button"
             onClick={() => zoomBy(-0.15)}
             aria-label={ui.zoomOut || 'Zoom out'}
-            className="p-1.5 text-neutral-300 hover:text-white active:scale-[0.97] transition-[color,transform] duration-150 ease-[var(--ease-ui)]"
+            className="p-1.5 text-(--color-body-dark) hover:text-(--color-ink-dark) active:scale-[0.97] transition-[color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
           >
             <ZoomOut className="w-4 h-4" />
           </button>
@@ -236,28 +235,28 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
             type="button"
             onClick={() => zoomBy(0.15)}
             aria-label={ui.zoomIn || 'Zoom in'}
-            className="p-1.5 text-neutral-300 hover:text-white active:scale-[0.97] transition-[color,transform] duration-150 ease-[var(--ease-ui)]"
+            className="p-1.5 text-(--color-body-dark) hover:text-(--color-ink-dark) active:scale-[0.97] transition-[color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
           >
             <ZoomIn className="w-4 h-4" />
           </button>
 
-          <div className="w-px h-3.5 bg-white/20 mx-0.5" />
+          <div className="w-px h-3.5 bg-(--color-hairline-dark-strong) mx-0.5" />
 
           <button
             type="button"
             onClick={resetToFit}
-            className="px-2.5 py-1 text-[11px] font-mono bg-white/10 hover:bg-white/20 rounded-full transition-colors"
+            className="px-2.5 py-1 text-[11px] font-mono bg-(--color-ink-dark)/10 hover:bg-(--color-ink-dark)/20 text-(--color-ink-dark) rounded-full transition-colors cursor-pointer"
           >
             Fit
           </button>
 
-          <div className="w-px h-3.5 bg-white/20 mx-0.5" />
+          <div className="w-px h-3.5 bg-(--color-hairline-dark-strong) mx-0.5" />
 
           <button
             type="button"
             onClick={onClose}
             aria-label={ui.close || 'Close PDF viewer'}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-white bg-red-600/90 hover:bg-red-600 rounded-full transition-colors shrink-0"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-(--color-ink-dark) bg-(--color-viewer-chip) hover:bg-(--color-hairline-dark-soft) border border-(--color-hairline-dark-soft) rounded-full transition-colors shrink-0 cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
             <span>{ui.close || 'Close'}</span>
@@ -265,20 +264,20 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
         </div>
 
         {/* Desktop Interaction Hint */}
-        <div className="hidden lg:flex items-center gap-3 absolute bottom-5 right-5 z-20 px-4 py-2.5 rounded-xl bg-black/70 text-neutral-300 text-[11px] pointer-events-none backdrop-blur-md border border-white/10 shadow-lg">
+        <div className="hidden lg:flex items-center gap-3 absolute bottom-5 right-5 z-20 px-4 py-2.5 rounded-xl bg-(--color-viewer-shell)/80 text-(--color-body-dark) text-[11px] pointer-events-none backdrop-blur-md border border-(--color-hairline-dark) shadow-lift">
           <span className="flex items-center gap-1.5">
-            <ZoomIn className="w-3.5 h-3.5 text-white" />
+            <ZoomIn className="w-3.5 h-3.5 text-(--color-ink-dark)" />
             Click to zoom
           </span>
-          <span className="text-neutral-600">|</span>
+          <span className="text-(--color-hairline-dark-strong)">|</span>
           <span className="flex items-center gap-1.5">
-            <Move className="w-3.5 h-3.5 text-white" />
+            <Move className="w-3.5 h-3.5 text-(--color-ink-dark)" />
             Drag to pan
           </span>
-          <span className="text-neutral-600">|</span>
+          <span className="text-(--color-hairline-dark-strong)">|</span>
           <span>Two-finger scroll</span>
-          <span className="text-neutral-600">|</span>
-          <span className="font-semibold text-white">Esc to close</span>
+          <span className="text-(--color-hairline-dark-strong)">|</span>
+          <span className="font-semibold text-(--color-ink-dark)">Esc to close</span>
         </div>
 
         {/* Post-Download Next-Step Bar inside Full Viewer */}
@@ -321,8 +320,9 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
             position: 'absolute',
             top: 0,
             left: 0,
+            colorScheme: 'light',
           }}
-          className="shadow-2xl rounded-sm"
+          className="bg-white text-[#171717] shadow-lift rounded-sm"
         >
           <QuoteDocumentView quote={quote} />
         </div>

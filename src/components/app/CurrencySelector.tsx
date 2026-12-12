@@ -184,30 +184,30 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = React.memo(
           onClick={() => handleSelect(currency.code)}
           className={`w-full px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 text-left transition-colors cursor-pointer ${
             isHighlighted
-              ? 'bg-neutral-100 dark:bg-neutral-800'
-              : 'hover:bg-neutral-50 dark:hover:bg-neutral-800/60'
-          } ${isSelected ? 'ring-1 ring-inset ring-neutral-300 dark:ring-neutral-700' : ''}`}
+              ? 'bg-(--color-surface-card) dark:bg-(--color-surface-card-dark)'
+              : 'hover:bg-(--color-surface-card)/80 dark:hover:bg-(--color-surface-card-dark)/80'
+          } ${isSelected ? 'ring-1 ring-inset ring-(--color-accent)/35 dark:ring-(--color-accent-text-dark)/40' : ''}`}
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <span
               dir="auto"
-              className="min-w-[2.25rem] px-1.5 h-6 rounded-md bg-neutral-100 dark:bg-neutral-800 border border-neutral-200/80 dark:border-neutral-700 text-[11px] font-mono font-semibold text-neutral-800 dark:text-neutral-200 flex items-center justify-center shrink-0"
+              className="min-w-[2.25rem] px-1.5 h-6 rounded-lg bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) border border-(--color-hairline-warm)/80 dark:border-(--color-hairline-dark-soft)/80 text-[11px] font-mono font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) flex items-center justify-center shrink-0"
             >
               {currency.symbol}
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="font-mono font-bold text-xs text-neutral-900 dark:text-white">
+                <span className="font-mono font-bold text-xs text-(--color-ink-warm) dark:text-(--color-ink-dark)">
                   {currency.code}
                 </span>
-                <span className="text-xs text-neutral-600 dark:text-neutral-300 truncate">
+                <span className="text-xs text-(--color-body-warm) dark:text-(--color-body-dark) truncate">
                   {currency.name}
                 </span>
               </div>
             </div>
           </div>
           {isSelected && (
-            <Check className="w-3.5 h-3.5 text-neutral-900 dark:text-white shrink-0" />
+            <Check className="w-3.5 h-3.5 text-(--color-accent) dark:text-(--color-accent-text-dark) shrink-0" />
           )}
         </button>
       );
@@ -223,26 +223,26 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = React.memo(
           aria-expanded={isOpen}
           aria-label={`${label}: ${selectedCurrency.code} (${selectedCurrency.name})`}
           title={`${selectedCurrency.name} (${selectedCurrency.code})`}
-          className="h-9 w-full sm:w-auto min-w-[6.75rem] text-xs rounded-md border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 hover:bg-neutral-50 dark:hover:bg-neutral-800/80 text-neutral-800 dark:text-neutral-200 px-2.5 flex items-center justify-between gap-2 active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
+          className="h-9 w-full sm:w-auto min-w-[6.75rem] text-xs rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-surface-card-dark) hover:border-(--color-ink-warm)/40 dark:hover:border-(--color-hairline-dark-strong) hover:bg-(--color-surface-card) dark:hover:bg-(--color-hairline-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) px-2.5 flex items-center justify-between gap-2 active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
         >
           <span className="font-mono font-medium truncate">
             {selectedCurrency.code}{' '}
-            <span dir="auto" className="text-neutral-500 dark:text-neutral-400">
+            <span dir="auto" className="text-(--color-body-warm) dark:text-(--color-body-dark)">
               ({selectedCurrency.symbol})
             </span>
           </span>
-          <ChevronDown
-            className={`w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400 shrink-0 transition-transform duration-150 ${
-              isOpen ? 'rotate-180' : ''
-            }`}
-          />
+            <ChevronDown
+              className={`w-3.5 h-3.5 text-(--color-body-warm) dark:text-(--color-body-dark) shrink-0 transition-transform duration-150 ${
+                isOpen ? 'rotate-180' : ''
+              }`}
+            />
         </button>
 
         {isOpen && (
           <>
             {/* Mobile backdrop */}
             <div
-              className="fixed inset-0 z-[55] bg-neutral-950/50 backdrop-blur-[1px] sm:hidden"
+              className="fixed inset-0 z-[55] bg-(--color-ink-warm)/40 backdrop-blur-md sm:hidden"
               onClick={closeDropdown}
               aria-hidden="true"
             />
@@ -252,11 +252,11 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = React.memo(
               role="dialog"
               aria-label={label}
               onKeyDown={handleKeyDown}
-              className="fixed inset-x-3 bottom-3 z-[60] sm:inset-auto sm:absolute sm:left-0 sm:top-full sm:mt-1.5 sm:w-80 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[70vh] sm:max-h-96"
+              className="fixed inset-x-3 bottom-3 z-[60] sm:inset-auto sm:absolute sm:left-0 sm:top-full sm:mt-1.5 sm:w-80 bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-2xl shadow-lift overflow-hidden flex flex-col max-h-[70vh] sm:max-h-96"
             >
               {/* Search Header */}
-              <div className="p-2 border-b border-neutral-100 dark:border-neutral-800 flex items-center gap-2 bg-neutral-50/70 dark:bg-neutral-900">
-                <Search className="w-3.5 h-3.5 text-neutral-400 shrink-0 ml-1" />
+              <div className="p-2 border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) flex items-center gap-2 bg-(--color-surface-card)/70 dark:bg-(--color-surface-card-dark)">
+                <Search className="w-3.5 h-3.5 text-(--color-body-warm) dark:text-(--color-body-dark) shrink-0 ml-1" />
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -267,7 +267,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = React.memo(
                   }}
                   placeholder="Search currency, code, or symbol..."
                   aria-label="Search currencies by name, ISO code, or symbol"
-                  className="flex-1 min-w-0 text-xs bg-transparent text-neutral-900 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none py-1"
+                  className="flex-1 min-w-0 text-xs bg-transparent text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder-(--color-body-warm) dark:placeholder-(--color-body-dark) focus:outline-none py-1"
                 />
                 {query ? (
                   <button
@@ -278,7 +278,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = React.memo(
                       searchInputRef.current?.focus();
                     }}
                     aria-label="Clear search"
-                    className="p-1 text-neutral-400 hover:text-neutral-800 dark:hover:text-white rounded"
+                    className="p-1 text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) rounded-full cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -287,7 +287,7 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = React.memo(
                     type="button"
                     onClick={closeDropdown}
                     aria-label="Close currency list"
-                    className="sm:hidden p-1 text-neutral-400 hover:text-neutral-800 dark:hover:text-white rounded"
+                    className="sm:hidden p-1 text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) rounded-full cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -302,18 +302,18 @@ export const CurrencySelector: React.FC<CurrencySelectorProps> = React.memo(
                 className="overflow-y-auto p-1.5 space-y-0.5 flex-1"
               >
                 {filteredList.length === 0 ? (
-                  <div className="py-8 px-3 text-center text-xs text-neutral-500 dark:text-neutral-400">
+                  <div className="py-8 px-3 text-center text-xs text-(--color-body-warm) dark:text-(--color-body-dark)">
                     No matching currency found for &ldquo;{query}&rdquo;
                   </div>
                 ) : query.trim() ? (
                   filteredList.map((currency, idx) => renderOption(currency, idx))
                 ) : (
                   <>
-                    <div className="px-2 pt-1 pb-1 text-[10px] font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+                    <div className="px-2 pt-1 pb-1 text-[10px] font-mono uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark)">
                       Popular Currencies
                     </div>
                     {popularList.map((currency, idx) => renderOption(currency, idx))}
-                    <div className="px-2 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500 border-t border-neutral-100 dark:border-neutral-800 mt-1">
+                    <div className="px-2 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark) border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark) mt-1">
                       All Currencies ({ALL_CURRENCIES.length})
                     </div>
                     {otherList.map((currency, idx) =>

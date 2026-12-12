@@ -333,10 +333,13 @@ const jsonLd = noindex
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}
   </head>
-  <body id="top" class="bg-(--color-desk) dark:bg-(--color-desk-dark) text-(--color-ink-warm) dark:text-[#F5F2EC] min-h-screen flex flex-col font-sans selection:bg-neutral-900 dark:selection:bg-neutral-100 selection:text-white dark:selection:text-neutral-900">
+  <body
+    id="top"
+    class="bg-(--color-desk) dark:bg-(--color-desk-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) min-h-screen flex flex-col font-sans selection:bg-(--color-ink-warm) dark:selection:bg-(--color-ink-dark) selection:text-(--color-sheet) dark:selection:text-(--color-ink-warm)"
+  >
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-neutral-900 focus:text-white dark:focus:bg-white dark:focus:text-neutral-900 focus:text-xs focus:font-semibold focus:shadow-lg"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-(--color-ink-warm) focus:text-(--color-sheet) dark:focus:bg-(--color-ink-dark) dark:focus:text-(--color-ink-warm) focus:text-xs focus:font-semibold focus:shadow-lift"
     >
       Skip to main content
     </a>

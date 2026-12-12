@@ -50,14 +50,14 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({ branding, onChange, 
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <label className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
+        <label className="text-xs font-mono uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark) font-medium flex items-center gap-1.5">
           <ImageIcon className="w-3.5 h-3.5" /> Company Logo
         </label>
         {branding.logoUrl && (
           <button
             type="button"
             onClick={removeLogo}
-            className="text-xs text-red-500 hover:text-red-700 flex items-center gap-1 transition-colors"
+            className="min-h-[32px] text-xs text-(--color-error-deep) dark:text-(--color-error-text-dark) hover:bg-(--color-error)/10 px-2 py-1 rounded-full flex items-center gap-1 transition-colors cursor-pointer"
           >
             <X className="w-3.5 h-3.5" /> Remove
           </button>
@@ -86,21 +86,21 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({ branding, onChange, 
             onDragLeave={() => setIsDragging(false)}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            className={`w-full border border-dashed rounded-md p-4 flex flex-col items-center justify-center cursor-pointer active:scale-[0.99] transition-[background-color,border-color,transform] duration-150 ease-[var(--ease-ui)] ${
+            className={`w-full border border-dashed rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer active:scale-[0.99] transition-[background-color,border-color,transform] duration-150 ease-[var(--ease-ui)] ${
               isDragging
-                ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-950/20'
-                : 'border-neutral-300 dark:border-neutral-700 hover:border-neutral-400 dark:hover:border-neutral-600 bg-neutral-50/50 dark:bg-neutral-800/40'
+                ? 'border-(--color-accent) bg-(--color-accent)/15 dark:bg-(--color-accent)/10'
+                : 'border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) hover:border-(--color-ink-warm)/40 dark:hover:border-(--color-hairline-dark-strong) bg-(--color-surface-card)/50 dark:bg-(--color-surface-card-dark)/50'
             }`}
           >
-            <Upload className="w-5 h-5 text-neutral-500 dark:text-neutral-400 mb-1.5" aria-hidden="true" />
-            <span className="text-xs font-medium text-neutral-700 dark:text-neutral-300">Click to upload or drag &amp; drop</span>
-            <span className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-0.5">PNG, JPG, SVG, WebP, GIF (Max 8MB)</span>
-            {errorMsg && <span role="alert" className="text-xs text-red-600 dark:text-red-400 mt-2">{errorMsg}</span>}
+            <Upload className="w-5 h-5 text-(--color-body-warm) dark:text-(--color-body-dark) mb-1.5" aria-hidden="true" />
+            <span className="text-xs font-medium text-(--color-body-warm) dark:text-(--color-body-dark)">Click to upload or drag &amp; drop</span>
+            <span className="text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) mt-0.5">PNG, JPG, SVG, WebP, GIF (Max 8MB)</span>
+            {errorMsg && <span role="alert" className="text-xs text-(--color-error-deep) dark:text-(--color-error-text-dark) mt-2">{errorMsg}</span>}
           </button>
         </div>
       ) : (
-        <div className="bg-white dark:bg-neutral-800/70 border border-neutral-200 dark:border-neutral-700 rounded-md p-3 space-y-3">
-          <div className="flex items-center justify-center p-2 bg-neutral-50 dark:bg-neutral-900 rounded border border-neutral-100 dark:border-neutral-800 max-h-28 overflow-hidden">
+        <div className="bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl p-3 space-y-3">
+          <div className="flex items-center justify-center p-2 bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-lg max-h-28 overflow-hidden">
             <img
               src={branding.logoUrl}
               alt="Uploaded company logo"
@@ -109,10 +109,10 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({ branding, onChange, 
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-neutral-100 dark:border-neutral-700 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) text-xs">
             {/* Width Slider */}
             <div className="space-y-1">
-              <div className="flex justify-between text-[11px] text-neutral-500 dark:text-neutral-400 font-mono tabular-nums">
+              <div className="flex justify-between text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) font-mono tabular-nums">
                 <span>Size:</span>
                 <span>{branding.logoWidth}px</span>
               </div>
@@ -124,14 +124,15 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({ branding, onChange, 
                 aria-label="Logo size in pixels"
                 value={branding.logoWidth}
                 onChange={(e) => onChange({ ...branding, logoWidth: Number(e.target.value) })}
-                className="w-full accent-neutral-900 dark:accent-neutral-100 cursor-pointer h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none"
+                className="w-full cursor-pointer h-1.5 bg-(--color-hairline-warm) dark:bg-(--color-hairline-dark-soft) rounded-lg appearance-none"
+                style={{ accentColor: 'var(--color-accent)' }}
               />
             </div>
 
             {/* Alignment */}
             <div className="space-y-1">
-              <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-mono">Alignment:</span>
-              <div className="flex rounded-md border border-neutral-200 dark:border-neutral-700 overflow-hidden bg-neutral-50 dark:bg-neutral-900 p-0.5">
+              <span className="text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) font-mono">Alignment:</span>
+              <div className="flex rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) overflow-hidden bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) p-0.5">
                 {(['left', 'center', 'right'] as const).map((align) => (
                   <button
                     key={align}
@@ -139,10 +140,10 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({ branding, onChange, 
                     aria-label={`Align logo ${align}`}
                     aria-pressed={branding.logoAlignment === align}
                     onClick={() => onChange({ ...branding, logoAlignment: align })}
-                    className={`flex-1 py-1 flex items-center justify-center rounded-[4px] text-neutral-600 dark:text-neutral-400 active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] ${
+                    className={`flex-1 min-h-[32px] py-1 flex items-center justify-center rounded-lg text-(--color-body-warm) dark:text-(--color-body-dark) active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
                       branding.logoAlignment === align
-                        ? 'bg-white dark:bg-neutral-800 shadow-xs text-neutral-900 dark:text-neutral-100 font-medium'
-                        : 'hover:text-neutral-900 dark:hover:text-neutral-200'
+                        ? 'bg-(--color-paper) dark:bg-(--color-paper-dark) shadow-whisper text-(--color-ink-warm) dark:text-(--color-ink-dark) font-medium'
+                        : 'hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)'
                     }`}
                   >
                     {align === 'left' && <AlignLeft className="w-3.5 h-3.5" />}

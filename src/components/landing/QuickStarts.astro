@@ -1,24 +1,39 @@
 ---
 // src/components/landing/QuickStarts.astro
-import { QUICK_STARTS, resolveQuickStartHref } from '../../data/quickStarts';
-import DocThumb from './DocThumb.astro';
+import { QUICK_STARTS, resolveQuickStartHref } from "../../data/quickStarts";
+import DocThumb from "./DocThumb.astro";
 
 const TINT_VARS: Record<string, { bg: string; border: string }> = {
-  invoice: { bg: 'var(--tint-invoice-bg)', border: 'var(--tint-invoice-border)' },
-  quote: { bg: 'var(--tint-quote-bg)', border: 'var(--tint-quote-border)' },
-  estimate: { bg: 'var(--tint-estimate-bg)', border: 'var(--tint-estimate-border)' },
-  receipt: { bg: 'var(--tint-receipt-bg)', border: 'var(--tint-receipt-border)' },
-  'purchase-order': { bg: 'var(--tint-po-bg)', border: 'var(--tint-po-border)' },
-  'credit-note': { bg: 'var(--tint-credit-bg)', border: 'var(--tint-credit-border)' },
+  invoice: {
+    bg: "var(--tint-invoice-bg)",
+    border: "var(--tint-invoice-border)",
+  },
+  quote: { bg: "var(--tint-quote-bg)", border: "var(--tint-quote-border)" },
+  estimate: {
+    bg: "var(--tint-estimate-bg)",
+    border: "var(--tint-estimate-border)",
+  },
+  receipt: {
+    bg: "var(--tint-receipt-bg)",
+    border: "var(--tint-receipt-border)",
+  },
+  "purchase-order": {
+    bg: "var(--tint-po-bg)",
+    border: "var(--tint-po-border)",
+  },
+  "credit-note": {
+    bg: "var(--tint-credit-bg)",
+    border: "var(--tint-credit-border)",
+  },
 };
 
 const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
-  invoice: { rest: '-2deg', hover: '-0.5deg' },
-  quote: { rest: '1.8deg', hover: '0.4deg' },
-  estimate: { rest: '-1.6deg', hover: '-0.3deg' },
-  receipt: { rest: '2.2deg', hover: '0.6deg' },
-  'purchase-order': { rest: '-1.4deg', hover: '-0.3deg' },
-  'credit-note': { rest: '1.5deg', hover: '0.3deg' },
+  invoice: { rest: "-2deg", hover: "-0.5deg" },
+  quote: { rest: "1.8deg", hover: "0.4deg" },
+  estimate: { rest: "-1.6deg", hover: "-0.3deg" },
+  receipt: { rest: "2.2deg", hover: "0.6deg" },
+  "purchase-order": { rest: "-1.4deg", hover: "-0.3deg" },
+  "credit-note": { rest: "1.5deg", hover: "0.3deg" },
 };
 ---
 
@@ -40,8 +55,19 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
       class="inline-flex items-center gap-1.5 min-h-[44px] py-2 text-sm font-medium text-(--color-body-warm) dark:text-[#B5AEA3] hover:text-(--color-ink-warm) dark:hover:text-[#F4EFE6] underline decoration-(--color-hairline-warm) dark:decoration-[#3A3530] hover:decoration-current underline-offset-4 whitespace-nowrap transition-colors duration-150"
     >
       <span>See all document types</span>
-      <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+      <svg
+        class="w-3.5 h-3.5 shrink-0"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="1.75"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+        />
       </svg>
     </a>
   </div>
@@ -58,10 +84,10 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
       const tilt = THUMB_TILTS[item.documentType] ?? THUMB_TILTS.invoice;
 
       const spanClass = isFeatured
-        ? 'col-span-2 md:col-span-2 md:row-span-2'
+        ? "col-span-2 md:col-span-2 md:row-span-2"
         : isLast
-          ? 'col-span-2 md:col-span-1'
-          : 'col-span-1';
+          ? "col-span-2 md:col-span-1"
+          : "col-span-1";
 
       if (isFeatured) {
         return (
@@ -83,7 +109,10 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
                     hidden
                     class="qs-last-used items-center gap-1.5 text-[11px] font-semibold text-(--color-accent) dark:text-(--color-accent-text-dark) whitespace-nowrap"
                   >
-                    <span class="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true"></span>
+                    <span
+                      class="w-1.5 h-1.5 rounded-full bg-current"
+                      aria-hidden="true"
+                    ></span>
                     Last used
                   </span>
                 </div>
@@ -107,7 +136,11 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
                   stroke-width="1.75"
                   aria-hidden="true"
                 >
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+                  />
                 </svg>
               </span>
             </div>
@@ -139,7 +172,10 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
                 hidden
                 class="qs-last-used items-center gap-1 text-[11px] font-semibold text-(--color-accent) dark:text-(--color-accent-text-dark) whitespace-nowrap shrink-0"
               >
-                <span class="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true"></span>
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-current"
+                  aria-hidden="true"
+                ></span>
                 Last used
               </span>
             </div>
@@ -164,15 +200,19 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
                 stroke-width="1.75"
                 aria-hidden="true"
               >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+                />
               </svg>
             </span>
 
             <div
               class={`qs-thumb-frame pointer-events-none ${
                 isLast
-                  ? 'w-[38%] sm:w-[34%] md:w-[56%] max-w-[135px] -mb-5 -mr-2'
-                  : 'w-[66%] sm:w-[58%] max-w-[138px] -mb-5 -mr-2'
+                  ? "w-[38%] sm:w-[34%] md:w-[56%] max-w-[135px] -mb-5 -mr-2"
+                  : "w-[66%] sm:w-[58%] max-w-[138px] -mb-5 -mr-2"
               }`}
             >
               <DocThumb type={item.documentType} featured={false} />
@@ -280,20 +320,23 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
 <script is:inline>
   // 1. Mark last-used document type from existing localStorage keys (zero new storage)
   (function () {
-    const cards = Array.from(document.querySelectorAll('.qs-bento-card'));
+    const cards = Array.from(document.querySelectorAll(".qs-bento-card"));
     if (cards.length === 0) return;
 
     let lastType = null;
     try {
-      const preferred = window.localStorage.getItem('quote_preferred_document_type');
-      if (preferred === 'invoice' || preferred === 'quotation') {
-        lastType = preferred === 'quotation' ? 'quote' : 'invoice';
+      const preferred = window.localStorage.getItem(
+        "quote_preferred_document_type",
+      );
+      if (preferred === "invoice" || preferred === "quotation") {
+        lastType = preferred === "quotation" ? "quote" : "invoice";
       } else {
-        const historyRaw = window.localStorage.getItem('quote_history_list');
+        const historyRaw = window.localStorage.getItem("quote_history_list");
         if (historyRaw) {
           const parsed = JSON.parse(historyRaw);
           if (Array.isArray(parsed) && parsed.length > 0 && parsed[0]) {
-            lastType = parsed[0].documentType === 'invoice' ? 'invoice' : 'quote';
+            lastType =
+              parsed[0].documentType === "invoice" ? "invoice" : "quote";
           }
         }
       }
@@ -302,9 +345,11 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
     }
 
     if (!lastType) return;
-    const match = cards.find((c) => c.getAttribute('data-quickstart-type') === lastType);
+    const match = cards.find(
+      (c) => c.getAttribute("data-quickstart-type") === lastType,
+    );
     if (!match) return;
-    const badge = match.querySelector('[data-last-used-badge]');
+    const badge = match.querySelector("[data-last-used-badge]");
     if (badge) {
       badge.hidden = false;
     }
@@ -312,15 +357,20 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
 
   // 2. IntersectionObserver entrance (60ms stagger, once, content always visible if JS fails)
   (function () {
-    const section = document.getElementById('quick-starts-section');
-    const grid = document.getElementById('quick-starts-grid');
+    const section = document.getElementById("quick-starts-section");
+    const grid = document.getElementById("quick-starts-grid");
     if (!section || !grid) return;
-    if (typeof IntersectionObserver === 'undefined' || typeof Element.prototype.animate !== 'function') {
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      typeof Element.prototype.animate !== "function"
+    ) {
       return;
     }
 
     const cards = Array.from(grid.children);
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -330,26 +380,26 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
           if (reducedMotion) {
             el.animate([{ opacity: 0 }, { opacity: 1 }], {
               duration: 130,
-              easing: 'ease-out',
-              fill: 'backwards',
+              easing: "ease-out",
+              fill: "backwards",
             });
           } else {
             el.animate(
               [
-                { opacity: 0, transform: 'translateY(8px)' },
-                { opacity: 1, transform: 'translateY(0)' },
+                { opacity: 0, transform: "translateY(8px)" },
+                { opacity: 1, transform: "translateY(0)" },
               ],
               {
                 duration: 240,
                 delay: idx * 60,
-                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                fill: 'backwards',
-              }
+                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                fill: "backwards",
+              },
             );
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.08 },
     );
 
     observer.observe(section);

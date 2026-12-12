@@ -59,32 +59,32 @@ export const ModernModal: React.FC<ModernModalProps> = ({
       aria-modal="true"
       aria-labelledby={titleId}
       onClick={onCancel}
-      className="fixed inset-0 z-[60] bg-neutral-950/60 backdrop-blur-xs flex items-center justify-center p-4 ui-backdrop-enter"
+      className="fixed inset-0 z-[60] bg-(--color-ink-warm)/50 backdrop-blur-md flex items-center justify-center p-4 ui-backdrop-enter"
     >
       <div
         ref={panelRef}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className={`bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-6 ${maxWidthClass} w-full shadow-2xl space-y-4 max-h-[85vh] flex flex-col ui-panel-enter focus:outline-none`}
+        className={`bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-2xl p-5 sm:p-6 ${maxWidthClass} w-full shadow-lift space-y-4 max-h-[85vh] flex flex-col ui-panel-enter focus:outline-none`}
       >
-        <div className="flex items-start justify-between border-b border-neutral-100 dark:border-neutral-800 pb-3">
+        <div className="flex items-start justify-between border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark) pb-3">
           <div className="flex items-start gap-2.5">
             {icon ??
               (variant === 'danger' ? (
-                <div className="w-8 h-8 rounded-full bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-full bg-(--color-error)/15 dark:bg-(--color-error-text-dark)/15 text-(--color-error) dark:text-(--color-error-text-dark) flex items-center justify-center shrink-0">
                   <AlertCircle className="w-4 h-4" />
                 </div>
               ) : (
-                <div className="w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-full bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-body-warm) dark:text-(--color-body-dark) flex items-center justify-center shrink-0">
                   <span className="font-bold text-xs">!</span>
                 </div>
               ))}
             <div>
-              <h3 id={titleId} className="font-semibold text-sm sm:text-base text-neutral-950 dark:text-white leading-tight">
+              <h3 id={titleId} className="font-semibold text-sm sm:text-base text-(--color-ink-warm) dark:text-(--color-ink-dark) leading-tight">
                 {title}
               </h3>
               {subtitle && (
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">{subtitle}</p>
+                <p className="text-xs text-(--color-body-warm) dark:text-(--color-body-dark) mt-0.5">{subtitle}</p>
               )}
             </div>
           </div>
@@ -92,28 +92,28 @@ export const ModernModal: React.FC<ModernModalProps> = ({
             type="button"
             onClick={onCancel}
             aria-label="Close"
-            className="text-neutral-400 hover:text-neutral-900 dark:hover:text-white p-1 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+            className="text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) p-1 rounded-full hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {description && (
-          <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed pl-1">
+          <p className="text-xs text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed pl-1">
             {description}
           </p>
         )}
 
         {children && <div className="overflow-y-auto overscroll-contain flex-1 pr-1">{children}</div>}
 
-        <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-end gap-2">
+        <div className="pt-2 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark) flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onCancel}
             className={
               onConfirm
-                ? 'px-3 py-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-md active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)]'
-                : 'px-4 py-1.5 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 rounded-md active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)]'
+                ? 'px-3.5 py-1.5 text-xs font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-full active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer'
+                : 'px-4 py-1.5 text-xs font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) hover:bg-(--color-hairline-warm)/60 dark:hover:bg-(--color-hairline-dark) rounded-full active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer'
             }
           >
             {cancelLabel}
@@ -122,10 +122,10 @@ export const ModernModal: React.FC<ModernModalProps> = ({
             <button
               type="button"
               onClick={onConfirm}
-              className={`px-3.5 py-1.5 text-xs font-semibold rounded-md active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] shadow-2xs ${
+              className={`px-3.5 py-1.5 text-xs font-semibold rounded-full active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] shadow-whisper cursor-pointer ${
                 variant === 'danger'
-                  ? 'bg-red-600 hover:bg-red-700 text-white'
-                  : 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-100'
+                  ? 'bg-(--color-error-deep) hover:bg-(--color-error) text-(--color-accent-ink)'
+                  : 'bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink)'
               }`}
             >
               {confirmLabel}
