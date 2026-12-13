@@ -10,8 +10,11 @@ import {
   History,
   Palette,
   Check,
+  Globe2,
 } from 'lucide-react';
 import { getDocumentType } from '../../utils/documentMode';
+import { getDocumentTypeConfig } from '../../data/documentTypes';
+import { COUNTRY_SUMMARIES, normalizeCountryCode } from '../../data/countries/index';
 import type { SavedDraftSummary } from '../../utils/storage';
 import { ModernModal } from '../ui/ModernModal';
 import { HistoryModal } from './HistoryModal';
@@ -24,6 +27,7 @@ interface ToolbarProps {
   onSiteLanguageChange: (lang: string) => void;
   onChange: (updated: QuoteData) => void;
   onCurrencyChange: (currency: string) => void;
+  onCountryChange: (countryCode: string) => void;
   onReset: () => void;
   onRefreshHistory: () => void;
   onRestoreDraft: (id: string) => boolean;
@@ -48,6 +52,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
   onSiteLanguageChange,
   onChange,
   onCurrencyChange,
+  onCountryChange,
   onReset,
   onRefreshHistory,
   onRestoreDraft,
@@ -56,7 +61,10 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
   const [showHistoryModal, setShowHistoryModal] = useState(false);
   const [showNewQuoteModal, setShowNewQuoteModal] = useState(false);
 
-  const isInvoice = getDocumentType(quote) === 'invoice';
+  const docType = getDocumentType(quote);
+  const docCfg = getDocumentTypeConfig(docType);
+  const isInvoice = docCfg.quickStartType === 'invoice';
+  const activeCountryCode = normalizeCountryCode(quote.countryCode || 'US');
 
   const openHistory = () => {
     onRefreshHistory();
@@ -77,7 +85,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
   return (
     <div className="bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-2xl p-3 shadow-whisper no-print transition-colors">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        {/* Left group: Template, Colors, Currency, Website Language */}
+        {/* Left group: Template, Colors, Country/Region, Currency, Website Language */}
         <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
           <select
             value={quote.branding.templateId}
@@ -132,6 +140,27 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
             </div>
           </div>
 
+          <div className="col-span-2 sm:col-span-1 relative flex items-center">
+            <Globe2
+              className="w-3.5 h-3.5 text-(--color-body-warm) dark:text-(--color-body-dark) pointer-events-none absolute left-2.5"
+              aria-hidden="true"
+            />
+            <select
+              id="country-region-select"
+              value={activeCountryCode}
+              onChange={(e) => onCountryChange(e.target.value)}
+              title="Country / Tax Region"
+              aria-label="Country / Tax Region"
+              className={`${controlBase} w-full sm:w-auto pl-8`}
+            >
+              {COUNTRY_SUMMARIES.map((country) => (
+                <option key={country.code} value={country.code}>
+                  {country.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <CurrencySelector
             value={quote.currency}
             onChange={onCurrencyChange}
@@ -170,7 +199,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
           <button
             type="button"
             onClick={() => setShowNewQuoteModal(true)}
-            title={isInvoice ? ui.createNewInvoiceBtn : ui.createNewQuoteBtn}
+            title={`Create new ${docCfg.label.toLowerCase()}`}
             aria-label={ui.btnNew}
             className={ghostBtn}
           >
@@ -193,7 +222,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
         isOpen={showNewQuoteModal}
         title={isInvoice ? ui.newInvoiceModalTitle : ui.newQuoteModalTitle}
         description={isInvoice ? ui.newInvoiceModalDesc : ui.newQuoteModalDesc}
-        confirmLabel={isInvoice ? ui.createNewInvoiceBtn : ui.createNewQuoteBtn}
+        confirmLabel={`Create New ${docCfg.shortLabel}`}
         cancelLabel={ui.keepEditingBtn}
         onConfirm={confirmNewQuote}
         onCancel={() => setShowNewQuoteModal(false)}

@@ -2,26 +2,41 @@ import React from 'react';
 import type { TemplateComponentProps } from './QuoteDocumentView';
 import { formatMoney } from '../../../utils/calculations';
 import { deriveTemplateViewModel } from './templateViewModel';
-import { DocumentLogo, DocumentPaymentBlock, DocumentTotals } from './DocumentBlocks';
+import {
+  DocumentLineItemCodes,
+  DocumentLogo,
+  DocumentPaymentBlock,
+  DocumentTotals,
+  DocumentTypeMetaStrip,
+} from './DocumentBlocks';
 
 export const CompactTemplate: React.FC<TemplateComponentProps> = ({ quote }) => {
   const vm = deriveTemplateViewModel(quote, '#171717', 0.44, 72);
   const { t, accent, logoMaxWidth, logoAlignment, numberLabel, date2Label, toLabel } = vm;
 
   return (
-    <div className="text-neutral-900 bg-white font-mono text-[11px] leading-tight p-8 w-[794px] min-w-[794px] max-w-[794px] min-h-[1123px] mx-auto box-border flex flex-col justify-between border border-neutral-300">
+    <div
+      style={{
+        width: `${vm.pageWidthPx}px`,
+        minWidth: `${vm.pageWidthPx}px`,
+        maxWidth: `${vm.pageWidthPx}px`,
+        minHeight: `${vm.pageMinHeightPx}px`,
+      }}
+      className="text-neutral-900 bg-white font-mono text-[11px] leading-tight p-8 mx-auto box-border flex flex-col justify-between border border-neutral-300"
+    >
       <div>
         {/* Compact Spec-Sheet Header */}
         <div data-pdf-block="header" className="border-b border-neutral-300 pb-3 mb-3 text-center">
           <div className="text-xl font-bold uppercase tracking-wider font-sans" style={{ color: accent }}>
             {quote.meta.title || vm.defaultTitle}
           </div>
+          <DocumentTypeMetaStrip vm={vm} />
         </div>
 
         {/* From & Quote To Side by Side */}
         <div data-pdf-block="parties" className="grid grid-cols-2 gap-3 mb-3">
           <div className="min-w-0 border border-neutral-300 p-2.5 bg-neutral-50/50">
-            <span className="text-[9px] uppercase tracking-widest text-neutral-400 block mb-1.5">{`// ${t.from}`}</span>
+            <span className="text-[9px] uppercase tracking-widest text-neutral-400 block mb-1.5">{`// ${vm.fromLabel}`}</span>
             <div className={logoAlignment === 'left' ? 'flex flex-row items-start gap-2.5' : 'space-y-1.5'}>
               <DocumentLogo
                 logoUrl={quote.branding.logoUrl}
@@ -82,6 +97,7 @@ export const CompactTemplate: React.FC<TemplateComponentProps> = ({ quote }) => 
                 <td className="py-1.5 px-2 border-r border-neutral-300">
                   <span className="font-semibold">{item.description || 'Item description'}</span>
                   {item.details && <span className="text-neutral-500 block text-[10px]">{item.details}</span>}
+                  <DocumentLineItemCodes item={item} />
                 </td>
                 <td className="py-1.5 px-2 border-r border-neutral-300 text-right">{item.quantity} {item.unit}</td>
                 <td className="py-1.5 px-2 border-r border-neutral-300 text-right">{formatMoney(item.rate, quote.currency)}</td>
@@ -146,9 +162,11 @@ export const CompactTemplate: React.FC<TemplateComponentProps> = ({ quote }) => 
           className="border border-neutral-300 bg-neutral-50/50 px-3 py-2 flex flex-wrap justify-between items-center gap-x-6 gap-y-1 text-[10px] text-neutral-700"
         >
           <span className="font-bold">{numberLabel.toUpperCase()}: {quote.meta.quoteNumber}</span>
-          <span>{t.date.toUpperCase()}: {quote.meta.issueDate}</span>
-          {quote.meta.validUntil && <span>{date2Label.toUpperCase()}: {quote.meta.validUntil}</span>}
-          {quote.meta.poNumber && <span>{t.poNumber.toUpperCase()}: {quote.meta.poNumber}</span>}
+          <span>{vm.date1Label.toUpperCase()}: {vm.formattedIssueDate}</span>
+          {vm.showSecondaryDate && vm.formattedSecondaryDate && (
+            <span>{date2Label.toUpperCase()}: {vm.formattedSecondaryDate}</span>
+          )}
+          {quote.meta.poNumber && <span>{vm.secondaryRefLabel.toUpperCase()}: {quote.meta.poNumber}</span>}
         </div>
       </div>
     </div>

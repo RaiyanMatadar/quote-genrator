@@ -5,9 +5,11 @@ import { QuotePreview } from './QuotePreview';
 import { PdfViewerModal } from './PdfViewerModal';
 import { MobileActionBar } from './MobileActionBar';
 import { PostDownloadBar } from './PostDownloadBar';
+import { ModernModal } from '../ui/ModernModal';
 import { getSiteUiTranslation } from '../../data/uiTranslations';
 import { ToastNotification } from '../ui/ToastNotification';
-import { getDocumentType } from '../../utils/documentMode';
+import { getDocumentType, isInvoiceStyleType } from '../../utils/documentMode';
+import { getDocumentTypeConfig } from '../../data/documentTypes';
 import { saveToHistory } from '../../utils/storage';
 import { trackLogoUploaded } from '../../utils/analytics';
 import { useQuoteDocument } from '../../hooks/useQuoteDocument';
@@ -46,16 +48,23 @@ function focusValidationIssue(issue: PdfValidationIssue): void {
 export const QuoteApp: React.FC = () => {
   const {
     quote,
+    countryProfile,
     saveStatus,
     siteLanguage,
     toasts,
     historyDrafts,
+    pendingTypeSwitch,
     addToast,
     removeToast,
     changeSiteLanguage,
     updateQuote,
     changeCurrency,
     changeDocumentType,
+    confirmPendingTypeSwitch,
+    cancelPendingTypeSwitch,
+    changeCountry,
+    changeSubRegion,
+    changeSupplyScope,
     resetDocument,
     refreshHistory,
     restoreDraft,
@@ -72,7 +81,9 @@ export const QuoteApp: React.FC = () => {
   const printTargetRef = useRef<HTMLDivElement>(null);
 
   const ui = getSiteUiTranslation(siteLanguage);
-  const isInvoice = getDocumentType(quote) === 'invoice';
+  const docType = getDocumentType(quote);
+  const docCfg = getDocumentTypeConfig(docType);
+  const isInvoice = isInvoiceStyleType(docType);
 
   const validateBeforeExport = useCallback((): boolean => {
     const issues = validateQuoteForPdf(quote, ui);
@@ -168,6 +179,12 @@ export const QuoteApp: React.FC = () => {
     [changeDocumentType, resetExportFeedback]
   );
 
+  const handleConfirmSwitch = useCallback(() => {
+    confirmPendingTypeSwitch();
+    setValidationErrors({});
+    resetExportFeedback();
+  }, [confirmPendingTypeSwitch, resetExportFeedback]);
+
   const handleResetDocument = useCallback(() => {
     resetDocument();
     setValidationErrors({});
@@ -195,7 +212,7 @@ export const QuoteApp: React.FC = () => {
     addToast(
       nextType === 'invoice'
         ? 'Switched to Invoice — client & item details kept'
-        : 'Switched to Quote — client & item details kept',
+        : 'Switched to Quotation — client & item details kept',
       'info'
     );
   }, [quote, isInvoice, changeDocumentType, resetExportFeedback, addToast]);
@@ -212,7 +229,6 @@ export const QuoteApp: React.FC = () => {
     setIsFullViewerOpen(false);
   }, []);
 
-  // Keep fixed bottom action bar visible while user is at or inside the quote workspace
   useEffect(() => {
     const el = workspaceRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
@@ -229,6 +245,10 @@ export const QuoteApp: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
+  const targetSwitchLabel = pendingTypeSwitch
+    ? getDocumentTypeConfig(pendingTypeSwitch.targetType).label
+    : '';
+
   return (
     <div
       ref={workspaceRef}
@@ -244,99 +264,105 @@ export const QuoteApp: React.FC = () => {
           onSiteLanguageChange={changeSiteLanguage}
           onChange={handleQuoteChange}
           onCurrencyChange={changeCurrency}
+          onCountryChange={(code) => {
+            void changeCountry(code);
+          }}
           onReset={handleResetDocument}
           onRefreshHistory={refreshHistory}
           onRestoreDraft={handleRestoreDraft}
           onDeleteDraft={deleteDraft}
         />
 
-      {/* Mobile Tab Switcher (<lg) */}
-      <div className="lg:hidden flex border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-xl p-1 bg-(--color-sheet) dark:bg-(--color-sheet-dark) shadow-whisper no-print">
-        <button
-          type="button"
-          onClick={() => setActiveTab('editor')}
-          className={`flex-1 min-h-[44px] py-2 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-colors ${
-            activeTab === 'editor'
-              ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm) shadow-whisper'
-              : 'text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)'
-          }`}
-        >
-          <Edit3 className="w-3.5 h-3.5" /> {isInvoice ? ui.tabEditInvoice : ui.tabEdit}
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab('preview')}
-          className={`flex-1 min-h-[44px] py-2 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-colors ${
-            activeTab === 'preview'
-              ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm) shadow-whisper'
-              : 'text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)'
-          }`}
-        >
-          <Eye className="w-3.5 h-3.5" /> {ui.tabPreview}
-        </button>
-      </div>
+        {/* Mobile Tab Switcher (<lg) */}
+        <div className="lg:hidden flex border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-xl p-1 bg-(--color-sheet) dark:bg-(--color-sheet-dark) shadow-whisper no-print">
+          <button
+            type="button"
+            onClick={() => setActiveTab('editor')}
+            className={`flex-1 min-h-[44px] py-2 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-colors ${
+              activeTab === 'editor'
+                ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm) shadow-whisper'
+                : 'text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)'
+            }`}
+          >
+            <Edit3 className="w-3.5 h-3.5" /> {docCfg.tabEditLabel}
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('preview')}
+            className={`flex-1 min-h-[44px] py-2 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-colors ${
+              activeTab === 'preview'
+                ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm) shadow-whisper'
+                : 'text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)'
+            }`}
+          >
+            <Eye className="w-3.5 h-3.5" /> {ui.tabPreview}
+          </button>
+        </div>
 
-      {/* Main Split-Pane Workspace (Sticky preview enabled) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start relative">
-        {/* Editor Column (7 cols on desktop) */}
-        <div
-          className={`lg:col-span-7 space-y-6 editor-pane ${
-            activeTab === 'editor' ? 'block' : 'hidden lg:block'
-          }`}
-        >
-          <div className="flex items-center justify-between no-print px-1">
-            <span className="text-[11px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) uppercase tracking-widest">
-              {isInvoice ? ui.invoiceFormEditorTitle : ui.formEditorTitle}
-            </span>
-            <span className="text-[11px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) flex items-center gap-1">
-              <CheckCircle2 className="w-3 h-3 text-(--color-positive) dark:text-(--color-positive-dark)" />{' '}
-              {saveStatus === 'Ready'
-                ? ui.statusReady
-                : saveStatus === 'Saving...'
-                  ? ui.statusSaving
-                  : saveStatus === 'Saved in browser'
-                    ? ui.statusSaved
-                    : saveStatus}
-            </span>
+        {/* Main Split-Pane Workspace (Sticky preview enabled) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start relative">
+          {/* Editor Column (7 cols on desktop) */}
+          <div
+            className={`lg:col-span-7 space-y-6 editor-pane ${
+              activeTab === 'editor' ? 'block' : 'hidden lg:block'
+            }`}
+          >
+            <div className="flex items-center justify-between no-print px-1">
+              <span className="text-[11px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) uppercase tracking-widest">
+                {docCfg.editorHeading}
+              </span>
+              <span className="text-[11px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) flex items-center gap-1">
+                <CheckCircle2 className="w-3 h-3 text-(--color-positive) dark:text-(--color-positive-dark)" />{' '}
+                {saveStatus === 'Ready'
+                  ? ui.statusReady
+                  : saveStatus === 'Saving...'
+                    ? ui.statusSaving
+                    : saveStatus === 'Saved in browser'
+                      ? ui.statusSaved
+                      : saveStatus}
+              </span>
+            </div>
+
+            <QuoteEditor
+              quote={quote}
+              countryProfile={countryProfile}
+              ui={ui}
+              validationErrors={validationErrors}
+              exportStatus={exportStatus}
+              onChange={handleQuoteChange}
+              onDocumentTypeChange={handleDocumentTypeChange}
+              onSubRegionChange={changeSubRegion}
+              onSupplyScopeChange={changeSupplyScope}
+              onLogoUploaded={trackLogoUploaded}
+              onDownloadPdf={triggerDownloadPdf}
+            />
           </div>
 
-          <QuoteEditor
-            quote={quote}
-            ui={ui}
-            validationErrors={validationErrors}
-            exportStatus={exportStatus}
-            onChange={handleQuoteChange}
-            onDocumentTypeChange={handleDocumentTypeChange}
-            onLogoUploaded={trackLogoUploaded}
-            onDownloadPdf={triggerDownloadPdf}
-          />
-        </div>
-
-        {/* Live Preview Column (5 cols on desktop, sticky following user scroll) */}
-        <div
-          className={`lg:col-span-5 lg:sticky lg:top-20 z-10 self-start ${
-            activeTab === 'preview' ? 'block' : 'hidden lg:block'
-          }`}
-        >
-          <QuotePreview
-            quote={quote}
-            ui={ui}
-            isInvoice={isInvoice}
-            printTargetRef={printTargetRef}
-            exportStatus={exportStatus}
-            hasDownloaded={hasDownloaded}
-            lastDownloadedFilename={lastDownloadedFilename}
-            onOpenFullViewer={openFullViewer}
-            onDownloadPdf={triggerDownloadPdf}
-            onCreateAnother={handleResetDocument}
-            onSwitchType={handleSwitchAfterDownload}
-            onDismissPostDownload={dismissPostDownload}
-          />
+          {/* Live Preview Column (5 cols on desktop, sticky following user scroll) */}
+          <div
+            className={`lg:col-span-5 lg:sticky lg:top-20 z-10 self-start ${
+              activeTab === 'preview' ? 'block' : 'hidden lg:block'
+            }`}
+          >
+            <QuotePreview
+              quote={quote}
+              ui={ui}
+              isInvoice={isInvoice}
+              printTargetRef={printTargetRef}
+              exportStatus={exportStatus}
+              hasDownloaded={hasDownloaded}
+              lastDownloadedFilename={lastDownloadedFilename}
+              onOpenFullViewer={openFullViewer}
+              onDownloadPdf={triggerDownloadPdf}
+              onCreateAnother={handleResetDocument}
+              onSwitchType={handleSwitchAfterDownload}
+              onDismissPostDownload={dismissPostDownload}
+            />
+          </div>
         </div>
       </div>
-      </div>
 
-      {/* Mobile Post-Download Next-Step Bar (shown above sticky bar when on Editor tab) */}
+      {/* Mobile Post-Download Next-Step Bar */}
       {hasDownloaded && activeTab === 'editor' && isWorkspaceVisible && !isFullViewerOpen && (
         <div
           className="lg:hidden fixed inset-x-3 z-30 no-print"
@@ -370,7 +396,7 @@ export const QuoteApp: React.FC = () => {
         onDownloadPdf={triggerDownloadPdf}
       />
 
-      {/* Single Shared Full-Page PDF Viewer Modal (mounted only while open) */}
+      {/* Full-Page PDF Viewer Modal */}
       {isFullViewerOpen && (
         <PdfViewerModal
           isOpen={true}
@@ -387,7 +413,22 @@ export const QuoteApp: React.FC = () => {
         />
       )}
 
-      {/* Modern Toast Notifications (Replacing plain alert()) */}
+      {/* Type-Switch Confirmation Modal (shown only when type-specific fields would be hidden) */}
+      <ModernModal
+        isOpen={Boolean(pendingTypeSwitch)}
+        title={`Switch to ${targetSwitchLabel}?`}
+        description={
+          pendingTypeSwitch
+            ? `Your sender, client, logo, currency, and line items will be kept. Fields specific to ${docCfg.label} (${pendingTypeSwitch.hiddenFields.join(', ')}) are not shown on a ${targetSwitchLabel}.`
+            : ''
+        }
+        confirmLabel={`Switch to ${targetSwitchLabel}`}
+        cancelLabel={ui.keepEditingBtn}
+        onConfirm={handleConfirmSwitch}
+        onCancel={cancelPendingTypeSwitch}
+      />
+
+      {/* Modern Toast Notifications */}
       <ToastNotification toasts={toasts} onDismiss={removeToast} />
     </div>
   );

@@ -1,5 +1,6 @@
-import { GENERATOR_FALLBACK_HREF } from './quickStarts';
 import type { QuickStartDocType } from './quickStarts';
+import type { DocumentType } from '../types/quote';
+import { buildEditorTypeHref } from '../utils/documentSelection';
 
 export type CatalogGroupId =
   | 'invoices'
@@ -13,6 +14,8 @@ export interface CatalogVariant {
   label: string;
   /** Future dedicated route path (e.g. '/freelance-invoice-generator/'). */
   href: string;
+  /** Document type loaded into the editor when routeReady is false */
+  editorType?: DocumentType;
   /**
    * Flip `routeReady: true` once the dedicated tool page exists under `src/pages/`.
    * SEO NOTE: Every future route must have its own unique <title>, meta description,
@@ -50,6 +53,8 @@ export interface CatalogItem {
   /** Plain one-sentence explanation answering what it is and when to use it (<= 14 words). */
   plainDescription: string;
   documentType: QuickStartDocType;
+  /** Exact registry DocumentType loaded into QuoteApp */
+  editorType: DocumentType;
   /** Consistent 20x20 inline SVG path markup rendered with stroke="currentColor" stroke-width="1.75". */
   iconPaths: string;
   /** Everyday search synonyms matched alongside title and description. */
@@ -80,13 +85,20 @@ export interface CatalogHelperQuestion {
   targetCardId: string;
 }
 
-export function resolveCatalogHref(item: Pick<CatalogItem, 'href' | 'routeReady'>): string {
+export function resolveCatalogHref(
+  item: Pick<CatalogItem, 'href' | 'routeReady' | 'editorType'>
+): string {
   // Flip `routeReady: true` once a dedicated route with unique SEO content is built.
-  return item.routeReady ? item.href : GENERATOR_FALLBACK_HREF;
+  return item.routeReady ? item.href : buildEditorTypeHref(item.editorType);
 }
 
-export function resolveCatalogVariantHref(variant: Pick<CatalogVariant, 'href' | 'routeReady'>): string {
-  return variant.routeReady ? variant.href : GENERATOR_FALLBACK_HREF;
+export function resolveCatalogVariantHref(
+  variant: Pick<CatalogVariant, 'href' | 'routeReady' | 'editorType'>,
+  fallbackType: DocumentType = 'invoice'
+): string {
+  return variant.routeReady
+    ? variant.href
+    : buildEditorTypeHref(variant.editorType ?? fallbackType);
 }
 
 export const CATALOG_GROUPS: CatalogGroup[] = [
@@ -102,6 +114,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         actionLabel: 'Make an Invoice',
         plainDescription: 'A bill you send after the work is done, asking to be paid.',
         documentType: 'invoice',
+        editorType: 'invoice',
         searchKeywords: ['bill', 'payment due', 'charge', 'freelancer', 'shop', 'services', 'get paid'],
         iconPaths:
           '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /><line x1="8" y1="13" x2="16" y2="13" /><line x1="8" y1="17" x2="13" y2="17" />',
@@ -134,6 +147,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         actionLabel: 'Make a Proforma invoice',
         plainDescription: 'A bill sent before work begins so both sides agree on price.',
         documentType: 'invoice',
+        editorType: 'proforma-invoice',
         searchKeywords: ['bill', 'advance bill', 'before work', 'pre-work', 'deposit', 'upfront'],
         iconPaths:
           '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /><path d="M9 14h6" /><path d="M12 11v6" />',
@@ -161,6 +175,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         actionLabel: 'Make a Tax invoice',
         plainDescription: 'An invoice that shows sales tax, VAT, or GST lines clearly.',
         documentType: 'invoice',
+        editorType: 'tax-invoice',
         searchKeywords: ['bill', 'vat', 'gst', 'sales tax', 'tax', 'business tax'],
         iconPaths:
           '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /><line x1="9" y1="17" x2="15" y2="11" /><circle cx="9.5" cy="11.5" r="0.75" /><circle cx="14.5" cy="16.5" r="0.75" />',
@@ -188,6 +203,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         actionLabel: 'Make a Commercial invoice',
         plainDescription: 'A shipping bill you include when sending goods to another country.',
         documentType: 'invoice',
+        editorType: 'commercial-invoice',
         searchKeywords: ['bill', 'export', 'customs', 'shipping', 'international', 'goods', 'abroad'],
         iconPaths:
           '<circle cx="12" cy="12" r="9" /><line x1="3.6" y1="9" x2="20.4" y2="9" /><line x1="3.6" y1="15" x2="20.4" y2="15" /><path d="M11.5 3a17 17 0 0 0 0 18" /><path d="M12.5 3a17 17 0 0 1 0 18" />',
@@ -221,13 +237,14 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         actionLabel: 'Make a Quote',
         plainDescription: 'A firm price you send before a job so clients can agree.',
         documentType: 'quote',
+        editorType: 'quote',
         searchKeywords: ['price', 'offer', 'fixed price', 'proposal', 'bid', 'agree'],
         iconPaths:
           '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /><line x1="8" y1="9" x2="16" y2="9" /><line x1="8" y1="13" x2="12" y2="13" />',
         variants: [
-          { id: 'var-quote', label: 'Quote', href: '/quote-generator/', routeReady: false },
-          { id: 'var-estimate', label: 'Estimate', href: '/estimate-generator/', routeReady: false },
-          { id: 'var-quotation', label: 'Quotation', href: '/quotation-generator/', routeReady: false },
+          { id: 'var-quote', label: 'Quote', href: '/quote-generator/', editorType: 'quote', routeReady: false },
+          { id: 'var-estimate', label: 'Estimate', href: '/estimate-generator/', editorType: 'estimate', routeReady: false },
+          { id: 'var-quotation', label: 'Quotation', href: '/quotation-generator/', editorType: 'quotation', routeReady: false },
         ],
         href: '/quote-generator/',
         routeReady: false,
@@ -253,6 +270,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         actionLabel: 'Make an Estimate',
         plainDescription: 'A rough cost guess you share before you know exact hours.',
         documentType: 'estimate',
+        editorType: 'estimate',
         searchKeywords: ['price', 'ballpark', 'rough cost', 'guess', 'budget', 'before job'],
         iconPaths:
           '<rect x="4" y="2" width="16" height="20" rx="2" /><line x1="8" y1="6" x2="16" y2="6" /><line x1="8" y1="11" x2="10" y2="11" /><line x1="14" y1="11" x2="16" y2="11" /><line x1="8" y1="15" x2="10" y2="15" /><line x1="14" y1="15" x2="16" y2="15" />',
@@ -280,6 +298,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         actionLabel: 'Make a Quotation',
         plainDescription: 'A formal price list for the exact goods or work needed.',
         documentType: 'quote',
+        editorType: 'quotation',
         searchKeywords: ['price', 'price list', 'formal quote', 'tender', 'bid', 'proposal'],
         iconPaths:
           '<path d="M8 6h13" /><path d="M8 12h13" /><path d="M8 18h13" /><path d="M3 6h.01" /><path d="M3 12h.01" /><path d="M3 18h.01" />',
@@ -313,6 +332,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         actionLabel: 'Make a Receipt',
         plainDescription: 'Proof you give someone showing they already paid you in full.',
         documentType: 'receipt',
+        editorType: 'receipt',
         searchKeywords: ['paid', 'proof of payment', 'cash', 'card', 'transfer', 'settled'],
         iconPaths:
           '<path d="M4 3h16v18l-2.5-1.5L15 21l-3-1.5L9 21l-2.5-1.5L4 21V3z" /><path d="M8.5 11.5l2.2 2.2 4.8-4.8" />',
@@ -346,6 +366,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         actionLabel: 'Make a Purchase order',
         plainDescription: 'A written order you send a supplier to buy stock or supplies.',
         documentType: 'purchase-order',
+        editorType: 'purchase-order',
         searchKeywords: ['order', 'buy', 'supplier', 'vendor', 'supplies', 'stock', 'po'],
         iconPaths:
           '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 0 1-8 0" />',
@@ -379,6 +400,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         actionLabel: 'Make a Credit note',
         plainDescription: 'A note that lowers or cancels part of an earlier invoice.',
         documentType: 'credit-note',
+        editorType: 'credit-note',
         searchKeywords: ['refund', 'fix', 'cancel bill', 'discount', 'mistake', 'credit memo'],
         iconPaths:
           '<path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><polyline points="3 3 3 8 8 8" /><line x1="9" y1="12" x2="15" y2="12" />',
@@ -406,6 +428,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         actionLabel: 'Make a Payment reminder',
         plainDescription: 'A polite note reminding a client that an invoice is overdue.',
         documentType: 'credit-note',
+        editorType: 'payment-reminder',
         searchKeywords: ['overdue', 'late', 'unpaid', 'follow up', 'chase bill', 'paid', 'reminder'],
         iconPaths:
           '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" />',

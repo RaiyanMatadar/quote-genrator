@@ -2,19 +2,33 @@ import React from 'react';
 import type { TemplateComponentProps } from './QuoteDocumentView';
 import { formatMoney } from '../../../utils/calculations';
 import { deriveTemplateViewModel } from './templateViewModel';
-import { DocumentLogo, DocumentPaymentBlock, DocumentTotals } from './DocumentBlocks';
+import {
+  DocumentLineItemCodes,
+  DocumentLogo,
+  DocumentPaymentBlock,
+  DocumentTotals,
+  DocumentTypeMetaStrip,
+} from './DocumentBlocks';
 
 export const CorporateTemplate: React.FC<TemplateComponentProps> = ({ quote }) => {
   const vm = deriveTemplateViewModel(quote, '#171717', 0.48, 84);
   const { t, accent, logoMaxWidth, logoAlignment, numberLabel, date2Label, toLabel } = vm;
 
   return (
-    <div className="text-neutral-900 bg-white font-sans text-xs leading-relaxed p-9 w-[794px] min-w-[794px] max-w-[794px] min-h-[1123px] mx-auto box-border flex flex-col justify-between shadow-xs">
+    <div
+      style={{
+        width: `${vm.pageWidthPx}px`,
+        minWidth: `${vm.pageWidthPx}px`,
+        maxWidth: `${vm.pageWidthPx}px`,
+        minHeight: `${vm.pageMinHeightPx}px`,
+      }}
+      className="text-neutral-900 bg-white font-sans text-xs leading-relaxed p-9 mx-auto box-border flex flex-col justify-between shadow-xs"
+    >
       <div>
         {/* Solid Header Banner */}
         <div
           data-pdf-block="header"
-          className="p-5 rounded-t-md text-white mb-5 flex flex-row justify-between items-center gap-4"
+          className="p-5 rounded-t-md text-white mb-3 flex flex-row justify-between items-center gap-4"
           style={{ backgroundColor: accent }}
         >
           <div className="min-w-0">
@@ -30,12 +44,15 @@ export const CorporateTemplate: React.FC<TemplateComponentProps> = ({ quote }) =
             <div className="text-2xl font-black uppercase tracking-wider">{quote.meta.title || vm.defaultTitle}</div>
           </div>
         </div>
+        <div className="mb-4">
+          <DocumentTypeMetaStrip vm={vm} />
+        </div>
 
         {/* Two Column Addresses: From & Quote To */}
         <div data-pdf-block="parties" className="grid grid-cols-2 gap-5 mb-4">
           <div className="min-w-0 p-3.5 rounded-md border border-neutral-200 bg-neutral-50/50">
             <span className="text-[10px] font-mono uppercase font-bold text-neutral-500 block mb-1.5">
-              {t.from}
+              {vm.fromLabel}
             </span>
             <div className={logoAlignment === 'left' ? 'flex flex-row items-start gap-3' : 'space-y-1.5'}>
               <DocumentLogo
@@ -107,6 +124,7 @@ export const CorporateTemplate: React.FC<TemplateComponentProps> = ({ quote }) =
                   <td className="py-3 px-3">
                     <p className="font-semibold text-neutral-900">{item.description || 'Item description'}</p>
                     {item.details && <p className="text-[11px] text-neutral-500 mt-0.5">{item.details}</p>}
+                    <DocumentLineItemCodes item={item} />
                   </td>
                   <td className="py-3 px-3 text-right font-mono">
                     {item.quantity} {item.unit && <span className="text-neutral-400 text-[10px]">{item.unit}</span>}
@@ -189,15 +207,15 @@ export const CorporateTemplate: React.FC<TemplateComponentProps> = ({ quote }) =
             <span className="font-semibold text-neutral-900">{quote.meta.quoteNumber}</span>
           </div>
           <div>
-            <span className="text-neutral-500 font-sans block text-[10px] uppercase">{t.date}</span>
-            <span className="font-semibold">{quote.meta.issueDate}</span>
+            <span className="text-neutral-500 font-sans block text-[10px] uppercase">{vm.date1Label}</span>
+            <span className="font-semibold">{vm.formattedIssueDate}</span>
           </div>
           <div>
             <span className="text-neutral-500 font-sans block text-[10px] uppercase">{date2Label}</span>
-            <span className="font-semibold">{quote.meta.validUntil || 'Net 30'}</span>
+            <span className="font-semibold">{vm.formattedSecondaryDate || 'Net 30'}</span>
           </div>
           <div>
-            <span className="text-neutral-500 font-sans block text-[10px] uppercase">{t.poNumber}</span>
+            <span className="text-neutral-500 font-sans block text-[10px] uppercase">{vm.secondaryRefLabel}</span>
             <span className="font-semibold">{quote.meta.poNumber || 'N/A'}</span>
           </div>
         </div>

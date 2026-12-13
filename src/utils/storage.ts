@@ -1,6 +1,7 @@
 import type { DocumentType, QuoteData } from '../types/quote';
 import { computeFinancials } from './calculations';
-import { getDocumentType } from './documentMode';
+import { getDocumentType, isInvoiceStyleType } from './documentMode';
+import { getDocumentTypeConfig, isValidDocumentType } from '../data/documentTypes';
 import { isSupportedCurrency } from '../data/currencies';
 import { DEFAULT_CURRENCY_CODE } from '../data/countryCurrencies';
 import { TRANSLATIONS } from '../data/translations';
@@ -9,6 +10,8 @@ const CURRENT_QUOTE_KEY = 'quote_current_draft';
 const HISTORY_LIST_KEY = 'quote_history_list';
 const PREFERRED_CURRENCY_KEY = 'quote_preferred_currency';
 const PREFERRED_DOC_TYPE_KEY = 'quote_preferred_document_type';
+const PREFERRED_COUNTRY_KEY = 'quote_preferred_country';
+const PREFERRED_SUBREGION_KEY = 'quote_preferred_subregion';
 const MAX_HISTORY_DRAFTS = 20;
 
 export interface SavedDraftSummary {
@@ -44,7 +47,7 @@ export function getPreferredDocumentType(): DocumentType | null {
   if (!ls) return null;
   try {
     const raw = ls.getItem(PREFERRED_DOC_TYPE_KEY);
-    if (raw === 'quotation' || raw === 'invoice') return raw;
+    if (isValidDocumentType(raw)) return raw;
     return null;
   } catch {
     return null;
@@ -55,11 +58,41 @@ export function savePreferredDocumentType(docType: DocumentType): void {
   const ls = getLocalStorageSafe();
   if (!ls) return;
   try {
-    if (docType === 'quotation' || docType === 'invoice') {
+    if (isValidDocumentType(docType)) {
       ls.setItem(PREFERRED_DOC_TYPE_KEY, docType);
     }
   } catch (e) {
     console.warn('Unable to save preferred document type:', e);
+  }
+}
+
+export function getPreferredCountry(): { countryCode: string | null; subRegionCode?: string } {
+  const ls = getLocalStorageSafe();
+  if (!ls) return { countryCode: null };
+  try {
+    const country = ls.getItem(PREFERRED_COUNTRY_KEY);
+    const subRegion = ls.getItem(PREFERRED_SUBREGION_KEY) || undefined;
+    return {
+      countryCode: country ? country.trim().toUpperCase() : null,
+      subRegionCode: subRegion,
+    };
+  } catch {
+    return { countryCode: null };
+  }
+}
+
+export function savePreferredCountry(countryCode: string, subRegionCode?: string): void {
+  const ls = getLocalStorageSafe();
+  if (!ls) return;
+  try {
+    ls.setItem(PREFERRED_COUNTRY_KEY, countryCode.trim().toUpperCase());
+    if (subRegionCode) {
+      ls.setItem(PREFERRED_SUBREGION_KEY, subRegionCode);
+    } else {
+      ls.removeItem(PREFERRED_SUBREGION_KEY);
+    }
+  } catch (e) {
+    console.warn('Unable to save preferred country:', e);
   }
 }
 
@@ -100,6 +133,27 @@ export function hasSavedCurrentQuote(): boolean {
   }
 }
 
+/**
+ * Safe non-destructive normalization for existing saved documents that lack
+ * newer optional country/taxMode/roundingMode fields. Preserves exact saved totals.
+ */
+export function migrateLoadedQuote(rawQuote: QuoteData): QuoteData {
+  const normalizedType = getDocumentType(rawQuote);
+  return {
+    ...rawQuote,
+    documentType: normalizedType,
+    countryCode: rawQuote.countryCode || 'GENERIC',
+    paperSize: rawQuote.paperSize || 'a4',
+    dateFormat: rawQuote.dateFormat || 'YYYY-MM-DD',
+    paymentTermsPreset: rawQuote.paymentTermsPreset || 'net_30',
+    financials: {
+      ...rawQuote.financials,
+      taxMode: rawQuote.financials?.taxMode || 'exclusive',
+      roundingMode: rawQuote.financials?.roundingMode || 'per-invoice',
+    },
+  };
+}
+
 export function createDefaultQuote(
   currencyCode: string = DEFAULT_CURRENCY_CODE,
   documentType: DocumentType = 'quotation',
@@ -110,7 +164,8 @@ export function createDefaultQuote(
   const validDate = baseDate
     ? formatIsoDate(new Date(baseDate.getTime() + 30 * 24 * 60 * 60 * 1000))
     : '2026-12-24';
-  const isInvoice = documentType === 'invoice';
+  const cfg = getDocumentTypeConfig(documentType);
+  const isInvoice = isInvoiceStyleType(cfg.id);
 
   const defaultItems = [
     {
@@ -118,7 +173,7 @@ export function createDefaultQuote(
       description: 'Brand Identity & Design System',
       details: 'Comprehensive typography, color palette, logo lockups, and design tokens specification.',
       quantity: 1,
-      unit: 'project',
+      unit: 'proj',
       rate: 1850,
       amount: 1850,
       isTaxable: true,
@@ -151,19 +206,24 @@ export function createDefaultQuote(
     5,
     [{ id: 'tax-1', name: 'Tax / VAT', rate: 10, amount: 0 }],
     0,
-    isInvoice ? 1500 : 0,
+    cfg.id === 'receipt' ? 6235 : isInvoice ? 1500 : 0,
     currencyCode || DEFAULT_CURRENCY_CODE
   );
 
   return {
     id: 'quote-' + Date.now(),
-    documentType,
+    documentType: cfg.id,
     lastUpdated: new Date().toISOString(),
     currency: currencyCode || DEFAULT_CURRENCY_CODE,
     language: 'en',
+    countryCode: 'US',
+    subRegionCode: 'US-CA',
+    paperSize: 'letter',
+    dateFormat: 'MM/DD/YYYY',
+    paymentTermsPreset: 'net_30',
     meta: {
-      title: isInvoice ? 'INVOICE' : 'QUOTATION',
-      quoteNumber: isInvoice ? 'INV-2026-01' : 'QUO-2026-01',
+      title: cfg.defaultTitle,
+      quoteNumber: `${cfg.numberPrefix}2026-01`,
       issueDate: today,
       validUntil: validDate,
       poNumber: 'PO-9842',
@@ -181,7 +241,7 @@ export function createDefaultQuote(
       phone: '+1 (555) 234-5678',
       address: '742 Evergreen Terrace, Suite 400',
       cityStateZip: 'San Francisco, CA 94107',
-      taxId: 'US-EIN-94-1234567',
+      taxId: '94-1234567',
     },
     to: {
       name: 'Nexus Horizon Corp',
@@ -189,8 +249,8 @@ export function createDefaultQuote(
       phone: '+1 (555) 876-5432',
       address: '100 Innovation Way, Building 4',
       cityStateZip: 'Austin, TX 78701',
-      taxId: 'TX-VAT-884920',
-      hasShippingAddress: false,
+      taxId: '88-4920112',
+      hasShippingAddress: cfg.features.defaultShipToOpen,
       shipToAddress: '',
     },
     items: defaultItems,
@@ -200,9 +260,11 @@ export function createDefaultQuote(
       accountName: 'Acme Studio Design Inc.',
       accountNumber: '•••• •••• 9821',
       ibanSwift: 'SVNBUS33XXX',
+      routingCode: '121000358',
+      instantPayId: '',
       paymentLink: 'https://pay.acmestudio.design/q/001',
-      notes: 'Thank you for considering Acme Studio! We are excited about the prospect of partnering on this initiative.',
-      terms: '• Quote valid for 30 calendar days from issue date.\n• 30% advance deposit required prior to project kickoff.\n• Deliverables will be released upon full settlement of balance due.',
+      notes: cfg.defaultNotes,
+      terms: cfg.defaultTerms,
     },
     signature: {
       enabled: true,
@@ -210,9 +272,17 @@ export function createDefaultQuote(
       typedName: 'Alex Morgan',
       signedDate: today,
       signerTitle: 'Head of Accounts',
-      declarationText: isInvoice
-        ? TRANSLATIONS.en.invoicePaymentNotice
-        : TRANSLATIONS.en.acceptanceNotice,
+      declarationText:
+        cfg.id === 'invoice'
+          ? TRANSLATIONS.en.invoicePaymentNotice
+          : cfg.id === 'quotation'
+            ? TRANSLATIONS.en.acceptanceNotice
+            : cfg.defaultDeclaration,
+    },
+    typeDetails: {
+      paymentMethod: cfg.id === 'receipt' ? 'Bank Transfer' : undefined,
+      paymentDate: cfg.id === 'receipt' ? today : undefined,
+      incoterms: cfg.id === 'commercial-invoice' ? 'DAP' : undefined,
     },
   };
 }
@@ -233,10 +303,7 @@ export function loadCurrentQuote(): QuoteData {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.id && parsed.items) {
-        return {
-          ...parsed,
-          documentType: getDocumentType(parsed),
-        };
+        return migrateLoadedQuote(parsed);
       }
     }
   } catch (e) {
@@ -298,10 +365,7 @@ export function loadQuoteFromHistory(id: string): QuoteData | null {
     const raw = readRawStorage(`quote_draft_${id}`);
     if (raw) {
       const parsed = JSON.parse(raw);
-      return {
-        ...parsed,
-        documentType: getDocumentType(parsed),
-      };
+      return migrateLoadedQuote(parsed);
     }
   } catch (e) {
     console.warn('Failed to load quote from history:', e);

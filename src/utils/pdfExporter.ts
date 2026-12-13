@@ -1,4 +1,6 @@
-import type { DocumentType } from '../types/quote';
+import type { DocumentType, PaperSize } from '../types/quote';
+import { getDocumentTypeConfig } from '../data/documentTypes';
+import { getPaperDimensionsMm, getPaperDimensionsPx } from '../components/app/templates/templateViewModel';
 import { normalizeOklchColors } from './pdf/colorNormalizer';
 import { paginateClonedDocument } from './pdf/domPaginator';
 import { renderPdfDocument } from './pdf/pdfRenderer';
@@ -7,17 +9,14 @@ const BRAND_NAME = 'Quote Generator Free';
 const BRAND_LOGO_URL = '/logo.svg';
 const WEBSITE_URL = 'https://quotegeneratorfree.com';
 
-const PAGE_WIDTH_MM = 210;
-const PAGE_HEIGHT_MM = 297;
 const FOOTER_HEIGHT_MM = 12;
-const CONTENT_HEIGHT_MM = PAGE_HEIGHT_MM - FOOTER_HEIGHT_MM;
-const A4_WIDTH_PX = 794;
 const SCALE = 2;
 
 export interface ExportPdfOptions {
   quoteNumber?: string;
   documentType?: DocumentType;
   fileName?: string;
+  paperSize?: PaperSize;
 }
 
 /**
@@ -27,6 +26,12 @@ export async function exportDocumentPdf(
   targetElement: HTMLElement,
   options: ExportPdfOptions = {}
 ): Promise<void> {
+  const paperSize: PaperSize = options.paperSize === 'letter' ? 'letter' : 'a4';
+  const { widthMm: pageWidthMm, heightMm: pageHeightMm } = getPaperDimensionsMm(paperSize);
+  const contentHeightMm = pageHeightMm - FOOTER_HEIGHT_MM;
+  const { widthPx: pageWidthPx } = getPaperDimensionsPx(paperSize);
+  const docType = options.documentType || 'quotation';
+  const docCfg = getDocumentTypeConfig(docType);
   if (typeof window === 'undefined') return;
 
   const cloneWrapper = document.createElement('div');
@@ -34,7 +39,7 @@ export async function exportDocumentPdf(
     position: 'fixed',
     left: '-99999px',
     top: '0',
-    width: `${A4_WIDTH_PX}px`,
+    width: `${pageWidthPx}px`,
     background: '#ffffff',
     zIndex: '-9999',
     transform: 'none',
@@ -50,9 +55,9 @@ export async function exportDocumentPdf(
   Object.assign(clonedTarget.style, {
     display: 'block',
     transform: 'none',
-    width: `${A4_WIDTH_PX}px`,
-    maxWidth: `${A4_WIDTH_PX}px`,
-    minWidth: `${A4_WIDTH_PX}px`,
+    width: `${pageWidthPx}px`,
+    maxWidth: `${pageWidthPx}px`,
+    minWidth: `${pageWidthPx}px`,
     boxSizing: 'border-box',
     backgroundColor: '#ffffff',
   });
@@ -74,19 +79,22 @@ export async function exportDocumentPdf(
       })
     );
 
-    const pageContentCssPx = (CONTENT_HEIGHT_MM / PAGE_WIDTH_MM) * A4_WIDTH_PX;
+    const pageContentCssPx = (contentHeightMm / pageWidthMm) * pageWidthPx;
     const pagesCss = await paginateClonedDocument(clonedTarget, pageContentCssPx);
 
     await renderPdfDocument(clonedTarget, pagesCss, {
       quoteNumber: options.quoteNumber,
-      documentType: options.documentType === 'invoice' ? 'invoice' : 'quotation',
+      documentType: docType,
       fileName: options.fileName,
-      pageWidthMm: PAGE_WIDTH_MM,
-      pageHeightMm: PAGE_HEIGHT_MM,
+      paperSize,
+      pageWidthMm,
+      pageHeightMm,
       footerHeightMm: FOOTER_HEIGHT_MM,
-      a4WidthPx: A4_WIDTH_PX,
+      a4WidthPx: pageWidthPx,
       scale: SCALE,
       brandName: BRAND_NAME,
+      defaultFilenamePrefix: docCfg.filenamePrefix,
+      defaultNumberPrefix: docCfg.numberPrefix,
       brandLogoUrl: BRAND_LOGO_URL,
       websiteUrl: WEBSITE_URL,
     });

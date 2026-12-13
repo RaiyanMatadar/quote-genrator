@@ -7,6 +7,7 @@ import {
   GENERATOR_FALLBACK_HREF,
   MY_DOCUMENTS_HREF,
 } from "../../data/quickStarts";
+import { buildEditorTypeHref } from "../../utils/documentSelection";
 
 function resolvePublicFile(publicUrlPath: string | undefined): boolean {
   if (!publicUrlPath || !publicUrlPath.startsWith("/")) return false;
@@ -364,7 +365,8 @@ const BENEFIT_ITEMS = [
             </p>
           </div>
           <a
-            href={GENERATOR_FALLBACK_HREF}
+            href={buildEditorTypeHref("invoice")}
+            data-select-doc-type="invoice"
             class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full border border-(--color-hairline-warm) dark:border-[#3D3731] bg-(--color-sheet) dark:bg-(--color-sheet-dark) hover:border-(--color-ink-warm)/40 dark:hover:border-[#6A6258] text-xs font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] whitespace-nowrap shrink-0 transition-colors duration-150"
           >
             <span>Start an invoice</span>

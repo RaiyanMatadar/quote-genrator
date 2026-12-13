@@ -6,6 +6,7 @@ import type { SiteUiDictionary } from '../../data/uiTranslations';
 import type { PdfExportStatus } from '../../hooks/usePdfExport';
 import { DownloadPdfButton } from './DownloadPdfButton';
 import { PostDownloadBar } from './PostDownloadBar';
+import { getPaperDimensionsPx } from './templates/templateViewModel';
 
 interface QuotePreviewProps {
   quote: QuoteData;
@@ -22,13 +23,10 @@ interface QuotePreviewProps {
   onDismissPostDownload: () => void;
 }
 
-const A4_WIDTH_PX = 794;
-const A4_HEIGHT_PX = 1123;
-
-function computeFitZoom(containerWidth: number, maxZoom: number = 1): number {
+function computeFitZoom(containerWidth: number, paperWidthPx: number, maxZoom: number = 1): number {
   const padding = containerWidth < 640 ? 20 : 48;
   const availableWidth = containerWidth - padding;
-  const zoom = Math.max(0.25, Math.min(maxZoom, availableWidth / A4_WIDTH_PX));
+  const zoom = Math.max(0.25, Math.min(maxZoom, availableWidth / paperWidthPx));
   return Number(zoom.toFixed(2));
 }
 
@@ -47,6 +45,9 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
   onDismissPostDownload,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const paper = getPaperDimensionsPx(quote.paperSize);
+  const paperWidthPx = paper.widthPx;
+  const paperHeightPx = paper.heightPx;
   const [zoomLevel, setZoomLevel] = useState<number>(0.85);
 
   useEffect(() => {
@@ -58,8 +59,8 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
       if (containerW <= 0) return;
 
       const padding = containerW < 640 ? 20 : 48;
-      if (containerW - padding < A4_WIDTH_PX) {
-        setZoomLevel(computeFitZoom(containerW, 1));
+      if (containerW - padding < paperWidthPx) {
+        setZoomLevel(computeFitZoom(containerW, paperWidthPx, 1));
       } else {
         setZoomLevel(0.85);
       }
@@ -78,16 +79,16 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
       if (ro) ro.disconnect();
       window.removeEventListener('resize', autoScale);
     };
-  }, []);
+  }, [paperWidthPx]);
 
   const handleFitWidth = () => {
     if (containerRef.current) {
-      setZoomLevel(computeFitZoom(containerRef.current.clientWidth, 1.2));
+      setZoomLevel(computeFitZoom(containerRef.current.clientWidth, paperWidthPx, 1.2));
     }
   };
 
-  const effectiveWidth = Math.round(A4_WIDTH_PX * zoomLevel);
-  const effectiveHeight = Math.round(A4_HEIGHT_PX * zoomLevel);
+  const effectiveWidth = Math.round(paperWidthPx * zoomLevel);
+  const effectiveHeight = Math.round(paperHeightPx * zoomLevel);
 
   return (
     <div className="flex flex-col lg:max-h-[calc(100vh-6rem)] bg-(--color-surface-card)/50 dark:bg-(--color-surface-card-dark)/50 rounded-2xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) overflow-hidden shadow-whisper transition-colors">
@@ -99,6 +100,9 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
           </span>
           <span className="text-[11px] bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-body-warm) dark:text-(--color-body-dark) px-2 py-0.5 rounded-full font-mono tabular-nums shrink-0">
             {Math.round(zoomLevel * 100)}%
+          </span>
+          <span className="hidden sm:inline-block text-[10px] bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-muted-warm) dark:text-(--color-muted-dark) px-2 py-0.5 rounded-full font-mono uppercase tracking-wider shrink-0">
+            {quote.paperSize === 'letter' ? 'Letter' : 'A4'}
           </span>
         </div>
 
@@ -177,9 +181,9 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
             id="quotation-print-target"
             ref={printTargetRef}
             style={{
-              width: `${A4_WIDTH_PX}px`,
-              minWidth: `${A4_WIDTH_PX}px`,
-              maxWidth: `${A4_WIDTH_PX}px`,
+              width: `${paperWidthPx}px`,
+              minWidth: `${paperWidthPx}px`,
+              maxWidth: `${paperWidthPx}px`,
               transform: `scale(${zoomLevel})`,
               transformOrigin: 'top left',
               position: 'absolute',

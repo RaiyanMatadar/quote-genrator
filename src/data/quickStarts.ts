@@ -1,3 +1,5 @@
+import { buildEditorTypeHref } from '../utils/documentSelection';
+
 export type QuickStartDocType =
   | 'invoice'
   | 'quote'
@@ -42,9 +44,11 @@ export const GENERATOR_FALLBACK_HREF = '/#editor';
  */
 export const MY_DOCUMENTS_HREF = '/#editor';
 
-export function resolveQuickStartHref(item: Pick<QuickStartItem, 'href' | 'routeReady'>): string {
+export function resolveQuickStartHref(
+  item: Pick<QuickStartItem, 'href' | 'routeReady' | 'documentType'>
+): string {
   // Flip `routeReady: true` on an item in QUICK_STARTS once its dedicated route is built.
-  return item.routeReady ? item.href : GENERATOR_FALLBACK_HREF;
+  return item.routeReady ? item.href : buildEditorTypeHref(item.documentType);
 }
 
 export function resolveDraftHref(routeReady = false, dedicatedHref = GENERATOR_FALLBACK_HREF): string {

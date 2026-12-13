@@ -94,6 +94,7 @@ export function usePdfExport({
         quoteNumber: quote.meta.quoteNumber,
         documentType: docType,
         fileName,
+        paperSize: quote.paperSize === 'letter' ? 'letter' : 'a4',
       });
 
       onExportSuccess?.(activeDocId, docType);

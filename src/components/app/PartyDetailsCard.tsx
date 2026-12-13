@@ -1,3 +1,4 @@
+
 import React from 'react';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
 
@@ -17,6 +18,10 @@ interface PartyDetailsCardProps {
   title: string;
   icon: React.ReactNode;
   namePlaceholder: string;
+  taxIdLabel?: string;
+  taxIdPlaceholder?: string;
+  addressPlaceholder?: string;
+  taxIdSoftWarning?: string | null;
   ui: SiteUiDictionary;
   party: PartyFields;
   nameError?: string;
@@ -24,13 +29,17 @@ interface PartyDetailsCardProps {
 }
 
 const inputBase =
-  'w-full min-w-0 text-xs px-2.5 py-1.5 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-xl placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 transition-colors focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark)';
+  'w-full min-w-0 h-9 px-2.5 text-xs sm:text-[13px] border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-lg placeholder:text-(--color-body-warm)/70 dark:placeholder:text-(--color-body-dark)/65 transition-colors focus:outline-none focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark) focus:ring-1 focus:ring-(--color-ink-warm)/10 dark:focus:ring-(--color-body-dark)/10';
 
 export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
   kind,
   title,
   icon,
   namePlaceholder,
+  taxIdLabel,
+  taxIdPlaceholder,
+  addressPlaceholder,
+  taxIdSoftWarning,
   ui,
   party,
   nameError,
@@ -40,109 +49,161 @@ export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
   const nameInputId = `party-${kind}-name`;
   const nameErrorId = `party-${kind}-name-error`;
 
+  const taxPlaceholder = taxIdPlaceholder
+    ? `${taxIdLabel ? `${taxIdLabel}: ` : ''}${taxIdPlaceholder}`
+    : ui.taxIdPlaceholder;
+
   return (
-    <div className="min-w-0 bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-2xl p-3 sm:p-4 shadow-whisper space-y-2 sm:space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-1">
-        <span className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark) font-medium flex items-center gap-1.5 min-w-0">
-          {icon}
-          <span className="truncate">{title}</span>
-        </span>
+    <section
+      aria-label={title}
+      className="min-w-0 rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) p-3 sm:p-3.5 shadow-whisper"
+    >
+      {/* Card Header */}
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-(--color-hairline-warm)/50 dark:bg-(--color-hairline-dark-soft)/40 text-(--color-body-warm) dark:text-(--color-body-dark) shrink-0">
+            {icon}
+          </span>
+
+          <div className="min-w-0">
+            <h3 className="text-[13px] font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) truncate">
+              {title}
+            </h3>
+          </div>
+        </div>
+
         {kind === 'to' && (
-          <label className="inline-flex items-center gap-1.5 min-h-[24px] px-1 text-[10px] sm:text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) cursor-pointer shrink-0">
+          <label className="inline-flex items-center gap-1.5 text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) cursor-pointer select-none shrink-0">
             <input
               type="checkbox"
               checked={Boolean(party.hasShippingAddress)}
-              onChange={(e) => onFieldChange('hasShippingAddress', e.target.checked)}
-              className="rounded border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) accent-(--color-accent) w-4 h-4"
+              onChange={(e) =>
+                onFieldChange('hasShippingAddress', e.target.checked)
+              }
+              className="w-3.5 h-3.5 rounded accent-(--color-accent) cursor-pointer"
             />
             <span>{ui.shipToToggle}</span>
           </label>
         )}
       </div>
 
-      <div>
+      {/* Party Information */}
+      <div className="space-y-2">
+
+        {/* Name */}
+        <div>
+          <input
+            id={nameInputId}
+            type="text"
+            aria-label={namePlaceholder}
+            aria-invalid={Boolean(nameError)}
+            aria-describedby={nameError ? nameErrorId : undefined}
+            placeholder={namePlaceholder}
+            value={party.name}
+            onChange={(e) => onFieldChange('name', e.target.value)}
+            className={`w-full min-w-0 h-9 px-2.5 text-[13px] font-semibold border bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/70 dark:placeholder:text-(--color-body-dark)/65 rounded-lg transition-colors focus:outline-none focus:ring-1 ${nameError
+                ? 'border-(--color-error) ring-(--color-error)/20 focus:border-(--color-error)'
+                : 'border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark) focus:ring-(--color-ink-warm)/10'
+              }`}
+          />
+
+          {nameError && (
+            <p
+              id={nameErrorId}
+              role="alert"
+              className="text-[11px] font-medium text-(--color-error-deep) dark:text-(--color-error-text-dark) mt-1"
+            >
+              {nameError}
+            </p>
+          )}
+        </div>
+
+        {/* Email & Phone */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input
+            type="email"
+            aria-label={`${ariaPrefix} ${ui.emailPlaceholder}`}
+            placeholder={ui.emailPlaceholder}
+            value={party.email}
+            onChange={(e) => onFieldChange('email', e.target.value)}
+            className={inputBase}
+          />
+
+          <input
+            type="tel"
+            aria-label={`${ariaPrefix} ${ui.phonePlaceholder}`}
+            placeholder={ui.phonePlaceholder}
+            value={party.phone}
+            onChange={(e) => onFieldChange('phone', e.target.value)}
+            className={inputBase}
+          />
+        </div>
+
+        {/* Address */}
         <input
-          id={nameInputId}
           type="text"
-          aria-label={namePlaceholder}
-          aria-invalid={Boolean(nameError)}
-          aria-describedby={nameError ? nameErrorId : undefined}
-          placeholder={namePlaceholder}
-          value={party.name}
-          onChange={(e) => onFieldChange('name', e.target.value)}
-          className={`w-full min-w-0 font-semibold text-xs sm:text-sm px-2.5 sm:px-3 py-1.5 border bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 rounded-xl transition-colors ${
-            nameError
-              ? 'border-(--color-error) ring-2 ring-(--color-error)/20 dark:border-(--color-error-text-dark) dark:ring-(--color-error-text-dark)/20 focus:border-(--color-error)'
-              : 'border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark)'
-          }`}
-        />
-        {nameError && (
-          <p id={nameErrorId} role="alert" className="text-[11px] font-medium text-(--color-error-deep) dark:text-(--color-error-text-dark) mt-1">
-            {nameError}
-          </p>
-        )}
-      </div>
-      <input
-        type="email"
-        aria-label={`${ariaPrefix} ${ui.emailPlaceholder}`}
-        placeholder={ui.emailPlaceholder}
-        value={party.email}
-        onChange={(e) => onFieldChange('email', e.target.value)}
-        className={inputBase}
-      />
-      <input
-        type="tel"
-        aria-label={`${ariaPrefix} ${ui.phonePlaceholder}`}
-        placeholder={ui.phonePlaceholder}
-        value={party.phone}
-        onChange={(e) => onFieldChange('phone', e.target.value)}
-        className={inputBase}
-      />
-      <input
-        type="text"
-        aria-label={`${ariaPrefix} ${ui.addressPlaceholder}`}
-        placeholder={ui.addressPlaceholder}
-        value={party.address}
-        onChange={(e) => onFieldChange('address', e.target.value)}
-        className={inputBase}
-      />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <input
-          type="text"
-          aria-label={`${ariaPrefix} ${ui.cityZipPlaceholder}`}
-          placeholder={ui.cityZipPlaceholder}
-          value={party.cityStateZip}
-          onChange={(e) => onFieldChange('cityStateZip', e.target.value)}
+          aria-label={`${ariaPrefix} ${ui.addressPlaceholder}`}
+          placeholder={ui.addressPlaceholder}
+          value={party.address}
+          onChange={(e) => onFieldChange('address', e.target.value)}
           className={inputBase}
         />
-        <input
-          type="text"
-          aria-label={`${ariaPrefix} ${ui.taxIdPlaceholder}`}
-          placeholder={ui.taxIdPlaceholder}
-          value={party.taxId}
-          onChange={(e) => onFieldChange('taxId', e.target.value)}
-          className={`${inputBase} font-mono`}
-        />
+
+
+        {/* City & Tax ID */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input
+            type="text"
+            aria-label={`${ariaPrefix} ${addressPlaceholder || ui.cityZipPlaceholder}`}
+            placeholder={addressPlaceholder || ui.cityZipPlaceholder}
+            value={party.cityStateZip}
+            onChange={(e) =>
+              onFieldChange('cityStateZip', e.target.value)
+            }
+            className={inputBase}
+          />
+
+          <input
+            type="text"
+            aria-label={`${ariaPrefix} ${taxIdLabel || ui.taxIdPlaceholder}`}
+            placeholder={taxPlaceholder}
+            value={party.taxId}
+            onChange={(e) => onFieldChange('taxId', e.target.value)}
+            className={`${inputBase} font-mono`}
+          />
+
+          {/* Full-width Tax ID Warning */}
+          {taxIdSoftWarning && (
+            <p className="col-span-1 sm:col-span-2 w-full text-[10px] text-(--color-warning-deep) dark:text-(--color-warning-dark) leading-snug">
+              {taxIdSoftWarning}
+            </p>
+          )}
+        </div>
+
       </div>
 
+      {/* Shipping Address */}
       {kind === 'to' && party.hasShippingAddress && (
-        <div className="pt-2 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft)">
+        <div className="mt-3 pt-3 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft)">
           <label
             htmlFor="ship-to-address"
-            className="text-[10px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) uppercase block mb-1"
+            className="text-[10px] font-medium text-(--color-body-warm) dark:text-(--color-body-dark) uppercase tracking-wide block mb-1.5"
           >
             {ui.shippingDestination}
           </label>
+
           <textarea
             id="ship-to-address"
             rows={2}
             placeholder="Specific site or delivery address..."
             value={party.shipToAddress || ''}
-            onChange={(e) => onFieldChange('shipToAddress', e.target.value)}
-            className={`${inputBase} resize-none`}
+            onChange={(e) =>
+              onFieldChange('shipToAddress', e.target.value)
+            }
+            className={`${inputBase} h-auto min-h-[64px] py-2 resize-y`}
           />
         </div>
       )}
-    </div>
+    </section>
   );
 };

@@ -39,13 +39,15 @@ const stageDataPayload = CATALOG_ITEMS.map((item) => {
     actionLabel: item.actionLabel,
     plainDescription: item.plainDescription,
     documentType: item.documentType,
+    editorType: item.editorType,
     href: resolveCatalogHref(item),
     tintBg: tint.bg,
     tintBorder: tint.border,
     sample: item.stageSample,
     variants: (item.variants ?? []).map((v) => ({
       label: v.label,
-      href: resolveCatalogVariantHref(v),
+      editorType: v.editorType ?? item.editorType,
+      href: resolveCatalogVariantHref(v, item.editorType),
     })),
   };
 });
@@ -215,6 +217,7 @@ const stageDataPayload = CATALOG_ITEMS.map((item) => {
                         href={resolvedHref}
                         data-picker-link
                         data-item-id={item.id}
+                        data-select-doc-type={item.editorType}
                         aria-current={isInitial ? "true" : undefined}
                         aria-expanded={isInitial ? "true" : "false"}
                         style={`--row-dot-bg: ${tint.bg}; --row-dot-border: ${tint.border};`}
@@ -279,7 +282,8 @@ const stageDataPayload = CATALOG_ITEMS.map((item) => {
                                 {item.variants.map((variant) => (
                                   <li>
                                     <a
-                                      href={resolveCatalogVariantHref(variant)}
+                                      href={resolveCatalogVariantHref(variant, item.editorType)}
+                                      data-select-doc-type={variant.editorType ?? item.editorType}
                                       class="inline-flex items-center min-h-[48px] text-xs font-medium text-(--color-ink-warm) dark:text-(--color-sheet) underline decoration-(--color-ink-warm)/35 dark:decoration-(--color-sheet)/35 underline-offset-4"
                                     >
                                       {variant.label}
@@ -291,6 +295,7 @@ const stageDataPayload = CATALOG_ITEMS.map((item) => {
 
                             <a
                               href={resolvedHref}
+                              data-select-doc-type={item.editorType}
                               class="w-full sm:w-fit min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) text-sm font-semibold whitespace-nowrap select-none"
                             >
                               <span>{item.actionLabel}</span>
@@ -456,7 +461,8 @@ const stageDataPayload = CATALOG_ITEMS.map((item) => {
             >
               {initialItem.variants?.map((variant) => (
                 <a
-                  href={resolveCatalogVariantHref(variant)}
+                  href={resolveCatalogVariantHref(variant, initialItem.editorType)}
+                  data-select-doc-type={variant.editorType ?? initialItem.editorType}
                   class="text-xs font-medium text-(--color-ink-warm) dark:text-(--color-sheet) underline decoration-(--color-ink-warm)/35 dark:decoration-(--color-sheet)/35 hover:decoration-current underline-offset-4 transition-colors duration-150"
                 >
                   {variant.label}
@@ -469,6 +475,7 @@ const stageDataPayload = CATALOG_ITEMS.map((item) => {
             <a
               id="stage-cta"
               href={resolveCatalogHref(initialItem)}
+              data-select-doc-type={initialItem.editorType}
               class="catalog-stage-cta group min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) text-sm font-semibold whitespace-nowrap select-none"
             >
               <span id="stage-cta-label">{initialItem.actionLabel}</span>
@@ -822,6 +829,9 @@ const stageDataPayload = CATALOG_ITEMS.map((item) => {
           const v = item.variants[i];
           const a = document.createElement("a");
           a.href = v.href;
+          if (v.editorType) {
+            a.setAttribute("data-select-doc-type", v.editorType);
+          }
           a.className =
             "text-xs font-medium text-(--color-ink-warm) dark:text-(--color-sheet) underline decoration-(--color-ink-warm)/35 dark:decoration-(--color-sheet)/35 hover:decoration-current underline-offset-4 transition-colors duration-150";
           a.textContent = v.label;
@@ -829,7 +839,12 @@ const stageDataPayload = CATALOG_ITEMS.map((item) => {
         }
       }
 
-      if (stageCtaEl) stageCtaEl.setAttribute("href", item.href);
+      if (stageCtaEl) {
+        stageCtaEl.setAttribute("href", item.href);
+        if (item.editorType) {
+          stageCtaEl.setAttribute("data-select-doc-type", item.editorType);
+        }
+      }
       if (stageCtaLabelEl) stageCtaLabelEl.textContent = item.actionLabel;
 
       if (stageSheetEl && typeof stageSheetEl.animate === "function") {
@@ -985,6 +1000,8 @@ const stageDataPayload = CATALOG_ITEMS.map((item) => {
           } else {
             setActiveDocument(itemId, { announce: true });
           }
+        } else {
+          setActiveDocument(itemId);
         }
       });
 
@@ -1061,6 +1078,12 @@ const stageDataPayload = CATALOG_ITEMS.map((item) => {
           rows[j].removeAttribute("data-highlighted");
         }
         targetRow.setAttribute("data-highlighted", "true");
+
+        const targetItem = stageMap.get(targetId);
+        if (targetItem && targetItem.editorType && typeof window.__selectDocType === "function") {
+          window.__selectDocType(targetItem.editorType);
+          return;
+        }
 
         const reduced = window.matchMedia(
           "(prefers-reduced-motion: reduce)",

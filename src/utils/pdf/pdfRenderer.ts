@@ -1,11 +1,12 @@
 import type { jsPDF as JsPdfType } from 'jspdf';
-import type { DocumentType } from '../../types/quote';
+import type { DocumentType, PaperSize } from '../../types/quote';
 import type { PageSliceCss } from './domPaginator';
 
 export interface PdfRenderOptions {
   quoteNumber?: string;
   documentType: DocumentType;
   fileName?: string;
+  paperSize?: PaperSize;
   pageWidthMm: number;
   pageHeightMm: number;
   footerHeightMm: number;
@@ -14,6 +15,8 @@ export interface PdfRenderOptions {
   brandName: string;
   brandLogoUrl: string;
   websiteUrl: string;
+  defaultFilenamePrefix?: string;
+  defaultNumberPrefix?: string;
 }
 
 async function loadBrandLogo(brandLogoUrl: string): Promise<string | null> {
@@ -88,10 +91,11 @@ export async function renderPdfDocument(
     windowWidth: options.a4WidthPx,
   });
 
+  const paperFormat: PaperSize = options.paperSize === 'letter' ? 'letter' : 'a4';
   const pdf = new JsPDFCtor({
     orientation: 'portrait',
     unit: 'mm',
-    format: 'a4',
+    format: paperFormat,
     compress: true,
   });
 
@@ -156,7 +160,7 @@ export async function renderPdfDocument(
 
   for (let i = 0; i < pages.length; i++) {
     if (i > 0) {
-      pdf.addPage('a4', 'portrait');
+      pdf.addPage(paperFormat, 'portrait');
     }
 
     const page = pages[i];
@@ -198,15 +202,17 @@ export async function renderPdfDocument(
 
     // Promotional PDF Footer
     const footerTop = contentHeightMm;
+    const rightEdgeMm = options.pageWidthMm - 13;
+    const textBaselineY = footerTop + 7;
     pdf.setFillColor(248, 250, 252);
     pdf.rect(0, footerTop, options.pageWidthMm, options.footerHeightMm, 'F');
 
     pdf.setDrawColor(229, 231, 235);
     pdf.setLineWidth(0.2);
-    pdf.line(12, footerTop, 198, footerTop);
+    pdf.line(12, footerTop, options.pageWidthMm - 12, footerTop);
 
     const logoX = 13;
-    const logoY = 288;
+    const logoY = footerTop + 3;
     const logoSize = 6;
     if (logoData) {
       try {
@@ -224,28 +230,29 @@ export async function renderPdfDocument(
     pdf.setFont('helvetica', 'bold');
     pdf.setFontSize(8);
     pdf.setTextColor(45, 45, 45);
-    pdf.text(options.brandName, logoX + 9, 292);
+    pdf.text(options.brandName, logoX + 9, textBaselineY);
 
     pdf.setFont('helvetica', 'normal');
     pdf.setFontSize(7);
     pdf.setTextColor(130, 130, 130);
-    pdf.text(`Page ${i + 1} of ${pages.length}`, 105, 292, { align: 'center' });
+    pdf.text(`Page ${i + 1} of ${pages.length}`, options.pageWidthMm / 2, textBaselineY, { align: 'center' });
 
     pdf.setFont('helvetica', 'bold');
     pdf.setFontSize(8);
     pdf.setTextColor(37, 99, 235);
     const websiteText = options.websiteUrl.replace(/^https?:\/\//, '');
-    pdf.text(websiteText, 197, 292, { align: 'right' });
+    pdf.text(websiteText, rightEdgeMm, textBaselineY, { align: 'right' });
 
     const linkWidth = pdf.getTextWidth(websiteText);
     pdf.setDrawColor(37, 99, 235);
     pdf.setLineWidth(0.15);
-    pdf.line(197 - linkWidth, 293, 197, 293);
-    pdf.link(197 - linkWidth, 287, linkWidth, 7, { url: options.websiteUrl });
+    pdf.line(rightEdgeMm - linkWidth, footerTop + 8, rightEdgeMm, footerTop + 8);
+    pdf.link(rightEdgeMm - linkWidth, footerTop + 2, linkWidth, 7, { url: options.websiteUrl });
   }
 
-  const prefix = options.documentType === 'invoice' ? 'Invoice' : 'Quote';
-  const fallbackNum = options.documentType === 'invoice' ? 'INV-2026-01' : 'QUO-2026-01';
+  const prefix = options.defaultFilenamePrefix || (options.documentType === 'invoice' ? 'Invoice' : 'Quote');
+  const fallbackPrefix = options.defaultNumberPrefix || (options.documentType === 'invoice' ? 'INV-' : 'QUO-');
+  const fallbackNum = `${fallbackPrefix}2026-01`;
   const cleanNumber = (options.quoteNumber || fallbackNum).trim().replace(/[^a-zA-Z0-9_.-]/g, '_');
   const resolvedFilename = options.fileName?.trim() || `${prefix}-${cleanNumber}.pdf`;
 

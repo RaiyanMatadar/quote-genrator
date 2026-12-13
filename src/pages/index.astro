@@ -51,4 +51,50 @@ import { QuoteApp } from "../components/app/QuoteApp";
   </main>
 
   <Footer bottomPaddingClass="pb-24 lg:pb-8" />
+
+  <script>
+    import { isValidDocumentType } from "../data/documentTypes";
+    import { triggerDocumentTypeSelection } from "../utils/documentSelection";
+
+    declare global {
+      interface Window {
+        __selectDocType?: (docType: string) => void;
+      }
+    }
+
+    window.__selectDocType = (rawType: string) => {
+      if (isValidDocumentType(rawType)) {
+        triggerDocumentTypeSelection(rawType, {
+          scrollToEditor: true,
+          focusFirstField: true,
+          historyMode: "push",
+        });
+      }
+    };
+
+    document.addEventListener("click", (e) => {
+      const rawTarget = e.target;
+      if (!rawTarget || typeof (rawTarget as Element).closest !== "function") return;
+      const anchor = (rawTarget as Element).closest<HTMLElement>("[data-select-doc-type]");
+      if (!anchor) return;
+
+      // On mobile/tablet (<lg), catalog list rows toggle their inline accordion instead of jumping immediately
+      if (
+        anchor.hasAttribute("data-picker-link") &&
+        !window.matchMedia("(min-width: 1024px)").matches
+      ) {
+        return;
+      }
+
+      const rawType = anchor.getAttribute("data-select-doc-type");
+      if (!isValidDocumentType(rawType)) return;
+
+      e.preventDefault();
+      triggerDocumentTypeSelection(rawType, {
+        scrollToEditor: true,
+        focusFirstField: true,
+        historyMode: "push",
+      });
+    });
+  </script>
 </Layout>

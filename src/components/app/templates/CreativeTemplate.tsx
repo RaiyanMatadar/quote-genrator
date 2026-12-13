@@ -2,37 +2,54 @@ import React from 'react';
 import type { TemplateComponentProps } from './QuoteDocumentView';
 import { formatMoney } from '../../../utils/calculations';
 import { deriveTemplateViewModel } from './templateViewModel';
-import { DocumentLogo, DocumentPaymentBlock, DocumentTotals } from './DocumentBlocks';
+import {
+  DocumentLineItemCodes,
+  DocumentLogo,
+  DocumentPaymentBlock,
+  DocumentTotals,
+  DocumentTypeMetaStrip,
+} from './DocumentBlocks';
 
 export const CreativeTemplate: React.FC<TemplateComponentProps> = ({ quote }) => {
   const vm = deriveTemplateViewModel(quote, '#7928ca', 0.48, 84);
   const { t, accent, logoMaxWidth, logoAlignment, numberLabel, date2Label, toLabel } = vm;
 
   return (
-    <div className="text-neutral-900 bg-white font-sans text-xs leading-relaxed p-9 w-[794px] min-w-[794px] max-w-[794px] min-h-[1123px] mx-auto box-border flex flex-col justify-between">
+    <div
+      style={{
+        width: `${vm.pageWidthPx}px`,
+        minWidth: `${vm.pageWidthPx}px`,
+        maxWidth: `${vm.pageWidthPx}px`,
+        minHeight: `${vm.pageMinHeightPx}px`,
+      }}
+      className="text-neutral-900 bg-white font-sans text-xs leading-relaxed p-9 mx-auto box-border flex flex-col justify-between"
+    >
       <div>
         {/* Creative Top Accent Line */}
         <div className="h-2 w-full rounded-full mb-4" style={{ backgroundColor: accent }} />
 
         {/* Header */}
-        <div data-pdf-block="header" className="flex flex-row justify-between items-center gap-6 pb-3">
-          <div className="min-w-0">
-            <div className="text-2xl font-black tracking-tight text-neutral-950 break-words">
-              {quote.from.name || 'Your Company Name'}
+        <div data-pdf-block="header" className="pb-3">
+          <div className="flex flex-row justify-between items-center gap-6">
+            <div className="min-w-0">
+              <div className="text-2xl font-black tracking-tight text-neutral-950 break-words">
+                {quote.from.name || 'Your Company Name'}
+              </div>
+            </div>
+
+            <div className="text-right bg-neutral-900 text-white px-5 py-3 rounded-xl shrink-0">
+              <span className="text-sm font-mono font-black uppercase tracking-wider text-white block">
+                {quote.meta.title || vm.defaultTitle}
+              </span>
             </div>
           </div>
-
-          <div className="text-right bg-neutral-900 text-white px-5 py-3 rounded-xl shrink-0">
-            <span className="text-sm font-mono font-black uppercase tracking-wider text-white block">
-              {quote.meta.title || vm.defaultTitle}
-            </span>
-          </div>
+          <DocumentTypeMetaStrip vm={vm} />
         </div>
 
         {/* Addresses in Pill Cards: From & Quote To */}
         <div data-pdf-block="parties" className="grid grid-cols-2 gap-4 my-4">
           <div className="min-w-0 p-3.5 rounded-xl bg-neutral-50 border border-neutral-100">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">{t.from}</span>
+            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">{vm.fromLabel}</span>
             <div className={logoAlignment === 'left' ? 'flex flex-row items-start gap-3' : 'space-y-1.5'}>
               <DocumentLogo
                 logoUrl={quote.branding.logoUrl}
@@ -98,6 +115,7 @@ export const CreativeTemplate: React.FC<TemplateComponentProps> = ({ quote }) =>
                   <td className="py-3 px-2">
                     <p className="font-bold text-neutral-900">{item.description || 'Item description'}</p>
                     {item.details && <p className="text-[11px] text-neutral-500 mt-0.5">{item.details}</p>}
+                    <DocumentLineItemCodes item={item} />
                   </td>
                   <td className="py-3 px-2 text-right font-mono font-medium">
                     {item.quantity} {item.unit && <span className="text-neutral-400 text-[10px]">{item.unit}</span>}
@@ -169,12 +187,12 @@ export const CreativeTemplate: React.FC<TemplateComponentProps> = ({ quote }) =>
           className="bg-neutral-900 text-white px-4 py-3 rounded-xl font-mono text-[11px] flex flex-wrap justify-between items-center gap-x-6 gap-y-1"
         >
           <p><span className="text-neutral-400 font-sans">{numberLabel}:</span> <span className="font-bold">{quote.meta.quoteNumber}</span></p>
-          <p><span className="text-neutral-400 font-sans">{t.date}:</span> {quote.meta.issueDate}</p>
-          {quote.meta.validUntil && (
-            <p><span className="text-neutral-400 font-sans">{date2Label}:</span> {quote.meta.validUntil}</p>
+          <p><span className="text-neutral-400 font-sans">{vm.date1Label}:</span> {vm.formattedIssueDate}</p>
+          {vm.showSecondaryDate && vm.formattedSecondaryDate && (
+            <p><span className="text-neutral-400 font-sans">{date2Label}:</span> {vm.formattedSecondaryDate}</p>
           )}
           {quote.meta.poNumber && (
-            <p><span className="text-neutral-400 font-sans">{t.poNumber}:</span> {quote.meta.poNumber}</p>
+            <p><span className="text-neutral-400 font-sans">{vm.secondaryRefLabel}:</span> {quote.meta.poNumber}</p>
           )}
         </div>
       </div>

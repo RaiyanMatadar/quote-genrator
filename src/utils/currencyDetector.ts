@@ -270,7 +270,7 @@ export function resolveDetectedCurrencySync(): { currency: string; needsIpFallba
   const mapped = country ? getSupportedCurrencyForCountry(country) : null;
   return {
     currency: mapped || DEFAULT_CURRENCY_CODE,
-    needsIpFallback: true,
+    needsIpFallback: false,
   };
 }
 

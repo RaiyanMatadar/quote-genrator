@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "lint": "oxlint .",
+    "test": "vitest run",
     "generate:howitworks": "node scripts/generate-how-it-works-images.js",
     "deploy": "astro build && wrangler deploy"
   },
@@ -45,6 +46,7 @@
     "playwright": "^1.66.0",
     "tsrs": "^7.1.0-rc.1",
     "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
     "wrangler": "^4.168.0"
   }
 }

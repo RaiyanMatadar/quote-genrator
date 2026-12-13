@@ -1,6 +1,6 @@
 import type { SiteUiDictionary } from '../data/uiTranslations';
 import type { QuoteData } from '../types/quote';
-import { getDocumentType } from './documentMode';
+import { getDocumentTypeConfig } from '../data/documentTypes';
 
 export type ValidationFieldKey = 'quoteNumber' | 'fromName' | 'toName' | 'items';
 
@@ -25,30 +25,26 @@ function sanitizeFilenameSegment(value: string | undefined, maxLength: number = 
 }
 
 /**
- * Builds a descriptive, OS-safe PDF filename such as
- * `Quote-Acme-Corp-2026-11-24.pdf` or `Invoice-INV-2026-01.pdf`.
+ * Builds a descriptive, OS-safe PDF filename matching the active document type.
  */
 export function buildPdfFilename(quote: QuoteData): string {
-  const isInvoice = getDocumentType(quote) === 'invoice';
+  const cfg = getDocumentTypeConfig(quote.documentType);
   const rawDate = (quote.meta.issueDate || '').trim() || new Date().toISOString().slice(0, 10);
   const cleanDate = sanitizeFilenameSegment(rawDate, 16) || new Date().toISOString().slice(0, 10);
   const cleanNumber = sanitizeFilenameSegment(quote.meta.quoteNumber, 32);
   const cleanClient = sanitizeFilenameSegment(quote.to.name, 40);
 
-  if (isInvoice) {
-    if (cleanNumber) return `Invoice-${cleanNumber}.pdf`;
-    if (cleanClient) return `Invoice-${cleanClient}-${cleanDate}.pdf`;
-    return `Invoice-${cleanDate}.pdf`;
+  if (cleanNumber && cleanClient) {
+    return `${cfg.filenamePrefix}-${cleanNumber}-${cleanClient}.pdf`;
   }
-
-  if (cleanClient) return `Quote-${cleanClient}-${cleanDate}.pdf`;
-  if (cleanNumber) return `Quote-${cleanNumber}-${cleanDate}.pdf`;
-  return `Quote-${cleanDate}.pdf`;
+  if (cleanNumber) return `${cfg.filenamePrefix}-${cleanNumber}.pdf`;
+  if (cleanClient) return `${cfg.filenamePrefix}-${cleanClient}-${cleanDate}.pdf`;
+  return `${cfg.filenamePrefix}-${cleanDate}.pdf`;
 }
 
 /**
  * Validates only critical fields needed for a valid quote/invoice PDF.
- * Optional sections (logo, notes, terms, taxes, PO#, bank details, signature) never block export.
+ * Country compliance requirements are shown as non-blocking warnings and never block export.
  */
 export function validateQuoteForPdf(
   quote: QuoteData,

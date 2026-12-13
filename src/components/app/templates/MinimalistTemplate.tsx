@@ -2,14 +2,28 @@ import React from 'react';
 import type { TemplateComponentProps } from './QuoteDocumentView';
 import { formatMoney } from '../../../utils/calculations';
 import { deriveTemplateViewModel } from './templateViewModel';
-import { DocumentLogo, DocumentPaymentBlock, DocumentTotals } from './DocumentBlocks';
+import {
+  DocumentLineItemCodes,
+  DocumentLogo,
+  DocumentPaymentBlock,
+  DocumentTotals,
+  DocumentTypeMetaStrip,
+} from './DocumentBlocks';
 
 export const MinimalistTemplate: React.FC<TemplateComponentProps> = ({ quote }) => {
   const vm = deriveTemplateViewModel(quote, '#171717', 0.5, 88);
   const { t, accent, logoMaxWidth, logoAlignment, numberLabel, date2Label, toLabel } = vm;
 
   return (
-    <div className="text-neutral-900 bg-white font-sans text-xs leading-relaxed p-9 w-[794px] min-w-[794px] max-w-[794px] min-h-[1123px] mx-auto box-border flex flex-col justify-between">
+    <div
+      style={{
+        width: `${vm.pageWidthPx}px`,
+        minWidth: `${vm.pageWidthPx}px`,
+        maxWidth: `${vm.pageWidthPx}px`,
+        minHeight: `${vm.pageMinHeightPx}px`,
+      }}
+      className="text-neutral-900 bg-white font-sans text-xs leading-relaxed p-9 mx-auto box-border flex flex-col justify-between"
+    >
       <div>
         {/* Document Header */}
         <div data-pdf-block="header" className="pb-3.5 border-b border-neutral-200 text-center">
@@ -19,6 +33,7 @@ export const MinimalistTemplate: React.FC<TemplateComponentProps> = ({ quote }) 
           >
             {quote.meta.title || vm.defaultTitle}
           </div>
+          <DocumentTypeMetaStrip vm={vm} />
         </div>
 
         {/* From & Quote To Side by Side */}
@@ -26,7 +41,7 @@ export const MinimalistTemplate: React.FC<TemplateComponentProps> = ({ quote }) 
           {/* From */}
           <div className="min-w-0">
             <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">
-              {t.from}
+              {vm.fromLabel}
             </span>
             <div className={logoAlignment === 'left' ? 'flex flex-row items-start gap-3.5' : 'space-y-1.5'}>
               <DocumentLogo
@@ -98,6 +113,7 @@ export const MinimalistTemplate: React.FC<TemplateComponentProps> = ({ quote }) 
                   <td className="py-2.5 px-2">
                     <p className="font-medium text-neutral-900">{item.description || 'Item description'}</p>
                     {item.details && <p className="text-[11px] text-neutral-500 mt-0.5">{item.details}</p>}
+                    <DocumentLineItemCodes item={item} />
                   </td>
                   <td className="py-2.5 px-2 text-right font-mono text-neutral-700">
                     {item.quantity} {item.unit && <span className="text-[10px] text-neutral-400">{item.unit}</span>}
@@ -188,12 +204,12 @@ export const MinimalistTemplate: React.FC<TemplateComponentProps> = ({ quote }) 
           className="pt-3 border-t border-neutral-200 flex flex-wrap justify-between items-center gap-x-6 gap-y-1 text-[11px] font-mono text-neutral-600"
         >
           <p><span className="text-neutral-400 font-sans">{numberLabel}:</span> <span className="font-semibold text-neutral-900">{quote.meta.quoteNumber}</span></p>
-          <p><span className="text-neutral-400 font-sans">{t.date}:</span> {quote.meta.issueDate}</p>
-          {quote.meta.validUntil && (
-            <p><span className="text-neutral-400 font-sans">{date2Label}:</span> {quote.meta.validUntil}</p>
+          <p><span className="text-neutral-400 font-sans">{vm.date1Label}:</span> {vm.formattedIssueDate}</p>
+          {vm.showSecondaryDate && vm.formattedSecondaryDate && (
+            <p><span className="text-neutral-400 font-sans">{date2Label}:</span> {vm.formattedSecondaryDate}</p>
           )}
           {quote.meta.poNumber && (
-            <p><span className="text-neutral-400 font-sans">{t.poNumber}:</span> {quote.meta.poNumber}</p>
+            <p><span className="text-neutral-400 font-sans">{vm.secondaryRefLabel}:</span> {quote.meta.poNumber}</p>
           )}
         </div>
       </div>

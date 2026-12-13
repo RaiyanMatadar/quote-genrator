@@ -1,3 +1,36 @@
+export type DocumentType =
+  | 'quotation'
+  | 'quote'
+  | 'estimate'
+  | 'invoice'
+  | 'tax-invoice'
+  | 'proforma-invoice'
+  | 'commercial-invoice'
+  | 'receipt'
+  | 'purchase-order'
+  | 'credit-note'
+  | 'payment-reminder';
+
+export type DocumentCategory =
+  | 'quotes'
+  | 'invoices'
+  | 'receipts'
+  | 'buying'
+  | 'corrections';
+
+export type TaxMode = 'exclusive' | 'inclusive';
+export type RoundingMode = 'per-invoice' | 'per-line';
+export type SupplyScope = 'intra' | 'inter';
+export type PaperSize = 'a4' | 'letter';
+export type DateFormatStyle = 'YYYY-MM-DD' | 'MM/DD/YYYY' | 'DD/MM/YYYY';
+export type PaymentTermsPreset =
+  | 'due_on_receipt'
+  | 'net_7'
+  | 'net_15'
+  | 'net_30'
+  | 'net_60'
+  | 'custom';
+
 export interface LineItem {
   id: string;
   description: string;
@@ -7,6 +40,16 @@ export interface LineItem {
   rate: number;
   amount: number;
   isTaxable: boolean;
+  /** Optional per-line tax rate override (%), used when line overrides document tax rate */
+  taxRate?: number;
+  /** Optional explicit zero-rated / exempt flag */
+  taxExempt?: boolean;
+  /** Optional HSN / SAC code (e.g. India GST) */
+  hsnSac?: string;
+  /** Optional HS tariff code (Commercial Invoice) */
+  hsCode?: string;
+  /** Optional country of origin (Commercial Invoice) */
+  countryOfOrigin?: string;
 }
 
 export interface BusinessDetails {
@@ -15,7 +58,7 @@ export interface BusinessDetails {
   phone: string;
   address: string;
   cityStateZip: string;
-  taxId: string; // e.g. VAT, GST, EIN
+  taxId: string; // e.g. VAT, GSTIN, ABN, EIN, TRN
 }
 
 export interface ClientDetails {
@@ -31,9 +74,11 @@ export interface ClientDetails {
 
 export interface TaxItem {
   id: string;
-  name: string; // e.g., VAT, GST, Sales Tax
+  name: string; // e.g., VAT, GST, CGST, SGST, IGST, Sales Tax, QST, PST
   rate: number; // percentage
   amount: number;
+  /** When true, tax is computed on subtotal + prior non-compound taxes */
+  isCompound?: boolean;
 }
 
 export interface Financials {
@@ -46,10 +91,18 @@ export interface Financials {
   total: number;
   amountPaid: number;
   balanceDue: number;
+  taxMode?: TaxMode;
+  roundingMode?: RoundingMode;
+  reverseCharge?: boolean;
+  withholdingRate?: number;
+  withholdingAmount?: number;
+  lateFee?: number;
+  taxableSubtotal?: number;
+  taxTotal?: number;
 }
 
 export interface DocumentMeta {
-  title: string; // "QUOTE", "ESTIMATE", "PROPOSAL", "PROFORMA INVOICE"
+  title: string; // e.g. "QUOTATION", "INVOICE", "TAX INVOICE", "PURCHASE ORDER"
   quoteNumber: string;
   issueDate: string;
   validUntil: string;
@@ -79,12 +132,41 @@ export interface PaymentDetails {
   accountName: string;
   accountNumber: string;
   ibanSwift: string;
+  /** Local bank routing code (IFSC, Sort Code, ACH Routing, BSB) */
+  routingCode?: string;
+  /** Instant payment handle (UPI ID, PayNow, Interac) */
+  instantPayId?: string;
   paymentLink: string;
   notes: string;
   terms: string;
 }
 
-export type DocumentType = 'quotation' | 'invoice';
+export interface DocumentTypeDetails {
+  /** Credit Note / Payment Reminder reference to original invoice */
+  originalInvoiceNumber?: string;
+  /** Credit Note reason or Payment Reminder overdue note */
+  adjustmentReason?: string;
+  /** Receipt payment method */
+  paymentMethod?: string;
+  /** Receipt payment date */
+  paymentDate?: string;
+  /** Purchase Order expected delivery date */
+  deliveryDate?: string;
+  /** Purchase Order buyer reference */
+  requisitionNumber?: string;
+  /** Commercial Invoice Incoterms (EXW, FOB, CIF, DDP, DAP, etc.) */
+  incoterms?: string;
+  /** Commercial Invoice default country of origin */
+  originCountry?: string;
+  /** Commercial Invoice gross/net weight */
+  shipmentWeight?: string;
+  /** Estimate optional low-high range toggle */
+  showEstimateRange?: boolean;
+  estimateLow?: number;
+  estimateHigh?: number;
+  /** Payment Reminder days overdue */
+  daysOverdue?: number;
+}
 
 export interface QuoteData {
   id: string;
@@ -92,6 +174,12 @@ export interface QuoteData {
   lastUpdated: string;
   currency: string; // e.g. "USD", "EUR"
   language: string; // e.g. "en", "es"
+  countryCode?: string; // e.g. "US", "CA", "GB", "EU", "IN", "AU", "NZ", "SG", "AE", "SA", "ZA", "GENERIC"
+  subRegionCode?: string; // e.g. "US-CA", "CA-QC", "EU-DE", "IN-MH"
+  supplyScope?: SupplyScope; // India intra-state (CGST+SGST) vs inter-state (IGST)
+  paperSize?: PaperSize;
+  dateFormat?: DateFormatStyle;
+  paymentTermsPreset?: PaymentTermsPreset;
   meta: DocumentMeta;
   branding: Branding;
   from: BusinessDetails;
@@ -100,4 +188,5 @@ export interface QuoteData {
   financials: Financials;
   payment: PaymentDetails;
   signature: SignatureData;
+  typeDetails?: DocumentTypeDetails;
 }

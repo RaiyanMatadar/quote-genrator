@@ -2,30 +2,45 @@ import React from 'react';
 import type { TemplateComponentProps } from './QuoteDocumentView';
 import { formatMoney } from '../../../utils/calculations';
 import { deriveTemplateViewModel } from './templateViewModel';
-import { DocumentLogo, DocumentPaymentBlock, DocumentTotals } from './DocumentBlocks';
+import {
+  DocumentLineItemCodes,
+  DocumentLogo,
+  DocumentPaymentBlock,
+  DocumentTotals,
+  DocumentTypeMetaStrip,
+} from './DocumentBlocks';
 
 export const NordicTemplate: React.FC<TemplateComponentProps> = ({ quote }) => {
   const vm = deriveTemplateViewModel(quote, '#10b981', 0.48, 84);
   const { t, accent, logoMaxWidth, logoAlignment, numberLabel, date2Label, toLabel } = vm;
 
   return (
-    <div className="text-neutral-800 bg-[#fafafa] font-sans text-xs leading-relaxed p-9 w-[794px] min-w-[794px] max-w-[794px] min-h-[1123px] mx-auto box-border flex flex-col justify-between">
+    <div
+      style={{
+        width: `${vm.pageWidthPx}px`,
+        minWidth: `${vm.pageWidthPx}px`,
+        maxWidth: `${vm.pageWidthPx}px`,
+        minHeight: `${vm.pageMinHeightPx}px`,
+      }}
+      className="text-neutral-800 bg-[#fafafa] font-sans text-xs leading-relaxed p-9 mx-auto box-border flex flex-col justify-between"
+    >
       <div>
         {/* Soft Nordic Header */}
-        <div data-pdf-block="header" className="bg-white px-5 py-3.5 rounded-2xl border border-neutral-200/80 mb-4 flex flex-row justify-center items-center">
+        <div data-pdf-block="header" className="bg-white px-5 py-3.5 rounded-2xl border border-neutral-200/80 mb-4 flex flex-col justify-center items-center">
           <span
             className="inline-block px-4 py-1 rounded-full text-white text-xs font-mono uppercase tracking-widest font-semibold"
             style={{ backgroundColor: accent }}
           >
             {quote.meta.title || vm.defaultTitle}
           </span>
+          <DocumentTypeMetaStrip vm={vm} />
         </div>
 
         {/* From & Quote To Side by Side */}
         <div data-pdf-block="parties" className="grid grid-cols-2 gap-4 mb-4">
           {/* From Card */}
           <div className="min-w-0 bg-white p-4 rounded-2xl border border-neutral-200/80">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">{t.from}</span>
+            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block mb-1.5">{vm.fromLabel}</span>
             <div className={logoAlignment === 'left' ? 'flex flex-row items-start gap-3' : 'space-y-1.5'}>
               <DocumentLogo
                 logoUrl={quote.branding.logoUrl}
@@ -92,6 +107,7 @@ export const NordicTemplate: React.FC<TemplateComponentProps> = ({ quote }) => {
                   <td className="py-3.5 px-4">
                     <p className="font-semibold text-neutral-900">{item.description || 'Item description'}</p>
                     {item.details && <p className="text-[11px] text-neutral-500 mt-0.5">{item.details}</p>}
+                    <DocumentLineItemCodes item={item} />
                   </td>
                   <td className="py-3.5 px-4 text-right font-mono text-neutral-600">
                     {item.quantity} {item.unit && <span className="text-[10px] text-neutral-400">{item.unit}</span>}
@@ -162,12 +178,12 @@ export const NordicTemplate: React.FC<TemplateComponentProps> = ({ quote }) => {
           className="bg-white px-5 py-3.5 rounded-2xl border border-neutral-200/80 flex flex-wrap justify-between items-center gap-x-6 gap-y-1 font-mono text-[11px] text-neutral-500"
         >
           <span><span className="font-sans text-neutral-400">{numberLabel}:</span> <span className="font-bold text-neutral-900">{quote.meta.quoteNumber}</span></span>
-          <span><span className="font-sans text-neutral-400">{t.date}:</span> {quote.meta.issueDate}</span>
-          {quote.meta.validUntil && (
-            <span><span className="font-sans text-neutral-400">{date2Label}:</span> {quote.meta.validUntil}</span>
+          <span><span className="font-sans text-neutral-400">{vm.date1Label}:</span> {vm.formattedIssueDate}</span>
+          {vm.showSecondaryDate && vm.formattedSecondaryDate && (
+            <span><span className="font-sans text-neutral-400">{date2Label}:</span> {vm.formattedSecondaryDate}</span>
           )}
           {quote.meta.poNumber && (
-            <span><span className="font-sans text-neutral-400">{t.poNumber}:</span> {quote.meta.poNumber}</span>
+            <span><span className="font-sans text-neutral-400">{vm.secondaryRefLabel}:</span> {quote.meta.poNumber}</span>
           )}
         </div>
       </div>

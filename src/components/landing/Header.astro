@@ -6,22 +6,26 @@ const TOOL_ITEMS = [
   {
     label: 'Invoice',
     description: 'Bill clients & track balance due',
-    href: '/#editor',
+    docType: 'invoice',
+    href: '/?type=invoice#editor',
   },
   {
     label: 'Quote',
     description: 'Price scope before work begins',
-    href: '/#editor',
+    docType: 'quote',
+    href: '/?type=quote#editor',
   },
   {
     label: 'Estimate',
     description: 'Itemized project cost breakdown',
-    href: '/#editor',
+    docType: 'estimate',
+    href: '/?type=estimate#editor',
   },
   {
     label: 'Receipt',
     description: 'Clean payment confirmation record',
-    href: '/#editor',
+    docType: 'receipt',
+    href: '/?type=receipt#editor',
   },
 ];
 ---
@@ -74,6 +78,7 @@ const TOOL_ITEMS = [
                 <li>
                   <a
                     href={item.href}
+                    data-select-doc-type={item.docType}
                     class="header-tools-item flex flex-col px-3 py-2 rounded-lg hover:bg-(--color-desk) dark:hover:bg-white/5 transition-colors duration-150"
                   >
                     <span class="text-[13px] font-semibold text-(--color-ink-warm) dark:text-[#F5F2EC]">
@@ -115,7 +120,8 @@ const TOOL_ITEMS = [
 
         <!-- Single Primary Header Button -->
         <a
-          href="/#editor"
+          href="/?type=invoice#editor"
+          data-select-doc-type="invoice"
           class="header-cta-btn inline-flex items-center justify-center min-h-[38px] px-4 py-2 text-xs font-semibold text-(--color-accent-ink) bg-(--color-accent) rounded-full whitespace-nowrap leading-none shrink-0 select-none"
         >
           Start an invoice
@@ -229,6 +235,7 @@ const TOOL_ITEMS = [
                 <li>
                   <a
                     href={item.href}
+                    data-select-doc-type={item.docType}
                     class="mobile-nav-link min-h-[48px] px-3 py-2 rounded-lg flex flex-col items-start justify-center gap-0.5 text-sm font-medium text-(--color-body-warm) dark:text-[#B8B2A6] hover:bg-black/5 dark:hover:bg-white/5 hover:text-(--color-ink-warm) dark:hover:text-[#F5F2EC] transition-colors"
                   >
                     <span class="font-semibold text-(--color-ink-warm) dark:text-[#F5F2EC]">{item.label}</span>
@@ -285,7 +292,8 @@ const TOOL_ITEMS = [
       </div>
 
       <a
-        href="/#editor"
+        href="/?type=invoice#editor"
+        data-select-doc-type="invoice"
         class="mobile-nav-link w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-(--color-accent-ink) bg-(--color-accent) hover:bg-(--color-accent-hover) active:scale-[0.97] rounded-full transition-[background-color,transform] duration-150 ease-(--ease-out-expo) leading-none select-none"
       >
         Start an invoice

@@ -81,7 +81,8 @@ const SAMPLE_ROWS = [
         <!-- 3. Buttons Row -->
         <div class="hero-stagger-2 mt-7 w-full flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-3.5">
           <a
-            href="#editor"
+            href="/?type=invoice#editor"
+            data-select-doc-type="invoice"
             class="hero-primary-btn group w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-(--color-accent-ink) bg-(--color-accent) rounded-full whitespace-nowrap select-none"
           >
             <span>Start an invoice</span>
@@ -102,14 +103,15 @@ const SAMPLE_ROWS = [
           </a>
 
           <a
-            href="#editor"
+            href="/?type=quote#editor"
+            data-select-doc-type="quote"
             class="hero-secondary-btn w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-(--color-ink-warm) dark:text-[#F5F2EC] bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-[#2D2B27] rounded-full whitespace-nowrap select-none"
           >
             Start a quote
           </a>
 
           <a
-            href="#features"
+            href="#tool-catalog"
             class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-1.5 py-2 text-sm font-medium text-(--color-body-warm) dark:text-[#B8B2A6] hover:text-(--color-ink-warm) dark:hover:text-[#F5F2EC] underline decoration-(--color-hairline-warm) dark:decoration-[#3B3833] hover:decoration-current underline-offset-4 whitespace-nowrap transition-colors duration-150"
           >
             See all document types

@@ -15,7 +15,9 @@ import type { PdfExportStatus } from '../../hooks/usePdfExport';
 import { DownloadPdfButton } from './DownloadPdfButton';
 import { PostDownloadBar } from './PostDownloadBar';
 import { usePanZoomViewport } from '../../hooks/usePanZoomViewport';
-import { getDocumentType } from '../../utils/documentMode';
+import { getDocumentType, isInvoiceStyleType } from '../../utils/documentMode';
+import { getDocumentTypeConfig } from '../../data/documentTypes';
+import { getPaperDimensionsPx } from './templates/templateViewModel';
 import { restoreFocus } from '../ui/focusUtils';
 
 interface PdfViewerModalProps {
@@ -32,8 +34,6 @@ interface PdfViewerModalProps {
   onDismissPostDownload: () => void;
 }
 
-const A4_WIDTH_PX = 794;
-
 export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
   isOpen,
   onClose,
@@ -47,7 +47,12 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
   onSwitchType,
   onDismissPostDownload,
 }) => {
-  const isInvoice = getDocumentType(quote) === 'invoice';
+  const docType = getDocumentType(quote);
+  const docCfg = getDocumentTypeConfig(docType);
+  const isInvoice = isInvoiceStyleType(docType);
+  const paper = getPaperDimensionsPx(quote.paperSize);
+  const paperWidthPx = paper.widthPx;
+  const paperHeightPx = paper.heightPx;
 
   const {
     viewportRef,
@@ -60,7 +65,11 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
     resetToFit,
     zoomBy,
     viewportHandlers,
-  } = usePanZoomViewport({ isOpen });
+  } = usePanZoomViewport({
+    isOpen,
+    a4WidthPx: paperWidthPx,
+    a4HeightPx: paperHeightPx,
+  });
 
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -136,7 +145,7 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
               </h2>
 
               <p className="text-[10px] text-(--color-body-dark) font-mono truncate">
-                {quote.meta.title || (getDocumentType(quote) === 'invoice' ? 'INVOICE' : 'QUOTATION')} · {quote.to.name || 'Client Draft'}
+                {quote.meta.title || docCfg.defaultTitle} · {quote.to.name || 'Client Draft'}
               </p>
             </div>
           </div>
@@ -314,9 +323,9 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
             transform: `translate3d(${pan.x}px, ${pan.y}px, 0px) scale(${scale})`,
             transformOrigin: '0 0',
             transition: isTransitioning ? 'transform 0.22s cubic-bezier(0.16, 1, 0.3, 1)' : 'none',
-            width: `${A4_WIDTH_PX}px`,
-            minWidth: `${A4_WIDTH_PX}px`,
-            maxWidth: `${A4_WIDTH_PX}px`,
+            width: `${paperWidthPx}px`,
+            minWidth: `${paperWidthPx}px`,
+            maxWidth: `${paperWidthPx}px`,
             position: 'absolute',
             top: 0,
             left: 0,

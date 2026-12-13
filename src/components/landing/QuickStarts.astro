@@ -94,6 +94,7 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
           <a
             href={resolveQuickStartHref(item)}
             data-quickstart-type={item.documentType}
+            data-select-doc-type={item.documentType}
             style={`background-color: ${tint.bg}; border-color: ${tint.border}; --thumb-tilt: ${tilt.rest}; --thumb-tilt-hover: ${tilt.hover};`}
             class={`qs-bento-card group relative overflow-hidden rounded-2xl border grid grid-cols-[minmax(0,1fr)_136px] sm:grid-cols-[minmax(0,1fr)_225px] lg:grid-cols-[minmax(0,1fr)_290px] xl:grid-cols-[minmax(0,1fr)_310px] items-stretch gap-[var(--space-3)] p-[var(--space-4)] md:p-5 min-h-[196px] md:min-h-[364px] min-w-0 select-none ${spanClass}`}
           >
@@ -159,6 +160,7 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
         <a
           href={resolveQuickStartHref(item)}
           data-quickstart-type={item.documentType}
+          data-select-doc-type={item.documentType}
           style={`background-color: ${tint.bg}; border-color: ${tint.border}; --thumb-tilt: ${tilt.rest}; --thumb-tilt-hover: ${tilt.hover};`}
           class={`qs-bento-card group relative overflow-hidden rounded-2xl border flex flex-col justify-between p-[var(--space-3)] sm:p-[var(--space-4)] min-h-[164px] md:min-h-[176px] min-w-0 select-none ${spanClass}`}
         >
@@ -323,20 +325,46 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
     const cards = Array.from(document.querySelectorAll(".qs-bento-card"));
     if (cards.length === 0) return;
 
-    let lastType = null;
+    function mapToQuickStartBucket(rawType) {
+      if (!rawType) return null;
+      if (
+        rawType === "invoice" ||
+        rawType === "tax-invoice" ||
+        rawType === "proforma-invoice" ||
+        rawType === "commercial-invoice"
+      ) {
+        return "invoice";
+      }
+      if (rawType === "quote" || rawType === "quotation") return "quote";
+      if (rawType === "estimate") return "estimate";
+      if (rawType === "receipt") return "receipt";
+      if (rawType === "purchase-order") return "purchase-order";
+      if (rawType === "credit-note" || rawType === "payment-reminder") {
+        return "credit-note";
+      }
+      return null;
+    }
+
+    function applyLastUsedBadge(bucket) {
+      cards.forEach((c) => {
+        const badge = c.querySelector("[data-last-used-badge]");
+        if (!badge) return;
+        badge.hidden = c.getAttribute("data-quickstart-type") !== bucket;
+      });
+    }
+
+    let lastType;
     try {
       const preferred = window.localStorage.getItem(
         "quote_preferred_document_type",
       );
-      if (preferred === "invoice" || preferred === "quotation") {
-        lastType = preferred === "quotation" ? "quote" : "invoice";
-      } else {
+      lastType = mapToQuickStartBucket(preferred);
+      if (!lastType) {
         const historyRaw = window.localStorage.getItem("quote_history_list");
         if (historyRaw) {
           const parsed = JSON.parse(historyRaw);
           if (Array.isArray(parsed) && parsed.length > 0 && parsed[0]) {
-            lastType =
-              parsed[0].documentType === "invoice" ? "invoice" : "quote";
+            lastType = mapToQuickStartBucket(parsed[0].documentType);
           }
         }
       }
@@ -344,15 +372,15 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
       lastType = null;
     }
 
-    if (!lastType) return;
-    const match = cards.find(
-      (c) => c.getAttribute("data-quickstart-type") === lastType,
-    );
-    if (!match) return;
-    const badge = match.querySelector("[data-last-used-badge]");
-    if (badge) {
-      badge.hidden = false;
+    if (lastType) {
+      applyLastUsedBadge(lastType);
     }
+
+    window.addEventListener("quote-select-document-type", (e) => {
+      const docType = e && e.detail ? e.detail.documentType : null;
+      const bucket = mapToQuickStartBucket(docType);
+      if (bucket) applyLastUsedBadge(bucket);
+    });
   })();
 
   // 2. IntersectionObserver entrance (60ms stagger, once, content always visible if JS fails)
