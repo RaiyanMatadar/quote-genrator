@@ -560,7 +560,15 @@ export function useQuoteDocument() {
       savePreferredCountry(profile.code, profile.defaultSubRegionCode);
       savePreferredCurrency(profile.defaultCurrency);
 
-      setQuote((prev) => applyCountryProfileToQuote(prev, profile, { updateCurrency: true }));
+      setQuote((prev) =>
+        applyCountryProfileToQuote(prev, profile, {
+          clientCountryCode: '',
+          placeOfSupplyCode: '',
+          taxTreatment: 'domestic',
+          supplyScope: 'intra',
+          updateCurrency: true,
+        })
+      );
       setSaveStatus('Saving...');
       addToast(`Applied ${profile.name} (${profile.taxSystemName}) rules`, 'info');
     },
@@ -669,6 +677,91 @@ export function useQuoteDocument() {
       setSaveStatus('Saving...');
     },
     [countryProfile]
+  );
+
+  const changeClientLocation = useCallback(
+    (selection: string) => {
+      const profile = countryProfile;
+      if (!profile) return;
+
+      if (selection === 'INTERNATIONAL') {
+        setQuote((prev) =>
+          applyCountryProfileToQuote(prev, profile, {
+            clientCountryCode: 'INTL',
+            placeOfSupplyCode: '',
+            taxTreatment: 'cross-border-export-zero-rated',
+            updateCurrency: false,
+          })
+        );
+      } else if (selection === 'EU_B2B') {
+        setQuote((prev) =>
+          applyCountryProfileToQuote(prev, profile, {
+            clientCountryCode: 'EU_B2B',
+            placeOfSupplyCode: '',
+            taxTreatment: 'intra-eu-reverse-charge',
+            updateCurrency: false,
+          })
+        );
+      } else if (selection === 'DOMESTIC' || selection === 'SAME_SUBREGION' || !selection) {
+        setQuote((prev) =>
+          applyCountryProfileToQuote(prev, profile, {
+            clientCountryCode: '',
+            placeOfSupplyCode: '',
+            supplyScope: 'intra',
+            taxTreatment: 'domestic',
+            updateCurrency: false,
+          })
+        );
+      } else {
+        setQuote((prev) =>
+          applyCountryProfileToQuote(prev, profile, {
+            clientCountryCode: '',
+            placeOfSupplyCode: selection,
+            taxTreatment: 'domestic',
+            updateCurrency: false,
+          })
+        );
+      }
+      setSaveStatus('Saving...');
+    },
+    [countryProfile]
+  );
+
+  const changeFallbackTax = useCallback(
+    (taxName: string, taxRate: number) => {
+      const prev = quoteRef.current;
+      const nextTaxes = [
+        {
+          id: prev.financials.taxes[0]?.id || 'tax-fallback-1',
+          name: taxName || 'Tax / VAT',
+          rate: taxRate,
+          amount: 0,
+        },
+      ];
+      const nextFinancials = computeFinancials(
+        prev.items,
+        prev.financials.discountType,
+        prev.financials.discountValue,
+        nextTaxes,
+        prev.financials.shipping,
+        prev.financials.amountPaid,
+        prev.currency,
+        {
+          taxMode: prev.financials.taxMode,
+          roundingMode: prev.financials.roundingMode,
+          reverseCharge: prev.financials.reverseCharge,
+          withholdingRate: prev.financials.withholdingRate,
+          lateFee: prev.financials.lateFee,
+        }
+      );
+      updateQuote({
+        ...prev,
+        taxTreatment: 'domestic',
+        clientCountryCode: undefined,
+        financials: nextFinancials,
+      });
+    },
+    [updateQuote]
   );
 
   const changeSupplyScope = useCallback(
@@ -809,6 +902,8 @@ export function useQuoteDocument() {
     changeClientCountry,
     changePlaceOfSupply,
     changeTaxTreatment,
+    changeClientLocation,
+    changeFallbackTax,
     changeSubRegion,
     dismissUnsettledSubRegionPrompt,
     changeSupplyScope,

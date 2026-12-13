@@ -1,5 +1,5 @@
 import type { DateFormatStyle, DocumentType, PaperSize, QuoteData, TaxMode, VerificationStatus } from '../../types/quote';
-import type { ChecklistItemResult, CountryProfile, CountryTaxPreset } from './types';
+import type { ChecklistItemResult, CountryProfile, CountryTaxPreset, SubRegionOption } from './types';
 import {
   getCountryDisplayName,
   getCurrencyForIsoCountry,
@@ -28,6 +28,8 @@ export interface CompactCountrySpec {
   withholdingLabel?: string;
   formalTaxInvoiceTitle?: string;
   hasNoGeneralSalesTax?: boolean;
+  subRegionLabel?: string;
+  subRegions?: SubRegionOption[];
   eInvoicingMandatory?: boolean;
   eInvoicingNote?: string;
   effectiveFrom: string;
@@ -114,6 +116,8 @@ export function buildCompactCountryProfile(spec: CompactCountrySpec): CountryPro
     defaultRoundingMode: 'per-invoice',
     defaultTaxes,
     taxRatePresets: presets,
+    subRegionLabel: spec.subRegionLabel,
+    subRegions: spec.subRegions,
     supportsReverseCharge: spec.supportsReverseCharge ?? Boolean(spec.isEuMember),
     reverseChargeWording:
       spec.reverseChargeWording ||

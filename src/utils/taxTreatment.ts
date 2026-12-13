@@ -62,6 +62,21 @@ export function resolveCrossBorderTreatment(
         name: t.name,
         rate: t.rate,
       }));
+    } else if (seller === 'CA' && input.placeOfSupplyCode) {
+      const clientProv = input.sellerProfile.subRegions?.find(
+        (sr) => sr.code === input.placeOfSupplyCode
+      );
+      if (clientProv) {
+        rawTaxes = clientProv.taxes;
+      }
+    } else if (
+      seller === 'US' &&
+      input.placeOfSupplyCode &&
+      input.sellerSubRegionCode &&
+      input.placeOfSupplyCode !== input.sellerSubRegionCode
+    ) {
+      // Out-of-state US sale: check nexus locally, default 0%
+      rawTaxes = [{ name: 'Out-of-state Sales Tax (Check Nexus)', rate: 0 }];
     }
 
     return {
@@ -78,7 +93,8 @@ export function resolveCrossBorderTreatment(
     };
   }
 
-  const bothEu = EU_MEMBER_CODES.has(seller) && EU_MEMBER_CODES.has(client);
+  const bothEu =
+    EU_MEMBER_CODES.has(seller) && (client === 'EU_B2B' || EU_MEMBER_CODES.has(client));
   const chosen = input.requestedTreatment;
 
   if (chosen === 'intra-eu-reverse-charge' || chosen === 'cross-border-reverse-charge') {

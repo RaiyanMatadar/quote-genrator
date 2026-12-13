@@ -6,7 +6,6 @@ import type {
   PaymentTermsPreset,
   QuoteData,
   SupplyScope,
-  TaxTreatment,
 } from '../../types/quote';
 import { LogoUploader } from './LogoUploader';
 import { LineItemsEditor } from './LineItemsEditor';
@@ -15,6 +14,8 @@ import { PartyDetailsCard } from './PartyDetailsCard';
 import type { PartyFields } from './PartyDetailsCard';
 import { FinancialSummaryCard } from './FinancialSummaryCard';
 import { CountryCompliancePanel } from './CountryCompliancePanel';
+import { TaxLocationCard } from './TaxLocationCard';
+import type { CountrySource } from '../../hooks/useQuoteDocument';
 import { computeFinancials } from '../../utils/calculations';
 import { buildIndiaGstRows } from '../../utils/taxEngine';
 import { getDocumentType, getPaymentStatus } from '../../utils/documentMode';
@@ -26,9 +27,6 @@ import {
 } from '../../data/documentTypes';
 import { SUPPORTED_LANGUAGES } from '../../data/translations';
 import type { CountryProfile, CountryTaxPreset } from '../../data/countries/types';
-import { validateSoftTaxId } from '../../data/countries/types';
-import { COUNTRY_SUMMARIES } from '../../data/countries/index';
-import { EU_MEMBER_CODES } from '../../data/countries/iso3166';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
 import type { PdfExportStatus } from '../../hooks/usePdfExport';
 import type { ValidationErrorsMap } from '../../utils/pdfValidation';
@@ -39,7 +37,6 @@ import {
   CreditCard,
   FileText,
   Receipt,
-  MapPin,
   Package,
 } from 'lucide-react';
 
@@ -89,6 +86,7 @@ const editorInput = `${editorInputChrome} text-xs px-2.5 py-1`;
 interface QuoteEditorProps {
   quote: QuoteData;
   countryProfile: CountryProfile | null;
+  countrySource?: CountrySource;
   nextDocNumber?: string;
   ui: SiteUiDictionary;
   validationErrors?: ValidationErrorsMap;
@@ -98,9 +96,8 @@ interface QuoteEditorProps {
   onDocumentTypeChange: (nextType: DocumentType) => void;
   onSubRegionChange: (subRegionCode: string) => void;
   onSupplyScopeChange: (scope: SupplyScope) => void;
-  onClientCountryChange?: (countryCode: string) => void;
-  onPlaceOfSupplyChange?: (code: string) => void;
-  onTaxTreatmentChange?: (treatment: TaxTreatment) => void;
+  onClientLocationChange: (selection: string) => void;
+  onFallbackTaxChange: (taxName: string, taxRate: number) => void;
   onLogoUploaded?: (format: string) => void;
   onDownloadPdf: () => void;
 }
@@ -108,6 +105,7 @@ interface QuoteEditorProps {
 export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
   quote,
   countryProfile,
+  countrySource,
   nextDocNumber,
   ui,
   validationErrors,
@@ -117,9 +115,8 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
   onDocumentTypeChange,
   onSubRegionChange,
   onSupplyScopeChange,
-  onClientCountryChange,
-  onPlaceOfSupplyChange,
-  onTaxTreatmentChange,
+  onClientLocationChange,
+  onFallbackTaxChange,
   onLogoUploaded,
   onDownloadPdf,
 }) => {
@@ -233,13 +230,6 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
   );
   const paymentStatusLabel = ui[PAYMENT_STATUS_LABEL_KEY[paymentStatus]];
 
-  const sellerTaxIdWarning =
-    countryProfile &&
-      quote.from.taxId.trim() &&
-      !validateSoftTaxId(quote.from.taxId, countryProfile.taxIdPattern)
-      ? `Expected format: ${countryProfile.taxIdFormatHint}`
-      : null;
-
   const hasTypeSpecificBlock =
     cfg.features.showInvoiceReference ||
     cfg.features.showPaymentMethod ||
@@ -258,27 +248,26 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
   const instantPlaceholder = countryProfile?.localPaymentFields.instantPayPlaceholder;
   const showIban = countryProfile ? countryProfile.localPaymentFields.showIban : true;
 
-  const quickPick = (active: boolean) =>
+    const quickPick = (active: boolean) =>
     `min-h-9 md:min-h-8 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-colors cursor-pointer ${active
       ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm) shadow-whisper'
       : 'text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)'
     }`;
 
-  const scopePick = (active: boolean) =>
-    `px-2.5 py-2 md:py-1 rounded-lg font-semibold cursor-pointer ${active
-      ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm)'
-      : 'text-(--color-body-warm) dark:text-(--color-body-dark)'
-    }`;
-
   return (
     <div className="@container space-y-2 md:space-y-3 text-xs text-(--color-body-warm) dark:text-(--color-body-dark) [&_select]:min-h-10 md:[&_select]:min-h-8">
-      {/* 0. Document Type & Country Tax Region Bar */}
-      <div className={`${editorCard} space-y-3`}>
+      {/* 0. Document Type Bar */}
+      <div className={`${editorCard} space-y-2.5`}>
         <div className="flex flex-col @2xl:flex-row @2xl:items-center justify-between gap-3">
-          <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
             <span className="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) block">
               {ui.docTypeLabel}
             </span>
+            {cfg.disclaimer && (
+              <span className="text-[11px] font-medium text-(--color-warning-deep) dark:text-(--color-warning-dark) bg-(--color-warning-soft) dark:bg-(--color-warning-soft-dark) px-2.5 py-0.5 rounded-full">
+                {cfg.disclaimer}
+              </span>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2 w-full @2xl:w-auto @2xl:shrink-0">
@@ -328,164 +317,20 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
             </select>
           </div>
         </div>
-
-        <div className="pt-3 border-t border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-soft) space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2 min-w-0">
-              {countryProfile?.subRegions && (
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <MapPin className="w-3.5 h-3.5 text-(--color-accent) dark:text-(--color-accent-text-dark) shrink-0" aria-hidden="true" />
-                  <label htmlFor="subregion-select" className="sr-only">
-                    {countryProfile.subRegionLabel || 'State / Province'}
-                  </label>
-                  <select
-                    id="subregion-select"
-                    value={quote.subRegionCode || ''}
-                    onChange={(e) => onSubRegionChange(e.target.value)}
-                    className="min-w-0 max-w-[230px] text-[11px] rounded-lg"
-                  >
-                    {!countryProfile.defaultSubRegionCode && (
-                      <option value="">
-                        Select {countryProfile.subRegionLabel || 'State / Province'}...
-                      </option>
-                    )}
-                    {countryProfile.subRegions.map((sr) => (
-                      <option key={sr.code} value={sr.code}>
-                        {sr.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-
-              {countryProfile?.supportsSupplyScope && countryProfile.subRegions && onPlaceOfSupplyChange && (
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <label htmlFor="place-of-supply-select" className="text-[11px] font-medium whitespace-nowrap">
-                    Place of supply:
-                  </label>
-                  <select
-                    id="place-of-supply-select"
-                    value={quote.placeOfSupplyCode || ''}
-                    onChange={(e) => onPlaceOfSupplyChange(e.target.value)}
-                    className="min-w-0 max-w-[200px] text-[11px] rounded-lg"
-                  >
-                    <option value="">Same state / toggle below</option>
-                    {countryProfile.subRegions.map((sr) => (
-                      <option key={sr.code} value={sr.code}>
-                        {sr.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-
-              {countryProfile?.supportsSupplyScope && (
-                <div className="inline-flex flex-wrap rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) p-0.5 text-[11px]">
-                  <button
-                    type="button"
-                    aria-pressed={(quote.supplyScope ?? 'intra') === 'intra'}
-                    onClick={() => onSupplyScopeChange('intra')}
-                    className={scopePick((quote.supplyScope ?? 'intra') === 'intra')}
-                  >
-                    Intra-state (CGST+SGST)
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={quote.supplyScope === 'inter'}
-                    onClick={() => onSupplyScopeChange('inter')}
-                    className={scopePick(quote.supplyScope === 'inter')}
-                  >
-                    Inter-state (IGST)
-                  </button>
-                </div>
-              )}
-
-              {onClientCountryChange && (
-                <div className="flex flex-wrap items-center gap-1.5 min-w-0 max-w-full">
-                  <label htmlFor="client-country-select" className="text-[11px] font-medium whitespace-nowrap">
-                    Client country:
-                  </label>
-                  <select
-                    id="client-country-select"
-                    aria-label="Client Country for Tax Treatment"
-                    value={quote.clientCountryCode || ''}
-                    onChange={(e) => onClientCountryChange(e.target.value)}
-                    className="min-w-0 w-full sm:w-auto max-w-full sm:max-w-[190px] text-[11px] rounded-lg truncate"
-                  >
-                    <option value="">
-                      Same as seller ({countryProfile?.code || quote.countryCode})
-                    </option>
-                    {COUNTRY_SUMMARIES.filter((c) => c.code !== 'GENERIC').map((c) => (
-                      <option key={c.code} value={c.code} suppressHydrationWarning>
-                        {c.name} ({c.code})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-            </div>
-
-            {cfg.disclaimer && (
-              <span className="text-[11px] font-medium text-(--color-warning-deep) dark:text-(--color-warning-dark) bg-(--color-warning-soft) dark:bg-(--color-warning-soft-dark) px-2.5 py-1 rounded-full">
-                {cfg.disclaimer}
-              </span>
-            )}
-          </div>
-
-          {onTaxTreatmentChange &&
-            quote.clientCountryCode &&
-            quote.clientCountryCode !== (countryProfile?.code || quote.countryCode) &&
-            quote.clientCountryCode !== 'GENERIC' && (
-              <div
-                role="region"
-                aria-label="Cross-border tax treatment"
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-(--color-warning)/40 bg-(--color-warning-soft)/65 dark:bg-(--color-warning-soft-dark) px-3 py-2 text-[11px]"
-              >
-                <span className="font-medium text-(--color-warning-deep) dark:text-(--color-warning-dark)">
-                  {quote.taxTreatment === 'needs-user-choice'
-                    ? `Cross-border supply (${countryProfile?.code || quote.countryCode} -> ${quote.clientCountryCode}): select tax treatment:`
-                    : `Cross-border (${countryProfile?.code || quote.countryCode} -> ${quote.clientCountryCode}):`}
-                </span>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {(() => {
-                    const sellerCode = (countryProfile?.code || quote.countryCode || '').toUpperCase();
-                    const clientCode = quote.clientCountryCode.toUpperCase();
-                    const bothEu = EU_MEMBER_CODES.has(sellerCode) && EU_MEMBER_CODES.has(clientCode);
-                    const rcValue: TaxTreatment = bothEu
-                      ? 'intra-eu-reverse-charge'
-                      : 'cross-border-reverse-charge';
-                    const options: Array<{ value: TaxTreatment; label: string }> = [
-                      { value: 'cross-border-export-zero-rated', label: 'Export Zero-Rated (0%)' },
-                      {
-                        value: rcValue,
-                        label: bothEu ? 'Intra-EU Reverse Charge (0%)' : 'Reverse Charge (0%)',
-                      },
-                      { value: 'cross-border-seller-tax', label: 'Charge Seller Tax' },
-                    ];
-                    return options.map((opt) => {
-                      const active = quote.taxTreatment === opt.value;
-                      return (
-                        <button
-                          key={opt.value}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => onTaxTreatmentChange(opt.value)}
-                          className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer border transition-colors ${
-                            active
-                              ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm) border-transparent'
-                              : 'bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft)'
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      );
-                    });
-                  })()}
-                </div>
-              </div>
-            )}
-        </div>
       </div>
+
+      {/* Unified Tax & Location Card */}
+      <TaxLocationCard
+        quote={quote}
+        countryProfile={countryProfile}
+        countrySource={countrySource}
+        onSubRegionChange={onSubRegionChange}
+        onClientLocationChange={onClientLocationChange}
+        onFallbackTaxChange={onFallbackTaxChange}
+        onTaxIdChange={(party, value) =>
+          party === 'from' ? updateFromField('taxId', value) : updateToField('taxId', value)
+        }
+      />
       {/* 1. Header & Logo */}
       <div className={`${editorCard} @container`}>
         <div className="grid grid-cols-1 @xl:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] gap-3 items-start">
@@ -834,10 +679,8 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
       title={cfg.partyLabels.fromLabel}
       icon={<Building className="w-3.5 h-3.5 shrink-0" />}
       namePlaceholder={cfg.partyLabels.fromPlaceholder}
-      taxIdLabel={countryProfile?.taxIdLabel}
-      taxIdPlaceholder={countryProfile?.taxIdPlaceholder}
       addressPlaceholder={countryProfile?.addressHint}
-      taxIdSoftWarning={sellerTaxIdWarning}
+      hideTaxId
       ui={ui}
       party={quote.from}
       nameError={validationErrors?.fromName}
@@ -851,9 +694,8 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
       title={cfg.partyLabels.toLabel}
       icon={<User className="w-3.5 h-3.5 shrink-0" />}
       namePlaceholder={cfg.partyLabels.toPlaceholder}
-      taxIdLabel={countryProfile?.taxIdLabel}
-      taxIdPlaceholder={countryProfile?.taxIdPlaceholder}
       addressPlaceholder={countryProfile?.addressHint}
+      hideTaxId
       ui={ui}
       party={quote.to}
       nameError={validationErrors?.toName}

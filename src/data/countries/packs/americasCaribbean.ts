@@ -5,10 +5,26 @@ import type { CountryProfile } from '../types';
 const VERIFIED_DATE = '2026-12-13';
 const PWC_BASE = 'https://taxsummaries.pwc.com/';
 
+const BRAZIL_STATES = [
+  ['AC', 'Acre'], ['AL', 'Alagoas'], ['AP', 'Amapá'], ['AM', 'Amazonas'], ['BA', 'Bahia'],
+  ['CE', 'Ceará'], ['DF', 'Distrito Federal'], ['ES', 'Espírito Santo'], ['GO', 'Goiás'],
+  ['MA', 'Maranhão'], ['MT', 'Mato Grosso'], ['MS', 'Mato Grosso do Sul'], ['MG', 'Minas Gerais'],
+  ['PA', 'Pará'], ['PB', 'Paraíba'], ['PR', 'Paraná'], ['PE', 'Pernambuco'], ['PI', 'Piauí'],
+  ['RJ', 'Rio de Janeiro'], ['RN', 'Rio Grande do Norte'], ['RS', 'Rio Grande do Sul'],
+  ['RO', 'Rondônia'], ['RR', 'Roraima'], ['SC', 'Santa Catarina'], ['SP', 'São Paulo'],
+  ['SE', 'Sergipe'], ['TO', 'Tocantins'],
+].map(([code, name]) => ({
+  code: `BR-${code}`,
+  name: `${name} (${code})`,
+  taxes: [],
+}));
+
 export const AMERICAS_CARIBBEAN_SPECS: Record<string, CompactCountrySpec> = {
   BR: {
     code: 'BR', status: 'secondary', taxSystemName: 'Brazil Multi-Tax (ICMS/ISS/PIS/COFINS — Manual)', standardRate: 0,
     hasNoGeneralSalesTax: false,
+    subRegionLabel: 'State',
+    subRegions: BRAZIL_STATES,
     presets: [
       { label: 'Enter local rate manually (0% default)', rate: 0, taxName: 'ICMS / ISS' },
       { label: 'Example ISS Services (5%)', rate: 5, taxName: 'ISS' },

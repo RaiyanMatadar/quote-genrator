@@ -11,6 +11,9 @@ export default defineConfig({
   },
   site: 'https://quotegeneratorfree.com',
   trailingSlash: 'always',
+  server: {
+    allowedHosts: ['.trycloudflare.com'],
+  },
   integrations: [
     react(),
     sitemap({

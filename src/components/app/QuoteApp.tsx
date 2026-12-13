@@ -51,7 +51,6 @@ export const QuoteApp: React.FC = () => {
     quote,
     countryProfile,
     countrySource,
-    subRegionPromptDismissed,
     nextDocNumber,
     saveStatus,
     siteLanguage,
@@ -67,11 +66,9 @@ export const QuoteApp: React.FC = () => {
     confirmPendingTypeSwitch,
     cancelPendingTypeSwitch,
     changeCountry,
-    changeClientCountry,
-    changePlaceOfSupply,
-    changeTaxTreatment,
+    changeClientLocation,
+    changeFallbackTax,
     changeSubRegion,
-    dismissUnsettledSubRegionPrompt,
     changeSupplyScope,
     resetDocument,
     updateNextDocNumber,
@@ -281,9 +278,6 @@ export const QuoteApp: React.FC = () => {
         {/* Top Toolbar */}
         <Toolbar
           quote={quote}
-          countryProfile={countryProfile}
-          countrySource={countrySource}
-          subRegionPromptDismissed={subRegionPromptDismissed}
           ui={ui}
           siteLanguage={siteLanguage}
           historyDrafts={historyDrafts}
@@ -293,8 +287,6 @@ export const QuoteApp: React.FC = () => {
           onCountryChange={(code) => {
             void changeCountry(code);
           }}
-          onSubRegionChange={changeSubRegion}
-          onDismissSubRegionPrompt={dismissUnsettledSubRegionPrompt}
           onReset={handleResetDocument}
           onRefreshHistory={refreshHistory}
           onRestoreDraft={handleRestoreDraft}
@@ -356,6 +348,7 @@ export const QuoteApp: React.FC = () => {
             <QuoteEditor
               quote={quote}
               countryProfile={countryProfile}
+              countrySource={countrySource}
               nextDocNumber={nextDocNumber}
               ui={ui}
               validationErrors={validationErrors}
@@ -365,9 +358,8 @@ export const QuoteApp: React.FC = () => {
               onDocumentTypeChange={handleDocumentTypeChange}
               onSubRegionChange={changeSubRegion}
               onSupplyScopeChange={changeSupplyScope}
-              onClientCountryChange={changeClientCountry}
-              onPlaceOfSupplyChange={changePlaceOfSupply}
-              onTaxTreatmentChange={changeTaxTreatment}
+              onClientLocationChange={changeClientLocation}
+              onFallbackTaxChange={changeFallbackTax}
               onLogoUploaded={trackLogoUploaded}
               onDownloadPdf={triggerDownloadPdf}
             />

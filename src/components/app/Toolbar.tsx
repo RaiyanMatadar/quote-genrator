@@ -14,18 +14,13 @@ import {
 } from 'lucide-react';
 import { getDocumentType } from '../../utils/documentMode';
 import { getDocumentTypeConfig } from '../../data/documentTypes';
-import { COUNTRY_SUMMARIES, getCountrySummary, normalizeCountryCode } from '../../data/countries/index';
-import type { CountryProfile } from '../../data/countries/types';
-import type { CountrySource } from '../../hooks/useQuoteDocument';
+import { COUNTRY_SUMMARIES, normalizeCountryCode } from '../../data/countries/index';
 import type { SavedDraftSummary } from '../../utils/storage';
 import { ModernModal } from '../ui/ModernModal';
 import { HistoryModal } from './HistoryModal';
 
 interface ToolbarProps {
   quote: QuoteData;
-  countryProfile?: CountryProfile | null;
-  countrySource?: CountrySource;
-  subRegionPromptDismissed?: boolean;
   ui: SiteUiDictionary;
   siteLanguage: string;
   historyDrafts: SavedDraftSummary[];
@@ -33,8 +28,6 @@ interface ToolbarProps {
   onChange: (updated: QuoteData) => void;
   onCurrencyChange: (currency: string) => void;
   onCountryChange: (countryCode: string) => void;
-  onSubRegionChange?: (subRegionCode: string) => void;
-  onDismissSubRegionPrompt?: () => void;
   onReset: () => void;
   onRefreshHistory: () => void;
   onRestoreDraft: (id: string) => boolean;
@@ -55,9 +48,6 @@ function isTemplateId(value: string): value is Branding['templateId'] {
 
 export const Toolbar: React.FC<ToolbarProps> = React.memo(({
   quote,
-  countryProfile,
-  countrySource,
-  subRegionPromptDismissed,
   ui,
   siteLanguage,
   historyDrafts,
@@ -65,8 +55,6 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
   onChange,
   onCurrencyChange,
   onCountryChange,
-  onSubRegionChange,
-  onDismissSubRegionPrompt,
   onReset,
   onRefreshHistory,
   onRestoreDraft,
@@ -81,26 +69,6 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
   const docCfg = getDocumentTypeConfig(docType);
   const isInvoice = docCfg.quickStartType === 'invoice';
   const activeCountryCode = normalizeCountryCode(quote.countryCode || 'US');
-  const activeCountrySummary = getCountrySummary(activeCountryCode);
-  const showDetectedBanner = countrySource === 'timezone' || countrySource === 'language';
-  const showGenericPrompt =
-    countrySource === 'generic' ||
-    (activeCountryCode === 'GENERIC' && countrySource !== 'manual' && countrySource !== 'saved');
-  const showUnsettledSubRegionPrompt = Boolean(
-    countryProfile?.subRegions &&
-      countryProfile.subRegions.length > 0 &&
-      !quote.subRegionCode &&
-      !subRegionPromptDismissed &&
-      onSubRegionChange
-  );
-
-  const focusCountrySelector = () => {
-    const el = document.getElementById('country-region-select');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.focus();
-    }
-  };
 
   const openHistory = () => {
     onRefreshHistory();
@@ -253,91 +221,6 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
           </button>
         </div>
       </div>
-
-      {(showDetectedBanner || showGenericPrompt || showUnsettledSubRegionPrompt) && (
-        <div className="mt-2.5 pt-2.5 border-t border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-faint) flex flex-wrap items-center justify-between gap-2 text-[11px]">
-          {showGenericPrompt ? (
-            <div
-              role="status"
-              id="country-detection-banner"
-              className="flex flex-wrap items-center gap-2 rounded-lg bg-(--color-warning-soft) dark:bg-(--color-warning-soft-dark) text-(--color-warning-deep) dark:text-(--color-warning-dark) px-2.5 py-1 border border-(--color-warning)/40"
-            >
-              <span>Could not auto-detect your country (manual tax active).</span>
-              <button
-                type="button"
-                onClick={focusCountrySelector}
-                className="underline font-semibold cursor-pointer hover:opacity-80"
-              >
-                Pick a country
-              </button>
-            </div>
-          ) : showDetectedBanner ? (
-            <div
-              role="status"
-              id="country-detection-banner"
-              className="flex flex-wrap items-center gap-1.5 text-(--color-body-warm) dark:text-(--color-body-dark)"
-            >
-              <span>
-                Detected:{' '}
-                <strong className="font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)" suppressHydrationWarning>
-                  {countryProfile?.name || activeCountrySummary.name}
-                </strong>
-                .
-              </span>
-              <button
-                type="button"
-                onClick={focusCountrySelector}
-                className="underline font-semibold text-(--color-accent) dark:text-(--color-accent-text-dark) cursor-pointer hover:opacity-80"
-              >
-                Change
-              </button>
-            </div>
-          ) : (
-            <span />
-          )}
-
-          {showUnsettledSubRegionPrompt && countryProfile?.subRegions && onSubRegionChange && (
-            <div
-              role="region"
-              aria-label="Choose your state or province"
-              className="flex flex-wrap items-center gap-2 rounded-lg bg-(--color-surface-card)/70 dark:bg-(--color-surface-card-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) px-2.5 py-1 max-w-full"
-            >
-              <label
-                htmlFor="prompt-subregion-select"
-                className="text-(--color-ink-warm) dark:text-(--color-ink-dark) font-medium"
-              >
-                {countryProfile.code === 'IN'
-                  ? 'Select state/UT (or enter GSTIN below):'
-                  : `Pick ${countryProfile.subRegionLabel || 'state / province'}:`}
-              </label>
-              <select
-                id="prompt-subregion-select"
-                value=""
-                onChange={(e) => {
-                  if (e.target.value) onSubRegionChange(e.target.value);
-                }}
-                className="h-7 text-[11px] rounded-md border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) px-2 max-w-[180px] truncate"
-              >
-                <option value="">Choose...</option>
-                {countryProfile.subRegions.map((sr) => (
-                  <option key={sr.code} value={sr.code}>
-                    {sr.name}
-                  </option>
-                ))}
-              </select>
-              {onDismissSubRegionPrompt && (
-                <button
-                  type="button"
-                  onClick={onDismissSubRegionPrompt}
-                  className="text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) underline cursor-pointer"
-                >
-                  Skip
-                </button>
-              )}
-            </div>
-          )}
-        </div>
-      )}
 
       <ModernModal
         isOpen={showNewQuoteModal}

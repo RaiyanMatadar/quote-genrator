@@ -22,6 +22,7 @@ interface PartyDetailsCardProps {
   taxIdPlaceholder?: string;
   addressPlaceholder?: string;
   taxIdSoftWarning?: string | null;
+  hideTaxId?: boolean;
   ui: SiteUiDictionary;
   party: PartyFields;
   nameError?: string;
@@ -40,6 +41,7 @@ export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
   taxIdPlaceholder,
   addressPlaceholder,
   taxIdSoftWarning,
+  hideTaxId,
   ui,
   party,
   nameError,
@@ -150,8 +152,8 @@ export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
         />
 
 
-        {/* City & Tax ID */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        {/* City & Optional Tax ID */}
+        <div className={hideTaxId ? 'grid grid-cols-1 gap-2' : 'grid grid-cols-1 sm:grid-cols-2 gap-2'}>
           <input
             type="text"
             aria-label={`${ariaPrefix} ${addressPlaceholder || ui.cityZipPlaceholder}`}
@@ -163,17 +165,19 @@ export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
             className={inputBase}
           />
 
-          <input
-            type="text"
-            aria-label={`${ariaPrefix} ${taxIdLabel || ui.taxIdPlaceholder}`}
-            placeholder={taxPlaceholder}
-            value={party.taxId}
-            onChange={(e) => onFieldChange('taxId', e.target.value)}
-            className={`${inputBase} font-mono`}
-          />
+          {!hideTaxId && (
+            <input
+              type="text"
+              aria-label={`${ariaPrefix} ${taxIdLabel || ui.taxIdPlaceholder}`}
+              placeholder={taxPlaceholder}
+              value={party.taxId}
+              onChange={(e) => onFieldChange('taxId', e.target.value)}
+              className={`${inputBase} font-mono`}
+            />
+          )}
 
           {/* Full-width Tax ID Warning */}
-          {taxIdSoftWarning && (
+          {!hideTaxId && taxIdSoftWarning && (
             <p className="col-span-1 sm:col-span-2 w-full text-[10px] text-(--color-warning-deep) dark:text-(--color-warning-dark) leading-snug">
               {taxIdSoftWarning}
             </p>
