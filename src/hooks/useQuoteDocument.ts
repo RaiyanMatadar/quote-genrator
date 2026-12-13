@@ -49,10 +49,10 @@ import {
 } from '../utils/documentSelection';
 import {
   detectCountryFromLocaleAndTimezone,
-  getCountrySummary,
   loadCountryProfile,
   normalizeCountryCode,
 } from '../data/countries/index';
+import { resolveDocumentCurrency } from '../utils/currencyDetector';
 import type { CountryProfile } from '../data/countries/types';
 import {
   buildTaxRulesSnapshot,
@@ -175,6 +175,33 @@ export function applyCountryProfileToQuote(
   };
 }
 
+export function resolveQuoteUpdate(
+  prev: QuoteData,
+  updated: QuoteData,
+  countryProfile: CountryProfile | null
+): { quote: QuoteData; indiaSubRegion?: string } {
+  if (
+    countryProfile &&
+    countryProfile.code === (updated.countryCode || '').toUpperCase() &&
+    updated.countryCode === 'IN' &&
+    updated.from.taxId !== prev.from.taxId
+  ) {
+    // Auto-fill India seller state from the first 2 digits of GSTIN when seller GSTIN is edited
+    const gstinState = resolveIndiaSubRegionFromGstin(updated.from.taxId);
+    if (gstinState && gstinState !== updated.subRegionCode) {
+      return {
+        quote: applyCountryProfileToQuote(updated, countryProfile, {
+          subRegionCode: gstinState,
+          updateCurrency: false,
+        }),
+        indiaSubRegion: gstinState,
+      };
+    }
+  }
+
+  return { quote: updated };
+}
+
 export function useQuoteDocument() {
   const [quote, setQuote] = useState<QuoteData>(() => createDefaultQuote());
   const [countryProfile, setCountryProfile] = useState<CountryProfile | null>(null);
@@ -212,7 +239,7 @@ export function useQuoteDocument() {
   // Lazy-load active country profile whenever quote.countryCode changes
   useEffect(() => {
     let cancelled = false;
-    const code = normalizeCountryCode(quote.countryCode || 'US');
+    const code = normalizeCountryCode(quote.countryCode || 'GENERIC');
     void loadCountryProfile(code)
       .then((loaded) => {
         if (!cancelled) {
@@ -295,8 +322,11 @@ export function useQuoteDocument() {
           : saved;
     } else {
       const initialDocType = requestedType || getPreferredDocumentType() || 'quotation';
-      const initialCurrency =
-        preferredCurrency || getCountrySummary(initialCountryCode).defaultCurrency;
+      const initialCurrency = resolveDocumentCurrency({
+        preferredCurrency,
+        manualCountryCode: preferredCountry.countryCode,
+        detectedCountryCode: detectedCountry.countryCode,
+      });
       const fresh = createDefaultQuote(initialCurrency, initialDocType);
       initialQuote = {
         ...fresh,
@@ -458,34 +488,14 @@ export function useQuoteDocument() {
       }
       activeDocRef.current = { id: updated.id, type: nextType };
 
-      let finalQuote = updated;
-      if (countryProfile && countryProfile.code === (updated.countryCode || '').toUpperCase()) {
-        // Auto-fill India seller state from the first 2 digits of GSTIN when seller GSTIN is edited
-        if (updated.countryCode === 'IN' && updated.from.taxId !== prev.from.taxId) {
-          const gstinState = resolveIndiaSubRegionFromGstin(updated.from.taxId);
-          if (gstinState && gstinState !== updated.subRegionCode) {
-            savePreferredCountry('IN', gstinState);
-            setSubRegionPromptDismissed(false);
-            finalQuote = applyCountryProfileToQuote(finalQuote, countryProfile, {
-              subRegionCode: gstinState,
-              updateCurrency: false,
-            });
-          }
-        }
-        const rulesTouched =
-          finalQuote.financials !== prev.financials ||
-          !finalQuote.taxRulesSnapshot ||
-          finalQuote.countryCode !== prev.countryCode ||
-          finalQuote.clientCountryCode !== prev.clientCountryCode ||
-          finalQuote.placeOfSupplyCode !== prev.placeOfSupplyCode ||
-          finalQuote.taxTreatment !== prev.taxTreatment ||
-          finalQuote.subRegionCode !== prev.subRegionCode;
-        if (rulesTouched) {
-          finalQuote = {
-            ...finalQuote,
-            taxRulesSnapshot: buildTaxRulesSnapshot(finalQuote, countryProfile),
-          };
-        }
+      const { quote: finalQuote, indiaSubRegion } = resolveQuoteUpdate(
+        prev,
+        updated,
+        countryProfile
+      );
+      if (indiaSubRegion) {
+        savePreferredCountry('IN', indiaSubRegion);
+        setSubRegionPromptDismissed(false);
       }
 
       setQuote(finalQuote);

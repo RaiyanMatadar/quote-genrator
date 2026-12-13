@@ -57,11 +57,18 @@ export function resolveCrossBorderTreatment(
       }
       const effectiveScope: SupplyScope = supplyScope === 'inter' ? 'inter' : 'intra';
       supplyScope = effectiveScope;
-      const combinedRate = rawTaxes.reduce((sum, t) => sum + (t.rate || 0), 0) || 18;
-      rawTaxes = buildIndiaGstRows(combinedRate, effectiveScope).map((t) => ({
-        name: t.name,
-        rate: t.rate,
-      }));
+      const hasKnownRates =
+        rawTaxes.length > 0 &&
+        rawTaxes.every((t) => typeof t.rate === 'number' && Number.isFinite(t.rate));
+      if (hasKnownRates) {
+        const combinedRate = rawTaxes.reduce((sum, t) => sum + t.rate, 0);
+        rawTaxes = buildIndiaGstRows(combinedRate, effectiveScope).map((t) => ({
+          name: t.name,
+          rate: t.rate,
+        }));
+      } else {
+        rawTaxes = [];
+      }
     } else if (seller === 'CA' && input.placeOfSupplyCode) {
       const clientProv = input.sellerProfile.subRegions?.find(
         (sr) => sr.code === input.placeOfSupplyCode

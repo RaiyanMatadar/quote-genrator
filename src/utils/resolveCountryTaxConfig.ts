@@ -21,6 +21,7 @@ export interface ResolvedCountryTaxConfig {
   countryCode: string;
   countryName: string;
   engine: UniversalTaxEngine;
+  isUnverified?: boolean;
   taxSystemName: string;
   behaviorPill: string;
   taxIdLabel: string;
@@ -223,12 +224,14 @@ export function getCountryTaxConfig(
   }
 
   // Engine 4: Universal Fallback (~140+ remaining countries, no-VAT jurisdictions & GENERIC)
+  const isUnverified = matchedProfile?.status === 'unverified';
   return {
     countryCode: code,
     countryName,
     engine: 'universal-fallback',
+    isUnverified,
     taxSystemName: matchedProfile?.taxSystemName || 'Custom Tax / VAT',
-    behaviorPill: 'Editable tax name, rate & export',
+    behaviorPill: isUnverified ? 'Manual tax entry' : 'Editable tax name, rate & export',
     taxIdLabel: 'Tax ID / Registration No.',
     taxIdPlaceholder: matchedProfile?.taxIdPlaceholder || 'Tax / VAT registration #',
     subRegionLabel: 'Region',
@@ -394,6 +397,14 @@ export function resolveTaxLocationUiState(
     };
   }
   const activeTax = quote.financials.taxes[0];
+  if (config.isUnverified && !activeTax) {
+    return {
+      clientLocationValue: 'DOMESTIC',
+      badge: { text: 'Manual tax entry', tone: 'neutral' },
+      isExport: false,
+      isEuReverseCharge: false,
+    };
+  }
   const label = activeTax ? `${activeTax.name || 'Tax / VAT'} (${activeTax.rate}%)` : 'No tax (0%)';
   return {
     clientLocationValue: 'DOMESTIC',

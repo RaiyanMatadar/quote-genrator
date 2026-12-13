@@ -309,7 +309,7 @@ export function normalizeCountryCode(code: string | null | undefined): string {
   const upper = (code || '').trim().toUpperCase();
   if (!upper) return 'GENERIC';
   if (upper === 'UK') return 'GB';
-  if (upper === 'EU') return 'DE';
+  if (upper === 'EU') return 'GENERIC';
   if (SUPPORTED_SET.has(upper)) return upper;
   return 'GENERIC';
 }

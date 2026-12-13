@@ -227,9 +227,9 @@ export function createDefaultQuote(
     defaultItems,
     'percentage',
     5,
-    [{ id: 'tax-1', name: 'Tax / VAT', rate: 10, amount: 0 }],
+    [],
     0,
-    cfg.id === 'receipt' ? 6235 : isInvoice ? 1500 : 0,
+    cfg.id === 'receipt' ? 5700 : isInvoice ? 1500 : 0,
     currencyCode || DEFAULT_CURRENCY_CODE
   );
 
@@ -239,10 +239,9 @@ export function createDefaultQuote(
     lastUpdated: new Date().toISOString(),
     currency: currencyCode || DEFAULT_CURRENCY_CODE,
     language: 'en',
-    countryCode: 'US',
-    subRegionCode: 'US-CA',
-    paperSize: 'letter',
-    dateFormat: 'MM/DD/YYYY',
+    countryCode: 'GENERIC',
+    paperSize: 'a4',
+    dateFormat: 'YYYY-MM-DD',
     paymentTermsPreset: 'net_30',
     meta: {
       title: cfg.defaultTitle,

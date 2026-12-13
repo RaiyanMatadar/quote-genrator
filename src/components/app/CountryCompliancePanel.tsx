@@ -50,7 +50,7 @@ export const CountryCompliancePanel: React.FC<CountryCompliancePanelProps> = Rea
                 'bg-(--color-warning-soft) dark:bg-(--color-warning-soft-dark) text-(--color-warning-deep) dark:text-(--color-warning-dark) border-(--color-warning)/40',
             }
           : {
-              label: 'Unverified · Manual tax',
+              label: 'Manual tax entry · Unverified',
               className:
                 'bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-body-warm) dark:text-(--color-body-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft)',
             };

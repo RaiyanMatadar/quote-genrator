@@ -9,15 +9,31 @@ import type { LineItem, QuoteData } from '../src/types/quote';
  * Old documents MUST continue to open and produce exact identical totals.
  */
 describe('Legacy Document Calculation Regression Suite', () => {
-  it('preserves exact default seeded quote totals (USD, 5% disc, 10% tax on taxable items)', () => {
+  it('preserves exact default seeded quote totals (USD, 5% disc, manual tax, and 10% tax math)', () => {
     const q = createDefaultQuote('USD', 'quotation', new Date('2026-11-24T00:00:00Z'));
     // Default items: 1850 (taxable) + 3400 (taxable) + 750 (non-taxable) = 6000 subtotal
-    // 5% disc = 300 -> taxable 5250 * 0.95 = 4987.50 -> 10% tax = 498.75 -> total = 6198.75
+    // 5% disc = 300 -> no invented default tax -> total = 5700
+    expect(q.countryCode).toBe('GENERIC');
+    expect(q.subRegionCode).toBeUndefined();
     expect(q.financials.subtotal).toBe(6000);
     expect(q.financials.discountAmount).toBe(300);
-    expect(q.financials.taxes[0].amount).toBe(498.75);
-    expect(q.financials.total).toBe(6198.75);
-    expect(q.financials.balanceDue).toBe(6198.75);
+    expect(q.financials.taxes).toEqual([]);
+    expect(q.financials.total).toBe(5700);
+    expect(q.financials.balanceDue).toBe(5700);
+
+    // Legacy 10% calculation baseline on the same items: taxable 5250 * 0.95 = 4987.50 -> 10% tax = 498.75 -> total = 6198.75
+    const taxedFin = computeFinancials(
+      q.items,
+      'percentage',
+      5,
+      [{ id: 'tax-1', name: 'Tax / VAT', rate: 10, amount: 0 }],
+      0,
+      0,
+      'USD'
+    );
+    expect(taxedFin.taxes[0].amount).toBe(498.75);
+    expect(taxedFin.total).toBe(6198.75);
+    expect(taxedFin.balanceDue).toBe(6198.75);
   });
 
   it('preserves exact legacy draft totals without countryCode/taxMode/roundingMode/snapshot fields', () => {

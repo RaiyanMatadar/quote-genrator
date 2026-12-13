@@ -130,11 +130,12 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
           >
             {/* ── Header: Index + Description ─────────────── */}
             <div className="flex items-start gap-2.5 px-3 pt-3 pb-2">
-              <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded text-[11px] font-mono font-medium tabular-nums text-(--color-body-warm) dark:text-(--color-body-dark)">
+              <div className="mt-1.5 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-[11px] font-mono font-medium tabular-nums text-(--color-body-warm) dark:text-(--color-body-dark)">
                 {String(index + 1).padStart(2, '0')}
               </div>
 
-              <div className="min-w-0 flex-1 space-y-0.5">
+              <div className="min-w-0 flex-1 space-y-1.5">
+                {/* Line Item Title - Always visibly highlighted as an input */}
                 <input
                   type="text"
                   aria-label={`Item ${index + 1} description`}
@@ -142,17 +143,20 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
                   placeholder={ui.itemPlaceholder}
                   value={item.description}
                   onChange={(e) => handleItemChange(index, 'description', e.target.value)}
-                  className={`w-full bg-transparent text-[13.5px] font-medium leading-snug text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/40 dark:placeholder:text-(--color-body-dark)/40 outline-none ${
-                    itemsError && index === 0 ? 'text-(--color-error)' : ''
-                  }`}
+                  className={`w-full rounded-md px-2.5 py-1.5 text-sm font-semibold leading-snug text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:font-normal placeholder:text-(--color-body-warm)/60 dark:placeholder:text-(--color-body-dark)/60 outline-none transition-all ${itemsError && index === 0
+                      ? 'border border-(--color-error) bg-(--color-error)/5 text-(--color-error) focus:ring-2 focus:ring-(--color-error)/20'
+                      : 'border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/60 dark:bg-(--color-surface-card-dark)/60 hover:border-(--color-ink-warm)/50 dark:hover:border-(--color-body-dark)/50 focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark) focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:ring-2 focus:ring-(--color-ink-warm)/10 dark:focus:ring-(--color-body-dark)/15'
+                    }`}
                 />
+
+                {/* Line Item Description - Always visibly highlighted as an input */}
                 <input
                   type="text"
                   aria-label={`Item ${index + 1} details`}
                   placeholder={ui.detailsPlaceholder}
                   value={item.details || ''}
                   onChange={(e) => handleItemChange(index, 'details', e.target.value)}
-                  className="w-full bg-transparent text-[12px] leading-snug text-(--color-body-warm) dark:text-(--color-body-dark) placeholder:text-(--color-body-warm)/35 dark:placeholder:text-(--color-body-dark)/35 outline-none"
+                  className="w-full rounded-md border border-(--color-hairline-warm)/80 dark:border-(--color-hairline-dark-soft)/80 bg-(--color-surface-card)/35 dark:bg-(--color-surface-card-dark)/35 px-2.5 py-1 text-xs leading-relaxed text-(--color-body-warm) dark:text-(--color-body-dark) placeholder:text-(--color-body-warm)/55 dark:placeholder:text-(--color-body-dark)/55 outline-none transition-all hover:border-(--color-ink-warm)/40 dark:hover:border-(--color-body-dark)/40 focus:border-(--color-ink-warm)/80 dark:focus:border-(--color-body-dark)/80 focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:ring-2 focus:ring-(--color-ink-warm)/10 dark:focus:ring-(--color-body-dark)/15"
                 />
               </div>
             </div>
