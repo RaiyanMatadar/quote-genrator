@@ -8,6 +8,8 @@ import {
 const ZA_PROFILE: CountryProfile = {
   code: 'ZA',
   name: 'South Africa',
+  status: 'verified',
+  effectiveFrom: '2025-01-01',
   defaultCurrency: 'ZAR',
   defaultLanguage: 'en',
   dateFormat: 'YYYY-MM-DD',

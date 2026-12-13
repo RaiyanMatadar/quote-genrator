@@ -347,7 +347,7 @@ export const DocumentTotals: React.FC<DocumentTotalsProps> = ({ quote, vm, varia
         </div>
       )}
 
-      {docCfg.features.showAmountPaid && (
+      {(docCfg.totalsRows.showAmountPaid) && (
         <div
           className={`flex justify-between ${isCompact ? '' : 'py-1'} ${
             variant === 'corporate' || isCompact ? 'text-neutral-600' : 'text-neutral-500'
@@ -361,7 +361,7 @@ export const DocumentTotals: React.FC<DocumentTotalsProps> = ({ quote, vm, varia
         </div>
       )}
 
-      {docCfg.features.showBalanceDue && (
+      {docCfg.totalsRows.showBalanceDue && (
         <div
           className={`flex justify-between ${isCompact ? '' : 'py-1'} ${
             variant === 'corporate'

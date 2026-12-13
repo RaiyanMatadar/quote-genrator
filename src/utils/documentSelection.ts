@@ -79,15 +79,28 @@ export function scrollEditorIntoView(): void {
   });
 }
 
-export function focusFirstEditorField(): void {
+export function focusFirstEditorField(attemptsRemaining: number = 12): void {
   if (typeof document === 'undefined') return;
-  const target =
-    document.getElementById('doc-title') ||
-    document.getElementById('doc-number') ||
-    document.getElementById('party-from-name');
-  if (target && typeof target.focus === 'function') {
-    target.focus({ preventScroll: true });
+  const candidates = [
+    document.getElementById('doc-title'),
+    document.getElementById('doc-number'),
+    document.getElementById('party-from-name'),
+  ];
+  const visibleTarget = candidates.find((el) => el && el.offsetParent !== null);
+  if (visibleTarget && typeof visibleTarget.focus === 'function') {
+    visibleTarget.focus({ preventScroll: true });
+    return;
   }
+  if (attemptsRemaining > 0 && typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => {
+      focusFirstEditorField(attemptsRemaining - 1);
+    });
+  }
+}
+
+export function focusEditorContainer(): void {
+  scrollEditorIntoView();
+  focusFirstEditorField();
 }
 
 export function triggerDocumentTypeSelection(

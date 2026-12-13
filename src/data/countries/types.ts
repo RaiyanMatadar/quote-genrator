@@ -5,6 +5,7 @@ import type {
   QuoteData,
   RoundingMode,
   TaxMode,
+  VerificationStatus,
 } from '../../types/quote';
 
 export interface CountryTaxPreset {
@@ -13,6 +14,7 @@ export interface CountryTaxPreset {
   rate: number;
   taxName: string;
   isExemptOrZero?: boolean;
+  effectiveFrom?: string;
 }
 
 export interface SubRegionOption {
@@ -39,6 +41,13 @@ export interface ChecklistItemResult {
 export interface CountryProfile {
   code: string;
   name: string;
+  status: VerificationStatus;
+  effectiveFrom: string;
+  effectiveTo?: string;
+  hasNoGeneralSalesTax?: boolean;
+  eInvoicingMandatory?: boolean;
+  eInvoicingNote?: string;
+  isEuMember?: boolean;
   defaultCurrency: string;
   defaultLanguage: string;
   dateFormat: DateFormatStyle;
@@ -91,6 +100,8 @@ export interface CountrySummary {
   defaultCurrency: string;
   taxSystemName: string;
   paperSize: PaperSize;
+  status: VerificationStatus;
+  isEuMember?: boolean;
 }
 
 export function validateSoftTaxId(value: string, pattern: string): boolean {

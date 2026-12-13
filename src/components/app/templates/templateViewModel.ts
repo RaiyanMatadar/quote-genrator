@@ -11,6 +11,7 @@ import { getDocumentType, getPaymentStatus } from '../../../utils/documentMode';
 import type { PaymentStatusKey } from '../../../utils/documentMode';
 import { getDocumentTypeConfig } from '../../../data/documentTypes';
 import type { DocumentTypeConfig } from '../../../data/documentTypes';
+import { EU_MEMBER_CODES } from '../../../data/countries/iso3166';
 import { formatMoney } from '../../../utils/calculations';
 
 export interface TypeMetaEntry {
@@ -220,8 +221,14 @@ export function deriveTemplateViewModel(
 
   let disclaimerText = docCfg.disclaimer;
   if (quote.financials.reverseCharge) {
-    const rcNote = 'Reverse charge — recipient accounts for VAT/GST.';
+    const rcNote =
+      quote.taxTreatment === 'intra-eu-reverse-charge'
+        ? 'Intra-EU B2B reverse charge — recipient accounts for VAT.'
+        : 'Reverse charge — recipient accounts for VAT/GST.';
     disclaimerText = disclaimerText ? `${disclaimerText} ${rcNote}` : rcNote;
+  } else if (quote.taxTreatment === 'cross-border-export-zero-rated') {
+    const expNote = 'Export zero-rated (0%). Confirm export rules locally.';
+    disclaimerText = disclaimerText ? `${disclaimerText} ${expNote}` : expNote;
   }
 
   let estimateRangeText: string | undefined;
@@ -237,7 +244,10 @@ export function deriveTemplateViewModel(
     estimateRangeText = `${formatMoney(low, quote.currency)} – ${formatMoney(high, quote.currency)}`;
   }
 
-  const payLabels = COUNTRY_PAYMENT_LABELS[(quote.countryCode || 'GENERIC').toUpperCase()] ?? COUNTRY_PAYMENT_LABELS.GENERIC;
+  const upperCountry = (quote.countryCode || 'GENERIC').toUpperCase();
+  const payLabels =
+    COUNTRY_PAYMENT_LABELS[upperCountry] ??
+    (EU_MEMBER_CODES.has(upperCountry) ? COUNTRY_PAYMENT_LABELS.EU : COUNTRY_PAYMENT_LABELS.GENERIC);
 
   return {
     t,

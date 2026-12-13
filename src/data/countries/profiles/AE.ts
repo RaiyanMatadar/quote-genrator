@@ -8,6 +8,8 @@ import {
 const AE_PROFILE: CountryProfile = {
   code: 'AE',
   name: 'United Arab Emirates',
+  status: 'verified',
+  effectiveFrom: '2025-01-01',
   defaultCurrency: 'AED',
   defaultLanguage: 'en',
   dateFormat: 'DD/MM/YYYY',

@@ -5,6 +5,36 @@ import type {
   DocumentTypeDetails,
 } from '../types/quote';
 
+export type DocumentPreviewVariant =
+  | 'quote'
+  | 'estimate'
+  | 'invoice'
+  | 'tax-invoice'
+  | 'proforma'
+  | 'commercial'
+  | 'receipt'
+  | 'purchase-order'
+  | 'credit-note'
+  | 'reminder';
+
+export interface DocumentTotalsRowsConfig {
+  showSubtotal: boolean;
+  showDiscount: boolean;
+  showTaxes: boolean;
+  showShipping: boolean;
+  showLateFee: boolean;
+  showWithholding: boolean;
+  showAmountPaid: boolean;
+  showBalanceDue: boolean;
+  showEstimateRange: boolean;
+}
+
+export interface DocumentRelationsConfig {
+  kind: 'none' | 'references-invoice' | 'confirms-payment' | 'fulfills-requisition';
+  referenceField?: keyof DocumentTypeDetails;
+  referenceLabel?: string;
+}
+
 export interface DocumentTypeConfig {
   id: DocumentType;
   /** Matching catalog card ID in src/data/catalog.ts */
@@ -28,6 +58,7 @@ export interface DocumentTypeConfig {
   secondaryRefLabel: string;
   editorHeading: string;
   tabEditLabel: string;
+  previewVariant: DocumentPreviewVariant;
   partyLabels: {
     fromLabel: string;
     fromPlaceholder: string;
@@ -58,7 +89,13 @@ export interface DocumentTypeConfig {
     showTaxToggle: boolean;
     showHsCode: boolean;
     showOriginCountry: boolean;
+    descriptionHeader?: string;
+    quantityHeader?: string;
+    rateHeader?: string;
+    amountHeader?: string;
   };
+  totalsRows: DocumentTotalsRowsConfig;
+  relations: DocumentRelationsConfig;
   totalsLabels: {
     totalLabel: string;
     amountPaidLabel: string;
@@ -77,8 +114,81 @@ export interface DocumentTypeConfig {
   isPrimaryRadio?: boolean;
 }
 
+type RawDocumentTypeConfig = Omit<
+  DocumentTypeConfig,
+  'previewVariant' | 'totalsRows' | 'relations'
+> & {
+  previewVariant?: DocumentPreviewVariant;
+  totalsRows?: Partial<DocumentTotalsRowsConfig>;
+  relations?: DocumentRelationsConfig;
+};
+
+const PREVIEW_VARIANT_MAP: Record<DocumentType, DocumentPreviewVariant> = {
+  quotation: 'quote',
+  quote: 'quote',
+  estimate: 'estimate',
+  invoice: 'invoice',
+  'tax-invoice': 'tax-invoice',
+  'proforma-invoice': 'proforma',
+  'commercial-invoice': 'commercial',
+  receipt: 'receipt',
+  'purchase-order': 'purchase-order',
+  'credit-note': 'credit-note',
+  'payment-reminder': 'reminder',
+};
+
+const RELATIONS_MAP: Record<DocumentType, DocumentRelationsConfig> = {
+  quotation: { kind: 'none' },
+  quote: { kind: 'none' },
+  estimate: { kind: 'none' },
+  invoice: { kind: 'none' },
+  'tax-invoice': { kind: 'none' },
+  'proforma-invoice': { kind: 'none' },
+  'commercial-invoice': { kind: 'none' },
+  receipt: {
+    kind: 'confirms-payment',
+    referenceField: 'originalInvoiceNumber',
+    referenceLabel: 'Settled Invoice #',
+  },
+  'purchase-order': {
+    kind: 'fulfills-requisition',
+    referenceField: 'requisitionNumber',
+    referenceLabel: 'Requisition #',
+  },
+  'credit-note': {
+    kind: 'references-invoice',
+    referenceField: 'originalInvoiceNumber',
+    referenceLabel: 'Original Invoice #',
+  },
+  'payment-reminder': {
+    kind: 'references-invoice',
+    referenceField: 'originalInvoiceNumber',
+    referenceLabel: 'Overdue Invoice #',
+  },
+};
+
+function buildConfig(raw: RawDocumentTypeConfig): DocumentTypeConfig {
+  return {
+    ...raw,
+    previewVariant: raw.previewVariant ?? PREVIEW_VARIANT_MAP[raw.id],
+    totalsRows: {
+      showSubtotal: true,
+      showDiscount: true,
+      showTaxes: true,
+      showShipping: true,
+      showLateFee: raw.features.showLateFee,
+      showWithholding: true,
+      showAmountPaid: raw.features.showAmountPaid,
+      showBalanceDue: raw.features.showBalanceDue,
+      showEstimateRange: raw.features.showEstimateRange,
+      ...(raw.totalsRows ?? {}),
+    },
+    relations: raw.relations ?? RELATIONS_MAP[raw.id],
+  };
+}
+
 export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = {
-  quotation: {
+  quotation: buildConfig({
     id: 'quotation',
     catalogId: 'cat-quotation',
     quickStartType: 'quote',
@@ -123,6 +233,9 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       showTaxToggle: true,
       showHsCode: false,
       showOriginCountry: false,
+      descriptionHeader: 'Item / SKU Requested',
+      rateHeader: 'Agreed Unit Price',
+      amountHeader: 'Line Total',
     },
     totalsLabels: {
       totalLabel: 'Quoted Total',
@@ -139,8 +252,8 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
     specificDetailKeys: [],
     filenamePrefix: 'Quotation',
     isPrimaryRadio: true,
-  },
-  quote: {
+  }),
+  quote: buildConfig({
     id: 'quote',
     catalogId: 'cat-quote',
     quickStartType: 'quote',
@@ -185,6 +298,9 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       showTaxToggle: true,
       showHsCode: false,
       showOriginCountry: false,
+      descriptionHeader: 'Item / SKU Requested',
+      rateHeader: 'Agreed Unit Price',
+      amountHeader: 'Line Total',
     },
     totalsLabels: {
       totalLabel: 'Quoted Price',
@@ -200,8 +316,8 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       'By signing above, the client approves this quote and authorizes work to begin.',
     specificDetailKeys: [],
     filenamePrefix: 'Quote',
-  },
-  estimate: {
+  }),
+  estimate: buildConfig({
     id: 'estimate',
     catalogId: 'cat-estimate',
     quickStartType: 'estimate',
@@ -246,6 +362,9 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       showTaxToggle: true,
       showHsCode: false,
       showOriginCountry: false,
+      descriptionHeader: 'Item / SKU Requested',
+      rateHeader: 'Agreed Unit Price',
+      amountHeader: 'Line Total',
     },
     totalsLabels: {
       totalLabel: 'Estimated Total',
@@ -263,8 +382,8 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       'Client acknowledges this is a non-binding cost estimate subject to final measurement.',
     specificDetailKeys: ['showEstimateRange', 'estimateLow', 'estimateHigh'],
     filenamePrefix: 'Estimate',
-  },
-  invoice: {
+  }),
+  invoice: buildConfig({
     id: 'invoice',
     catalogId: 'cat-invoice',
     quickStartType: 'invoice',
@@ -309,6 +428,9 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       showTaxToggle: true,
       showHsCode: false,
       showOriginCountry: false,
+      descriptionHeader: 'Item / SKU Requested',
+      rateHeader: 'Agreed Unit Price',
+      amountHeader: 'Line Total',
     },
     totalsLabels: {
       totalLabel: 'Total',
@@ -322,8 +444,8 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
     specificDetailKeys: [],
     filenamePrefix: 'Invoice',
     isPrimaryRadio: true,
-  },
-  'tax-invoice': {
+  }),
+  'tax-invoice': buildConfig({
     id: 'tax-invoice',
     catalogId: 'cat-tax-invoice',
     quickStartType: 'invoice',
@@ -368,6 +490,9 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       showTaxToggle: true,
       showHsCode: false,
       showOriginCountry: false,
+      descriptionHeader: 'Item / SKU Requested',
+      rateHeader: 'Agreed Unit Price',
+      amountHeader: 'Line Total',
     },
     totalsLabels: {
       totalLabel: 'Total Incl. Tax',
@@ -382,8 +507,8 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       'Certified true and correct tax invoice issued by the named supplier.',
     specificDetailKeys: [],
     filenamePrefix: 'Tax-Invoice',
-  },
-  'proforma-invoice': {
+  }),
+  'proforma-invoice': buildConfig({
     id: 'proforma-invoice',
     catalogId: 'cat-proforma-invoice',
     quickStartType: 'invoice',
@@ -428,6 +553,9 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       showTaxToggle: true,
       showHsCode: false,
       showOriginCountry: false,
+      descriptionHeader: 'Item / SKU Requested',
+      rateHeader: 'Agreed Unit Price',
+      amountHeader: 'Line Total',
     },
     totalsLabels: {
       totalLabel: 'Proforma Total',
@@ -444,8 +572,8 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       'Issued as a preliminary proforma statement prior to supply or final invoicing.',
     specificDetailKeys: [],
     filenamePrefix: 'Proforma-Invoice',
-  },
-  'commercial-invoice': {
+  }),
+  'commercial-invoice': buildConfig({
     id: 'commercial-invoice',
     catalogId: 'cat-commercial-invoice',
     quickStartType: 'invoice',
@@ -490,6 +618,9 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       showTaxToggle: true,
       showHsCode: true,
       showOriginCountry: true,
+      descriptionHeader: 'Goods / HS Tariff Description',
+      rateHeader: 'Unit Value',
+      amountHeader: 'Customs Value',
     },
     totalsLabels: {
       totalLabel: 'Declared Customs Value',
@@ -505,8 +636,8 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       'I declare that the information contained in this commercial invoice is true and correct.',
     specificDetailKeys: ['incoterms', 'originCountry', 'shipmentWeight'],
     filenamePrefix: 'Commercial-Invoice',
-  },
-  receipt: {
+  }),
+  receipt: buildConfig({
     id: 'receipt',
     catalogId: 'cat-receipt',
     quickStartType: 'receipt',
@@ -551,6 +682,9 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       showTaxToggle: true,
       showHsCode: false,
       showOriginCountry: false,
+      descriptionHeader: 'Item / SKU Requested',
+      rateHeader: 'Agreed Unit Price',
+      amountHeader: 'Line Total',
     },
     totalsLabels: {
       totalLabel: 'Total Billed',
@@ -564,8 +698,8 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       'Received with thanks. This document confirms payment for the items listed above.',
     specificDetailKeys: ['paymentMethod', 'paymentDate', 'originalInvoiceNumber'],
     filenamePrefix: 'Receipt',
-  },
-  'purchase-order': {
+  }),
+  'purchase-order': buildConfig({
     id: 'purchase-order',
     catalogId: 'cat-purchase-order',
     quickStartType: 'purchase-order',
@@ -610,6 +744,9 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       showTaxToggle: true,
       showHsCode: false,
       showOriginCountry: false,
+      descriptionHeader: 'Item / SKU Requested',
+      rateHeader: 'Agreed Unit Price',
+      amountHeader: 'Line Total',
     },
     totalsLabels: {
       totalLabel: 'Order Total',
@@ -625,8 +762,8 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       'Authorized purchase order issued by the buyer under agreed supplier terms.',
     specificDetailKeys: ['deliveryDate', 'requisitionNumber'],
     filenamePrefix: 'Purchase-Order',
-  },
-  'credit-note': {
+  }),
+  'credit-note': buildConfig({
     id: 'credit-note',
     catalogId: 'cat-credit-note',
     quickStartType: 'credit-note',
@@ -671,6 +808,9 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       showTaxToggle: true,
       showHsCode: false,
       showOriginCountry: false,
+      descriptionHeader: 'Item / SKU Requested',
+      rateHeader: 'Agreed Unit Price',
+      amountHeader: 'Line Total',
     },
     totalsLabels: {
       totalLabel: 'Total Credit Issued',
@@ -686,8 +826,8 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       'Authorized credit adjustment issued for returned goods or billing correction.',
     specificDetailKeys: ['originalInvoiceNumber', 'adjustmentReason'],
     filenamePrefix: 'Credit-Note',
-  },
-  'payment-reminder': {
+  }),
+  'payment-reminder': buildConfig({
     id: 'payment-reminder',
     catalogId: 'cat-payment-reminder',
     quickStartType: 'credit-note',
@@ -732,6 +872,9 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       showTaxToggle: true,
       showHsCode: false,
       showOriginCountry: false,
+      descriptionHeader: 'Item / SKU Requested',
+      rateHeader: 'Agreed Unit Price',
+      amountHeader: 'Line Total',
     },
     totalsLabels: {
       totalLabel: 'Invoice Total',
@@ -747,7 +890,7 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       'Statement of open balance due. Please contact us if you need a copy of the original invoice.',
     specificDetailKeys: ['originalInvoiceNumber', 'adjustmentReason', 'daysOverdue'],
     filenamePrefix: 'Payment-Reminder',
-  },
+  }),
 };
 
 export const ALL_DOCUMENT_TYPES: DocumentTypeConfig[] = [

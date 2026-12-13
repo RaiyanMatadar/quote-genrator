@@ -7,6 +7,8 @@ import {
 const NZ_PROFILE: CountryProfile = {
   code: 'NZ',
   name: 'New Zealand',
+  status: 'verified',
+  effectiveFrom: '2025-01-01',
   defaultCurrency: 'NZD',
   defaultLanguage: 'en',
   dateFormat: 'DD/MM/YYYY',

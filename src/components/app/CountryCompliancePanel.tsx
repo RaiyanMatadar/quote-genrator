@@ -36,6 +36,24 @@ export const CountryCompliancePanel: React.FC<CountryCompliancePanelProps> = Rea
       countryProfile.taxIdPattern
     );
     const typeGuidance = countryProfile.documentTypeGuidance?.[docType];
+    const statusBadge =
+      countryProfile.status === 'verified'
+        ? {
+            label: 'Verified rules',
+            className:
+              'bg-(--color-positive-soft) dark:bg-(--color-positive-soft-dark) text-(--color-positive) dark:text-(--color-positive-dark) border-(--color-positive-border) dark:border-(--color-positive-border-dark)',
+          }
+        : countryProfile.status === 'secondary'
+          ? {
+              label: 'Verify locally',
+              className:
+                'bg-(--color-warning-soft) dark:bg-(--color-warning-soft-dark) text-(--color-warning-deep) dark:text-(--color-warning-dark) border-(--color-warning)/40',
+            }
+          : {
+              label: 'Unverified · Manual tax',
+              className:
+                'bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-body-warm) dark:text-(--color-body-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft)',
+            };
 
     return (
       <aside
@@ -53,7 +71,10 @@ export const CountryCompliancePanel: React.FC<CountryCompliancePanelProps> = Rea
             </h3>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+            <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${statusBadge.className}`}>
+              {statusBadge.label}
+            </span>
             <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-body-warm) dark:text-(--color-body-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft)">
               {countryProfile.taxSystemName}
             </span>
@@ -62,6 +83,30 @@ export const CountryCompliancePanel: React.FC<CountryCompliancePanelProps> = Rea
             </span>
           </div>
         </div>
+
+        {countryProfile.status === 'unverified' && (
+          <div
+            role="status"
+            className="flex items-start gap-2 rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/50 dark:bg-(--color-surface-card-dark)/50 px-3 py-2 text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark)"
+          >
+            <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>
+              Statutory tax rules for {countryProfile.name} are not verified yet. Currency ({countryProfile.defaultCurrency}) and formatting are applied; enter tax rows manually below.
+            </span>
+          </div>
+        )}
+
+        {countryProfile.eInvoicingMandatory && (
+          <div
+            role="status"
+            className="flex items-start gap-2 rounded-xl border border-(--color-warning)/40 bg-(--color-warning-soft) dark:bg-(--color-warning-soft-dark) px-3 py-2 text-[11px] text-(--color-warning-deep) dark:text-(--color-warning-dark)"
+          >
+            <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>
+              <strong>E-invoicing notice:</strong> A PDF alone may not be a legally valid tax invoice here. {countryProfile.eInvoicingNote || ''}
+            </span>
+          </div>
+        )}
 
         {!taxIdValid && (
           <div
@@ -150,7 +195,7 @@ export const CountryCompliancePanel: React.FC<CountryCompliancePanelProps> = Rea
                 <span>{countryProfile.sourceName}</span>
                 <ExternalLink className="w-3 h-3" aria-hidden="true" />
               </a>
-              <span>· Verified {countryProfile.lastVerified}</span>
+              <span>· Effective {countryProfile.effectiveFrom} · Verified {countryProfile.lastVerified}</span>
             </p>
           </div>
         </details>

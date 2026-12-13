@@ -68,6 +68,10 @@ export async function exportDocumentPdf(
   document.body.appendChild(cloneWrapper);
 
   try {
+    if (document.fonts && 'ready' in document.fonts) {
+      await document.fonts.ready;
+    }
+
     const images = Array.from(clonedTarget.querySelectorAll('img'));
     await Promise.all(
       images.map((img) => {

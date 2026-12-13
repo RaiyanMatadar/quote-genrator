@@ -1,5 +1,5 @@
-import React from 'react';
-import { History, FileText, ArrowRight, Trash2, Clock } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { History, FileText, ArrowRight, Trash2, Clock, Download, Upload } from 'lucide-react';
 import type { SavedDraftSummary } from '../../utils/storage';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
 import { formatMoney } from '../../utils/calculations';
@@ -13,6 +13,8 @@ interface HistoryModalProps {
   ui: SiteUiDictionary;
   onRestore: (id: string) => void;
   onDelete: (id: string) => void;
+  onExportBackup?: () => string;
+  onImportBackup?: (rawJson: string) => { ok: boolean; error?: string; restoredDrafts?: number };
   onClose: () => void;
 }
 
@@ -24,8 +26,51 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
   ui,
   onRestore,
   onDelete,
+  onExportBackup,
+  onImportBackup,
   onClose,
 }) => {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [backupMessage, setBackupMessage] = useState<{ kind: 'ok' | 'err'; text: string } | null>(
+    null
+  );
+
+  const handleExportClick = () => {
+    if (!onExportBackup) return;
+    const json = onExportBackup();
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    const dateTag = new Date().toISOString().slice(0, 10);
+    anchor.href = url;
+    anchor.download = `quote-generator-backup-${dateTag}.json`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
+    URL.revokeObjectURL(url);
+    setBackupMessage({ kind: 'ok', text: 'Backup downloaded as JSON.' });
+  };
+
+  const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || !onImportBackup) return;
+    try {
+      const text = await file.text();
+      const res = onImportBackup(text);
+      if (res.ok) {
+        setBackupMessage({
+          kind: 'ok',
+          text: `Restored ${res.restoredDrafts ?? 0} draft snapshot${res.restoredDrafts === 1 ? '' : 's'}.`,
+        });
+      } else {
+        setBackupMessage({ kind: 'err', text: res.error || 'Unable to import backup.' });
+      }
+    } catch {
+      setBackupMessage({ kind: 'err', text: 'Could not read the selected JSON file.' });
+    }
+  };
+
   return (
     <ModernModal
       isOpen={isOpen}
@@ -37,6 +82,61 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
       onCancel={onClose}
     >
       <div className="space-y-2.5">
+        {(onExportBackup || onImportBackup) && (
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-1 border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft)">
+            <span className="text-[11px] font-medium text-(--color-body-warm) dark:text-(--color-body-dark)">
+              Device Backup (JSON)
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {onExportBackup && (
+                <button
+                  type="button"
+                  id="backup-export-btn"
+                  onClick={handleExportClick}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Export backup</span>
+                </button>
+              )}
+              {onImportBackup && (
+                <>
+                  <input
+                    ref={fileInputRef}
+                    id="backup-import-input"
+                    type="file"
+                    accept="application/json,.json"
+                    onChange={(e) => {
+                      void handleImportFile(e);
+                    }}
+                    className="sr-only"
+                  />
+                  <button
+                    type="button"
+                    id="backup-import-btn"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) cursor-pointer"
+                  >
+                    <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Import backup</span>
+                  </button>
+                </>
+              )}
+            </div>
+            {backupMessage && (
+              <p
+                role="status"
+                className={`w-full text-[11px] font-medium ${
+                  backupMessage.kind === 'ok'
+                    ? 'text-(--color-positive) dark:text-(--color-positive-dark)'
+                    : 'text-(--color-error-deep) dark:text-(--color-error-text-dark)'
+                }`}
+              >
+                {backupMessage.text}
+              </p>
+            )}
+          </div>
+        )}
         {drafts.length === 0 ? (
           <div className="py-12 text-center space-y-2.5">
             <div className="w-11 h-11 mx-auto rounded-full bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) flex items-center justify-center text-(--color-body-warm) dark:text-(--color-body-dark)">

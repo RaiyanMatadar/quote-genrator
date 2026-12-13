@@ -188,6 +188,12 @@ describe('Tax & Totals Engine', () => {
 
 describe('Document Type Registry & Legacy Compatibility', () => {
   it('covers all 11 document types, catalog items, and quick-starts with deep-link URLs', () => {
+    for (const dt of ALL_DOCUMENT_TYPES) {
+      expect(dt.previewVariant).toBeTruthy();
+      expect(dt.totalsRows).toBeDefined();
+      expect(dt.relations).toBeDefined();
+      expect(dt.lineItemColumns).toBeDefined();
+    }
     expect(ALL_DOCUMENT_TYPES).toHaveLength(11);
     for (const item of QUICK_STARTS) {
       expect(isValidDocumentType(item.documentType)).toBe(true);
@@ -259,21 +265,32 @@ describe('Document Type Registry & Legacy Compatibility', () => {
   });
 });
 
-describe('All 12 Country Profiles & Locale/Timezone Detection', () => {
-  it('detects a valid country fallback cleanly without browser globals', () => {
-    const detected = detectCountryFromLocaleAndTimezone();
-    expect(detected.countryCode).toBe('US');
+describe('Country Profiles, State Splits & Locale/Timezone Detection', () => {
+  it('falls back to GENERIC cleanly when timezone and languages are unknown', () => {
+    const unknownDetected = detectCountryFromLocaleAndTimezone({
+      timeZone: 'Etc/Unknown',
+      languages: [],
+    });
+    expect(unknownDetected.countryCode).toBe('GENERIC');
+    expect(unknownDetected.method).toBe('generic');
+
+    const hostDetected = detectCountryFromLocaleAndTimezone();
+    expect(COUNTRY_SUMMARIES.some((c) => c.code === hostDetected.countryCode)).toBe(true);
   });
 
-  it('loads every country profile cleanly with source metadata and realistic tax math', async () => {
-    expect(COUNTRY_SUMMARIES).toHaveLength(12);
+  it('loads core & regional country profiles cleanly with source metadata and realistic tax math', async () => {
+    expect(COUNTRY_SUMMARIES.length).toBeGreaterThanOrEqual(250);
 
     const sampleItems = [makeItem('srv', 1000, 1)];
-    for (const summary of COUNTRY_SUMMARIES) {
-      const profile = await loadCountryProfile(summary.code);
-      expect(profile.code).toBe(summary.code);
-      expect(profile.sourceUrl).toMatch(/^https?:\/\//);
-      expect(profile.lastVerified).toBeTruthy();
+    const spotCodes = ['AU', 'US', 'GB', 'IN', 'DE', 'CA', 'SA', 'JP', 'KW', 'GENERIC'];
+    for (const code of spotCodes) {
+      const profile = await loadCountryProfile(code);
+      expect(profile.code).toBe(code);
+      if (profile.status !== 'unverified') {
+        expect(profile.sourceUrl).toMatch(/^https?:\/\//);
+        expect(profile.lastVerified).toBeTruthy();
+        expect(profile.effectiveFrom).toBeTruthy();
+      }
 
       const taxes = profile.defaultTaxes.map((t, idx) => ({
         id: `tx-${idx}`,
@@ -301,14 +318,21 @@ describe('All 12 Country Profiles & Locale/Timezone Detection', () => {
         expect(financials.total).toBe(1000);
         expect(roundTo(financials.taxes[0].amount, 2)).toBe(90.91);
       } else if (profile.code === 'US') {
-        expect(financials.total).toBe(1072.5);
+        // US federal level has no national sales tax; user chooses a state explicitly
+        expect(profile.defaultTaxes).toHaveLength(0);
+        const ca = profile.subRegions?.find((s) => s.code === 'US-CA');
+        expect(ca?.taxes[0].rate).toBe(7.25);
+        expect(financials.total).toBe(1000);
       } else if (profile.code === 'GB') {
         expect(financials.total).toBe(1200);
       } else if (profile.code === 'IN') {
         expect(financials.taxes).toHaveLength(2);
         expect(financials.total).toBe(1180);
+      } else if (profile.code === 'DE') {
+        expect(financials.total).toBe(1190);
       } else if (profile.code === 'GENERIC') {
-        expect(financials.total).toBe(1100);
+        // Unverified / Generic profile never invents a default tax rate
+        expect(financials.total).toBe(1000);
       } else {
         expect(financials.total).toBeGreaterThanOrEqual(1000);
       }

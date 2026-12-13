@@ -1,13 +1,69 @@
-import type { CountryProfile } from '../types';
+import type { CountryProfile, SubRegionOption } from '../types';
 import {
   baseCommercialChecklist,
   isTaxableDocument,
   titleIncludesTaxInvoice,
 } from '../checklistHelpers';
 
+const INDIA_CBIC_STATES: Array<[string, string]> = [
+  ['01', 'Jammu & Kashmir'],
+  ['02', 'Himachal Pradesh'],
+  ['03', 'Punjab'],
+  ['04', 'Chandigarh'],
+  ['05', 'Uttarakhand'],
+  ['06', 'Haryana'],
+  ['07', 'Delhi'],
+  ['08', 'Rajasthan'],
+  ['09', 'Uttar Pradesh'],
+  ['10', 'Bihar'],
+  ['11', 'Sikkim'],
+  ['12', 'Arunachal Pradesh'],
+  ['13', 'Nagaland'],
+  ['14', 'Manipur'],
+  ['15', 'Mizoram'],
+  ['16', 'Tripura'],
+  ['17', 'Meghalaya'],
+  ['18', 'Assam'],
+  ['19', 'West Bengal'],
+  ['20', 'Jharkhand'],
+  ['21', 'Odisha'],
+  ['22', 'Chhattisgarh'],
+  ['23', 'Madhya Pradesh'],
+  ['24', 'Gujarat'],
+  ['26', 'Dadra & Nagar Haveli and Daman & Diu'],
+  ['27', 'Maharashtra'],
+  ['29', 'Karnataka'],
+  ['30', 'Goa'],
+  ['31', 'Lakshadweep'],
+  ['32', 'Kerala'],
+  ['33', 'Tamil Nadu'],
+  ['34', 'Puducherry'],
+  ['35', 'Andaman & Nicobar Islands'],
+  ['36', 'Telangana'],
+  ['37', 'Andhra Pradesh'],
+  ['38', 'Ladakh'],
+  ['97', 'Other Territory'],
+];
+
+const INDIA_SUBREGIONS: SubRegionOption[] = INDIA_CBIC_STATES.map(([numCode, name]) => ({
+  code: `IN-${numCode}`,
+  name: `${name} (${numCode})`,
+  taxes: [
+    { name: 'CGST', rate: 9 },
+    { name: 'SGST', rate: 9 },
+  ],
+}));
+
+export { resolveIndiaSubRegionFromGstin } from '../../../utils/taxTreatment';
+
 const IN_PROFILE: CountryProfile = {
   code: 'IN',
   name: 'India',
+  status: 'verified',
+  effectiveFrom: '2025-09-22',
+  eInvoicingMandatory: true,
+  eInvoicingNote:
+    'E-Invoicing (IRN & QR via IRP) is mandatory for registered businesses exceeding the prescribed CBIC annual turnover threshold.',
   defaultCurrency: 'INR',
   defaultLanguage: 'en',
   dateFormat: 'DD/MM/YYYY',
@@ -25,25 +81,15 @@ const IN_PROFILE: CountryProfile = {
     { name: 'SGST', rate: 9 },
   ],
   taxRatePresets: [
-    { id: 'in-18', label: 'Standard Services/Goods (18% GST)', rate: 18, taxName: 'GST' },
-    { id: 'in-5', label: 'Essentials Slab (5% GST)', rate: 5, taxName: 'GST' },
-    { id: 'in-40', label: 'Luxury / Sin Slab (40% GST)', rate: 40, taxName: 'GST' },
-    { id: 'in-3', label: 'Precious Metals (3% GST)', rate: 3, taxName: 'GST' },
-    { id: 'in-0', label: 'Exempt / Nil Rated (0%)', rate: 0, taxName: 'GST (Nil)', isExemptOrZero: true },
+    { id: 'in-18', label: 'Standard Services/Goods (18% GST)', rate: 18, taxName: 'GST', effectiveFrom: '2025-09-22' },
+    { id: 'in-5', label: 'Essentials Slab (5% GST)', rate: 5, taxName: 'GST', effectiveFrom: '2025-09-22' },
+    { id: 'in-40', label: 'Luxury / Sin Slab (40% GST)', rate: 40, taxName: 'GST', effectiveFrom: '2025-09-22' },
+    { id: 'in-3', label: 'Precious Metals (3% GST)', rate: 3, taxName: 'GST', effectiveFrom: '2025-09-22' },
+    { id: 'in-0', label: 'Exempt / Nil / LUT Export (0%)', rate: 0, taxName: 'GST (Nil)', isExemptOrZero: true, effectiveFrom: '2025-09-22' },
   ],
-  subRegionLabel: 'Place of Supply (State/UT)',
-  defaultSubRegionCode: 'IN-KA',
-  subRegions: [
-    { code: 'IN-KA', name: 'Karnataka (29)', taxes: [{ name: 'CGST', rate: 9 }, { name: 'SGST', rate: 9 }] },
-    { code: 'IN-MH', name: 'Maharashtra (27)', taxes: [{ name: 'CGST', rate: 9 }, { name: 'SGST', rate: 9 }] },
-    { code: 'IN-DL', name: 'Delhi (07)', taxes: [{ name: 'CGST', rate: 9 }, { name: 'SGST', rate: 9 }] },
-    { code: 'IN-TN', name: 'Tamil Nadu (33)', taxes: [{ name: 'CGST', rate: 9 }, { name: 'SGST', rate: 9 }] },
-    { code: 'IN-GJ', name: 'Gujarat (24)', taxes: [{ name: 'CGST', rate: 9 }, { name: 'SGST', rate: 9 }] },
-    { code: 'IN-TS', name: 'Telangana (36)', taxes: [{ name: 'CGST', rate: 9 }, { name: 'SGST', rate: 9 }] },
-    { code: 'IN-WB', name: 'West Bengal (19)', taxes: [{ name: 'CGST', rate: 9 }, { name: 'SGST', rate: 9 }] },
-    { code: 'IN-UP', name: 'Uttar Pradesh (09)', taxes: [{ name: 'CGST', rate: 9 }, { name: 'SGST', rate: 9 }] },
-    { code: 'IN-OTHER', name: 'Other State / UT', taxes: [{ name: 'CGST', rate: 9 }, { name: 'SGST', rate: 9 }] },
-  ],
+  subRegionLabel: 'State / Place of Supply (CBIC Code)',
+  defaultSubRegionCode: undefined,
+  subRegions: INDIA_SUBREGIONS,
   supportsReverseCharge: true,
   reverseChargeWording: 'Tax payable on Reverse Charge basis (Section 9(3)/9(4) CGST Act).',
   supportsWithholding: true,
@@ -61,10 +107,10 @@ const IN_PROFILE: CountryProfile = {
   defaultTermsNote: 'Subject to Indian GST rules. Quote Place of Supply & HSN/SAC where applicable.',
   sourceName: 'CBIC / GST Portal (India)',
   sourceUrl: 'https://www.cbic.gov.in/entities/cbic-content-mst/Mzc0',
-  lastVerified: '2026-12-12',
+  lastVerified: '2026-12-13',
   verifyLocallyNotes: [
-    'GST 2.0 rate rationalization slabs (0%, 5%, 18%, 40% + 3% special) apply by HSN/SAC — verify exact item rate on CBIC.',
-    'E-Invoicing (IRN/QR via IRP) is mandatory above prescribed annual turnover thresholds — verify locally.',
+    'GST 2.0 rate slabs (0%, 3%, 5%, 18%, 40%) depend on HSN/SAC code — verify exact item rate on CBIC.',
+    'Entering the first 2 digits of a valid GSTIN automatically identifies your CBIC State / UT code.',
     'Invoice serial number must be <= 16 characters and unique per financial year.',
   ],
   evaluateChecklist: (quote, docType) => {
@@ -100,7 +146,7 @@ const IN_PROFILE: CountryProfile = {
         {
           id: 'in-pos',
           label: 'Place of Supply & CGST+SGST / IGST split',
-          met: Boolean(quote.subRegionCode) && quote.financials.taxes.length > 0,
+          met: Boolean(quote.subRegionCode || quote.placeOfSupplyCode) && quote.financials.taxes.length > 0,
           severity: 'required',
         }
       );

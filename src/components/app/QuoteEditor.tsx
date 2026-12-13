@@ -6,6 +6,7 @@ import type {
   PaymentTermsPreset,
   QuoteData,
   SupplyScope,
+  TaxTreatment,
 } from '../../types/quote';
 import { LogoUploader } from './LogoUploader';
 import { LineItemsEditor } from './LineItemsEditor';
@@ -26,6 +27,8 @@ import {
 import { SUPPORTED_LANGUAGES } from '../../data/translations';
 import type { CountryProfile, CountryTaxPreset } from '../../data/countries/types';
 import { validateSoftTaxId } from '../../data/countries/types';
+import { COUNTRY_SUMMARIES } from '../../data/countries/index';
+import { EU_MEMBER_CODES } from '../../data/countries/iso3166';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
 import type { PdfExportStatus } from '../../hooks/usePdfExport';
 import type { ValidationErrorsMap } from '../../utils/pdfValidation';
@@ -86,13 +89,18 @@ const editorInput = `${editorInputChrome} text-xs px-2.5 py-1`;
 interface QuoteEditorProps {
   quote: QuoteData;
   countryProfile: CountryProfile | null;
+  nextDocNumber?: string;
   ui: SiteUiDictionary;
   validationErrors?: ValidationErrorsMap;
   exportStatus: PdfExportStatus;
   onChange: (updated: QuoteData) => void;
+  onNextDocNumberChange?: (nextVal: string) => void;
   onDocumentTypeChange: (nextType: DocumentType) => void;
   onSubRegionChange: (subRegionCode: string) => void;
   onSupplyScopeChange: (scope: SupplyScope) => void;
+  onClientCountryChange?: (countryCode: string) => void;
+  onPlaceOfSupplyChange?: (code: string) => void;
+  onTaxTreatmentChange?: (treatment: TaxTreatment) => void;
   onLogoUploaded?: (format: string) => void;
   onDownloadPdf: () => void;
 }
@@ -100,13 +108,18 @@ interface QuoteEditorProps {
 export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
   quote,
   countryProfile,
+  nextDocNumber,
   ui,
   validationErrors,
   exportStatus,
   onChange,
+  onNextDocNumberChange,
   onDocumentTypeChange,
   onSubRegionChange,
   onSupplyScopeChange,
+  onClientCountryChange,
+  onPlaceOfSupplyChange,
+  onTaxTreatmentChange,
   onLogoUploaded,
   onDownloadPdf,
 }) => {
@@ -316,8 +329,8 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
           </div>
         </div>
 
-        {(countryProfile?.subRegions || countryProfile?.supportsSupplyScope || cfg.disclaimer) && (
-          <div className="pt-3 border-t border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-soft) flex flex-wrap items-center justify-between gap-2">
+        <div className="pt-3 border-t border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-soft) space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2 min-w-0">
               {countryProfile?.subRegions && (
                 <div className="flex items-center gap-1.5 min-w-0">
@@ -327,10 +340,36 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                   </label>
                   <select
                     id="subregion-select"
-                    value={quote.subRegionCode || countryProfile.defaultSubRegionCode || ''}
+                    value={quote.subRegionCode || ''}
                     onChange={(e) => onSubRegionChange(e.target.value)}
                     className="min-w-0 max-w-[230px] text-[11px] rounded-lg"
                   >
+                    {!countryProfile.defaultSubRegionCode && (
+                      <option value="">
+                        Select {countryProfile.subRegionLabel || 'State / Province'}...
+                      </option>
+                    )}
+                    {countryProfile.subRegions.map((sr) => (
+                      <option key={sr.code} value={sr.code}>
+                        {sr.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              {countryProfile?.supportsSupplyScope && countryProfile.subRegions && onPlaceOfSupplyChange && (
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <label htmlFor="place-of-supply-select" className="text-[11px] font-medium whitespace-nowrap">
+                    Place of supply:
+                  </label>
+                  <select
+                    id="place-of-supply-select"
+                    value={quote.placeOfSupplyCode || ''}
+                    onChange={(e) => onPlaceOfSupplyChange(e.target.value)}
+                    className="min-w-0 max-w-[200px] text-[11px] rounded-lg"
+                  >
+                    <option value="">Same state / toggle below</option>
                     {countryProfile.subRegions.map((sr) => (
                       <option key={sr.code} value={sr.code}>
                         {sr.name}
@@ -360,6 +399,30 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                   </button>
                 </div>
               )}
+
+              {onClientCountryChange && (
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0 max-w-full">
+                  <label htmlFor="client-country-select" className="text-[11px] font-medium whitespace-nowrap">
+                    Client country:
+                  </label>
+                  <select
+                    id="client-country-select"
+                    aria-label="Client Country for Tax Treatment"
+                    value={quote.clientCountryCode || ''}
+                    onChange={(e) => onClientCountryChange(e.target.value)}
+                    className="min-w-0 w-full sm:w-auto max-w-full sm:max-w-[190px] text-[11px] rounded-lg truncate"
+                  >
+                    <option value="">
+                      Same as seller ({countryProfile?.code || quote.countryCode})
+                    </option>
+                    {COUNTRY_SUMMARIES.filter((c) => c.code !== 'GENERIC').map((c) => (
+                      <option key={c.code} value={c.code} suppressHydrationWarning>
+                        {c.name} ({c.code})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
             </div>
 
             {cfg.disclaimer && (
@@ -368,7 +431,60 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
               </span>
             )}
           </div>
-        )}
+
+          {onTaxTreatmentChange &&
+            quote.clientCountryCode &&
+            quote.clientCountryCode !== (countryProfile?.code || quote.countryCode) &&
+            quote.clientCountryCode !== 'GENERIC' && (
+              <div
+                role="region"
+                aria-label="Cross-border tax treatment"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-(--color-warning)/40 bg-(--color-warning-soft)/65 dark:bg-(--color-warning-soft-dark) px-3 py-2 text-[11px]"
+              >
+                <span className="font-medium text-(--color-warning-deep) dark:text-(--color-warning-dark)">
+                  {quote.taxTreatment === 'needs-user-choice'
+                    ? `Cross-border supply (${countryProfile?.code || quote.countryCode} -> ${quote.clientCountryCode}): select tax treatment:`
+                    : `Cross-border (${countryProfile?.code || quote.countryCode} -> ${quote.clientCountryCode}):`}
+                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(() => {
+                    const sellerCode = (countryProfile?.code || quote.countryCode || '').toUpperCase();
+                    const clientCode = quote.clientCountryCode.toUpperCase();
+                    const bothEu = EU_MEMBER_CODES.has(sellerCode) && EU_MEMBER_CODES.has(clientCode);
+                    const rcValue: TaxTreatment = bothEu
+                      ? 'intra-eu-reverse-charge'
+                      : 'cross-border-reverse-charge';
+                    const options: Array<{ value: TaxTreatment; label: string }> = [
+                      { value: 'cross-border-export-zero-rated', label: 'Export Zero-Rated (0%)' },
+                      {
+                        value: rcValue,
+                        label: bothEu ? 'Intra-EU Reverse Charge (0%)' : 'Reverse Charge (0%)',
+                      },
+                      { value: 'cross-border-seller-tax', label: 'Charge Seller Tax' },
+                    ];
+                    return options.map((opt) => {
+                      const active = quote.taxTreatment === opt.value;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => onTaxTreatmentChange(opt.value)}
+                          className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer border transition-colors ${
+                            active
+                              ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm) border-transparent'
+                              : 'bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft)'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    });
+                  })()}
+                </div>
+              </div>
+            )}
+        </div>
       </div>
       {/* 1. Header & Logo */}
       <div className={`${editorCard} @container`}>
@@ -423,6 +539,22 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                   className={`${editorInput} font-mono`}
                 />
               </div>
+              {onNextDocNumberChange && (
+                <div>
+                  <label htmlFor="next-doc-number" className={editorLabel}>
+                    Next Auto #
+                  </label>
+                  <input
+                    id="next-doc-number"
+                    type="text"
+                    aria-label="Editable next document number"
+                    placeholder={`${cfg.numberPrefix}2026-002`}
+                    value={nextDocNumber ?? ''}
+                    onChange={(e) => onNextDocNumberChange(e.target.value)}
+                    className={`${editorInput} font-mono`}
+                  />
+                </div>
+              )}
               <div>
                 <label htmlFor="doc-issue-date" className={editorLabel}>{cfg.dateFields.issueLabel}</label>
                 <input
@@ -739,6 +871,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
           currency={quote.currency}
           ui={ui}
           itemsError={validationErrors?.items}
+          columns={cfg.lineItemColumns}
           showHsnSac={Boolean(countryProfile?.supportsHsnSac)}
           showHsCode={cfg.lineItemColumns.showHsCode}
           showOriginCountry={cfg.lineItemColumns.showOriginCountry}
@@ -750,10 +883,10 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
       <FinancialSummaryCard
         financials={quote.financials}
         currency={quote.currency}
-        showAmountPaid={cfg.features.showAmountPaid}
-        showBalanceDue={cfg.features.showBalanceDue}
+        showAmountPaid={cfg.totalsRows.showAmountPaid}
+        showBalanceDue={cfg.totalsRows.showBalanceDue}
         showPaymentStatus={cfg.features.showPaymentStatus}
-        showLateFee={cfg.features.showLateFee}
+        showLateFee={cfg.totalsRows.showLateFee}
         totalLabel={cfg.totalsLabels.totalLabel}
         amountPaidLabel={cfg.totalsLabels.amountPaidLabel}
         balanceDueLabel={cfg.totalsLabels.balanceDueLabel}

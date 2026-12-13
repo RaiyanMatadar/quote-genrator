@@ -7,6 +7,8 @@ import {
 const GB_PROFILE: CountryProfile = {
   code: 'GB',
   name: 'United Kingdom',
+  status: 'verified',
+  effectiveFrom: '2025-01-01',
   defaultCurrency: 'GBP',
   defaultLanguage: 'en',
   dateFormat: 'DD/MM/YYYY',

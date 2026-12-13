@@ -7,6 +7,8 @@ import {
 const CA_PROFILE: CountryProfile = {
   code: 'CA',
   name: 'Canada',
+  status: 'verified',
+  effectiveFrom: '2025-04-01',
   defaultCurrency: 'CAD',
   defaultLanguage: 'en',
   dateFormat: 'YYYY-MM-DD',
@@ -19,7 +21,7 @@ const CA_PROFILE: CountryProfile = {
   taxIdFormatHint: '9 digits + RT + 4 digits (e.g. 123456789RT0001)',
   defaultTaxMode: 'exclusive',
   defaultRoundingMode: 'per-invoice',
-  defaultTaxes: [{ name: 'HST (ON)', rate: 13 }],
+  defaultTaxes: [{ name: 'GST', rate: 5 }],
   taxRatePresets: [
     { id: 'ca-gst', label: 'Federal GST (5%)', rate: 5, taxName: 'GST' },
     { id: 'ca-hst-on', label: 'Ontario HST (13%)', rate: 13, taxName: 'HST' },
@@ -28,7 +30,7 @@ const CA_PROFILE: CountryProfile = {
     { id: 'ca-zero', label: 'Zero-rated / Exempt (0%)', rate: 0, taxName: 'GST/HST (0%)', isExemptOrZero: true },
   ],
   subRegionLabel: 'Province / Territory',
-  defaultSubRegionCode: 'CA-ON',
+  defaultSubRegionCode: undefined,
   subRegions: [
     { code: 'CA-ON', name: 'Ontario — 13% HST', taxes: [{ name: 'HST', rate: 13 }] },
     {

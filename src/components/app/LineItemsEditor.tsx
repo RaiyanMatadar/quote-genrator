@@ -2,6 +2,7 @@ import React from 'react';
 import { Plus, Trash2, Copy, ChevronUp, ChevronDown } from 'lucide-react';
 
 import type { LineItem } from '../../types/quote';
+import type { DocumentTypeConfig } from '../../data/documentTypes';
 import { calculateLineAmount, formatMoney } from '../../utils/calculations';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
 
@@ -12,6 +13,7 @@ interface LineItemsEditorProps {
   currency: string;
   ui: SiteUiDictionary;
   itemsError?: string;
+  columns?: DocumentTypeConfig['lineItemColumns'];
   showHsnSac?: boolean;
   showHsCode?: boolean;
   showOriginCountry?: boolean;
@@ -36,11 +38,16 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
   currency,
   ui,
   itemsError,
+  columns,
   showHsnSac = false,
   showHsCode = false,
   showOriginCountry = false,
   onChange,
 }) => {
+  const showUnitCol = columns ? columns.showUnit : true;
+  const showTaxCol = columns ? columns.showTaxToggle : true;
+  const effectiveShowHsCode = columns ? columns.showHsCode : showHsCode;
+  const effectiveShowOrigin = columns ? columns.showOriginCountry : showOriginCountry;
   const handleItemChange = (
     index: number,
     field: keyof LineItem,
@@ -178,16 +185,18 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
                 <button
                   type="button"
                   onClick={() => duplicateItem(index)}
+                  aria-label={`Duplicate item ${index + 1}`}
                   className="flex h-7 w-7 items-center justify-center rounded-md text-(--color-body-warm) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark)"
-                  title="Duplicate"
+                  title={`Duplicate item ${index + 1}`}
                 >
                   <Copy className="h-3.5 w-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => deleteItem(index)}
+                  aria-label={`Delete item ${index + 1}`}
                   className="flex h-7 w-7 items-center justify-center rounded-md text-(--color-body-warm) hover:bg-red-500/10 hover:text-red-500"
-                  title="Delete"
+                  title={`Delete item ${index + 1}`}
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -195,7 +204,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
             </div>
 
             {/* ── Qty / Unit / Rate ───────────────────────── */}
-            <div className="grid grid-cols-3 gap-2 border-t border-(--color-hairline-warm)/50 dark:border-(--color-hairline-dark)/50 px-3 py-2.5">
+            <div className={`grid ${showUnitCol ? 'grid-cols-3' : 'grid-cols-2'} gap-2 border-t border-(--color-hairline-warm)/50 dark:border-(--color-hairline-dark)/50 px-3 py-2.5`}>
               <div className="space-y-1">
                 <label className="block text-[10px] font-medium uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark)">
                   {ui.colQty}
@@ -204,34 +213,39 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
                   type="number"
                   min="0"
                   step="any"
+                  aria-label={`Item ${index + 1} Qty`}
                   value={item.quantity === 0 ? '' : item.quantity}
                   onChange={(e) => handleItemChange(index, 'quantity', e.target.value)}
                   className="w-full rounded-md border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) px-2 py-1.5 text-right text-[13px] tabular-nums outline-none focus:border-(--color-ink-warm)/40 focus:ring-1 focus:ring-(--color-ink-warm)/10"
                 />
               </div>
 
-              <div className="space-y-1">
-                <label className="block text-[10px] font-medium uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark)">
-                  {ui.colUnit}
-                </label>
-                <input
-                  type="text"
-                  list="quote-unit-presets"
-                  placeholder="hrs"
-                  value={item.unit || ''}
-                  onChange={(e) => handleItemChange(index, 'unit', e.target.value)}
-                  className="w-full rounded-md border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) px-2 py-1.5 text-[13px] outline-none focus:border-(--color-ink-warm)/40 focus:ring-1 focus:ring-(--color-ink-warm)/10"
-                />
-              </div>
+              {showUnitCol && (
+                <div className="space-y-1">
+                  <label className="block text-[10px] font-medium uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark)">
+                    {ui.colUnit}
+                  </label>
+                  <input
+                    type="text"
+                    list="quote-unit-presets"
+                    aria-label={`Item ${index + 1} unit`}
+                    placeholder="hrs"
+                    value={item.unit || ''}
+                    onChange={(e) => handleItemChange(index, 'unit', e.target.value)}
+                    className="w-full rounded-md border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) px-2 py-1.5 text-[13px] outline-none focus:border-(--color-ink-warm)/40 focus:ring-1 focus:ring-(--color-ink-warm)/10"
+                  />
+                </div>
+              )}
 
               <div className="space-y-1">
                 <label className="block text-[10px] font-medium uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark)">
-                  {ui.colRate}
+                  {columns?.rateHeader || ui.colRate}
                 </label>
                 <input
                   type="number"
                   min="0"
                   step="any"
+                  aria-label={`Item ${index + 1} Rate`}
                   value={item.rate === 0 ? '' : item.rate}
                   onChange={(e) => handleItemChange(index, 'rate', e.target.value)}
                   className="w-full rounded-md border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) px-2 py-1.5 text-right text-[13px] tabular-nums outline-none focus:border-(--color-ink-warm)/40 focus:ring-1 focus:ring-(--color-ink-warm)/10"
@@ -240,41 +254,47 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
             </div>
 
             {/* ── Tax ─────────────────────────────────────── */}
-            <div className="flex items-center justify-end border-t border-(--color-hairline-warm)/40 dark:border-(--color-hairline-dark)/40 px-3 py-2">
-              <label className="flex cursor-pointer items-center gap-1.5 select-none">
-                <input
-                  type="checkbox"
-                  checked={item.isTaxable !== false}
-                  onChange={(e) => handleItemChange(index, 'isTaxable', e.target.checked)}
-                  className="h-3.5 w-3.5 rounded accent-(--color-accent)"
-                />
-                <span className="text-[12px] text-(--color-body-warm) dark:text-(--color-body-dark)">
-                  {ui.colTax}
-                </span>
-              </label>
-            </div>
+            {showTaxCol && (
+              <div className="flex items-center justify-end border-t border-(--color-hairline-warm)/40 dark:border-(--color-hairline-dark)/40 px-3 py-2">
+                <label className="flex cursor-pointer items-center gap-1.5 select-none">
+                  <input
+                    type="checkbox"
+                    aria-label={`Include item ${index + 1} in tax calculation`}
+                    checked={item.isTaxable !== false}
+                    onChange={(e) => handleItemChange(index, 'isTaxable', e.target.checked)}
+                    className="h-3.5 w-3.5 rounded accent-(--color-accent)"
+                  />
+                  <span className="text-[12px] text-(--color-body-warm) dark:text-(--color-body-dark)">
+                    {ui.colTax}
+                  </span>
+                </label>
+              </div>
+            )}
 
             {/* Optional fields */}
-            {(showHsnSac || showHsCode || showOriginCountry) && (
+            {(showHsnSac || effectiveShowHsCode || effectiveShowOrigin) && (
               <div className="flex flex-wrap gap-2 border-t border-(--color-hairline-warm)/40 dark:border-(--color-hairline-dark)/40 px-3 py-2">
                 {showHsnSac && (
                   <input
+                    aria-label={`Item ${index + 1} HSN/SAC code`}
                     placeholder="HSN/SAC"
                     value={item.hsnSac || ''}
                     onChange={(e) => handleItemChange(index, 'hsnSac', e.target.value)}
                     className="w-24 rounded-md border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-transparent px-2 py-1 text-xs outline-none focus:border-(--color-ink-warm)/40"
                   />
                 )}
-                {showHsCode && (
+                {effectiveShowHsCode && (
                   <input
+                    aria-label={`Item ${index + 1} HS tariff code`}
                     placeholder="HS Code"
                     value={item.hsCode || ''}
                     onChange={(e) => handleItemChange(index, 'hsCode', e.target.value)}
                     className="w-24 rounded-md border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-transparent px-2 py-1 text-xs outline-none focus:border-(--color-ink-warm)/40"
                   />
                 )}
-                {showOriginCountry && (
+                {effectiveShowOrigin && (
                   <input
+                    aria-label={`Item ${index + 1} country of origin`}
                     placeholder="Origin"
                     value={item.countryOfOrigin || ''}
                     onChange={(e) => handleItemChange(index, 'countryOfOrigin', e.target.value)}

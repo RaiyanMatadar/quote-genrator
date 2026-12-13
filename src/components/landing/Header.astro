@@ -1,33 +1,16 @@
 ---
 // src/components/landing/Header.astro
 import LanguageSelect from './LanguageSelect.astro';
+import { ALL_DOCUMENT_TYPES } from '../../data/documentTypes';
+import { buildEditorTypeHref } from '../../utils/documentSelection';
 
-const TOOL_ITEMS = [
-  {
-    label: 'Invoice',
-    description: 'Bill clients & track balance due',
-    docType: 'invoice',
-    href: '/?type=invoice#editor',
-  },
-  {
-    label: 'Quote',
-    description: 'Price scope before work begins',
-    docType: 'quote',
-    href: '/?type=quote#editor',
-  },
-  {
-    label: 'Estimate',
-    description: 'Itemized project cost breakdown',
-    docType: 'estimate',
-    href: '/?type=estimate#editor',
-  },
-  {
-    label: 'Receipt',
-    description: 'Clean payment confirmation record',
-    docType: 'receipt',
-    href: '/?type=receipt#editor',
-  },
-];
+const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
+  label: dt.label,
+  description: dt.shortLabel,
+  summary: dt.description,
+  docType: dt.id,
+  href: buildEditorTypeHref(dt.id),
+}));
 ---
 
 <header id="site-header" data-scrolled="false" class="sticky top-0 z-40 w-full h-16 no-print">
@@ -71,21 +54,22 @@ const TOOL_ITEMS = [
           <div
             id="header-tools-menu"
             hidden
-            class="header-tools-panel absolute right-0 top-[calc(100%+8px)] w-64 p-1.5 rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-[#2D2B27] shadow-[0_4px_12px_rgba(24,23,21,0.06),0_16px_32px_-8px_rgba(24,23,21,0.12)] dark:shadow-[0_14px_36px_rgba(0,0,0,0.5)] z-50"
+            class="header-tools-panel absolute right-0 top-[calc(100%+8px)] w-[26rem] max-h-[75vh] overflow-y-auto p-2 rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-[#2D2B27] shadow-[0_4px_12px_rgba(24,23,21,0.06),0_16px_32px_-8px_rgba(24,23,21,0.12)] dark:shadow-[0_14px_36px_rgba(0,0,0,0.5)] z-50"
           >
-            <ul class="space-y-0.5">
+            <ul class="grid grid-cols-2 gap-1">
               {TOOL_ITEMS.map((item) => (
                 <li>
                   <a
                     href={item.href}
                     data-select-doc-type={item.docType}
+                    title={item.summary}
                     class="header-tools-item flex flex-col px-3 py-2 rounded-lg hover:bg-(--color-desk) dark:hover:bg-white/5 transition-colors duration-150"
                   >
                     <span class="text-[13px] font-semibold text-(--color-ink-warm) dark:text-[#F5F2EC]">
                       {item.label}
                     </span>
-                    <span class="text-xs text-(--color-body-warm) dark:text-[#B8B2A6]">
-                      {item.description}
+                    <span class="text-[11px] text-(--color-body-warm) dark:text-[#B8B2A6] truncate">
+                      {item.summary}
                     </span>
                   </a>
                 </li>

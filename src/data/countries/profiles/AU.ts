@@ -8,6 +8,8 @@ import {
 const AU_PROFILE: CountryProfile = {
   code: 'AU',
   name: 'Australia',
+  status: 'verified',
+  effectiveFrom: '2025-01-01',
   defaultCurrency: 'AUD',
   defaultLanguage: 'en',
   dateFormat: 'DD/MM/YYYY',

@@ -12,6 +12,8 @@ const PREFERRED_CURRENCY_KEY = 'quote_preferred_currency';
 const PREFERRED_DOC_TYPE_KEY = 'quote_preferred_document_type';
 const PREFERRED_COUNTRY_KEY = 'quote_preferred_country';
 const PREFERRED_SUBREGION_KEY = 'quote_preferred_subregion';
+const SUBREGION_PROMPT_DISMISSED_PREFIX = 'quote_subregion_prompt_dismissed_';
+const NEXT_DOC_NUMBERS_KEY = 'quote_next_doc_numbers_v1';
 const MAX_HISTORY_DRAFTS = 20;
 
 export interface SavedDraftSummary {
@@ -88,11 +90,32 @@ export function savePreferredCountry(countryCode: string, subRegionCode?: string
     ls.setItem(PREFERRED_COUNTRY_KEY, countryCode.trim().toUpperCase());
     if (subRegionCode) {
       ls.setItem(PREFERRED_SUBREGION_KEY, subRegionCode);
+      ls.removeItem(`${SUBREGION_PROMPT_DISMISSED_PREFIX}${countryCode.trim().toUpperCase()}`);
     } else {
       ls.removeItem(PREFERRED_SUBREGION_KEY);
     }
   } catch (e) {
     console.warn('Unable to save preferred country:', e);
+  }
+}
+
+export function isSubRegionPromptDismissed(countryCode: string): boolean {
+  const ls = getLocalStorageSafe();
+  if (!ls || !countryCode) return false;
+  try {
+    return ls.getItem(`${SUBREGION_PROMPT_DISMISSED_PREFIX}${countryCode.trim().toUpperCase()}`) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function dismissSubRegionPrompt(countryCode: string): void {
+  const ls = getLocalStorageSafe();
+  if (!ls || !countryCode) return;
+  try {
+    ls.setItem(`${SUBREGION_PROMPT_DISMISSED_PREFIX}${countryCode.trim().toUpperCase()}`, '1');
+  } catch {
+    // Ignore storage errors
   }
 }
 
@@ -383,4 +406,202 @@ export function deleteQuoteFromHistory(id: string): void {
   } catch (e) {
     console.warn('Failed to delete quote from history:', e);
   }
+}
+
+function readNextDocNumbersMap(): Map<string, string> {
+  const map = new Map<string, string>();
+  try {
+    const raw = readRawStorage(NEXT_DOC_NUMBERS_KEY);
+    if (!raw) return map;
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return map;
+    for (const [k, v] of Object.entries(parsed)) {
+      if (isValidDocumentType(k) && typeof v === 'string' && v.trim()) {
+        map.set(k, v.trim());
+      }
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return map;
+}
+
+export function incrementDocumentNumber(currentNumber: string): string {
+  const trimmed = currentNumber.trim();
+  const match = trimmed.match(/^(.*?)(\d+)$/);
+  if (!match) {
+    return trimmed ? `${trimmed}-02` : 'DOC-2026-002';
+  }
+  const [, prefix, digits] = match;
+  const nextVal = String(Number(digits) + 1).padStart(digits.length, '0');
+  return `${prefix}${nextVal}`;
+}
+
+export function getNextDocumentNumber(docType: DocumentType, refDate?: Date): string {
+  const saved = readNextDocNumbersMap().get(docType);
+  if (saved) return saved;
+  const cfg = getDocumentTypeConfig(docType);
+  const year = (refDate ?? new Date()).getFullYear();
+  return `${cfg.numberPrefix}${year}-001`;
+}
+
+export function setNextDocumentNumber(docType: DocumentType, nextNumber: string): void {
+  const ls = getLocalStorageSafe();
+  if (!ls) return;
+  const map = readNextDocNumbersMap();
+  const cleaned = nextNumber.trim();
+  if (cleaned) {
+    map.set(docType, cleaned);
+  } else {
+    map.delete(docType);
+  }
+  try {
+    ls.setItem(NEXT_DOC_NUMBERS_KEY, JSON.stringify(Object.fromEntries(map)));
+  } catch (e) {
+    console.warn('Unable to save next document number:', e);
+  }
+}
+
+export function advanceNextDocumentNumber(docType: DocumentType, usedNumber?: string): string {
+  const basis = usedNumber && usedNumber.trim() ? usedNumber.trim() : getNextDocumentNumber(docType);
+  const nextVal = incrementDocumentNumber(basis);
+  setNextDocumentNumber(docType, nextVal);
+  return nextVal;
+}
+
+export interface WorkspaceBackupPayload {
+  backupVersion: 1;
+  exportedAt: string;
+  currentDraft: QuoteData | null;
+  historySummaries: SavedDraftSummary[];
+  drafts: QuoteData[];
+  preferences: {
+    countryCode: string | null;
+    subRegionCode?: string;
+    currency: string | null;
+    documentType: DocumentType | null;
+    nextDocNumbers: Array<[string, string]>;
+  };
+}
+
+export function exportWorkspaceBackup(): WorkspaceBackupPayload {
+  const currentDraft = hasSavedCurrentQuote() ? loadCurrentQuote() : null;
+  const historySummaries = getHistoryList();
+  const drafts: QuoteData[] = [];
+  for (const item of historySummaries) {
+    const loaded = loadQuoteFromHistory(item.id);
+    if (loaded) drafts.push(loaded);
+  }
+  const preferred = getPreferredCountry();
+  return {
+    backupVersion: 1,
+    exportedAt: new Date().toISOString(),
+    currentDraft,
+    historySummaries,
+    drafts,
+    preferences: {
+      countryCode: preferred.countryCode,
+      subRegionCode: preferred.subRegionCode,
+      currency: getPreferredCurrency(),
+      documentType: getPreferredDocumentType(),
+      nextDocNumbers: Array.from(readNextDocNumbersMap().entries()),
+    },
+  };
+}
+
+function isQuoteLike(val: unknown): val is QuoteData {
+  if (!val || typeof val !== 'object') return false;
+  let hasId = false;
+  let hasItems = false;
+  for (const [k, v] of Object.entries(val)) {
+    if (k === 'id' && typeof v === 'string' && v.length > 0) hasId = true;
+    if (k === 'items' && Array.isArray(v)) hasItems = true;
+  }
+  return hasId && hasItems;
+}
+
+export function importWorkspaceBackup(rawJson: string):
+  | { ok: true; restoredDrafts: number }
+  | { ok: false; error: string } {
+  const ls = getLocalStorageSafe();
+  if (!ls) return { ok: false, error: 'Browser storage is unavailable.' };
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(rawJson);
+  } catch {
+    return { ok: false, error: 'Backup file is not valid JSON.' };
+  }
+
+  if (!parsed || typeof parsed !== 'object') {
+    return { ok: false, error: 'Backup file has an unexpected structure.' };
+  }
+
+  let version: unknown;
+  let currentDraftRaw: unknown;
+  let draftsRaw: unknown;
+  let preferencesRaw: unknown;
+
+  for (const [k, v] of Object.entries(parsed)) {
+    if (k === 'backupVersion') version = v;
+    else if (k === 'currentDraft') currentDraftRaw = v;
+    else if (k === 'drafts') draftsRaw = v;
+    else if (k === 'preferences') preferencesRaw = v;
+  }
+
+  if (version !== 1) {
+    return { ok: false, error: 'Unsupported backup version (expected backupVersion: 1).' };
+  }
+
+  let restoredDrafts = 0;
+
+  if (isQuoteLike(currentDraftRaw)) {
+    saveCurrentQuote(migrateLoadedQuote(currentDraftRaw));
+    restoredDrafts += 1;
+  }
+
+  if (Array.isArray(draftsRaw)) {
+    const validDrafts = draftsRaw.filter(isQuoteLike).slice(0, MAX_HISTORY_DRAFTS);
+    const summaries: SavedDraftSummary[] = [];
+    for (const draft of validDrafts) {
+      const migrated = migrateLoadedQuote(draft);
+      ls.setItem(`quote_draft_${migrated.id}`, JSON.stringify(migrated));
+      summaries.push({
+        id: migrated.id,
+        documentType: getDocumentType(migrated),
+        quoteNumber: migrated.meta?.quoteNumber || 'Untitled',
+        clientName: migrated.to?.name || 'Unnamed Client',
+        total: Number(migrated.financials?.total || 0),
+        currency: migrated.currency || DEFAULT_CURRENCY_CODE,
+        lastUpdated: migrated.lastUpdated || new Date().toISOString(),
+      });
+      restoredDrafts += 1;
+    }
+    if (summaries.length > 0) {
+      ls.setItem(HISTORY_LIST_KEY, JSON.stringify(summaries));
+    }
+  }
+
+  if (preferencesRaw && typeof preferencesRaw === 'object') {
+    let prefCountry: string | null = null;
+    let prefSub: string | undefined;
+    for (const [k, v] of Object.entries(preferencesRaw)) {
+      if (k === 'countryCode' && typeof v === 'string') prefCountry = v;
+      else if (k === 'subRegionCode' && typeof v === 'string') prefSub = v;
+      else if (k === 'currency' && typeof v === 'string') savePreferredCurrency(v);
+      else if (k === 'documentType' && isValidDocumentType(v)) savePreferredDocumentType(v);
+      else if (k === 'nextDocNumbers' && Array.isArray(v)) {
+        for (const pair of v) {
+          if (Array.isArray(pair) && pair.length >= 2 && isValidDocumentType(pair[0]) && typeof pair[1] === 'string') {
+            setNextDocumentNumber(pair[0], pair[1]);
+          }
+        }
+      }
+    }
+    if (prefCountry) {
+      savePreferredCountry(prefCountry, prefSub);
+    }
+  }
+
+  return { ok: true, restoredDrafts };
 }

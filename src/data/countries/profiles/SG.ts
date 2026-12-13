@@ -8,6 +8,8 @@ import {
 const SG_PROFILE: CountryProfile = {
   code: 'SG',
   name: 'Singapore',
+  status: 'verified',
+  effectiveFrom: '2024-01-01',
   defaultCurrency: 'SGD',
   defaultLanguage: 'en',
   dateFormat: 'DD/MM/YYYY',

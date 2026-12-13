@@ -2,6 +2,7 @@
 // src/components/landing/HowItWorks.astro
 import HowItWorksStepCard from "./HowItWorksStepCard.astro";
 import type { StepTabVariant } from "./HowItWorksStepCard.astro";
+import { buildEditorTypeHref } from "../../utils/documentSelection";
 
 interface WorkflowStep {
   number: number;
@@ -209,7 +210,8 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
     <!-- Closing Mini-CTA -->
     <div class="mt-14 sm:mt-20 flex flex-col items-center text-center">
       <a
-        href="#editor"
+        href={buildEditorTypeHref("quote")}
+        data-select-doc-type="quote"
         class="hiw-cta-btn group min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) text-sm font-semibold shadow-whisper whitespace-nowrap select-none"
       >
         <span>Create your first quote — free, no signup</span>

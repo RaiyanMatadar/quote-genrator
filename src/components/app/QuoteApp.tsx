@@ -10,6 +10,7 @@ import { getSiteUiTranslation } from '../../data/uiTranslations';
 import { ToastNotification } from '../ui/ToastNotification';
 import { getDocumentType, isInvoiceStyleType } from '../../utils/documentMode';
 import { getDocumentTypeConfig } from '../../data/documentTypes';
+import { SELECT_DOCUMENT_TYPE_EVENT } from '../../utils/documentSelection';
 import { saveToHistory } from '../../utils/storage';
 import { trackLogoUploaded } from '../../utils/analytics';
 import { useQuoteDocument } from '../../hooks/useQuoteDocument';
@@ -49,6 +50,9 @@ export const QuoteApp: React.FC = () => {
   const {
     quote,
     countryProfile,
+    countrySource,
+    subRegionPromptDismissed,
+    nextDocNumber,
     saveStatus,
     siteLanguage,
     toasts,
@@ -63,9 +67,16 @@ export const QuoteApp: React.FC = () => {
     confirmPendingTypeSwitch,
     cancelPendingTypeSwitch,
     changeCountry,
+    changeClientCountry,
+    changePlaceOfSupply,
+    changeTaxTreatment,
     changeSubRegion,
+    dismissUnsettledSubRegionPrompt,
     changeSupplyScope,
     resetDocument,
+    updateNextDocNumber,
+    exportBackupJson,
+    importBackupJson,
     refreshHistory,
     restoreDraft,
     deleteDraft,
@@ -230,6 +241,18 @@ export const QuoteApp: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    const handleSelectSwitchToEditor = () => {
+      setActiveTab('editor');
+      setValidationErrors({});
+      resetExportFeedback();
+    };
+    window.addEventListener(SELECT_DOCUMENT_TYPE_EVENT, handleSelectSwitchToEditor);
+    return () => {
+      window.removeEventListener(SELECT_DOCUMENT_TYPE_EVENT, handleSelectSwitchToEditor);
+    };
+  }, [resetExportFeedback]);
+
+  useEffect(() => {
     const el = workspaceRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
 
@@ -258,6 +281,9 @@ export const QuoteApp: React.FC = () => {
         {/* Top Toolbar */}
         <Toolbar
           quote={quote}
+          countryProfile={countryProfile}
+          countrySource={countrySource}
+          subRegionPromptDismissed={subRegionPromptDismissed}
           ui={ui}
           siteLanguage={siteLanguage}
           historyDrafts={historyDrafts}
@@ -267,10 +293,14 @@ export const QuoteApp: React.FC = () => {
           onCountryChange={(code) => {
             void changeCountry(code);
           }}
+          onSubRegionChange={changeSubRegion}
+          onDismissSubRegionPrompt={dismissUnsettledSubRegionPrompt}
           onReset={handleResetDocument}
           onRefreshHistory={refreshHistory}
           onRestoreDraft={handleRestoreDraft}
           onDeleteDraft={deleteDraft}
+          onExportBackup={exportBackupJson}
+          onImportBackup={importBackupJson}
         />
 
         {/* Mobile Tab Switcher (<lg) */}
@@ -326,13 +356,18 @@ export const QuoteApp: React.FC = () => {
             <QuoteEditor
               quote={quote}
               countryProfile={countryProfile}
+              nextDocNumber={nextDocNumber}
               ui={ui}
               validationErrors={validationErrors}
               exportStatus={exportStatus}
               onChange={handleQuoteChange}
+              onNextDocNumberChange={updateNextDocNumber}
               onDocumentTypeChange={handleDocumentTypeChange}
               onSubRegionChange={changeSubRegion}
               onSupplyScopeChange={changeSupplyScope}
+              onClientCountryChange={changeClientCountry}
+              onPlaceOfSupplyChange={changePlaceOfSupply}
+              onTaxTreatmentChange={changeTaxTreatment}
               onLogoUploaded={trackLogoUploaded}
               onDownloadPdf={triggerDownloadPdf}
             />

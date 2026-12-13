@@ -1,14 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { DocumentType, QuoteData, SupplyScope } from '../types/quote';
+import type { DocumentType, QuoteData, SupplyScope, TaxTreatment } from '../types/quote';
 import type { ToastMessage } from '../components/ui/ToastNotification';
 import {
+  advanceNextDocumentNumber,
   createDefaultQuote,
   deleteQuoteFromHistory,
+  dismissSubRegionPrompt,
+  exportWorkspaceBackup,
   getHistoryList,
+  getNextDocumentNumber,
   getPreferredCountry,
   getPreferredCurrency,
   getPreferredDocumentType,
   hasSavedCurrentQuote,
+  importWorkspaceBackup,
+  isSubRegionPromptDismissed,
   loadCurrentQuote,
   loadQuoteFromHistory,
   saveCurrentQuote,
@@ -16,9 +22,9 @@ import {
   savePreferredCurrency,
   savePreferredDocumentType,
   saveToHistory,
+  setNextDocumentNumber,
 } from '../utils/storage';
 import type { SavedDraftSummary } from '../utils/storage';
-import { resolveDetectedCurrencySync } from '../utils/currencyDetector';
 import {
   resolveInitialSiteLanguage,
   SITE_LANGUAGE_STORAGE_KEY,
@@ -43,17 +49,34 @@ import {
 } from '../utils/documentSelection';
 import {
   detectCountryFromLocaleAndTimezone,
+  getCountrySummary,
   loadCountryProfile,
   normalizeCountryCode,
 } from '../data/countries/index';
 import type { CountryProfile } from '../data/countries/types';
-import { buildIndiaGstRows } from '../utils/taxEngine';
+import {
+  buildTaxRulesSnapshot,
+  resolveCrossBorderTreatment,
+  resolveIndiaSubRegionFromGstin,
+} from '../utils/taxTreatment';
 import { computeFinancials } from '../utils/calculations';
+
+export type CountrySource = 'manual' | 'timezone' | 'language' | 'generic' | 'saved';
 
 export interface PendingTypeSwitch {
   targetType: DocumentType;
   hiddenFields: string[];
   focusAfterSwitch?: boolean;
+}
+
+function readHistoryDocumentType(rawState: unknown): DocumentType | null {
+  if (!rawState || typeof rawState !== 'object') return null;
+  for (const [key, value] of Object.entries(rawState)) {
+    if (key === 'documentType') {
+      return isValidDocumentType(value) ? value : null;
+    }
+  }
+  return null;
 }
 
 export function applyCountryProfileToQuote(
@@ -62,51 +85,69 @@ export function applyCountryProfileToQuote(
   options: {
     subRegionCode?: string;
     supplyScope?: SupplyScope;
+    clientCountryCode?: string;
+    placeOfSupplyCode?: string;
+    taxTreatment?: TaxTreatment;
     updateCurrency?: boolean;
   } = {}
 ): QuoteData {
   const chosenSubRegionCode =
-    options.subRegionCode ??
-    (quote.countryCode === profile.code && quote.subRegionCode
-      ? quote.subRegionCode
-      : profile.defaultSubRegionCode);
+    options.subRegionCode !== undefined
+      ? options.subRegionCode || undefined
+      : quote.countryCode === profile.code && quote.subRegionCode
+        ? quote.subRegionCode
+        : profile.defaultSubRegionCode;
   const subRegion = profile.subRegions?.find((s) => s.code === chosenSubRegionCode);
-  const supplyScope: SupplyScope = options.supplyScope ?? quote.supplyScope ?? 'intra';
+  const baseDomesticTaxes = subRegion ? subRegion.taxes : profile.defaultTaxes;
 
-  let rawTaxes = subRegion ? subRegion.taxes : profile.defaultTaxes;
-  if (profile.code === 'IN' && profile.supportsSupplyScope) {
-    const combinedRate = rawTaxes.reduce((sum, t) => sum + (t.rate || 0), 0) || 18;
-    const indiaRows = buildIndiaGstRows(combinedRate, supplyScope);
-    rawTaxes = indiaRows.map((t) => ({ name: t.name, rate: t.rate }));
-  }
+  const nextClientCountry =
+    options.clientCountryCode !== undefined
+      ? options.clientCountryCode || undefined
+      : quote.clientCountryCode;
+  const nextPlaceOfSupply =
+    options.placeOfSupplyCode !== undefined
+      ? options.placeOfSupplyCode || undefined
+      : quote.placeOfSupplyCode;
 
-  const mappedTaxes = rawTaxes.map((t, idx) => ({
-    id: `tax-${profile.code.toLowerCase()}-${idx + 1}`,
-    name: t.name,
-    rate: t.rate,
-    amount: 0,
-    isCompound: Boolean(t.isCompound),
-  }));
+  const treatment = resolveCrossBorderTreatment({
+    sellerCountryCode: profile.code,
+    sellerSubRegionCode: chosenSubRegionCode,
+    clientCountryCode: nextClientCountry,
+    placeOfSupplyCode: nextPlaceOfSupply,
+    supplyScope: options.supplyScope ?? quote.supplyScope,
+    requestedTreatment: options.taxTreatment ?? quote.taxTreatment,
+    sellerProfile: profile,
+    baseDomesticTaxes,
+  });
 
   const nextCurrency =
     options.updateCurrency === false
       ? quote.currency
       : profile.defaultCurrency || quote.currency;
 
+  const wasCrossBorderRc =
+    quote.taxTreatment === 'cross-border-reverse-charge' ||
+    quote.taxTreatment === 'intra-eu-reverse-charge';
+  const nextReverseCharge = treatment.reverseCharge
+    ? true
+    : wasCrossBorderRc
+      ? false
+      : profile.supportsReverseCharge
+        ? Boolean(quote.financials.reverseCharge)
+        : false;
+
   const nextFinancials = computeFinancials(
     quote.items,
     quote.financials.discountType,
     quote.financials.discountValue,
-    mappedTaxes,
+    treatment.effectiveTaxes,
     quote.financials.shipping,
     quote.financials.amountPaid,
     nextCurrency,
     {
       taxMode: profile.defaultTaxMode,
       roundingMode: profile.defaultRoundingMode,
-      reverseCharge: profile.supportsReverseCharge
-        ? Boolean(quote.financials.reverseCharge)
-        : false,
+      reverseCharge: nextReverseCharge,
       withholdingRate: profile.supportsWithholding
         ? quote.financials.withholdingRate || 0
         : 0,
@@ -114,21 +155,32 @@ export function applyCountryProfileToQuote(
     }
   );
 
-  return {
+  const nextQuote: QuoteData = {
     ...quote,
     currency: nextCurrency,
     countryCode: profile.code,
     subRegionCode: chosenSubRegionCode,
-    supplyScope: profile.supportsSupplyScope ? supplyScope : undefined,
+    clientCountryCode: nextClientCountry,
+    placeOfSupplyCode: nextPlaceOfSupply,
+    taxTreatment: treatment.taxTreatment,
+    supplyScope: profile.supportsSupplyScope ? treatment.supplyScope : undefined,
     paperSize: profile.paperSize,
     dateFormat: profile.dateFormat,
     financials: nextFinancials,
+  };
+
+  return {
+    ...nextQuote,
+    taxRulesSnapshot: buildTaxRulesSnapshot(nextQuote, profile),
   };
 }
 
 export function useQuoteDocument() {
   const [quote, setQuote] = useState<QuoteData>(() => createDefaultQuote());
   const [countryProfile, setCountryProfile] = useState<CountryProfile | null>(null);
+  const [countrySource, setCountrySource] = useState<CountrySource>('generic');
+  const [subRegionPromptDismissed, setSubRegionPromptDismissed] = useState<boolean>(false);
+  const [nextDocNumber, setNextDocNumberState] = useState<string>('');
   const [saveStatus, setSaveStatus] = useState<string>('Ready');
   const [siteLanguage, setSiteLanguage] = useState<string>('en');
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -187,14 +239,15 @@ export function useQuoteDocument() {
         syncUrlWithDocumentType(nextType, syncUrl);
       }
 
-      setQuote((prev) => {
-        const currentType = getDocumentType(prev);
-        if (currentType === nextType) return prev;
-        const switched = switchQuoteDocumentType(prev, nextType);
-        activeDocRef.current = { id: switched.id, type: nextType };
-        trackDocumentCreatedOnce(switched.id, nextType, 'type_switch');
-        return switched;
-      });
+        setQuote((prev) => {
+          const currentType = getDocumentType(prev);
+          if (currentType === nextType) return prev;
+          const switched = switchQuoteDocumentType(prev, nextType);
+          activeDocRef.current = { id: switched.id, type: nextType };
+          trackDocumentCreatedOnce(switched.id, nextType, 'type_switch');
+          return switched;
+        });
+        setNextDocNumberState(getNextDocumentNumber(nextType));
       setSaveStatus('Saving...');
 
       if (focusFirstField) {
@@ -213,7 +266,6 @@ export function useQuoteDocument() {
     hasHydratedRef.current = true;
 
     const preferredCurrency = getPreferredCurrency();
-    const syncDetected = resolveDetectedCurrencySync();
     const preferredCountry = getPreferredCountry();
     const detectedCountry = detectCountryFromLocaleAndTimezone();
     const initialCountryCode = normalizeCountryCode(
@@ -223,6 +275,9 @@ export function useQuoteDocument() {
       preferredCountry.countryCode
         ? preferredCountry.subRegionCode
         : detectedCountry.subRegionCode;
+    const detectedSource: CountrySource = preferredCountry.countryCode
+      ? 'manual'
+      : detectedCountry.method;
 
     const pendingSelection = consumePendingDocumentType();
     const urlType = parseDocumentTypeFromLocation();
@@ -240,7 +295,8 @@ export function useQuoteDocument() {
           : saved;
     } else {
       const initialDocType = requestedType || getPreferredDocumentType() || 'quotation';
-      const initialCurrency = preferredCurrency || syncDetected.currency;
+      const initialCurrency =
+        preferredCurrency || getCountrySummary(initialCountryCode).defaultCurrency;
       const fresh = createDefaultQuote(initialCurrency, initialDocType);
       initialQuote = {
         ...fresh,
@@ -249,10 +305,28 @@ export function useQuoteDocument() {
       };
     }
 
+    const effectiveCountry = normalizeCountryCode(initialQuote.countryCode || initialCountryCode);
+    const initialSource: CountrySource = saved
+      ? preferredCountry.countryCode
+        ? 'manual'
+        : 'saved'
+      : detectedSource;
+    const initialDismissed = isSubRegionPromptDismissed(effectiveCountry);
+
     const activeType = getDocumentType(initialQuote);
     activeDocRef.current = { id: initialQuote.id, type: activeType };
     if (requestedType) {
       savePreferredDocumentType(activeType);
+    } else if (
+      typeof window !== 'undefined' &&
+      window.history &&
+      !readHistoryDocumentType(window.history.state)
+    ) {
+      try {
+        window.history.replaceState({ documentType: activeType }, '', window.location.href);
+      } catch {
+        // Ignore history state errors
+      }
     }
 
     if (!saved) {
@@ -270,6 +344,9 @@ export function useQuoteDocument() {
 
     queueMicrotask(() => {
       setQuote(initialQuote);
+      setCountrySource(initialSource);
+      setSubRegionPromptDismissed(initialDismissed);
+      setNextDocNumberState(getNextDocumentNumber(getDocumentType(initialQuote)));
       if (saved) setSaveStatus('Loaded from browser');
       setSiteLanguage(resolveInitialSiteLanguage());
     });
@@ -309,10 +386,15 @@ export function useQuoteDocument() {
       });
     };
 
-    const handlePopState = () => {
-      const typeFromUrl = parseDocumentTypeFromLocation();
-      if (typeFromUrl && typeFromUrl !== getDocumentType(quoteRef.current)) {
-        commitDocumentTypeChange(typeFromUrl, {
+    const handlePopState = (e: PopStateEvent) => {
+      const targetType =
+        parseDocumentTypeFromLocation() ||
+        readHistoryDocumentType(e.state) ||
+        getPreferredDocumentType() ||
+        'quotation';
+      setPendingTypeSwitch(null);
+      if (targetType !== getDocumentType(quoteRef.current)) {
+        commitDocumentTypeChange(targetType, {
           focusFirstField: false,
           syncUrl: 'none',
         });
@@ -364,18 +446,52 @@ export function useQuoteDocument() {
     [addToast]
   );
 
-  const updateQuote = useCallback((updated: QuoteData) => {
-    setSaveStatus('Saving...');
-    const nextType = getDocumentType(updated);
-    const prevDoc = activeDocRef.current;
-    if (updated.id === prevDoc.id) {
-      const method = nextType !== prevDoc.type ? 'type_switch' : 'edit';
-      trackDocumentCreatedOnce(updated.id, nextType, method);
-    }
-    activeDocRef.current = { id: updated.id, type: nextType };
+  const updateQuote = useCallback(
+    (updated: QuoteData) => {
+      setSaveStatus('Saving...');
+      const prev = quoteRef.current;
+      const nextType = getDocumentType(updated);
+      const prevDoc = activeDocRef.current;
+      if (updated.id === prevDoc.id) {
+        const method = nextType !== prevDoc.type ? 'type_switch' : 'edit';
+        trackDocumentCreatedOnce(updated.id, nextType, method);
+      }
+      activeDocRef.current = { id: updated.id, type: nextType };
 
-    setQuote(updated);
-  }, []);
+      let finalQuote = updated;
+      if (countryProfile && countryProfile.code === (updated.countryCode || '').toUpperCase()) {
+        // Auto-fill India seller state from the first 2 digits of GSTIN when seller GSTIN is edited
+        if (updated.countryCode === 'IN' && updated.from.taxId !== prev.from.taxId) {
+          const gstinState = resolveIndiaSubRegionFromGstin(updated.from.taxId);
+          if (gstinState && gstinState !== updated.subRegionCode) {
+            savePreferredCountry('IN', gstinState);
+            setSubRegionPromptDismissed(false);
+            finalQuote = applyCountryProfileToQuote(finalQuote, countryProfile, {
+              subRegionCode: gstinState,
+              updateCurrency: false,
+            });
+          }
+        }
+        const rulesTouched =
+          finalQuote.financials !== prev.financials ||
+          !finalQuote.taxRulesSnapshot ||
+          finalQuote.countryCode !== prev.countryCode ||
+          finalQuote.clientCountryCode !== prev.clientCountryCode ||
+          finalQuote.placeOfSupplyCode !== prev.placeOfSupplyCode ||
+          finalQuote.taxTreatment !== prev.taxTreatment ||
+          finalQuote.subRegionCode !== prev.subRegionCode;
+        if (rulesTouched) {
+          finalQuote = {
+            ...finalQuote,
+            taxRulesSnapshot: buildTaxRulesSnapshot(finalQuote, countryProfile),
+          };
+        }
+      }
+
+      setQuote(finalQuote);
+    },
+    [countryProfile]
+  );
 
   const changeCurrency = useCallback(
     (nextCurrency: string) => {
@@ -439,6 +555,8 @@ export function useQuoteDocument() {
       const normalized = normalizeCountryCode(rawCode);
       const profile = await loadCountryProfile(normalized);
       setCountryProfile(profile);
+      setCountrySource('manual');
+      setSubRegionPromptDismissed(isSubRegionPromptDismissed(profile.code));
       savePreferredCountry(profile.code, profile.defaultSubRegionCode);
       savePreferredCurrency(profile.defaultCurrency);
 
@@ -453,12 +571,100 @@ export function useQuoteDocument() {
     (subRegionCode: string) => {
       const profile = countryProfile;
       if (!profile) return;
-      savePreferredCountry(profile.code, subRegionCode);
+      savePreferredCountry(profile.code, subRegionCode || undefined);
+      setSubRegionPromptDismissed(false);
       setQuote((prev) =>
         applyCountryProfileToQuote(prev, profile, {
           subRegionCode,
           updateCurrency: false,
         })
+      );
+      setSaveStatus('Saving...');
+    },
+    [countryProfile]
+  );
+
+  const dismissUnsettledSubRegionPrompt = useCallback(() => {
+    const code = countryProfile?.code || quoteRef.current.countryCode || '';
+    if (code) {
+      dismissSubRegionPrompt(code);
+    }
+    setSubRegionPromptDismissed(true);
+  }, [countryProfile]);
+
+  const changeClientCountry = useCallback(
+    (rawCode: string) => {
+      const profile = countryProfile;
+      const nextClient = rawCode ? normalizeCountryCode(rawCode) : undefined;
+      if (!profile) {
+        setQuote((prev) => ({
+          ...prev,
+          clientCountryCode: nextClient,
+        }));
+        setSaveStatus('Saving...');
+        return;
+      }
+
+      setQuote((prev) => {
+        const sameAsSeller = !nextClient || nextClient === profile.code || nextClient === 'GENERIC';
+        const resetTreatment: TaxTreatment | undefined = sameAsSeller
+          ? 'domestic'
+          : prev.taxTreatment === 'domestic' || !prev.taxTreatment
+            ? undefined
+            : prev.taxTreatment;
+        return applyCountryProfileToQuote(
+          {
+            ...prev,
+            clientCountryCode: nextClient,
+            taxTreatment: resetTreatment,
+          },
+          profile,
+          {
+            clientCountryCode: nextClient ?? '',
+            taxTreatment: resetTreatment,
+            // Never silently change the seller's currency when the client country changes
+            updateCurrency: false,
+          }
+        );
+      });
+      setSaveStatus('Saving...');
+    },
+    [countryProfile]
+  );
+
+  const changePlaceOfSupply = useCallback(
+    (code: string) => {
+      const profile = countryProfile;
+      const cleaned = code || undefined;
+      if (!profile) {
+        setQuote((prev) => ({ ...prev, placeOfSupplyCode: cleaned }));
+        setSaveStatus('Saving...');
+        return;
+      }
+      setQuote((prev) =>
+        applyCountryProfileToQuote(prev, profile, {
+          placeOfSupplyCode: cleaned ?? '',
+          updateCurrency: false,
+        })
+      );
+      setSaveStatus('Saving...');
+    },
+    [countryProfile]
+  );
+
+  const changeTaxTreatment = useCallback(
+    (treatment: TaxTreatment) => {
+      const profile = countryProfile;
+      if (!profile) return;
+      setQuote((prev) =>
+        applyCountryProfileToQuote(
+          { ...prev, taxTreatment: treatment },
+          profile,
+          {
+            taxTreatment: treatment,
+            updateCurrency: false,
+          }
+        )
       );
       setSaveStatus('Saving...');
     },
@@ -472,6 +678,7 @@ export function useQuoteDocument() {
       setQuote((prev) =>
         applyCountryProfileToQuote(prev, profile, {
           supplyScope,
+          placeOfSupplyCode: '',
           updateCurrency: false,
         })
       );
@@ -488,8 +695,10 @@ export function useQuoteDocument() {
     const fresh = createDefaultQuote(defaultCurrency, defaultDocType, new Date());
     const cfg = getDocumentTypeConfig(defaultDocType);
     fresh.id = 'quote-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6);
-    const randomNum = Math.floor(100 + Math.random() * 900);
-    fresh.meta.quoteNumber = `${cfg.numberPrefix}2026-${randomNum}`;
+    const assignedNumber = getNextDocumentNumber(defaultDocType, new Date());
+    fresh.meta.quoteNumber = assignedNumber;
+    const upcomingNumber = advanceNextDocumentNumber(defaultDocType, assignedNumber);
+    setNextDocNumberState(upcomingNumber);
 
     const withCountry = countryProfile
       ? applyCountryProfileToQuote(fresh, countryProfile, {
@@ -507,6 +716,40 @@ export function useQuoteDocument() {
     addToast(`Created new ${cfg.label.toLowerCase()} draft`, 'info');
   }, [countryProfile, addToast]);
 
+  const updateNextDocNumber = useCallback((value: string) => {
+    const docType = getDocumentType(quoteRef.current);
+    setNextDocNumberState(value);
+    setNextDocumentNumber(docType, value);
+  }, []);
+
+  const exportBackupJson = useCallback((): string => {
+    saveCurrentQuote(quoteRef.current);
+    return JSON.stringify(exportWorkspaceBackup(), null, 2);
+  }, []);
+
+  const importBackupJson = useCallback(
+    (rawJson: string): { ok: true; restoredDrafts: number } | { ok: false; error: string } => {
+      const result = importWorkspaceBackup(rawJson);
+      if (!result.ok) {
+        addToast(result.error, 'error');
+        return result;
+      }
+      const restored = hasSavedCurrentQuote() ? loadCurrentQuote() : null;
+      if (restored) {
+        const docType = getDocumentType(restored);
+        activeDocRef.current = { id: restored.id, type: docType };
+        setQuote(restored);
+        setNextDocNumberState(getNextDocumentNumber(docType));
+        setCountrySource('saved');
+      }
+      setHistoryDrafts(getHistoryList());
+      setSaveStatus('Backup restored');
+      addToast(`Imported backup (${result.restoredDrafts} draft snapshot${result.restoredDrafts === 1 ? '' : 's'})`, 'success');
+      return result;
+    },
+    [addToast]
+  );
+
   const refreshHistory = useCallback(() => {
     setHistoryDrafts(getHistoryList());
   }, []);
@@ -517,13 +760,16 @@ export function useQuoteDocument() {
       if (!loaded) return false;
       const docType = getDocumentType(loaded);
       markDocumentCreationKnown(loaded.id, docType);
+      activeDocRef.current = { id: loaded.id, type: docType };
       syncUrlWithDocumentType(docType, 'push');
       savePreferredDocumentType(docType);
-      updateQuote(loaded);
+      // Restore draft verbatim so historical totals and frozen taxRulesSnapshot stay intact
+      setQuote(loaded);
+      setSaveStatus('Restored from history');
       addToast(`Restored draft ${loaded.meta.quoteNumber}`, 'info');
       return true;
     },
-    [updateQuote, addToast]
+    [addToast]
   );
 
   const deleteDraft = useCallback(
@@ -543,6 +789,9 @@ export function useQuoteDocument() {
   return {
     quote,
     countryProfile,
+    countrySource,
+    subRegionPromptDismissed,
+    nextDocNumber,
     saveStatus,
     siteLanguage,
     toasts,
@@ -557,9 +806,16 @@ export function useQuoteDocument() {
     confirmPendingTypeSwitch,
     cancelPendingTypeSwitch,
     changeCountry,
+    changeClientCountry,
+    changePlaceOfSupply,
+    changeTaxTreatment,
     changeSubRegion,
+    dismissUnsettledSubRegionPrompt,
     changeSupplyScope,
     resetDocument,
+    updateNextDocNumber,
+    exportBackupJson,
+    importBackupJson,
     refreshHistory,
     restoreDraft,
     deleteDraft,

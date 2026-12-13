@@ -4,6 +4,8 @@ import { baseCommercialChecklist } from '../checklistHelpers';
 const GENERIC_PROFILE: CountryProfile = {
   code: 'GENERIC',
   name: 'Generic / Other',
+  status: 'unverified',
+  effectiveFrom: '2026-12-13',
   defaultCurrency: 'USD',
   defaultLanguage: 'en',
   dateFormat: 'YYYY-MM-DD',
@@ -16,7 +18,7 @@ const GENERIC_PROFILE: CountryProfile = {
   taxIdFormatHint: 'Enter your local business or tax registration number if applicable',
   defaultTaxMode: 'exclusive',
   defaultRoundingMode: 'per-invoice',
-  defaultTaxes: [{ name: 'Tax / VAT', rate: 10 }],
+  defaultTaxes: [],
   taxRatePresets: [
     { id: 'gen-10', label: 'Standard 10%', rate: 10, taxName: 'Tax' },
     { id: 'gen-15', label: 'Standard 15%', rate: 15, taxName: 'VAT / GST' },

@@ -8,6 +8,10 @@ import {
 const SA_PROFILE: CountryProfile = {
   code: 'SA',
   name: 'Saudi Arabia',
+  status: 'verified',
+  effectiveFrom: '2025-01-01',
+  eInvoicingMandatory: true,
+  eInvoicingNote: 'ZATCA Fatoora Phase 1/2 mandates Arabic fields and QR/XML clearance for KSA VAT-registered businesses; a PDF alone without ZATCA QR/XML is not a compliant VAT e-invoice.',
   defaultCurrency: 'SAR',
   defaultLanguage: 'ar',
   dateFormat: 'DD/MM/YYYY',

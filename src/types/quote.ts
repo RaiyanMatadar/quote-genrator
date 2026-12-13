@@ -23,6 +23,40 @@ export type RoundingMode = 'per-invoice' | 'per-line';
 export type SupplyScope = 'intra' | 'inter';
 export type PaperSize = 'a4' | 'letter';
 export type DateFormatStyle = 'YYYY-MM-DD' | 'MM/DD/YYYY' | 'DD/MM/YYYY';
+export type VerificationStatus = 'verified' | 'secondary' | 'unverified';
+export type TaxTreatment =
+  | 'domestic'
+  | 'intra-eu-reverse-charge'
+  | 'cross-border-export-zero-rated'
+  | 'cross-border-reverse-charge'
+  | 'cross-border-seller-tax'
+  | 'needs-user-choice';
+
+export interface TaxRulesSnapshot {
+  snapshotVersion: number;
+  capturedAt: string;
+  sellerCountryCode: string;
+  sellerSubRegionCode?: string;
+  clientCountryCode?: string;
+  placeOfSupplyCode?: string;
+  taxTreatment: TaxTreatment;
+  countryStatus: VerificationStatus;
+  taxSystemName: string;
+  sourceName?: string;
+  sourceUrl?: string;
+  lastVerified?: string;
+  effectiveFrom?: string;
+  eInvoicingMandatory?: boolean;
+  eInvoicingNote?: string;
+  taxMode: TaxMode;
+  roundingMode: RoundingMode;
+  reverseCharge: boolean;
+  taxesApplied: Array<{
+    name: string;
+    rate: number;
+    isCompound?: boolean;
+  }>;
+}
 export type PaymentTermsPreset =
   | 'due_on_receipt'
   | 'net_7'
@@ -174,9 +208,14 @@ export interface QuoteData {
   lastUpdated: string;
   currency: string; // e.g. "USD", "EUR"
   language: string; // e.g. "en", "es"
-  countryCode?: string; // e.g. "US", "CA", "GB", "EU", "IN", "AU", "NZ", "SG", "AE", "SA", "ZA", "GENERIC"
-  subRegionCode?: string; // e.g. "US-CA", "CA-QC", "EU-DE", "IN-MH"
+  countryCode?: string; // Seller ISO 3166-1 alpha-2 country code (e.g. "US", "DE", "IN", "JP") or "GENERIC"
+  subRegionCode?: string; // Seller state/province/UT sub-region (e.g. "US-CA", "CA-QC", "IN-29")
+  clientCountryCode?: string; // Client / buyer ISO 3166-1 alpha-2 country code
+  clientSubRegionCode?: string; // Client state/province/UT when applicable
+  placeOfSupplyCode?: string; // Place of supply country or sub-region code (e.g. "IN-27")
+  taxTreatment?: TaxTreatment; // Domestic vs cross-border / export / reverse-charge
   supplyScope?: SupplyScope; // India intra-state (CGST+SGST) vs inter-state (IGST)
+  taxRulesSnapshot?: TaxRulesSnapshot; // Frozen snapshot of rules & rates used when saved
   paperSize?: PaperSize;
   dateFormat?: DateFormatStyle;
   paymentTermsPreset?: PaymentTermsPreset;

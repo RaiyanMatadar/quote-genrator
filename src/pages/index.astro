@@ -54,7 +54,7 @@ import { QuoteApp } from "../components/app/QuoteApp";
 
   <script>
     import { isValidDocumentType } from "../data/documentTypes";
-    import { triggerDocumentTypeSelection } from "../utils/documentSelection";
+    import { focusEditorContainer, triggerDocumentTypeSelection } from "../utils/documentSelection";
 
     declare global {
       interface Window {
@@ -76,25 +76,32 @@ import { QuoteApp } from "../components/app/QuoteApp";
       const rawTarget = e.target;
       if (!rawTarget || typeof (rawTarget as Element).closest !== "function") return;
       const anchor = (rawTarget as Element).closest<HTMLElement>("[data-select-doc-type]");
-      if (!anchor) return;
+      if (anchor) {
+        // On mobile/tablet (<lg), catalog list rows toggle their inline accordion instead of jumping immediately
+        if (
+          anchor.hasAttribute("data-picker-link") &&
+          !window.matchMedia("(min-width: 1024px)").matches
+        ) {
+          return;
+        }
 
-      // On mobile/tablet (<lg), catalog list rows toggle their inline accordion instead of jumping immediately
-      if (
-        anchor.hasAttribute("data-picker-link") &&
-        !window.matchMedia("(min-width: 1024px)").matches
-      ) {
+        const rawType = anchor.getAttribute("data-select-doc-type");
+        if (!isValidDocumentType(rawType)) return;
+
+        e.preventDefault();
+        triggerDocumentTypeSelection(rawType, {
+          scrollToEditor: true,
+          focusFirstField: true,
+          historyMode: "push",
+        });
         return;
       }
 
-      const rawType = anchor.getAttribute("data-select-doc-type");
-      if (!isValidDocumentType(rawType)) return;
-
-      e.preventDefault();
-      triggerDocumentTypeSelection(rawType, {
-        scrollToEditor: true,
-        focusFirstField: true,
-        historyMode: "push",
-      });
+      const jumpAnchor = (rawTarget as Element).closest<HTMLElement>("[data-focus-editor]");
+      if (jumpAnchor) {
+        e.preventDefault();
+        focusEditorContainer();
+      }
     });
   </script>
 </Layout>

@@ -120,6 +120,10 @@ export function getHiddenSpecificFieldsOnSwitch(
     }
   }
 
+  if ((quote.financials.lateFee || 0) > 0 && !nextCfg.totalsRows.showLateFee) {
+    hidden.push('Late Fee');
+  }
+
   return hidden;
 }
 
