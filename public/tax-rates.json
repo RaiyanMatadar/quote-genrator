@@ -1,0 +1,161 @@
+{
+  "countries": {
+    "IN": {
+      "standardRate": 18,
+      "effectiveFrom": "2025-09-22",
+      "sourceUrl": "https://www.cbic.gov.in/entities/cbic-content-mst/Mzc0",
+      "lastChecked": "2026-12-13",
+      "reducedRates": [5, 3],
+      "presets": [
+        {
+          "id": "in-18",
+          "label": "Standard Services/Goods (18% GST)",
+          "rate": 18,
+          "taxName": "GST",
+          "effectiveFrom": "2025-09-22"
+        },
+        {
+          "id": "in-5",
+          "label": "Essentials Slab (5% GST)",
+          "rate": 5,
+          "taxName": "GST",
+          "effectiveFrom": "2025-09-22"
+        },
+        {
+          "id": "in-40",
+          "label": "Luxury / Sin Slab (40% GST)",
+          "rate": 40,
+          "taxName": "GST",
+          "effectiveFrom": "2025-09-22"
+        },
+        {
+          "id": "in-3",
+          "label": "Precious Metals (3% GST)",
+          "rate": 3,
+          "taxName": "GST",
+          "effectiveFrom": "2025-09-22"
+        },
+        {
+          "id": "in-0",
+          "label": "Exempt / Nil / LUT Export (0%)",
+          "rate": 0,
+          "taxName": "GST (Nil)",
+          "isExemptOrZero": true,
+          "effectiveFrom": "2025-09-22"
+        }
+      ]
+    },
+    "GB": {
+      "standardRate": 20,
+      "effectiveFrom": "2025-01-01",
+      "sourceUrl": "https://www.gov.uk/vat-record-keeping/vat-invoices",
+      "lastChecked": "2026-12-12",
+      "reducedRates": [5],
+      "presets": [
+        {
+          "id": "gb-std",
+          "label": "Standard rate (20%)",
+          "rate": 20,
+          "taxName": "VAT"
+        },
+        {
+          "id": "gb-red",
+          "label": "Reduced rate (5%)",
+          "rate": 5,
+          "taxName": "VAT (Reduced)"
+        },
+        {
+          "id": "gb-zero",
+          "label": "Zero rate (0%)",
+          "rate": 0,
+          "taxName": "VAT (Zero-rated)",
+          "isExemptOrZero": true
+        }
+      ]
+    },
+    "AE": {
+      "standardRate": 5,
+      "effectiveFrom": "2025-01-01",
+      "sourceUrl": "https://tax.gov.ae/en/taxes/Vat/vat.topics/tax.invoices.aspx",
+      "lastChecked": "2026-12-12",
+      "reducedRates": [],
+      "presets": [
+        {
+          "id": "ae-vat",
+          "label": "Standard VAT (5%)",
+          "rate": 5,
+          "taxName": "VAT"
+        },
+        {
+          "id": "ae-zero",
+          "label": "Zero-rated / Exempt (0%)",
+          "rate": 0,
+          "taxName": "VAT (0%)",
+          "isExemptOrZero": true
+        }
+      ]
+    },
+    "DE": {
+      "standardRate": 19,
+      "effectiveFrom": "2025-01-01",
+      "sourceUrl": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+      "lastChecked": "2026-12-13",
+      "reducedRates": [7],
+      "presets": [
+        {
+          "id": "de-p1",
+          "label": "Standard VAT (19%)",
+          "rate": 19,
+          "taxName": "VAT",
+          "effectiveFrom": "2025-01-01"
+        },
+        {
+          "id": "de-p2",
+          "label": "Reduced VAT (7%)",
+          "rate": 7,
+          "taxName": "VAT (Reduced)",
+          "effectiveFrom": "2025-01-01"
+        },
+        {
+          "id": "de-p3",
+          "label": "Zero-rated / Intra-EU (0%)",
+          "rate": 0,
+          "taxName": "VAT (0%)",
+          "isExemptOrZero": true,
+          "effectiveFrom": "2025-01-01"
+        }
+      ]
+    },
+    "JP": {
+      "standardRate": 10,
+      "effectiveFrom": "2023-10-01",
+      "sourceUrl": "https://taxsummaries.pwc.com/japan/corporate/other-taxes",
+      "lastChecked": "2026-12-13",
+      "reducedRates": [8],
+      "presets": [
+        {
+          "id": "jp-p1",
+          "label": "Standard Rate (10%)",
+          "rate": 10,
+          "taxName": "Consumption Tax",
+          "effectiveFrom": "2023-10-01"
+        },
+        {
+          "id": "jp-p2",
+          "label": "Reduced Food/Press (8%)",
+          "rate": 8,
+          "taxName": "Reduced Tax (8%)",
+          "effectiveFrom": "2023-10-01"
+        },
+        {
+          "id": "jp-p3",
+          "label": "Export / Exempt (0%)",
+          "rate": 0,
+          "taxName": "Tax (0%)",
+          "isExemptOrZero": true,
+          "effectiveFrom": "2023-10-01"
+        }
+      ]
+    }
+  }
+}

@@ -376,10 +376,16 @@ export function resolveTaxLocationUiState(
         isEuReverseCharge: false,
       };
     }
+    const snapshotDomesticRate =
+      quote.taxRulesSnapshot?.sellerCountryCode === seller &&
+      quote.taxRulesSnapshot.taxTreatment === 'domestic' &&
+      quote.taxRulesSnapshot.taxesApplied.length > 0
+        ? quote.taxRulesSnapshot.taxesApplied.reduce((sum, t) => sum + (t.rate || 0), 0)
+        : config.standardRate;
     return {
       clientLocationValue: 'DOMESTIC',
       badge: {
-        text: `Standard ${config.taxRateName} (${config.standardRate}%) applies`,
+        text: `Standard ${config.taxRateName} (${snapshotDomesticRate}%) applies`,
         tone: 'positive',
       },
       isExport: false,

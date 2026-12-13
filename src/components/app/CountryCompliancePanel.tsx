@@ -55,6 +55,25 @@ export const CountryCompliancePanel: React.FC<CountryCompliancePanelProps> = Rea
                 'bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-body-warm) dark:text-(--color-body-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft)',
             };
 
+    const snapshotMatchesCountry =
+      quote.taxRulesSnapshot?.sellerCountryCode === countryProfile.code;
+    const displaySourceUrl =
+      snapshotMatchesCountry && quote.taxRulesSnapshot?.sourceUrl
+        ? quote.taxRulesSnapshot.sourceUrl
+        : countryProfile.sourceUrl;
+    const displaySourceName =
+      snapshotMatchesCountry && quote.taxRulesSnapshot?.sourceName
+        ? quote.taxRulesSnapshot.sourceName
+        : countryProfile.sourceName;
+    const displayEffectiveFrom =
+      snapshotMatchesCountry && quote.taxRulesSnapshot?.effectiveFrom
+        ? quote.taxRulesSnapshot.effectiveFrom
+        : countryProfile.effectiveFrom;
+    const displayLastVerified =
+      snapshotMatchesCountry && quote.taxRulesSnapshot?.lastVerified
+        ? quote.taxRulesSnapshot.lastVerified
+        : countryProfile.lastVerified;
+
     return (
       <aside
         aria-label={`Requirements for ${countryProfile.name}`}
@@ -187,15 +206,15 @@ export const CountryCompliancePanel: React.FC<CountryCompliancePanelProps> = Rea
             <p className="pt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px]">
               <span>Source:</span>
               <a
-                href={countryProfile.sourceUrl}
+                href={displaySourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 underline text-(--color-accent) dark:text-(--color-accent-text-dark)"
               >
-                <span>{countryProfile.sourceName}</span>
+                <span>{displaySourceName}</span>
                 <ExternalLink className="w-3 h-3" aria-hidden="true" />
               </a>
-              <span>· Effective {countryProfile.effectiveFrom} · Verified {countryProfile.lastVerified}</span>
+              <span>· Effective {displayEffectiveFrom} · Verified {displayLastVerified}</span>
             </p>
           </div>
         </details>

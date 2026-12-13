@@ -52,6 +52,7 @@ import {
   loadCountryProfile,
   normalizeCountryCode,
 } from '../data/countries/index';
+import { getTodayIsoDate } from '../data/countries/taxRatesLoader';
 import { resolveDocumentCurrency } from '../utils/currencyDetector';
 import type { CountryProfile } from '../data/countries/types';
 import {
@@ -803,6 +804,7 @@ export function useQuoteDocument() {
     const upcomingNumber = advanceNextDocumentNumber(defaultDocType, assignedNumber);
     setNextDocNumberState(upcomingNumber);
 
+    const targetCountryCode = normalizeCountryCode(current.countryCode || 'GENERIC');
     const withCountry = countryProfile
       ? applyCountryProfileToQuote(fresh, countryProfile, {
           subRegionCode: current.subRegionCode,
@@ -817,6 +819,30 @@ export function useQuoteDocument() {
     setSaveStatus('Draft reset');
     trackDocumentCreatedOnce(withCountry.id, defaultDocType, 'new_document');
     addToast(`Created new ${cfg.label.toLowerCase()} draft`, 'info');
+
+    const todayIso = getTodayIsoDate(new Date());
+    void loadCountryProfile(targetCountryCode, { referenceDate: todayIso })
+      .then((latestProfile) => {
+        const ratesChanged =
+          !countryProfile ||
+          countryProfile.code !== latestProfile.code ||
+          countryProfile.effectiveFrom !== latestProfile.effectiveFrom ||
+          JSON.stringify(countryProfile.defaultTaxes) !==
+            JSON.stringify(latestProfile.defaultTaxes);
+        if (!ratesChanged) return;
+        setCountryProfile(latestProfile);
+        setQuote((prev) => {
+          if (prev.id !== withCountry.id) return prev;
+          return applyCountryProfileToQuote(prev, latestProfile, {
+            subRegionCode: current.subRegionCode,
+            supplyScope: current.supplyScope,
+            updateCurrency: false,
+          });
+        });
+      })
+      .catch(() => {
+        // Built-in rates remain intact
+      });
   }, [countryProfile, addToast]);
 
   const updateNextDocNumber = useCallback((value: string) => {

@@ -9,6 +9,14 @@ import {
 } from './iso3166';
 import { buildUnverifiedCountryProfile } from './profileBuilder';
 import { LANGUAGE_TO_COUNTRY, TIMEZONE_TO_COUNTRY } from '../countryCurrencies';
+import {
+  applyTaxRateOverrideToProfile,
+  getTodayIsoDate,
+  isValidIsoDate,
+  loadTaxRatesFromSite,
+  resetTaxRatesCache,
+} from './taxRatesLoader';
+import type { TaxRatesFile } from './taxRatesLoader';
 
 interface SummaryMeta {
   status: VerificationStatus;
@@ -255,6 +263,16 @@ const CA_TZ_SUBREGION: Record<string, string> = {
 const profileCache = new Map<string, CountryProfile>();
 const OFFLINE_CACHE_KEY_PREFIX = 'quote_country_profile_v2_';
 
+export interface LoadCountryProfileOptions {
+  referenceDate?: string;
+  taxRates?: TaxRatesFile | null;
+}
+
+export function resetCountryProfileCache(): void {
+  profileCache.clear();
+  resetTaxRatesCache();
+}
+
 function readCachedOfflineProfileSummary(code: string): Partial<CountryProfile> | null {
   if (typeof window === 'undefined' || !window.localStorage) return null;
   try {
@@ -317,11 +335,24 @@ export function normalizeCountryCode(code: string | null | undefined): string {
 /**
  * Lazy-loads any ISO 3166-1 country profile module, keeping initial JS small
  * and caching metadata locally for subsequent offline reloads.
+ * Applies validated same-origin `/tax-rates.json` overrides when effective as of `referenceDate`.
  */
-export async function loadCountryProfile(code: string): Promise<CountryProfile> {
+export async function loadCountryProfile(
+  code: string,
+  options?: LoadCountryProfileOptions
+): Promise<CountryProfile> {
   const normalized = normalizeCountryCode(code);
-  const cached = profileCache.get(normalized);
-  if (cached) return cached;
+  const effectiveRefDate =
+    options?.referenceDate && isValidIsoDate(options.referenceDate)
+      ? options.referenceDate
+      : getTodayIsoDate();
+  const useCache = options?.taxRates === undefined;
+  const cacheKey = `${normalized}|${effectiveRefDate}`;
+
+  if (useCache) {
+    const cached = profileCache.get(cacheKey);
+    if (cached) return cached;
+  }
 
   let loaded: CountryProfile | null = null;
 
@@ -353,9 +384,18 @@ export async function loadCountryProfile(code: string): Promise<CountryProfile> 
     }
   }
 
-  const finalProfile = loaded ?? buildUnverifiedCountryProfile(normalized);
-  profileCache.set(normalized, finalProfile);
-  saveOfflineProfileSummary(finalProfile);
+  const baseProfile = loaded ?? buildUnverifiedCountryProfile(normalized);
+  const ratesFile =
+    options?.taxRates !== undefined ? options.taxRates : await loadTaxRatesFromSite();
+  const overrideEntry = ratesFile?.countries[normalized];
+  const finalProfile = overrideEntry
+    ? applyTaxRateOverrideToProfile(baseProfile, overrideEntry, effectiveRefDate)
+    : baseProfile;
+
+  if (useCache) {
+    profileCache.set(cacheKey, finalProfile);
+    saveOfflineProfileSummary(finalProfile);
+  }
   return finalProfile;
 }
 
