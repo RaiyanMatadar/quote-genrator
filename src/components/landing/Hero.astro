@@ -1,46 +1,20 @@
 ---
 // src/components/landing/Hero.astro
-const SAMPLE_ROWS = [
-  {
-    index: "01",
-    title: "Brand Identity System",
-    meta: "Logo lockups, typography & palette",
-    qty: "1 proj",
-    rate: "$1,850.00",
-    amount: "$1,850.00",
-  },
-  {
-    index: "02",
-    title: "Web App Implementation",
-    meta: "Responsive front-end & accessibility",
-    qty: "40 hrs",
-    rate: "$85.00",
-    amount: "$3,400.00",
-  },
-  {
-    index: "03",
-    title: "QA & Launch Checklist",
-    meta: "Cross-browser verification & handoff",
-    qty: "1 set",
-    rate: "$750.00",
-    amount: "$750.00",
-  },
-];
+import { HeroStageDemo } from "../stageshow/HeroStageDemo";
 ---
 
 <section
   id="hero-section"
   aria-labelledby="hero-heading"
-  class="hero-desk relative overflow-x-clip pt-8 pb-12 sm:pt-12 sm:pb-14 lg:pt-12 lg:pb-14 xl:pt-16 xl:pb-16 border-b border-(--color-hairline-warm)/70 dark:border-[#24221F] no-print"
+  class="hero-desk relative overflow-x-clip pt-8 pb-12 sm:pt-12 sm:pb-14 lg:pt-12 lg:pb-14 xl:pt-16 xl:pb-16 border-b border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-faint) no-print"
 >
   <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] gap-10 lg:gap-10 xl:gap-14 items-center">
-      <!-- Left Column: Strictly 4 elements (H1, subtext, buttons row, quiet line) -->
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] gap-8 lg:gap-10 xl:gap-12 items-center">
+      <!-- Left Column: Headline, Subtext, Actions, Quiet Privacy Line -->
       <div class="flex flex-col items-start min-w-0">
-        <!-- 1. Headline -->
         <h1
           id="hero-heading"
-          class="font-serif font-semibold text-(--color-ink-warm) dark:text-[#F5F2EC] tracking-[-0.025em] leading-[1.06] text-[clamp(2.3rem,4.3vw,3.65rem)] max-w-[15ch] sm:max-w-[16ch]"
+          class="font-serif font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) tracking-[-0.025em] leading-[1.06] text-[clamp(2.25rem,4.1vw,3.5rem)] max-w-[15ch] sm:max-w-[16ch]"
         >
           <span class="hero-line-mask block overflow-hidden">
             <span class="hero-line-inner hero-line-1 block">
@@ -72,13 +46,11 @@ const SAMPLE_ROWS = [
           </span>
         </h1>
 
-        <!-- 2. Subtext -->
-        <p class="hero-stagger-1 mt-5 text-[16px] sm:text-[17px] text-(--color-body-warm) dark:text-[#B8B2A6] leading-[1.55] max-w-[46ch] text-pretty">
+        <p class="hero-stagger-1 mt-5 text-[16px] sm:text-[17px] text-(--color-body-warm) dark:text-(--color-body-dark) leading-[1.55] max-w-[46ch] text-pretty">
           Type in your details, watch the page fill in beside you, and download
           the PDF. No account, no watermark. Everything stays in your browser.
         </p>
 
-        <!-- 3. Buttons Row -->
         <div class="hero-stagger-2 mt-7 w-full flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-3.5">
           <a
             href="/?type=invoice#editor"
@@ -105,170 +77,31 @@ const SAMPLE_ROWS = [
           <a
             href="/?type=quote#editor"
             data-select-doc-type="quote"
-            class="hero-secondary-btn w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-(--color-ink-warm) dark:text-[#F5F2EC] bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-[#2D2B27] rounded-full whitespace-nowrap select-none"
+            class="hero-secondary-btn w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-full whitespace-nowrap select-none"
           >
             Start a quote
           </a>
 
           <a
             href="#tool-catalog"
-            class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-1.5 py-2 text-sm font-medium text-(--color-body-warm) dark:text-[#B8B2A6] hover:text-(--color-ink-warm) dark:hover:text-[#F5F2EC] underline decoration-(--color-hairline-warm) dark:decoration-[#3B3833] hover:decoration-current underline-offset-4 whitespace-nowrap transition-colors duration-150"
+            class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-1.5 py-2 text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) underline decoration-(--color-hairline-warm) dark:decoration-(--color-hairline-dark-strong) hover:decoration-current underline-offset-4 whitespace-nowrap transition-colors duration-150"
           >
             See all document types
           </a>
         </div>
 
-        <!-- 4. One Quiet Line of Text -->
         <p
           id="hero-quiet-line"
-          class="hero-stagger-3 mt-4 min-h-[20px] text-[13px] text-(--color-body-warm) dark:text-[#B8B2A6] tabular-nums"
+          class="hero-stagger-3 mt-4 min-h-[20px] text-[13px] text-(--color-body-warm) dark:text-(--color-body-dark) tabular-nums"
         >
           Free. No sign-up. Your documents never leave your device.
         </p>
       </div>
 
-      <!-- Right Column: Tilted Flat Paper Sheet (partially cropped by viewport edge) -->
-      <div class="relative min-w-0 lg:pl-2">
-        <div
-          id="hero-sheet-parallax"
-          class="hero-sheet-parallax lg:-mr-16 xl:-mr-28 -mr-6 sm:mr-0"
-        >
-          <div class="hero-sheet-entrance">
-            <article
-              aria-label="Sample invoice document preview"
-              class="hero-paper-sheet rounded-[4px] border border-(--color-hairline-warm) dark:border-[#2D2B27] bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-[#F5F2EC] p-5 sm:p-7 max-w-[540px] mx-auto lg:mx-0 lg:max-w-none"
-            >
-              <!-- Authentic Document Header (mirrors MinimalistTemplate) -->
-              <div class="pb-3.5 border-b border-(--color-hairline-warm) dark:border-[#2D2B27] flex items-baseline justify-between gap-4">
-                <span class="font-sans text-lg sm:text-xl font-bold tracking-tight uppercase text-(--color-ink-warm) dark:text-[#F5F2EC]">
-                  INVOICE
-                </span>
-                <span class="font-mono text-xs text-(--color-body-warm) dark:text-[#B8B2A6] tabular-nums">
-                  INV-2026-01
-                </span>
-              </div>
-
-              <!-- From / Bill To Row -->
-              <div class="grid grid-cols-2 gap-4 py-4 border-b border-(--color-hairline-warm)/75 dark:border-[#2D2B27]/80 text-xs">
-                <div class="min-w-0">
-                  <span class="block font-mono text-[10px] uppercase tracking-wider text-(--color-body-warm) dark:text-[#B8B2A6]">
-                    From
-                  </span>
-                  <p class="mt-1 font-semibold text-sm text-(--color-ink-warm) dark:text-[#F5F2EC] truncate">
-                    Northwind Studio
-                  </p>
-                  <p class="text-[11px] text-(--color-body-warm) dark:text-[#B8B2A6] truncate">
-                    hello@northwind.studio
-                  </p>
-                </div>
-
-                <div class="min-w-0 text-right">
-                  <span class="block font-mono text-[10px] uppercase tracking-wider text-(--color-body-warm) dark:text-[#B8B2A6]">
-                    Bill to
-                  </span>
-                  <p class="hero-sheet-row hero-sheet-row-1 mt-1 font-semibold text-sm text-(--color-ink-warm) dark:text-[#F5F2EC] truncate">
-                    Harborline Logistics
-                  </p>
-                  <p class="hero-sheet-row hero-sheet-row-1 text-[11px] text-(--color-body-warm) dark:text-[#B8B2A6] tabular-nums truncate">
-                    Due Dec 26, 2026
-                  </p>
-                </div>
-              </div>
-
-              <!-- Line Items Table (mirrors MinimalistTemplate table) -->
-              <div class="py-3">
-                <div class="grid grid-cols-[20px_minmax(0,1fr)_auto_auto] gap-x-3 pb-2 border-b border-(--color-hairline-warm) dark:border-[#2D2B27] font-mono text-[10px] uppercase tracking-wider text-(--color-body-warm) dark:text-[#B8B2A6]">
-                  <span>#</span>
-                  <span>Description</span>
-                  <span class="text-right">Qty</span>
-                  <span class="text-right">Amount</span>
-                </div>
-
-                <div class="divide-y divide-(--color-hairline-warm)/65 dark:divide-[#2D2B27]/70">
-                  {SAMPLE_ROWS.map((row, idx) => (
-                    <div
-                      class={`hero-sheet-row hero-sheet-row-${idx + 2} grid grid-cols-[20px_minmax(0,1fr)_auto_auto] gap-x-3 py-2.5 items-start text-xs`}
-                    >
-                      <span class="font-mono text-[11px] text-(--color-body-warm) dark:text-[#B8B2A6] tabular-nums pt-0.5">
-                        {row.index}
-                      </span>
-                      <div class="min-w-0">
-                        <p class="font-medium text-(--color-ink-warm) dark:text-[#F5F2EC] truncate">
-                          {row.title}
-                        </p>
-                        <p class="text-[11px] text-(--color-body-warm) dark:text-[#B8B2A6] truncate">
-                          {row.meta}
-                        </p>
-                      </div>
-                      <span class="font-mono text-[11px] text-(--color-body-warm) dark:text-[#B8B2A6] text-right whitespace-nowrap tabular-nums pt-0.5">
-                        {row.qty}
-                      </span>
-                      <span class="font-mono font-medium text-(--color-ink-warm) dark:text-[#F5F2EC] text-right whitespace-nowrap tabular-nums pt-0.5">
-                        {row.amount}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <!-- Totals & Check Confirmation -->
-              <div class="pt-3.5 border-t border-(--color-hairline-warm) dark:border-[#2D2B27] flex items-end justify-between gap-4">
-                <div class="text-[11px] text-(--color-body-warm) dark:text-[#B8B2A6] space-y-0.5">
-                  <p class="font-mono uppercase tracking-wider text-[10px]">
-                    Payment terms
-                  </p>
-                  <p>Net 15 · Bank transfer</p>
-                </div>
-
-                <div class="text-right">
-                  <span class="block font-mono text-[10px] uppercase tracking-wider text-(--color-body-warm) dark:text-[#B8B2A6]">
-                    Total due
-                  </span>
-                  <div class="mt-0.5 inline-flex items-center gap-2">
-                    <span class="relative inline-block pb-1">
-                      <span
-                        id="hero-sheet-total"
-                        class="font-mono text-lg sm:text-xl font-bold text-(--color-ink-warm) dark:text-[#F5F2EC] tabular-nums"
-                      >
-                        $6,000.00
-                      </span>
-                      <svg
-                        class="hero-total-underline pointer-events-none absolute left-0 bottom-0 w-full h-[5px] text-(--color-accent) dark:text-(--color-accent-text-dark)"
-                        viewBox="0 0 110 6"
-                        fill="none"
-                        preserveAspectRatio="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          class="hero-total-underline-path"
-                          d="M1 4.2C32 1.8 74 1.6 109 3.6"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                        />
-                      </svg>
-                    </span>
-
-                    <svg
-                      class="hero-check-icon w-4 h-4 text-(--color-accent) dark:text-(--color-accent-text-dark) shrink-0 mb-1"
-                      viewBox="0 0 18 18"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        class="hero-check-path"
-                        d="M3.5 9.5L7.2 13.2L14.5 5.2"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
+      <!-- Right Column: StageShow Interactive Product Demo (zero CLS reserved container) -->
+      <div class="relative min-w-0">
+        <div class="hero-stage-shell w-full max-w-[560px] mx-auto lg:ml-auto rounded-2xl overflow-hidden bg-(--color-surface-card) dark:bg-(--color-surface-card-dark)">
+          <HeroStageDemo client:idle />
         </div>
       </div>
     </div>
@@ -276,11 +109,11 @@ const SAMPLE_ROWS = [
     <!-- Quiet Scroll Cue -->
     <div
       id="hero-scroll-cue"
-      class="hero-scroll-cue hidden lg:flex items-center gap-2 mt-8 text-xs text-(--color-body-warm) dark:text-[#B8B2A6] select-none"
+      class="hero-scroll-cue hidden lg:flex items-center gap-2 mt-8 text-xs text-(--color-body-warm) dark:text-(--color-body-dark) select-none"
     >
       <a
         href="#editor"
-        class="inline-flex items-center gap-2 py-1 hover:text-(--color-ink-warm) dark:hover:text-[#F5F2EC] transition-colors duration-150"
+        class="inline-flex items-center gap-2 py-1 hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors duration-150"
       >
         <span>Scroll to start</span>
         <svg
@@ -311,6 +144,16 @@ const SAMPLE_ROWS = [
   :global(html.dark) .hero-desk {
     background-color: var(--color-desk-dark);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+
+  .hero-stage-shell {
+    aspect-ratio: 358 / 320;
+  }
+
+  @media (min-width: 500px) {
+    .hero-stage-shell {
+      aspect-ratio: 560 / 380;
+    }
   }
 
   .hero-primary-btn {
@@ -355,39 +198,7 @@ const SAMPLE_ROWS = [
     }
 
     :global(html.dark) .hero-secondary-btn:hover {
-      border-color: #b8b2a6;
-    }
-  }
-
-  .hero-sheet-parallax {
-    transform: translate3d(0, 0, 0);
-  }
-
-  .hero-paper-sheet {
-    transform: rotate(1.5deg);
-    transform-origin: center center;
-    filter: drop-shadow(0 4px 10px rgba(24, 23, 21, 0.06))
-      drop-shadow(0 18px 34px rgba(24, 23, 21, 0.09));
-    transition:
-      transform var(--dur-med) var(--ease-out-expo),
-      filter var(--dur-med) var(--ease-out-expo);
-  }
-
-  :global(html.dark) .hero-paper-sheet {
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.36))
-      drop-shadow(0 22px 42px rgba(0, 0, 0, 0.45));
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .hero-paper-sheet:hover {
-      transform: translateY(-4px) rotate(1.5deg);
-      filter: drop-shadow(0 8px 16px rgba(24, 23, 21, 0.08))
-        drop-shadow(0 24px 44px rgba(24, 23, 21, 0.14));
-    }
-
-    :global(html.dark) .hero-paper-sheet:hover {
-      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45))
-        drop-shadow(0 28px 52px rgba(0, 0, 0, 0.58));
+      border-color: var(--color-body-dark);
     }
   }
 
@@ -400,7 +211,6 @@ const SAMPLE_ROWS = [
     pointer-events: none;
   }
 
-  /* Choreographed Entrance Keyframes (hidden state lives ONLY inside keyframes `from`, never base rules) */
   @keyframes hero-line-reveal {
     from {
       opacity: 0;
@@ -418,17 +228,6 @@ const SAMPLE_ROWS = [
     from {
       opacity: 0;
       transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes hero-sheet-slide-up {
-    from {
-      opacity: 0;
-      transform: translateY(28px);
     }
     to {
       opacity: 1;
@@ -471,51 +270,15 @@ const SAMPLE_ROWS = [
     .hero-stagger-3 {
       animation: hero-fade-rise 220ms var(--ease-out-expo) 240ms both;
     }
-
-    .hero-sheet-entrance {
-      animation: hero-sheet-slide-up var(--dur-slow) var(--ease-out-expo) 0ms
-        both;
-    }
-
-    .hero-sheet-row-1 {
-      animation: hero-fade-rise var(--dur-med) var(--ease-out-expo) 420ms both;
-    }
-
-    .hero-sheet-row-2 {
-      animation: hero-fade-rise var(--dur-med) var(--ease-out-expo) 540ms both;
-    }
-
-    .hero-sheet-row-3 {
-      animation: hero-fade-rise var(--dur-med) var(--ease-out-expo) 660ms both;
-    }
-
-    .hero-sheet-row-4 {
-      animation: hero-fade-rise var(--dur-med) var(--ease-out-expo) 780ms both;
-    }
-
-    .hero-total-underline-path {
-      stroke-dasharray: 160;
-      stroke-dashoffset: 0;
-      animation: hero-stroke-draw var(--dur-med) var(--ease-out-expo) 1520ms
-        both;
-    }
-
-    .hero-check-path {
-      stroke-dasharray: 160;
-      stroke-dashoffset: 0;
-      animation: hero-stroke-draw 200ms var(--ease-out-expo) 1770ms both;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .hero-primary-btn,
     .hero-primary-arrow,
     .hero-secondary-btn,
-    .hero-paper-sheet,
     .hero-scroll-cue {
       transition-duration: 120ms !important;
-      transition-property:
-        opacity, background-color, border-color, color !important;
+      transition-property: opacity, background-color, border-color, color !important;
     }
 
     .hero-primary-btn:hover,
@@ -524,81 +287,30 @@ const SAMPLE_ROWS = [
     .hero-secondary-btn:active {
       transform: none;
     }
-
-    .hero-paper-sheet:hover {
-      transform: rotate(1.5deg);
-    }
   }
 </style>
 
 <script is:inline>
-  // 1. Returning-user quiet line (read-only localStorage check)
   (function () {
     const lineEl = document.getElementById("hero-quiet-line");
-    if (!lineEl) return;
-    try {
-      const raw = window.localStorage.getItem("quote_history_list");
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        const n = parsed.length;
-        lineEl.textContent =
-          n === 1
-            ? "Welcome back. You have 1 document saved here."
-            : `Welcome back. You have ${n} documents saved here.`;
-      }
-    } catch {
-      // Keep default copy if storage is unavailable
-    }
-  })();
-
-  // 2. Total count-up (700ms tabular numerals after item rows appear)
-  (function () {
-    const totalEl = document.getElementById("hero-sheet-total");
-    if (!totalEl) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (reducedMotion) return;
-
-    const target = 6000;
-    const duration = 700;
-    const startDelay = 820;
-    const formatter = new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    });
-
-    totalEl.textContent = formatter.format(0);
-
-    setTimeout(() => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        totalEl.textContent = formatter.format(target);
-        return;
-      }
-
-      const startTime = performance.now();
-      function step(now) {
-        const elapsed = now - startTime;
-        const progress = Math.min(1, elapsed / duration);
-        // Ease-out cubic
-        const eased = 1 - Math.pow(1 - progress, 3);
-        totalEl.textContent = formatter.format(target * eased);
-        if (progress < 1) {
-          requestAnimationFrame(step);
-        } else {
-          totalEl.textContent = formatter.format(target);
+    if (lineEl) {
+      try {
+        const raw = window.localStorage.getItem("quote_history_list");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const n = parsed.length;
+            lineEl.textContent =
+              n === 1
+                ? "Welcome back. You have 1 document saved here."
+                : `Welcome back. You have ${n} documents saved here.`;
+          }
         }
+      } catch {
+        // Keep default copy if storage is unavailable
       }
-      requestAnimationFrame(step);
-    }, startDelay);
-  })();
+    }
 
-  // 3. Scroll cue hide on scroll
-  (function () {
     const cue = document.getElementById("hero-scroll-cue");
     if (!cue) return;
     let ticking = false;
@@ -620,69 +332,5 @@ const SAMPLE_ROWS = [
       },
       { passive: true },
     );
-  })();
-
-  // 4. Desktop-only subtle cursor follow on paper sheet (<= 6px, eased)
-  (function () {
-    const hero = document.getElementById("hero-section");
-    const parallaxEl = document.getElementById("hero-sheet-parallax");
-    if (!hero || !parallaxEl) return;
-
-    const finePointer = window.matchMedia(
-      "(hover: hover) and (pointer: fine)",
-    ).matches;
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (!finePointer || reducedMotion) return;
-
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-    let rafId = null;
-
-    function tick() {
-      currentX += (targetX - currentX) * 0.12;
-      currentY += (targetY - currentY) * 0.12;
-      parallaxEl.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
-
-      if (
-        Math.abs(targetX - currentX) > 0.04 ||
-        Math.abs(targetY - currentY) > 0.04
-      ) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        currentX = targetX;
-        currentY = targetY;
-        parallaxEl.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
-        rafId = null;
-      }
-    }
-
-    function scheduleTick() {
-      if (rafId === null) {
-        rafId = requestAnimationFrame(tick);
-      }
-    }
-
-    hero.addEventListener(
-      "mousemove",
-      (e) => {
-        const rect = hero.getBoundingClientRect();
-        const nx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
-        const ny = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
-        targetX = Math.max(-6, Math.min(6, nx * 6));
-        targetY = Math.max(-6, Math.min(6, ny * 6));
-        scheduleTick();
-      },
-      { passive: true },
-    );
-
-    hero.addEventListener("mouseleave", () => {
-      targetX = 0;
-      targetY = 0;
-      scheduleTick();
-    });
   })();
 </script>

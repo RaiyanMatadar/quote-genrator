@@ -1,6 +1,7 @@
 
 import React from 'react';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
+import { SectionCard } from '../ui/SectionCard';
 
 export interface PartyFields {
   name: string;
@@ -30,7 +31,7 @@ interface PartyDetailsCardProps {
 }
 
 const inputBase =
-  'w-full min-w-0 h-9 px-2.5 text-xs sm:text-[13px] border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-lg placeholder:text-(--color-body-warm)/70 dark:placeholder:text-(--color-body-dark)/65 transition-colors focus:outline-none focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark) focus:ring-1 focus:ring-(--color-ink-warm)/10 dark:focus:ring-(--color-body-dark)/10';
+  'w-full min-w-0 h-9 px-2.5 text-base sm:text-[13px] border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-xl placeholder:text-(--color-body-warm)/70 dark:placeholder:text-(--color-body-dark)/65 transition-colors focus:outline-none focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/15';
 
 export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
   kind,
@@ -56,9 +57,10 @@ export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
     : ui.taxIdPlaceholder;
 
   return (
-    <section
-      aria-label={title}
-      className="min-w-0 rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) p-3 sm:p-3.5 shadow-whisper"
+    <SectionCard
+      as="section"
+      ariaLabel={title}
+      className="min-w-0 p-3 sm:p-3.5"
     >
       {/* Card Header */}
       <div className="flex items-center justify-between gap-2 mb-3">
@@ -103,9 +105,9 @@ export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
             placeholder={namePlaceholder}
             value={party.name}
             onChange={(e) => onFieldChange('name', e.target.value)}
-            className={`w-full min-w-0 h-9 px-2.5 text-[13px] font-semibold border bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/70 dark:placeholder:text-(--color-body-dark)/65 rounded-lg transition-colors focus:outline-none focus:ring-1 ${nameError
-                ? 'border-(--color-error) ring-(--color-error)/20 focus:border-(--color-error)'
-                : 'border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark) focus:ring-(--color-ink-warm)/10'
+            className={`w-full min-w-0 h-9 px-2.5 text-base sm:text-[13px] font-semibold border text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/70 dark:placeholder:text-(--color-body-dark)/65 rounded-xl transition-colors focus:outline-none focus:ring-2 ${nameError
+                ? 'border-(--color-error) bg-(--color-error)/5 ring-(--color-error)/20 focus:border-(--color-error)'
+                : 'border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) focus:ring-(--color-accent)/15'
               }`}
           />
 
@@ -208,6 +210,6 @@ export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
           />
         </div>
       )}
-    </section>
+    </SectionCard>
   );
 };

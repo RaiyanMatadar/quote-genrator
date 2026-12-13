@@ -8,6 +8,7 @@ import {
   MY_DOCUMENTS_HREF,
 } from "../../data/quickStarts";
 import { buildEditorTypeHref } from "../../utils/documentSelection";
+import { WalkthroughStage } from "../stageshow/WalkthroughStage";
 
 function resolvePublicFile(publicUrlPath: string | undefined): boolean {
   if (!publicUrlPath || !publicUrlPath.startsWith("/")) return false;
@@ -108,109 +109,10 @@ const BENEFIT_ITEMS = [
             />
           ) : (
             <div
-              class="w-full h-full p-3 sm:p-4 flex flex-col pointer-events-none select-none"
+              class="w-full h-full pointer-events-none select-none"
               aria-hidden="true"
             >
-              <div class="flex-1 rounded-xl border border-(--color-hairline-warm) dark:border-[#2F2B26] bg-(--color-sheet) dark:bg-(--color-sheet-dark) overflow-hidden flex flex-col">
-                {/* Chrome Bar */}
-                <div class="h-7 sm:h-8 px-3 border-b border-(--color-hairline-warm) dark:border-[#2C2824] flex items-center justify-between gap-2 bg-(--color-surface-card)/45 dark:bg-[#201D1A]">
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-(--color-hairline-warm) dark:bg-[#3B352F]"></span>
-                    <span class="w-2 h-2 rounded-full bg-(--color-hairline-warm) dark:bg-[#3B352F]"></span>
-                    <span class="w-2 h-2 rounded-full bg-(--color-hairline-warm) dark:bg-[#3B352F]"></span>
-                  </div>
-                  <span class="text-[10px] font-medium text-(--color-body-warm) dark:text-[#B5AEA3] truncate">
-                    Quote Generator Free
-                  </span>
-                  <span class="text-[10px] font-mono text-(--color-body-warm) dark:text-[#B5AEA3] tabular-nums">
-                    A4 PDF
-                  </span>
-                </div>
-
-                {/* Two-Pane Generator Mockup */}
-                <div class="flex-1 grid grid-cols-[1fr_1.05fr] min-h-0">
-                  {/* Left Form Skeleton */}
-                  <div class="p-2.5 sm:p-3.5 border-r border-(--color-hairline-warm) dark:border-[#2C2824] flex flex-col justify-between gap-2 bg-(--color-sheet) dark:bg-(--color-sheet-dark)">
-                    <div class="space-y-2">
-                      <div class="flex items-center gap-1.5">
-                        <span class="px-2 py-0.5 rounded-full text-[9px] font-medium bg-(--color-surface-card) dark:bg-[#292521] text-(--color-body-warm) dark:text-[#B5AEA3]">
-                          Quotation
-                        </span>
-                        <span class="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-(--color-ink-warm) dark:bg-[#F4EFE6] text-(--color-sheet) dark:text-(--color-ink-warm)">
-                          Invoice
-                        </span>
-                      </div>
-
-                      <div class="rounded-md border border-(--color-hairline-warm) dark:border-[#342F2A] bg-(--color-paper) dark:bg-(--color-paper-dark) px-2 py-1.5">
-                        <span class="block text-[8px] uppercase tracking-wider text-(--color-body-warm) dark:text-[#B5AEA3]">
-                          Bill to
-                        </span>
-                        <span class="block text-[10px] sm:text-[11px] font-medium text-(--color-ink-warm) dark:text-[#F4EFE6] truncate">
-                          Harborline Logistics
-                        </span>
-                      </div>
-
-                      <div class="space-y-1">
-                        <div class="flex items-center justify-between gap-2 rounded-md border border-(--color-hairline-warm)/80 dark:border-[#342F2A] bg-(--color-paper) dark:bg-(--color-paper-dark) px-2 py-1">
-                          <span class="min-w-0 text-[9px] text-(--color-body-warm) dark:text-[#B5AEA3] truncate">
-                            Brand Identity System
-                          </span>
-                          <span class="shrink-0 text-[9px] font-mono font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] tabular-nums">
-                            $1,850
-                          </span>
-                        </div>
-                        <div class="flex items-center justify-between gap-2 rounded-md border border-(--color-hairline-warm)/80 dark:border-[#342F2A] bg-(--color-paper) dark:bg-(--color-paper-dark) px-2 py-1">
-                          <span class="min-w-0 text-[9px] text-(--color-body-warm) dark:text-[#B5AEA3] truncate">
-                            Web App Build
-                          </span>
-                          <span class="shrink-0 text-[9px] font-mono font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] tabular-nums">
-                            $3,400
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="flex items-center justify-between gap-2 pt-1">
-                      <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-(--color-accent) text-(--color-accent-ink) text-[9px] font-semibold">
-                        Download PDF
-                      </span>
-                      <span class="text-[9px] text-(--color-body-warm) dark:text-[#B5AEA3]">
-                        Saved locally
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Right Live A4 Sheet */}
-                  <div class="p-2.5 sm:p-3.5 bg-(--color-desk)/70 dark:bg-[#191715] flex items-center justify-center">
-                    <div class="w-full h-full rounded-[4px] border border-(--color-hairline-warm) dark:border-[#38332D] bg-(--color-paper) dark:bg-(--color-paper-dark) p-2.5 sm:p-3 flex flex-col justify-between shadow-sm">
-                      <div>
-                        <div class="flex items-baseline justify-between border-b border-(--color-hairline-warm) dark:border-[#3D3731] pb-1.5">
-                          <span class="text-[10px] sm:text-xs font-bold tracking-tight text-(--color-ink-warm) dark:text-[#F4EFE6]">
-                            INVOICE
-                          </span>
-                          <span class="text-[8px] font-mono text-(--color-body-warm) dark:text-[#B5AEA3] tabular-nums">
-                            INV-2026-01
-                          </span>
-                        </div>
-                        <div class="mt-2 space-y-1.5">
-                          <span class="block h-1.5 w-3/5 rounded-full bg-(--color-ink-warm)/20 dark:bg-[#F4EFE6]/20"></span>
-                          <span class="block h-1.5 w-full rounded-full bg-(--color-ink-warm)/12 dark:bg-[#F4EFE6]/12"></span>
-                          <span class="block h-1.5 w-4/5 rounded-full bg-(--color-ink-warm)/12 dark:bg-[#F4EFE6]/12"></span>
-                        </div>
-                      </div>
-
-                      <div class="pt-1.5 border-t border-(--color-hairline-warm) dark:border-[#3D3731] flex items-baseline justify-between">
-                        <span class="text-[8px] uppercase tracking-wider text-(--color-body-warm) dark:text-[#B5AEA3]">
-                          Total
-                        </span>
-                        <span class="text-[11px] sm:text-xs font-serif font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] tabular-nums">
-                          $5,775
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <WalkthroughStage client:visible />
             </div>
           )}
 

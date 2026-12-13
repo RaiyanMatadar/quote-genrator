@@ -10,6 +10,7 @@ export default defineConfig({
     '.astro/**',
     '.wrangler/**',
     '.agents/**',
+    'src/components/stageshow/kit/**',
   ],
   rules: {
     // Allow console.warn / console.error for caught runtime diagnostics while keeping console.log banned.

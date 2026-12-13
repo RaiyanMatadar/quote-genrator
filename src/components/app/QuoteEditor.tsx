@@ -31,6 +31,9 @@ import type { SiteUiDictionary } from '../../data/uiTranslations';
 import type { PdfExportStatus } from '../../hooks/usePdfExport';
 import type { ValidationErrorsMap } from '../../utils/pdfValidation';
 import { DownloadPdfButton } from './DownloadPdfButton';
+import { SectionCard } from '../ui/SectionCard';
+import { SegmentedControl } from '../ui/SegmentedControl';
+import { StatusBadge } from '../ui/StatusBadge';
 import {
   Building,
   User,
@@ -73,15 +76,15 @@ function addDaysIso(baseIso: string, days: number): string {
 }
 
 const editorCard =
-  'bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-xl p-3 md:p-4';
+  'bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-2xl p-3.5 sm:p-4 shadow-whisper transition-colors';
 
 const editorLabel =
   'text-[11px] font-medium text-(--color-body-warm) dark:text-(--color-body-dark) block mb-0.5';
 
 const editorInputChrome =
-  'w-full min-w-0 min-h-10 md:min-h-8 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-lg placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 transition-colors focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/25 focus:outline-none';
+  'w-full min-w-0 min-h-10 md:min-h-8 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-xl placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 transition-colors focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/20 focus:outline-none';
 
-const editorInput = `${editorInputChrome} text-xs px-2.5 py-1`;
+const editorInput = `${editorInputChrome} text-base md:text-xs px-2.5 py-1`;
 
 interface QuoteEditorProps {
   quote: QuoteData;
@@ -248,55 +251,51 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
   const instantPlaceholder = countryProfile?.localPaymentFields.instantPayPlaceholder;
   const showIban = countryProfile ? countryProfile.localPaymentFields.showIban : true;
 
-    const quickPick = (active: boolean) =>
-    `min-h-9 md:min-h-8 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-colors cursor-pointer ${active
-      ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm) shadow-whisper'
-      : 'text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)'
-    }`;
+  const quickDocValue = isQuotationBucket
+    ? 'quotation'
+    : isInvoiceBucket
+      ? 'invoice'
+      : '';
 
   return (
-    <div className="@container space-y-2 md:space-y-3 text-xs text-(--color-body-warm) dark:text-(--color-body-dark) [&_select]:min-h-10 md:[&_select]:min-h-8">
+    <div className="@container space-y-2.5 md:space-y-3 text-xs text-(--color-body-warm) dark:text-(--color-body-dark) [&_select]:min-h-10 md:[&_select]:min-h-8 [&_select]:rounded-xl">
       {/* 0. Document Type Bar */}
-      <div className={`${editorCard} space-y-2.5`}>
+      <SectionCard className="space-y-2.5">
         <div className="flex flex-col @2xl:flex-row @2xl:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
             <span className="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) block">
               {ui.docTypeLabel}
             </span>
             {cfg.disclaimer && (
-              <span className="text-[11px] font-medium text-(--color-warning-deep) dark:text-(--color-warning-dark) bg-(--color-warning-soft) dark:bg-(--color-warning-soft-dark) px-2.5 py-0.5 rounded-full">
-                {cfg.disclaimer}
-              </span>
+              <StatusBadge tone="warning">{cfg.disclaimer}</StatusBadge>
             )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2 w-full @2xl:w-auto @2xl:shrink-0">
-            <div
+            <SegmentedControl<string>
               role="radiogroup"
-              aria-label={ui.docTypeLabel}
-              className="grid grid-cols-2 flex-1 @2xl:flex-none rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/50 dark:bg-(--color-surface-card-dark)/50 p-1 gap-1"
-            >
-              <button
-                type="button"
-                role="radio"
-                aria-checked={isQuotationBucket}
-                onClick={() => onDocumentTypeChange('quotation')}
-                className={quickPick(isQuotationBucket)}
-              >
-                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{ui.docTypeQuotation}</span>
-              </button>
-              <button
-                type="button"
-                role="radio"
-                aria-checked={isInvoiceBucket}
-                onClick={() => onDocumentTypeChange('invoice')}
-                className={quickPick(isInvoiceBucket)}
-              >
-                <Receipt className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{ui.docTypeInvoice}</span>
-              </button>
-            </div>
+              ariaLabel={ui.docTypeLabel}
+              size="sm"
+              value={quickDocValue}
+              onChange={(next) => {
+                if (isValidDocumentType(next)) {
+                  onDocumentTypeChange(next);
+                }
+              }}
+              className="flex-1 @2xl:flex-none"
+              options={[
+                {
+                  value: 'quotation',
+                  label: ui.docTypeQuotation,
+                  icon: <FileText className="w-3.5 h-3.5" aria-hidden="true" />,
+                },
+                {
+                  value: 'invoice',
+                  label: ui.docTypeInvoice,
+                  icon: <Receipt className="w-3.5 h-3.5" aria-hidden="true" />,
+                },
+              ]}
+            />
 
             <select
               id="doc-type-select"
@@ -307,7 +306,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                   onDocumentTypeChange(e.target.value);
                 }
               }}
-              className="flex-1 @2xl:flex-none min-w-[155px] text-xs font-semibold rounded-lg"
+              className="flex-1 @2xl:flex-none min-w-[155px] text-base md:text-xs font-semibold rounded-xl"
             >
               {ALL_DOCUMENT_TYPES.map((dt) => (
                 <option key={dt.id} value={dt.id}>
@@ -317,7 +316,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
             </select>
           </div>
         </div>
-      </div>
+      </SectionCard>
 
       {/* Unified Tax & Location Card */}
       <TaxLocationCard
@@ -434,7 +433,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                   id="payment-terms-preset"
                   value={quote.paymentTermsPreset || 'net_30'}
                   onChange={(e) => handlePaymentTermsPreset(e.target.value as PaymentTermsPreset)}
-                  className="w-full text-sm md:text-xs rounded-lg"
+                  className="w-full text-base md:text-xs rounded-xl"
                 >
                   {PAYMENT_TERMS_OPTIONS.map((opt) => (
                     <option key={opt.id} value={opt.id}>{opt.label}</option>
@@ -447,7 +446,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                   id="doc-pdf-language"
                   value={quote.language || 'en'}
                   onChange={(e) => onChange({ ...quote, language: e.target.value })}
-                  className="w-full text-sm md:text-xs rounded-lg"
+                  className="w-full text-base md:text-xs rounded-xl"
                 >
                   {SUPPORTED_LANGUAGES.map((lang) => (
                     <option key={lang.code} value={lang.code}>{lang.nativeName}</option>
@@ -526,7 +525,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                     id="receipt-payment-method"
                     value={quote.typeDetails?.paymentMethod || 'Bank Transfer'}
                     onChange={(e) => updateTypeDetail('paymentMethod', e.target.value)}
-                    className="w-full text-sm md:text-xs rounded-lg"
+                    className="w-full text-base md:text-xs rounded-xl"
                   >
                     <option value="Bank Transfer">Bank Transfer / Wire</option>
                     <option value="Card">Credit / Debit Card</option>
@@ -582,7 +581,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                     id="commercial-incoterms"
                     value={quote.typeDetails?.incoterms || 'DAP'}
                     onChange={(e) => updateTypeDetail('incoterms', e.target.value)}
-                    className="w-full text-sm md:text-xs rounded-lg"
+                    className="w-full text-base md:text-xs rounded-xl"
                   >
                     <option value="EXW">EXW (Ex Works)</option>
                     <option value="FOB">FOB (Free On Board)</option>
@@ -707,19 +706,17 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
 
 
       {/* 3. Line Items Editor */}
-      <div className={`${editorCard} min-w-0`}>
-        <LineItemsEditor
-          items={quote.items}
-          currency={quote.currency}
-          ui={ui}
-          itemsError={validationErrors?.items}
-          columns={cfg.lineItemColumns}
-          showHsnSac={Boolean(countryProfile?.supportsHsnSac)}
-          showHsCode={cfg.lineItemColumns.showHsCode}
-          showOriginCountry={cfg.lineItemColumns.showOriginCountry}
-          onChange={handleLineItemsChange}
-        />
-      </div>
+      <LineItemsEditor
+        items={quote.items}
+        currency={quote.currency}
+        ui={ui}
+        itemsError={validationErrors?.items}
+        columns={cfg.lineItemColumns}
+        showHsnSac={Boolean(countryProfile?.supportsHsnSac)}
+        showHsCode={cfg.lineItemColumns.showHsCode}
+        showOriginCountry={cfg.lineItemColumns.showOriginCountry}
+        onChange={handleLineItemsChange}
+      />
 
       {/* 4. Financials Calculation Block */}
       <FinancialSummaryCard
@@ -765,7 +762,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                 placeholder={ui.notesPlaceholder}
                 value={quote.payment.notes}
                 onChange={(e) => updatePayment('notes', e.target.value)}
-                className={`${editorInputChrome} text-sm md:text-xs p-3`}
+                className={`${editorInputChrome} text-base md:text-xs p-3`}
               />
             </div>
             <div>
@@ -776,7 +773,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                 placeholder={ui.termsPlaceholder}
                 value={quote.payment.terms}
                 onChange={(e) => updatePayment('terms', e.target.value)}
-                className={`${editorInputChrome} text-sm md:text-xs p-3`}
+                className={`${editorInputChrome} text-base md:text-xs p-3`}
               />
             </div>
           </div>

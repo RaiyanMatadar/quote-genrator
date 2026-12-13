@@ -21,21 +21,21 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
   <div class="header-inner relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
     <!-- Left: Logo + Wordmark -->
     <a href="/" aria-label="Quote Generator Free - Home" class="flex items-center gap-2.5 group shrink-0 min-w-0 min-h-[44px]">
-      <span class="w-7 h-7 rounded-md bg-(--color-ink-warm) dark:bg-[#F5F2EC] flex items-center justify-center text-(--color-sheet) dark:text-(--color-ink-warm) group-hover:scale-105 transition-transform duration-150 ease-(--ease-out-expo) shrink-0" aria-hidden="true">
+      <span class="w-7 h-7 rounded-md bg-(--color-ink-warm) dark:bg-(--color-ink-dark) flex items-center justify-center text-(--color-sheet) dark:text-(--color-ink-warm) group-hover:scale-105 transition-transform duration-150 ease-(--ease-out-expo) shrink-0" aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
           <polyline points="14 2 14 8 20 8" />
           <path d="m16 13-3.5 3.5-2-2L8 17" />
         </svg>
       </span>
-      <span data-i18n="brandName" class="font-semibold text-sm tracking-tight text-(--color-ink-warm) dark:text-[#F5F2EC] truncate max-w-[180px] sm:max-w-none whitespace-nowrap">
+      <span data-i18n="brandName" class="font-semibold text-sm tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark) truncate max-w-[180px] sm:max-w-none whitespace-nowrap">
         Quote Generator Free
       </span>
     </a>
 
     <!-- Desktop Nav & Actions (lg+) -->
-    <div class="hidden lg:flex items-center gap-5 shrink-0">
-      <nav aria-label="Main navigation" class="flex items-center gap-1 text-sm font-medium text-(--color-body-warm) dark:text-[#B8B2A6]">
+    <div class="hidden lg:flex items-center gap-4 shrink-0">
+      <nav aria-label="Main navigation" class="flex items-center gap-1 text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark)">
         <!-- Tools Dropdown -->
         <div class="relative" id="header-tools-dropdown">
           <button
@@ -43,7 +43,7 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
             type="button"
             aria-expanded="false"
             aria-controls="header-tools-menu"
-            class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-2 rounded-md hover:text-(--color-ink-warm) dark:hover:text-[#F5F2EC] hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150 cursor-pointer whitespace-nowrap select-none"
+            class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-2 rounded-md hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150 cursor-pointer whitespace-nowrap select-none"
           >
             <span>Tools</span>
             <svg id="header-tools-chevron" class="w-3.5 h-3.5 opacity-75 transition-transform duration-150 ease-(--ease-out-expo)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -54,7 +54,7 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
           <div
             id="header-tools-menu"
             hidden
-            class="header-tools-panel absolute right-0 top-[calc(100%+8px)] w-[26rem] max-h-[75vh] overflow-y-auto p-2 rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-[#2D2B27] shadow-[0_4px_12px_rgba(24,23,21,0.06),0_16px_32px_-8px_rgba(24,23,21,0.12)] dark:shadow-[0_14px_36px_rgba(0,0,0,0.5)] z-50"
+            class="header-tools-panel absolute right-0 top-[calc(100%+8px)] w-[26rem] max-h-[75vh] overflow-y-auto overscroll-contain p-2 rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-lift z-50"
           >
             <ul class="grid grid-cols-2 gap-1">
               {TOOL_ITEMS.map((item) => (
@@ -65,10 +65,10 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
                     title={item.summary}
                     class="header-tools-item flex flex-col px-3 py-2 rounded-lg hover:bg-(--color-desk) dark:hover:bg-white/5 transition-colors duration-150"
                   >
-                    <span class="text-[13px] font-semibold text-(--color-ink-warm) dark:text-[#F5F2EC]">
+                    <span class="text-[13px] font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
                       {item.label}
                     </span>
-                    <span class="text-[11px] text-(--color-body-warm) dark:text-[#B8B2A6] truncate">
+                    <span class="text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) truncate">
                       {item.summary}
                     </span>
                   </a>
@@ -80,19 +80,32 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
 
         <a
           href="/#editor"
-          class="inline-flex items-center min-h-[40px] px-3 py-2 rounded-md whitespace-nowrap hover:text-(--color-ink-warm) dark:hover:text-[#F5F2EC] hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150"
+          class="inline-flex items-center min-h-[40px] px-3 py-2 rounded-md whitespace-nowrap hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150"
         >
           My Documents
+        </a>
+
+        <a
+          href="/about/"
+          class="inline-flex items-center min-h-[40px] px-3 py-2 rounded-md whitespace-nowrap hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150"
+        >
+          About
         </a>
       </nav>
 
       <div class="flex items-center gap-2">
+        <LanguageSelect
+          id="global-lang-select"
+          iconClass="left-2.5"
+          selectClass="h-9 pl-8! pr-7! py-1 text-xs font-medium text-(--color-ink-warm) dark:text-(--color-ink-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-lg!"
+        />
+
         <!-- Theme Toggle with Icon Morph -->
         <button
           type="button"
           aria-label="Toggle theme"
           title="Toggle Light/Dark Theme"
-          class="theme-toggle-btn relative min-w-[40px] min-h-[40px] flex items-center justify-center text-(--color-body-warm) dark:text-[#B8B2A6] hover:text-(--color-ink-warm) dark:hover:text-[#F5F2EC] rounded-md hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150 cursor-pointer select-none"
+          class="theme-toggle-btn relative min-w-[40px] min-h-[40px] flex items-center justify-center text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) rounded-md hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150 cursor-pointer select-none"
         >
           <svg class="theme-sun-icon w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -135,7 +148,7 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
         aria-label="Toggle navigation menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        class="min-w-[44px] min-h-[44px] flex items-center justify-center text-(--color-ink-warm) dark:text-[#F5F2EC] rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150 cursor-pointer select-none"
+        class="min-w-[44px] min-h-[44px] flex items-center justify-center text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150 cursor-pointer select-none"
       >
         <svg id="hamburger-icon" class="w-5 h-5 block" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -166,17 +179,17 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
     aria-modal="true"
     aria-labelledby="mobile-menu-title"
     tabindex="-1"
-    class="mobile-menu-panel relative z-10 w-full max-h-[100dvh] flex flex-col overflow-hidden bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-b border-(--color-hairline-warm) dark:border-[#2D2B27] shadow-[0_20px_50px_-12px_rgba(24,23,21,0.2)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65)] focus:outline-none pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+    class="mobile-menu-panel relative z-10 w-full max-h-[100dvh] flex flex-col overflow-hidden bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-[0_20px_50px_-12px_rgba(24,23,21,0.2)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65)] focus:outline-none pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
   >
-    <div class="h-14 px-4 sm:px-6 flex items-center justify-between border-b border-(--color-hairline-warm) dark:border-[#2D2B27] shrink-0">
-      <h2 id="mobile-menu-title" class="text-sm font-semibold tracking-tight text-(--color-ink-warm) dark:text-[#F5F2EC]">
+    <div class="h-14 px-4 sm:px-6 flex items-center justify-between border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shrink-0">
+      <h2 id="mobile-menu-title" class="text-sm font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)">
         Menu
       </h2>
       <button
         id="mobile-menu-close-btn"
         type="button"
         aria-label="Close navigation menu"
-        class="min-w-[44px] min-h-[44px] -mr-2 rounded-lg text-(--color-body-warm) dark:text-[#B8B2A6] hover:bg-black/5 dark:hover:bg-white/5 hover:text-(--color-ink-warm) dark:hover:text-[#F5F2EC] active:scale-[0.97] flex items-center justify-center transition-[background-color,color,transform] duration-150 ease-(--ease-out-expo) cursor-pointer shrink-0 select-none"
+        class="min-w-[44px] min-h-[44px] -mr-2 rounded-lg text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-black/5 dark:hover:bg-white/5 hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) active:scale-[0.97] flex items-center justify-center transition-[background-color,color,transform] duration-150 ease-(--ease-out-expo) cursor-pointer shrink-0 select-none"
       >
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -186,18 +199,18 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
 
     <nav
       aria-label="Mobile navigation"
-      class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-3 divide-y divide-(--color-hairline-warm)/70 dark:divide-[#2D2B27]"
+      class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-3 divide-y divide-(--color-hairline-warm)/70 dark:divide-(--color-hairline-dark)"
     >
       <div class="pb-1">
         <button
           type="button"
-          class="mobile-accordion-trigger w-full min-h-[48px] py-2.5 flex items-center justify-between gap-3 text-left text-sm font-semibold text-(--color-ink-warm) dark:text-[#F5F2EC] transition-colors cursor-pointer select-none"
+          class="mobile-accordion-trigger w-full min-h-[48px] py-2.5 flex items-center justify-between gap-3 text-left text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) transition-colors cursor-pointer select-none"
           aria-expanded="true"
           aria-controls="mobile-nav-panel-tools"
         >
           <span>Tools</span>
           <svg
-            class="mobile-accordion-chevron w-4 h-4 text-(--color-body-warm) dark:text-[#B8B2A6] shrink-0"
+            class="mobile-accordion-chevron w-4 h-4 text-(--color-body-warm) dark:text-(--color-body-dark) shrink-0"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -220,10 +233,10 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
                   <a
                     href={item.href}
                     data-select-doc-type={item.docType}
-                    class="mobile-nav-link min-h-[48px] px-3 py-2 rounded-lg flex flex-col items-start justify-center gap-0.5 text-sm font-medium text-(--color-body-warm) dark:text-[#B8B2A6] hover:bg-black/5 dark:hover:bg-white/5 hover:text-(--color-ink-warm) dark:hover:text-[#F5F2EC] transition-colors"
+                    class="mobile-nav-link min-h-[48px] px-3 py-2 rounded-lg flex flex-col items-start justify-center gap-0.5 text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-black/5 dark:hover:bg-white/5 hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors"
                   >
-                    <span class="font-semibold text-(--color-ink-warm) dark:text-[#F5F2EC]">{item.label}</span>
-                    <span class="text-xs text-(--color-body-warm) dark:text-[#B8B2A6]">{item.description}</span>
+                    <span class="font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">{item.label}</span>
+                    <span class="text-xs text-(--color-body-warm) dark:text-(--color-body-dark)">{item.description}</span>
                   </a>
                 </li>
               ))}
@@ -235,43 +248,43 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
       <div class="py-2 space-y-1">
         <a
           href="/#editor"
-          class="mobile-nav-link min-h-[44px] px-3 py-2.5 rounded-lg flex items-center text-sm font-semibold text-(--color-ink-warm) dark:text-[#F5F2EC] hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+          class="mobile-nav-link min-h-[44px] px-3 py-2.5 rounded-lg flex items-center text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
         >
           My Documents
         </a>
         <a
           href="/#features"
-          class="mobile-nav-link min-h-[44px] px-3 py-2.5 rounded-lg flex items-center text-sm font-medium text-(--color-body-warm) dark:text-[#B8B2A6] hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+          class="mobile-nav-link min-h-[44px] px-3 py-2.5 rounded-lg flex items-center text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
         >
           Document types &amp; features
         </a>
         <a
           href="/#faq"
-          class="mobile-nav-link min-h-[44px] px-3 py-2.5 rounded-lg flex items-center text-sm font-medium text-(--color-body-warm) dark:text-[#B8B2A6] hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+          class="mobile-nav-link min-h-[44px] px-3 py-2.5 rounded-lg flex items-center text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
         >
           FAQ
         </a>
         <a
           href="/about/"
-          class="mobile-nav-link min-h-[44px] px-3 py-2.5 rounded-lg flex items-center text-sm font-medium text-(--color-body-warm) dark:text-[#B8B2A6] hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+          class="mobile-nav-link min-h-[44px] px-3 py-2.5 rounded-lg flex items-center text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
         >
           About
         </a>
         <a
           href="/contact/"
-          class="mobile-nav-link min-h-[44px] px-3 py-2.5 rounded-lg flex items-center text-sm font-medium text-(--color-body-warm) dark:text-[#B8B2A6] hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+          class="mobile-nav-link min-h-[44px] px-3 py-2.5 rounded-lg flex items-center text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
         >
           Contact
         </a>
       </div>
     </nav>
 
-    <div class="px-4 sm:px-6 py-4 border-t border-(--color-hairline-warm) dark:border-[#2D2B27] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0 bg-(--color-desk) dark:bg-(--color-desk-dark)">
+    <div class="px-4 sm:px-6 py-4 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark) flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0 bg-(--color-desk) dark:bg-(--color-desk-dark)">
       <div class="w-full sm:w-auto">
         <LanguageSelect
           id="global-lang-select-mobile"
           iconClass="left-3"
-          selectClass="w-full sm:w-auto min-h-[44px] pl-9! pr-8! py-2.5 text-base sm:text-xs font-medium text-(--color-ink-warm) dark:text-[#F5F2EC] bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-[#2D2B27] rounded-lg! cursor-pointer transition-colors"
+          selectClass="w-full sm:w-auto min-h-[44px] pl-9! pr-8! py-2.5 text-base sm:text-xs font-medium text-(--color-ink-warm) dark:text-(--color-ink-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-lg! cursor-pointer transition-colors"
         />
       </div>
 
@@ -307,7 +320,7 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
   }
 
   :global(html.dark) .header-border-line {
-    background-color: #2D2B27;
+    background-color: var(--color-hairline-dark);
   }
 
   .header-inner {

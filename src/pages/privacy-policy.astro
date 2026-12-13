@@ -15,112 +15,112 @@ const lastUpdated = "November 24, 2026";
 >
   <Header />
 
-  <main id="main-content" tabindex="-1" class="flex-1 w-full bg-[#fafafa] dark:bg-[#09090b] text-[#171717] dark:text-[#ededed] py-12 sm:py-16 focus:outline-none">
+  <main id="main-content" tabindex="-1" class="flex-1 w-full bg-(--color-desk) dark:bg-(--color-desk-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) py-12 sm:py-16 focus:outline-none transition-colors">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      
+
       <!-- Breadcrumb -->
-      <nav class="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400 mb-8 font-mono">
-        <a href="/" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Home</a>
-        <span class="text-neutral-300 dark:text-neutral-700">/</span>
-        <span class="text-neutral-900 dark:text-neutral-100 font-semibold">Privacy Policy</span>
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-(--color-body-warm) dark:text-(--color-body-dark) mb-8 font-mono">
+        <a href="/" class="hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">Home</a>
+        <span class="opacity-40">/</span>
+        <span class="text-(--color-ink-warm) dark:text-(--color-ink-dark) font-semibold">Privacy Policy</span>
       </nav>
 
       <!-- Page Header -->
-      <div class="border-b border-neutral-200 dark:border-neutral-800 pb-8 mb-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60 mb-4">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          100% In-Browser & Client-Side Private
+      <div class="border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark) pb-8 mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-(--color-positive-soft) dark:bg-(--color-positive-soft-dark) text-(--color-positive) dark:text-(--color-positive-dark) border border-(--color-positive-border) dark:border-(--color-positive-border-dark) mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-(--color-positive) dark:bg-(--color-positive-dark) animate-pulse" aria-hidden="true"></span>
+          100% In-Browser &amp; Client-Side Private
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950 dark:text-white">
+        <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)">
           Privacy Policy
         </h1>
-        <p class="mt-3 text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
-          Last revised: <time datetime="2026-11-24" class="font-mono text-neutral-900 dark:text-neutral-200">{lastUpdated}</time>
+        <p class="mt-3 text-sm sm:text-base text-(--color-body-warm) dark:text-(--color-body-dark)">
+          Last revised: <time datetime="2026-11-24" class="font-mono text-(--color-ink-warm) dark:text-(--color-ink-dark)">{lastUpdated}</time>
         </p>
       </div>
 
       <!-- Quick Summary Card -->
-      <div class="p-6 sm:p-7 rounded-2xl bg-neutral-100/70 dark:bg-neutral-900/70 border border-neutral-200 dark:border-neutral-800 mb-12 space-y-4">
-        <h2 class="text-xs font-semibold tracking-wider uppercase text-neutral-900 dark:text-neutral-100 font-mono">
+      <div class="p-6 sm:p-7 rounded-2xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-whisper mb-12 space-y-4">
+        <h2 class="text-xs font-semibold tracking-wider uppercase text-(--color-ink-warm) dark:text-(--color-ink-dark) font-mono">
           Privacy Highlights at a Glance
         </h2>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-neutral-600 dark:text-neutral-300">
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-(--color-body-warm) dark:text-(--color-body-dark)">
           <li class="flex items-start gap-2.5">
-            <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="w-4 h-4 text-(--color-positive) dark:text-(--color-positive-dark) shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
             </svg>
-            <span><strong class="text-neutral-900 dark:text-white">Zero Server Storage:</strong> Your quotes, invoices, financial sums, line items, and client data never leave your browser.</span>
+            <span><strong class="text-(--color-ink-warm) dark:text-(--color-ink-dark)">Zero Server Storage:</strong> Your quotes, invoices, financial sums, line items, and client data never leave your browser.</span>
           </li>
           <li class="flex items-start gap-2.5">
-            <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="w-4 h-4 text-(--color-positive) dark:text-(--color-positive-dark) shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
             </svg>
-            <span><strong class="text-neutral-900 dark:text-white">Anonymous Usage Stats:</strong> We use Google Analytics for aggregate, anonymous usage statistics (such as page views and PDF export counts)—never your quotes, invoices, or client data.</span>
+            <span><strong class="text-(--color-ink-warm) dark:text-(--color-ink-dark)">Anonymous Usage Stats:</strong> We use Google Analytics for aggregate, anonymous usage statistics (such as page views and PDF export counts)—never your quotes, invoices, or client data.</span>
           </li>
           <li class="flex items-start gap-2.5">
-            <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="w-4 h-4 text-(--color-positive) dark:text-(--color-positive-dark) shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
             </svg>
-            <span><strong class="text-neutral-900 dark:text-white">Analytics Cookies Only:</strong> Google Analytics may set standard analytics cookies to measure aggregate traffic. We do not use advertising pixels or sell user data.</span>
+            <span><strong class="text-(--color-ink-warm) dark:text-(--color-ink-dark)">Analytics Cookies Only:</strong> Google Analytics may set standard analytics cookies to measure aggregate traffic. We do not use advertising pixels or sell user data.</span>
           </li>
           <li class="flex items-start gap-2.5">
-            <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="w-4 h-4 text-(--color-positive) dark:text-(--color-positive-dark) shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
             </svg>
-            <span><strong class="text-neutral-900 dark:text-white">Local Device Control:</strong> Drafts are stored purely on your local machine and can be cleared anytime.</span>
+            <span><strong class="text-(--color-ink-warm) dark:text-(--color-ink-dark)">Local Device Control:</strong> Drafts are stored purely on your local machine and can be cleared anytime.</span>
           </li>
         </ul>
       </div>
 
       <!-- Legal Content Body -->
-      <div class="space-y-12 text-sm sm:text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
-        
+      <div class="space-y-10 text-sm sm:text-base leading-relaxed text-(--color-body-warm) dark:text-(--color-body-dark)">
+
         <!-- Section 1 -->
-        <section id="introduction" class="space-y-4">
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950 dark:text-white">
+        <section id="introduction" class="space-y-3.5">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)">
             1. Introduction
           </h2>
           <p>
-            At <strong>Quote Generator Free</strong> ("we," "us," or "our"), accessible at 
-            <a href="https://quotegeneratorfree.com/" class="text-neutral-950 dark:text-white underline underline-offset-4 font-medium hover:text-neutral-700 dark:hover:text-neutral-200 transition-colors">https://quotegeneratorfree.com/</a>, 
+            At <strong class="text-(--color-ink-warm) dark:text-(--color-ink-dark)">Quote Generator Free</strong> ("we," "us," or "our"), accessible at
+            <a href="https://quotegeneratorfree.com/" class="text-(--color-ink-warm) dark:text-(--color-ink-dark) underline underline-offset-4 font-medium hover:text-(--color-accent) dark:hover:text-(--color-accent-text-dark) transition-colors">https://quotegeneratorfree.com/</a>,
             the privacy of our visitors and users is our top priority. This Privacy Policy explains the nature of our client-side software and demonstrates how our technical design protects your personal and commercial information.
           </p>
           <p>
-            Unlike traditional cloud quotation, invoicing, and CRM platforms that transmit customer contact lists, line items, hourly rates, and banking details to centralized remote servers, <strong>Quote Generator Free operates 100% inside your web browser</strong>.
+            Unlike traditional cloud quotation, invoicing, and CRM platforms that transmit customer contact lists, line items, hourly rates, and banking details to centralized remote servers, <strong class="text-(--color-ink-warm) dark:text-(--color-ink-dark)">Quote Generator Free operates 100% inside your web browser</strong>.
           </p>
         </section>
 
         <!-- Section 2 -->
-        <section id="data-handling" class="space-y-4">
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950 dark:text-white">
+        <section id="data-handling" class="space-y-3.5">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)">
             2. Information Handling
           </h2>
-          
-          <h3 class="text-base sm:text-lg font-bold text-neutral-900 dark:text-neutral-100 pt-2">
+
+          <h3 class="text-base sm:text-lg font-bold text-(--color-ink-warm) dark:text-(--color-ink-dark) pt-1">
             A. Quote, Invoice &amp; Business Details (Processed Exclusively in Browser)
           </h3>
           <p>
             When preparing an estimate, quotation, or invoice, you may input business details including:
           </p>
-          <ul class="space-y-2 pl-6 list-disc text-neutral-700 dark:text-neutral-300 my-3">
+          <ul class="space-y-2 pl-5 list-disc my-3 marker:text-(--color-accent)">
             <li>Business names, addresses, emails, phone numbers, and regional tax registration numbers (VAT, GST, EIN).</li>
             <li>Client contact details, project notes, and delivery requirements.</li>
             <li>Itemized goods and services, quantities, hourly or unit rates, discounts, and regional taxes.</li>
             <li>Payment instructions, bank account details, and IBAN/SWIFT routing identifiers.</li>
             <li>Uploaded company logo graphics and drawn or typed digital signatures.</li>
           </ul>
-          
-          <div class="p-5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/60 text-xs sm:text-sm text-blue-950 dark:text-blue-200 my-4 leading-relaxed">
-            <strong class="font-semibold text-blue-900 dark:text-blue-100">Privacy Guarantee:</strong> None of this information is ever uploaded, transmitted, or logged to external servers or databases. All mathematical calculations, document formatting, and PDF rendering take place directly on your computer's local processor.
+
+          <div class="p-5 rounded-2xl bg-(--color-link-soft) dark:bg-(--color-link)/12 border border-(--color-link)/30 text-xs sm:text-sm text-(--color-ink-warm) dark:text-(--color-ink-dark) my-4 leading-relaxed">
+            <strong class="font-semibold text-(--color-link-deep) dark:text-(--color-link)">Privacy Guarantee:</strong> None of this information is ever uploaded, transmitted, or logged to external servers or databases. All mathematical calculations, document formatting, and PDF rendering take place directly on your computer's local processor.
           </div>
 
-          <h3 class="text-base sm:text-lg font-bold text-neutral-900 dark:text-neutral-100 pt-4">
+          <h3 class="text-base sm:text-lg font-bold text-(--color-ink-warm) dark:text-(--color-ink-dark) pt-2">
             B. Local Browser Storage
           </h3>
           <p>
-            To protect your work against accidental tab closures or computer restarts, Quote Generator Free utilizes browser-native local storage (<code class="px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 font-mono text-xs text-neutral-800 dark:text-neutral-200">localStorage</code>). This mechanism saves:
+            To protect your work against accidental tab closures or computer restarts, Quote Generator Free utilizes browser-native local storage (<code class="px-1.5 py-0.5 rounded bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) border border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-soft) font-mono text-xs text-(--color-ink-warm) dark:text-(--color-ink-dark)">localStorage</code>). This mechanism saves:
           </p>
-          <ul class="space-y-2 pl-6 list-disc text-neutral-700 dark:text-neutral-300 my-3">
+          <ul class="space-y-2 pl-5 list-disc my-3 marker:text-(--color-accent)">
             <li>Your active draft and recent draft history (accessible via the "History" panel).</li>
             <li>Your visual theme preference (dark mode or light mode).</li>
             <li>Your selected website language.</li>
@@ -131,60 +131,60 @@ const lastUpdated = "November 24, 2026";
         </section>
 
         <!-- Section 3 -->
-        <section id="cookies" class="space-y-4">
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950 dark:text-white">
+        <section id="cookies" class="space-y-3.5">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)">
             3. Analytics, Cookies &amp; Tracking Technologies
           </h2>
           <p>
-            Quote Generator Free uses <strong>Google Analytics</strong> (<code class="px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 font-mono text-xs text-neutral-800 dark:text-neutral-200">gtag.js</code>) for anonymous usage statistics (such as page views and aggregate document/PDF export counts). Google Analytics may use standard analytics cookies, and never receives your quotes, invoices, client details, or financial amounts—all documents stay in your browser and are not uploaded.
+            Quote Generator Free uses <strong class="text-(--color-ink-warm) dark:text-(--color-ink-dark)">Google Analytics</strong> (<code class="px-1.5 py-0.5 rounded bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) border border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-soft) font-mono text-xs text-(--color-ink-warm) dark:text-(--color-ink-dark)">gtag.js</code>) for anonymous usage statistics (such as page views and aggregate document/PDF export counts). Google Analytics may use standard analytics cookies, and never receives your quotes, invoices, client details, or financial amounts—all documents stay in your browser and are not uploaded.
           </p>
           <p>
-            We do <strong>not</strong> use advertising cookies, marketing pixels, or behavioral ad-targeting networks, and session drafts and preferences remain locally in your browser.
+            We do <strong class="text-(--color-ink-warm) dark:text-(--color-ink-dark)">not</strong> use advertising cookies, marketing pixels, or behavioral ad-targeting networks, and session drafts and preferences remain locally in your browser.
           </p>
         </section>
 
         <!-- Section 4 -->
-        <section id="infrastructure" class="space-y-4">
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950 dark:text-white">
-            4. Web Delivery & Infrastructure
+        <section id="infrastructure" class="space-y-3.5">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+            4. Web Delivery &amp; Infrastructure
           </h2>
           <p>
             Our web assets (HTML, CSS, JavaScript, and fonts) are statically hosted and distributed across global content delivery networks (CDNs) for high availability and low latency.
           </p>
-          <ul class="space-y-2.5 pl-6 list-disc text-neutral-700 dark:text-neutral-300 my-3">
+          <ul class="space-y-2.5 pl-5 list-disc my-3 marker:text-(--color-accent)">
             <li>
-              <strong class="text-neutral-900 dark:text-white">Standard Web Access:</strong> Like all web services, hosting providers may process standard HTTP server access logs (such as IP address, browser type, and requested resource) solely for traffic security, DDoS prevention, and network integrity. These access logs never contain your quote or invoice contents.
+              <strong class="text-(--color-ink-warm) dark:text-(--color-ink-dark)">Standard Web Access:</strong> Like all web services, hosting providers may process standard HTTP server access logs (such as IP address, browser type, and requested resource) solely for traffic security, DDoS prevention, and network integrity. These access logs never contain your quote or invoice contents.
             </li>
             <li>
-              <strong class="text-neutral-900 dark:text-white">Web Fonts:</strong> Standard Google Web Fonts are linked to render clean typography across devices.
+              <strong class="text-(--color-ink-warm) dark:text-(--color-ink-dark)">Self-Hosted Web Fonts:</strong> Our editorial typography (Fraunces, Geist, and Geist Mono) is self-hosted directly alongside the app for privacy and fast rendering.
             </li>
           </ul>
         </section>
 
         <!-- Section 5 -->
-        <section id="compliance" class="space-y-4">
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950 dark:text-white">
-            5. Global Privacy Compliance (GDPR, CCPA & Beyond)
+        <section id="compliance" class="space-y-3.5">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+            5. Global Privacy Compliance (GDPR, CCPA &amp; Beyond)
           </h2>
           <p>
             Because Quote Generator Free does not collect, harvest, or store personally identifiable information (PII) on centralized servers:
           </p>
-          <ul class="space-y-2.5 pl-6 list-disc text-neutral-700 dark:text-neutral-300 my-3">
+          <ul class="space-y-2.5 pl-5 list-disc my-3 marker:text-(--color-accent)">
             <li>
-              <strong class="text-neutral-900 dark:text-white">Right to Access:</strong> All your quote and invoice data resides exclusively within your local browser. You already have immediate, unrestricted access to everything you enter.
+              <strong class="text-(--color-ink-warm) dark:text-(--color-ink-dark)">Right to Access:</strong> All your quote and invoice data resides exclusively within your local browser. You already have immediate, unrestricted access to everything you enter.
             </li>
             <li>
-              <strong class="text-neutral-900 dark:text-white">Right to Erasure:</strong> You can purge your drafts at any moment by deleting saved drafts in the toolbar or by clearing your browser cache.
+              <strong class="text-(--color-ink-warm) dark:text-(--color-ink-dark)">Right to Erasure:</strong> You can purge your drafts at any moment by deleting saved drafts in the toolbar or by clearing your browser cache.
             </li>
             <li>
-              <strong class="text-neutral-900 dark:text-white">No Data Selling:</strong> We do not sell, rent, monetize, or transfer your business or personal details to advertisers, data brokers, or marketing networks.
+              <strong class="text-(--color-ink-warm) dark:text-(--color-ink-dark)">No Data Selling:</strong> We do not sell, rent, monetize, or transfer your business or personal details to advertisers, data brokers, or marketing networks.
             </li>
           </ul>
         </section>
 
         <!-- Section 6 -->
-        <section id="security" class="space-y-4">
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950 dark:text-white">
+        <section id="security" class="space-y-3.5">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)">
             6. Security Safeguards
           </h2>
           <p>
@@ -193,8 +193,8 @@ const lastUpdated = "November 24, 2026";
         </section>
 
         <!-- Section 7 -->
-        <section id="children" class="space-y-4">
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950 dark:text-white">
+        <section id="children" class="space-y-3.5">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)">
             7. Children's Privacy
           </h2>
           <p>
@@ -203,8 +203,8 @@ const lastUpdated = "November 24, 2026";
         </section>
 
         <!-- Section 8 -->
-        <section id="updates" class="space-y-4">
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950 dark:text-white">
+        <section id="updates" class="space-y-3.5">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)">
             8. Policy Changes
           </h2>
           <p>
@@ -213,18 +213,18 @@ const lastUpdated = "November 24, 2026";
         </section>
 
         <!-- Section 9 -->
-        <section id="contact" class="space-y-4 border-t border-neutral-200 dark:border-neutral-800 pt-8">
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950 dark:text-white">
+        <section id="contact" class="space-y-4 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark) pt-8">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)">
             9. Contact Us
           </h2>
           <p>
-            If you have questions, feedback, or privacy-related inquiries regarding our client-side architecture, please reach out through our 
-            <a href="/contact/" class="text-neutral-950 dark:text-white underline underline-offset-4 font-semibold hover:text-neutral-700 dark:hover:text-neutral-200 transition-colors">Contact Page</a> 
+            If you have questions, feedback, or privacy-related inquiries regarding our client-side architecture, please reach out through our
+            <a href="/contact/" class="text-(--color-ink-warm) dark:text-(--color-ink-dark) underline underline-offset-4 font-semibold hover:text-(--color-accent) dark:hover:text-(--color-accent-text-dark) transition-colors">Contact Page</a>
             or email us directly:
           </p>
-          <div class="p-4 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 w-fit font-mono text-xs sm:text-sm">
-            <span class="text-neutral-500 dark:text-neutral-400">Email: </span>
-            <a href="mailto:privacy@quotegeneratorfree.com" class="font-semibold text-neutral-900 dark:text-neutral-100 hover:underline">
+          <div class="p-4 rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-whisper w-fit font-mono text-xs sm:text-sm">
+            <span class="text-(--color-body-warm) dark:text-(--color-body-dark)">Email: </span>
+            <a href="mailto:privacy@quotegeneratorfree.com" class="font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:underline">
               privacy@quotegeneratorfree.com
             </a>
           </div>
@@ -233,17 +233,17 @@ const lastUpdated = "November 24, 2026";
       </div>
 
       <!-- Bottom Navigation / Call to Action -->
-      <div class="mt-14 pt-8 border-t border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <a href="/" class="text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-100 hover:underline flex items-center gap-1.5">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <div class="mt-14 pt-8 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark) flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="/" class="text-xs sm:text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:text-(--color-accent) dark:hover:text-(--color-accent-text-dark) transition-colors flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
           Return to Quote &amp; Invoice Generator
         </a>
-        <div class="flex items-center gap-4 text-xs text-neutral-500 dark:text-neutral-400">
-          <a href="/terms/" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Terms of Service</a>
+        <div class="flex items-center gap-4 text-xs text-(--color-body-warm) dark:text-(--color-body-dark)">
+          <a href="/terms/" class="hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">Terms of Service</a>
           <span>·</span>
-          <a href="/contact/" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Contact Support</a>
+          <a href="/contact/" class="hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">Contact Support</a>
         </div>
       </div>
 

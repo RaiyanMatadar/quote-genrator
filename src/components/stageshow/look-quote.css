@@ -1,0 +1,111 @@
+/* Quote Generator Free product look for StageShow stages.
+   Maps warm editorial tokens from src/styles/global.css onto --ss-* tokens. */
+.look-qgf .ss-stage {
+  --ss-canvas: var(--color-desk, #f5f1e8);
+  --ss-surface: var(--color-sheet, #fffdf9);
+  --ss-chrome: var(--color-surface-card, #eae3d5);
+  --ss-well: var(--color-surface-card, #eae3d5);
+  --ss-raised: var(--color-paper, #ffffff);
+
+  --ss-ink-1: rgba(24, 22, 20, 0.045);
+  --ss-ink-2: rgba(24, 22, 20, 0.07);
+  --ss-ink-3: rgba(24, 22, 20, 0.1);
+  --ss-fill: #e4ddd0;
+  --ss-ink-4: rgba(24, 22, 20, 0.14);
+  --ss-ink-5: rgba(24, 22, 20, 0.22);
+
+  --ss-line: rgba(24, 22, 20, 0.11);
+  --ss-line-faint: rgba(24, 22, 20, 0.06);
+
+  --ss-text-strong: var(--color-ink-warm, #181614);
+  --ss-text: var(--color-body-warm, #534d46);
+  --ss-text-faint: rgba(83, 77, 70, 0.68);
+  --ss-icon: #534d46;
+  --ss-icon-faint: #a1998e;
+
+  --ss-accent: var(--color-accent, #b84a27);
+  --ss-accent-2: #d96b43;
+  --ss-accent-soft: rgba(184, 74, 39, 0.11);
+  --ss-accent-text: #9e3c1d;
+
+  --ss-success: var(--color-positive, #384c37);
+  --ss-success-soft: var(--color-positive-soft, #e0e8df);
+  --ss-success-text: var(--color-positive, #384c37);
+  --ss-warning: var(--color-warning, #f5a623);
+  --ss-warning-soft: var(--color-warning-soft, #ffefcf);
+  --ss-warning-text: var(--color-warning-deep, #ab570a);
+  --ss-danger: var(--color-error-deep, #c50000);
+  --ss-danger-soft: rgba(197, 0, 0, 0.1);
+  --ss-danger-text: var(--color-error-deep, #c50000);
+
+  --ss-font: var(--font-sans);
+  --ss-mono: var(--font-mono);
+
+  --ss-radius-sm: 6px;
+  --ss-radius-md: 8px;
+  --ss-radius-lg: 12px;
+  --ss-radius-window: 14px;
+  --ss-radius-pill: 999px;
+
+  --ss-control: 32px;
+  --ss-row: 28px;
+
+  --ss-shadow-hero:
+    0 0 0 1px rgba(24, 22, 20, 0.08),
+    0 24px 48px -16px rgba(24, 22, 20, 0.18),
+    0 8px 20px -8px rgba(24, 22, 20, 0.1);
+  --ss-shadow-satellite:
+    0 0 0 1px rgba(24, 22, 20, 0.08),
+    0 16px 34px -10px rgba(24, 22, 20, 0.22),
+    0 4px 10px -4px rgba(24, 22, 20, 0.12);
+  --ss-shadow-ground:
+    0 0 0 1px rgba(24, 22, 20, 0.07),
+    0 20px 40px -20px rgba(24, 22, 20, 0.14);
+}
+
+.look-qgf .ss-stage[data-theme="dark"] {
+  --ss-canvas: var(--color-desk-dark, #121110);
+  --ss-surface: var(--color-sheet-dark, #1a1917);
+  --ss-chrome: var(--color-surface-card-dark, #1f1c19);
+  --ss-well: #1a1815;
+  --ss-raised: var(--color-paper-dark, #2b2724);
+
+  --ss-ink-1: rgba(244, 239, 230, 0.05);
+  --ss-ink-2: rgba(244, 239, 230, 0.08);
+  --ss-ink-3: rgba(244, 239, 230, 0.11);
+  --ss-fill: #322d28;
+  --ss-ink-4: rgba(244, 239, 230, 0.15);
+  --ss-ink-5: rgba(244, 239, 230, 0.22);
+
+  --ss-line: rgba(244, 239, 230, 0.11);
+  --ss-line-faint: rgba(244, 239, 230, 0.06);
+
+  --ss-text-strong: var(--color-ink-dark, #f4efe6);
+  --ss-text: var(--color-body-dark, #b5aea3);
+  --ss-text-faint: rgba(181, 174, 163, 0.68);
+  --ss-icon: #b5aea3;
+  --ss-icon-faint: #676057;
+
+  --ss-accent: var(--color-accent-text-dark, #d96b43);
+  --ss-accent-2: #e78d6c;
+  --ss-accent-soft: rgba(217, 107, 67, 0.18);
+  --ss-accent-text: #e78d6c;
+
+  --ss-success: var(--color-positive-dark, #b4ccb2);
+  --ss-success-soft: var(--color-positive-soft-dark, #1a241b);
+  --ss-success-text: var(--color-positive-dark, #b4ccb2);
+  --ss-warning: var(--color-warning-dark, #e8b970);
+  --ss-warning-soft: var(--color-warning-soft-dark, #2e2517);
+  --ss-warning-text: var(--color-warning-dark, #e8b970);
+
+  --ss-shadow-hero:
+    0 0 0 1px rgba(244, 239, 230, 0.1),
+    0 28px 56px -14px rgba(0, 0, 0, 0.65);
+  --ss-shadow-satellite:
+    0 0 0 1px rgba(244, 239, 230, 0.12),
+    0 18px 36px -10px rgba(0, 0, 0, 0.72),
+    0 4px 12px -4px rgba(0, 0, 0, 0.45);
+  --ss-shadow-ground:
+    0 0 0 1px rgba(244, 239, 230, 0.1),
+    0 24px 48px -20px rgba(0, 0, 0, 0.55);
+}

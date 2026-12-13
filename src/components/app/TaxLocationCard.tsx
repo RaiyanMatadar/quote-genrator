@@ -9,6 +9,8 @@ import {
   resolveTaxLocationUiState,
 } from '../../utils/resolveCountryTaxConfig';
 import type { TaxBadgeTone } from '../../utils/resolveCountryTaxConfig';
+import { SectionCard } from '../ui/SectionCard';
+import { StatusBadge } from '../ui/StatusBadge';
 
 interface TaxLocationCardProps {
   quote: QuoteData;
@@ -20,19 +22,11 @@ interface TaxLocationCardProps {
   onTaxIdChange: (party: 'from' | 'to', value: string) => void;
 }
 
-const BADGE_CLASSES: Record<TaxBadgeTone, string> = {
-  positive:
-    'bg-(--color-positive-soft) dark:bg-(--color-positive-soft-dark) text-(--color-positive) dark:text-(--color-positive-dark) border-(--color-positive-border) dark:border-(--color-positive-border-dark)',
-  info: 'bg-(--color-link-soft) dark:bg-(--color-link)/15 text-(--color-link-deep) dark:text-(--color-link) border-(--color-link)/30',
-  neutral:
-    'bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-body-warm) dark:text-(--color-body-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft)',
-};
-
 const cardSelect =
-  'w-full min-w-0 min-h-10 md:min-h-9 px-2.5 py-1.5 text-sm md:text-xs rounded-lg border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/20 focus:outline-none';
+  'w-full min-w-0 min-h-10 md:min-h-9 px-2.5 py-1.5 text-base md:text-xs rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/20 focus:outline-none transition-colors cursor-pointer';
 
 const cardInput =
-  'w-full min-w-0 min-h-10 md:min-h-9 px-2.5 py-1.5 text-sm md:text-xs rounded-lg border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/70 dark:placeholder:text-(--color-body-dark)/65 focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/20 focus:outline-none';
+  'w-full min-w-0 min-h-10 md:min-h-9 px-2.5 py-1.5 text-base md:text-xs rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/70 dark:placeholder:text-(--color-body-dark)/65 focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/20 focus:outline-none transition-colors';
 
 const fieldLabel =
   'text-[11px] font-medium text-(--color-body-warm) dark:text-(--color-body-dark) block mb-1';
@@ -76,11 +70,14 @@ export const TaxLocationCard: React.FC<TaxLocationCardProps> = React.memo(
       }
     };
 
+    const badgeTone: TaxBadgeTone = uiState.badge.tone;
+
     return (
-      <section
+      <SectionCard
+        as="section"
         id="tax-location-card"
-        aria-label={`Tax & Location (${headerSubject})`}
-        className="bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-xl p-3 md:p-4 space-y-3"
+        ariaLabel={`Tax & Location (${headerSubject})`}
+        className="space-y-3"
       >
         {/* Card Header */}
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -270,12 +267,13 @@ export const TaxLocationCard: React.FC<TaxLocationCardProps> = React.memo(
 
         {/* Active Rule Badge & Progressive Disclosure for Tax IDs */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <span
+          <StatusBadge
             id="tax-location-rule-badge"
-            className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ${BADGE_CLASSES[uiState.badge.tone]}`}
+            tone={badgeTone}
+            dot={badgeTone === 'positive'}
           >
             {uiState.badge.text}
-          </span>
+          </StatusBadge>
 
           {!showTaxIdInputs && (
             <button
@@ -341,7 +339,7 @@ export const TaxLocationCard: React.FC<TaxLocationCardProps> = React.memo(
             )}
           </div>
         )}
-      </section>
+      </SectionCard>
     );
   }
 );

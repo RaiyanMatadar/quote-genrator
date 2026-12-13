@@ -1,0 +1,270 @@
+.qgf-hero-stage {
+  & .ss-stage {
+    --gutter: 24px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--ss-well);
+    box-shadow: inset 0 0 0 1px var(--ss-line);
+  }
+
+  .qgf-hero-win {
+    position: absolute;
+    top: var(--gutter);
+    left: 96px;
+    width: 500px;
+    height: 392px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  .qgf-hero-win .ss-window__body {
+    display: flex;
+    background: var(--ss-surface);
+  }
+
+  .qgf-hero-side {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 6px;
+    width: 112px;
+    padding: 14px 10px;
+    background: var(--ss-canvas);
+    border-right: 1px solid var(--ss-line);
+  }
+
+  .qgf-hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 2px 6px 10px;
+  }
+
+  .qgf-hero-brand-mark {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    background: var(--ss-text-strong);
+    color: var(--ss-surface);
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .qgf-hero-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 26px;
+    padding: 0 6px;
+    border-radius: 6px;
+  }
+
+  .qgf-hero-nav[data-active="true"] {
+    background: var(--ss-ink-2);
+  }
+
+  .qgf-hero-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+
+  .qgf-hero-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .qgf-hero-dochead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--ss-line-faint);
+  }
+
+  .qgf-hero-docno {
+    font-family: var(--ss-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ss-text-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .qgf-hero-client {
+    padding: 2px 0;
+  }
+
+  .qgf-hero-client-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ss-text-strong);
+  }
+
+  .qgf-hero-items {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .qgf-hero-row {
+    height: 36px;
+    margin: 0 -8px;
+    padding: 0 8px;
+    border-radius: 7px;
+    border-bottom: 1px solid var(--ss-line-faint);
+  }
+
+  .qgf-hero-item-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ss-text-strong);
+  }
+
+  .qgf-hero-item-amount {
+    margin-left: auto;
+    font-family: var(--ss-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ss-text-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .qgf-hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  .qgf-hero-add {
+    flex: none;
+  }
+
+  .qgf-hero-dl {
+    min-width: 116px;
+    justify-content: center;
+    background: var(--ss-accent);
+    color: #fffdf9;
+    border-color: transparent;
+  }
+
+  .qgf-hero-dl[data-hover] {
+    filter: brightness(0.94);
+  }
+
+  .qgf-hero-dl[data-done="true"] {
+    background: var(--ss-success);
+    color: #fffdf9;
+  }
+
+  /* Satellite A4 summary card straddling left window edge */
+  .qgf-hero-sat {
+    position: absolute;
+    left: var(--gutter);
+    bottom: var(--gutter);
+    z-index: 4;
+    width: 178px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--ss-raised);
+    box-shadow: var(--ss-shadow-satellite);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .qgf-hero-sat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--ss-line);
+  }
+
+  .qgf-hero-sat-type {
+    font-family: var(--ss-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ss-text-strong);
+  }
+
+  .qgf-hero-sat-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .qgf-hero-sat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .qgf-hero-sat-label {
+    font-size: 11px;
+    color: var(--ss-text);
+  }
+
+  .qgf-hero-sat-val {
+    font-family: var(--ss-mono);
+    font-size: 11px;
+    color: var(--ss-text-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .qgf-hero-sat-total-row {
+    padding-top: 8px;
+    border-top: 1px solid var(--ss-line);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .qgf-hero-sat-total {
+    font-family: var(--ss-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ss-text-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Compact layout (< 500px) */
+  & .ss-stage[data-layout="compact"] {
+    --gutter: 16px;
+  }
+
+  & .ss-stage[data-layout="compact"] .qgf-hero-win {
+    top: 16px;
+    left: 16px;
+    width: 342px;
+    height: 312px;
+  }
+
+  & .ss-stage[data-layout="compact"] .qgf-hero-side {
+    display: none;
+  }
+
+  & .ss-stage[data-layout="compact"] .qgf-hero-main {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  & .ss-stage[data-layout="compact"] .qgf-hero-sat {
+    left: 16px;
+    bottom: 16px;
+    width: 158px;
+    padding: 10px 12px;
+    gap: 6px;
+  }
+}

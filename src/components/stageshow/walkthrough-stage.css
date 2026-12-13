@@ -1,0 +1,126 @@
+.qgf-walkthrough-stage {
+  & .ss-stage {
+    --gutter: 18px;
+    overflow: hidden;
+    background: var(--ss-well);
+  }
+
+  .qgf-wt-window {
+    position: absolute;
+    top: var(--gutter);
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: -16px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  .qgf-wt-window .ss-window__body {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    background: var(--ss-surface);
+  }
+
+  .qgf-wt-editor {
+    padding: 12px 14px;
+    border-right: 1px solid var(--ss-line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .qgf-wt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .qgf-wt-row {
+    height: 32px;
+    margin: 0 -6px;
+    padding: 0 6px;
+    border-radius: 6px;
+    border-bottom: 1px solid var(--ss-line-faint);
+  }
+
+  .qgf-wt-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ss-text-strong);
+  }
+
+  .qgf-wt-val {
+    margin-left: auto;
+    font-family: var(--ss-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ss-text-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .qgf-wt-preview {
+    padding: 12px 14px;
+    background: var(--ss-canvas);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .qgf-wt-sheet {
+    width: 100%;
+    height: 220px;
+    background: var(--ss-raised);
+    border-radius: 6px;
+    border: 1px solid var(--ss-line);
+    box-shadow: var(--ss-shadow-card);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .qgf-wt-sheet-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--ss-line);
+  }
+
+  .qgf-wt-sheet-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--ss-text-strong);
+  }
+
+  .qgf-wt-sheet-no {
+    font-family: var(--ss-mono);
+    font-size: 9.5px;
+    color: var(--ss-text);
+  }
+
+  .qgf-wt-sheet-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 0;
+  }
+
+  .qgf-wt-sheet-foot {
+    padding-top: 8px;
+    border-top: 1px solid var(--ss-line);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .qgf-wt-sheet-total {
+    font-family: var(--ss-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ss-text-strong);
+    font-variant-numeric: tabular-nums;
+  }
+}

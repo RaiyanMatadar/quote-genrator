@@ -1,6 +1,8 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { PenTool, Type, Eraser } from 'lucide-react';
 import type { SignatureData } from '../../types/quote';
+import { SectionCard } from '../ui/SectionCard';
+import { SegmentedControl } from '../ui/SegmentedControl';
 
 interface SignaturePadProps {
   signature: SignatureData;
@@ -131,17 +133,21 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
   };
 
   return (
-    <div className="bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-2xl p-4 sm:p-5 shadow-whisper space-y-4">
+    <SectionCard
+      as="section"
+      ariaLabel={labels.signatureTitle || 'Client Acceptance & Signature'}
+      className="p-4 sm:p-5 space-y-4"
+    >
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-mono uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark) font-medium flex items-center gap-1.5">
-          <PenTool className="w-3.5 h-3.5" /> {labels.signatureTitle || 'Client Acceptance & Signature'}
+          <PenTool className="w-3.5 h-3.5" aria-hidden="true" /> {labels.signatureTitle || 'Client Acceptance & Signature'}
         </span>
-        <label className="inline-flex items-center gap-1.5 min-h-[24px] text-xs text-(--color-body-warm) dark:text-(--color-body-dark) cursor-pointer">
+        <label className="inline-flex items-center gap-1.5 min-h-[24px] text-xs text-(--color-body-warm) dark:text-(--color-body-dark) cursor-pointer select-none">
           <input
             type="checkbox"
             checked={signature.enabled}
             onChange={(e) => onChange({ ...signature, enabled: e.target.checked })}
-            className="rounded border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) accent-(--color-accent) w-4 h-4"
+            className="rounded border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) accent-(--color-accent) w-4 h-4 cursor-pointer"
           />
           <span>{labels.includeSignature || 'Include Signature Section'}</span>
         </label>
@@ -150,32 +156,24 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
       {signature.enabled && (
         <div className="space-y-4 pt-3 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">
           {/* Method tabs: Drawn vs Typed */}
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              aria-pressed={signature.type === 'typed'}
-              onClick={() => onChange({ ...signature, type: 'typed' })}
-              className={`min-h-[36px] px-3.5 py-1.5 text-xs font-medium rounded-full flex items-center gap-1.5 active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
-                signature.type === 'typed'
-                  ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm)'
-                  : 'bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-(--color-hairline-warm)/60 dark:hover:bg-(--color-hairline-dark)'
-              }`}
-            >
-              <Type className="w-3.5 h-3.5" /> {labels.typeName || 'Type Name'}
-            </button>
-            <button
-              type="button"
-              aria-pressed={signature.type === 'drawn'}
-              onClick={() => onChange({ ...signature, type: 'drawn' })}
-              className={`min-h-[36px] px-3.5 py-1.5 text-xs font-medium rounded-full flex items-center gap-1.5 active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
-                signature.type === 'drawn'
-                  ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm)'
-                  : 'bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-(--color-hairline-warm)/60 dark:hover:bg-(--color-hairline-dark)'
-              }`}
-            >
-              <PenTool className="w-3.5 h-3.5" /> {labels.drawSignature || 'Draw Signature'}
-            </button>
-          </div>
+          <SegmentedControl<'typed' | 'drawn'>
+            ariaLabel={labels.signatureTitle || 'Signature method'}
+            size="sm"
+            value={signature.type}
+            onChange={(nextType) => onChange({ ...signature, type: nextType })}
+            options={[
+              {
+                value: 'typed',
+                label: labels.typeName || 'Type Name',
+                icon: <Type className="w-3.5 h-3.5" aria-hidden="true" />,
+              },
+              {
+                value: 'drawn',
+                label: labels.drawSignature || 'Draw Signature',
+                icon: <PenTool className="w-3.5 h-3.5" aria-hidden="true" />,
+              },
+            ]}
+          />
 
           {signature.type === 'drawn' ? (
             <div className="space-y-2">
@@ -214,7 +212,7 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
                 placeholder={labels.typePlaceholder || 'Enter authorized signatory name...'}
                 value={signature.typedName || ''}
                 onChange={(e) => onChange({ ...signature, typedName: e.target.value })}
-                className="w-full text-sm px-3 py-2 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark) transition-colors"
+                className="w-full text-base sm:text-sm px-3 py-2 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/15 focus:outline-none transition-colors"
               />
               {signature.typedName && (
                 <div className="p-3 bg-(--color-surface-card)/60 dark:bg-(--color-surface-card-dark)/60 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl text-center">
@@ -237,7 +235,7 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
                 placeholder="e.g. Managing Director"
                 value={signature.signerTitle || ''}
                 onChange={(e) => onChange({ ...signature, signerTitle: e.target.value })}
-                className="w-full text-xs px-2.5 py-1.5 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark) transition-colors"
+                className="w-full text-base sm:text-xs px-2.5 py-1.5 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/15 focus:outline-none transition-colors"
               />
             </div>
             <div>
@@ -249,7 +247,7 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
                 type="date"
                 value={signature.signedDate || ''}
                 onChange={(e) => onChange({ ...signature, signedDate: e.target.value })}
-                className="w-full text-xs px-2.5 py-1.5 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) font-mono focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark) transition-colors"
+                className="w-full text-base sm:text-xs px-2.5 py-1.5 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) font-mono focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/15 focus:outline-none transition-colors"
               />
             </div>
           </div>
@@ -263,11 +261,11 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
               rows={2}
               value={signature.declarationText || ''}
               onChange={(e) => onChange({ ...signature, declarationText: e.target.value })}
-              className="w-full text-xs px-2.5 py-1.5 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-body-warm) dark:text-(--color-body-dark) focus:border-(--color-ink-warm) dark:focus:border-(--color-body-dark) transition-colors resize-none"
+              className="w-full text-base sm:text-xs px-2.5 py-1.5 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-xl bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) text-(--color-body-warm) dark:text-(--color-body-dark) focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/15 focus:outline-none transition-colors resize-none"
             />
           </div>
         </div>
       )}
-    </div>
+    </SectionCard>
   );
 };

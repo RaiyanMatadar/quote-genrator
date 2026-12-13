@@ -105,6 +105,13 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "stageshow": {
+      "commit": "299140fafd08df55a9c234e610c3f64af3f45531",
+      "computedHash": "faaf72b41c206b98da5788093eb07fcdceb80dee90b5dc6dd921048196279474",
+      "skillPath": "stageshow/SKILL.md",
+      "source": "benjitaylor/skills",
+      "sourceType": "github"
+    },
     "tailwind-4-docs": {
       "commit": "634ec184c36e495fae1d8cf7975df7e6969e3a89",
       "computedHash": "263961b82698e3defdb26dd6a1b7328044517e67a3bbe91c1b33bb2a4273f4ee",

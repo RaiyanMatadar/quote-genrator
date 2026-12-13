@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Upload, X, AlignLeft, AlignCenter, AlignRight, Image as ImageIcon } from 'lucide-react';
 import { processLogoFile } from '../../utils/logoProcessor';
 import type { Branding } from '../../types/quote';
+import { SegmentedControl } from '../ui/SegmentedControl';
 
 interface LogoUploaderProps {
   branding: Branding;
@@ -131,27 +132,34 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({ branding, onChange, 
 
             {/* Alignment */}
             <div className="space-y-1">
-              <span className="text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) font-mono">Alignment:</span>
-              <div className="flex rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) overflow-hidden bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) p-0.5">
-                {(['left', 'center', 'right'] as const).map((align) => (
-                  <button
-                    key={align}
-                    type="button"
-                    aria-label={`Align logo ${align}`}
-                    aria-pressed={branding.logoAlignment === align}
-                    onClick={() => onChange({ ...branding, logoAlignment: align })}
-                    className={`flex-1 min-h-[32px] py-1 flex items-center justify-center rounded-lg text-(--color-body-warm) dark:text-(--color-body-dark) active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
-                      branding.logoAlignment === align
-                        ? 'bg-(--color-paper) dark:bg-(--color-paper-dark) shadow-whisper text-(--color-ink-warm) dark:text-(--color-ink-dark) font-medium'
-                        : 'hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)'
-                    }`}
-                  >
-                    {align === 'left' && <AlignLeft className="w-3.5 h-3.5" />}
-                    {align === 'center' && <AlignCenter className="w-3.5 h-3.5" />}
-                    {align === 'right' && <AlignRight className="w-3.5 h-3.5" />}
-                  </button>
-                ))}
-              </div>
+              <span className="text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) font-mono block">Alignment:</span>
+              <SegmentedControl<Branding['logoAlignment']>
+                ariaLabel="Logo alignment"
+                size="sm"
+                fullWidth
+                value={branding.logoAlignment}
+                onChange={(align) => onChange({ ...branding, logoAlignment: align })}
+                options={[
+                  {
+                    value: 'left',
+                    label: '',
+                    ariaLabel: 'Align logo left',
+                    icon: <AlignLeft className="w-3.5 h-3.5" aria-hidden="true" />,
+                  },
+                  {
+                    value: 'center',
+                    label: '',
+                    ariaLabel: 'Align logo center',
+                    icon: <AlignCenter className="w-3.5 h-3.5" aria-hidden="true" />,
+                  },
+                  {
+                    value: 'right',
+                    label: '',
+                    ariaLabel: 'Align logo right',
+                    icon: <AlignRight className="w-3.5 h-3.5" aria-hidden="true" />,
+                  },
+                ]}
+              />
             </div>
           </div>
         </div>

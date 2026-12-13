@@ -9,6 +9,9 @@ import {
 import type { DocumentType, QuoteData } from '../../types/quote';
 import type { CountryProfile } from '../../data/countries/types';
 import { validateSoftTaxId } from '../../data/countries/types';
+import { SectionCard } from '../ui/SectionCard';
+import { StatusBadge } from '../ui/StatusBadge';
+import type { StatusBadgeTone } from '../ui/StatusBadge';
 
 interface CountryCompliancePanelProps {
   quote: QuoteData;
@@ -20,12 +23,12 @@ export const CountryCompliancePanel: React.FC<CountryCompliancePanelProps> = Rea
   ({ quote, docType, countryProfile }) => {
     if (!countryProfile) {
       return (
-        <div
-          aria-label="Country requirements loading"
-          className="bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-2xl p-4 shadow-whisper text-xs text-(--color-body-warm) dark:text-(--color-body-dark)"
+        <SectionCard
+          ariaLabel="Country requirements loading"
+          className="text-xs text-(--color-body-warm) dark:text-(--color-body-dark)"
         >
           Loading country invoicing rules...
-        </div>
+        </SectionCard>
       );
     }
 
@@ -36,24 +39,12 @@ export const CountryCompliancePanel: React.FC<CountryCompliancePanelProps> = Rea
       countryProfile.taxIdPattern
     );
     const typeGuidance = countryProfile.documentTypeGuidance?.[docType];
-    const statusBadge =
+    const statusBadge: { label: string; tone: StatusBadgeTone } =
       countryProfile.status === 'verified'
-        ? {
-            label: 'Verified rules',
-            className:
-              'bg-(--color-positive-soft) dark:bg-(--color-positive-soft-dark) text-(--color-positive) dark:text-(--color-positive-dark) border-(--color-positive-border) dark:border-(--color-positive-border-dark)',
-          }
+        ? { label: 'Verified rules', tone: 'positive' }
         : countryProfile.status === 'secondary'
-          ? {
-              label: 'Verify locally',
-              className:
-                'bg-(--color-warning-soft) dark:bg-(--color-warning-soft-dark) text-(--color-warning-deep) dark:text-(--color-warning-dark) border-(--color-warning)/40',
-            }
-          : {
-              label: 'Manual tax entry · Unverified',
-              className:
-                'bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-body-warm) dark:text-(--color-body-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft)',
-            };
+          ? { label: 'Verify locally', tone: 'warning' }
+          : { label: 'Manual tax entry · Unverified', tone: 'neutral' };
 
     const snapshotMatchesCountry =
       quote.taxRulesSnapshot?.sellerCountryCode === countryProfile.code;
@@ -75,9 +66,11 @@ export const CountryCompliancePanel: React.FC<CountryCompliancePanelProps> = Rea
         : countryProfile.lastVerified;
 
     return (
-      <aside
-        aria-label={`Requirements for ${countryProfile.name}`}
-        className="bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-2xl p-4 shadow-whisper space-y-3 text-xs no-print"
+      <SectionCard
+        as="aside"
+        noPrint
+        ariaLabel={`Requirements for ${countryProfile.name}`}
+        className="space-y-3 text-xs"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
@@ -91,9 +84,9 @@ export const CountryCompliancePanel: React.FC<CountryCompliancePanelProps> = Rea
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-            <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${statusBadge.className}`}>
+            <StatusBadge tone={statusBadge.tone} dot={statusBadge.tone === 'positive'}>
               {statusBadge.label}
-            </span>
+            </StatusBadge>
             <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-body-warm) dark:text-(--color-body-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft)">
               {countryProfile.taxSystemName}
             </span>
@@ -222,7 +215,7 @@ export const CountryCompliancePanel: React.FC<CountryCompliancePanelProps> = Rea
         <p className="text-[10px] text-(--color-body-warm)/85 dark:text-(--color-body-dark)/85 leading-snug pt-1 border-t border-(--color-hairline-warm)/60 dark:border-(--color-hairline-dark-faint)">
           Guidance only, not tax or legal advice. Confirm with your local tax authority or accountant.
         </p>
-      </aside>
+      </SectionCard>
     );
   }
 );

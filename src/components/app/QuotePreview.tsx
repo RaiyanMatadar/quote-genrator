@@ -113,7 +113,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
             onClick={() => setZoomLevel((z) => Math.max(0.35, Number((z - 0.1).toFixed(2))))}
             title={ui.zoomOut}
             aria-label={ui.zoomOut}
-            className="p-1.5 text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) rounded-full hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
+            className="p-2 text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) rounded-full hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
           >
             <ZoomOut className="w-3.5 h-3.5" />
           </button>
@@ -122,7 +122,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
             onClick={handleFitWidth}
             title={ui.fitWidth}
             aria-label={ui.fitWidth}
-            className="p-1.5 text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) rounded-full hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
+            className="p-2 text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) rounded-full hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
           >
             <Maximize2 className="w-3.5 h-3.5" />
           </button>
@@ -131,7 +131,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
             onClick={() => setZoomLevel((z) => Math.min(1.3, Number((z + 0.1).toFixed(2))))}
             title={ui.zoomIn}
             aria-label={ui.zoomIn}
-            className="p-1.5 text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) rounded-full hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
+            className="p-2 text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) rounded-full hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
           >
             <ZoomIn className="w-3.5 h-3.5" />
           </button>
@@ -143,8 +143,8 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
             type="button"
             onClick={onOpenFullViewer}
             title="Open Dedicated Full-Screen PDF Viewer"
-            aria-label="Open Dedicated Full-Screen PDF Viewer"
-            className="px-2.5 xl:px-3 py-1 text-xs font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) bg-(--color-surface-card)/70 dark:bg-(--color-surface-card-dark) hover:bg-(--color-hairline-warm)/60 dark:hover:bg-(--color-hairline-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-full flex items-center gap-1.5 shrink-0 whitespace-nowrap active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] shadow-whisper cursor-pointer"
+            aria-label="Full Viewer"
+            className="min-h-8 px-3 py-1 text-xs font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) bg-(--color-surface-card)/70 dark:bg-(--color-surface-card-dark) hover:bg-(--color-hairline-warm)/60 dark:hover:bg-(--color-hairline-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-full flex items-center gap-1.5 shrink-0 whitespace-nowrap active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] shadow-whisper cursor-pointer"
           >
             <Expand className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline lg:hidden xl:inline">Full Viewer</span>

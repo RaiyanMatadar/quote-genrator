@@ -1,120 +1,64 @@
 ---
 // src/components/landing/Features.astro
-const features = [
+import { FeatureBentoShowcase } from "../stageshow/FeatureBentoShowcase";
+
+const extraCapabilities = [
   {
-    id: 'logo',
-    title: 'Universal Logo Engine',
-    text: 'Upload any format including PNG, JPG, WebP, SVG vectors, and GIF. Easily adjust the logo size slider and alignment to fit your brand identity cleanly.',
-    icon: '<path d="M4 16l4.6-4.600a2 2 0 012.800 0L16 16m-2-2l1.600-1.600a2 2 0 012.800 0L20 14M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>',
+    title: "5 Designer Templates & Logos",
+    text: "Minimalist, Corporate, Creative, Nordic, and Compact layouts with PNG, JPG, WebP, or SVG logo upload and sizing.",
   },
   {
-    id: 'preview',
-    title: 'Real-Time PDF Preview',
-    text: 'Never guess how your document will look. The responsive A4 preview canvas updates at 60fps as you type, with zoom controls and print margins.',
-    icon: '<circle cx="12" cy="12" r="3"/><path d="M2.5 12C3.7 7.9 7.5 5 12 5s8.3 2.9 9.5 7c-1.2 4.1-5 7-9.500 7s-8.3-2.9-9.500-7z"/>',
+    title: "Digital Signature Pad",
+    text: "Draw a signature with mouse or touch, or type an authorized name with signer role, date stamp, and acceptance text.",
   },
   {
-    id: 'languages',
-    title: '12+ Multilingual Support',
-    text: 'Switch the entire website interface into English, Spanish, French, German, Arabic (RTL), Portuguese, Japanese, and more with one click.',
-    icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18z"/>',
-  },
-  {
-    id: 'templates',
-    title: '5 Designer Templates',
-    text: 'Choose from Modern Minimalist, Executive Corporate, Creative Studio, Nordic Clean, and Compact Tech. Personalize with custom brand accent colors.',
-    icon: '<rect x="4" y="4" width="7" height="16" rx="1.500"/><rect x="14" y="4" width="6" height="7" rx="1.500"/><rect x="14" y="14" width="6" height="6" rx="1.500"/>',
-  },
-  {
-    id: 'privacy',
-    title: '100% Client-Side Privacy',
-    text: 'Your customer information, rates, quotes, and invoices never touch an external server or cloud database. All processing runs locally inside your browser with auto-saving.',
-    icon: '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
-  },
-  {
-    id: 'sign',
-    title: 'Digital Signature Pad',
-    text: 'Include a client acceptance or payment statement and authorized signature block. Sign directly with a touch screen or mouse, or type a name with date stamps.',
-    icon: '<path d="M15.200 5.200l3.600 3.600M16.700 3.700a2.500 2.500 0 113.500 3.600L6.500 21H3v-3.600z"/>',
-  },
-  {
-    id: 'convert',
-    title: 'One-Click Quote to Invoice',
-    text: 'Switch between Quotation and Invoice at the top of the editor. Keep all line items, client details, and taxes while titles, numbers, and labels update automatically.',
-    icon: '<path d="M8 7h12l-4-4m4 4l-4 4m0 6H4l4 4m-4-4l4-4"/>',
-  },
-  {
-    id: 'balance',
-    title: 'Due Dates & Balance Tracking',
-    text: 'Set invoice due dates, record deposits or amounts paid, and automatically calculate the remaining balance due with Unpaid, Partially Paid, or Paid status.',
-    icon: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 5l2 2 4-4"/>',
-  },
-  {
-    id: 'bank',
-    title: 'Bank Details & Payment Links',
-    text: 'Add your bank name, account or wire number, and a direct online payment link (such as Stripe or PayPal) so clients can settle invoices faster.',
-    icon: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/>',
+    title: "Balance Due & Bank Links",
+    text: "Track deposits, amounts paid, unpaid/paid badges, and add bank wire details or direct Stripe/PayPal payment links.",
   },
 ];
 ---
 
-<section id="features" class="features py-16 transition-colors bg-(--color-desk) dark:bg-(--color-desk-dark) border-t border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-faint) no-print [--ink:var(--color-ink-warm)] dark:[--ink:var(--color-ink-dark)] [--body:var(--color-body-warm)] dark:[--body:var(--color-body-dark)] [--sheet:var(--color-sheet)] dark:[--sheet:var(--color-sheet-dark)] [--line:var(--color-hairline-warm)] dark:[--line:var(--color-hairline-dark)]">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+<section
+  id="features"
+  class="features py-16 transition-colors bg-(--color-desk) dark:bg-(--color-desk-dark) border-t border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-faint) no-print"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
     <header class="text-center max-w-2xl mx-auto space-y-2">
-      <span data-i18n="featuresEyebrow" class="block text-xs font-mono uppercase tracking-widest font-medium text-(--body)">Why Quote Generator Free</span>
-      <h2 data-i18n="featuresTitle" class="font-serif font-semibold text-[clamp(1.35rem,2.15vw,1.75rem)] tracking-[-0.02em] leading-[1.12] text-(--ink)">Everything you need for quotes &amp; invoices</h2>
-      <p data-i18n="featuresSubtitle" class="text-sm text-(--body)">Engineered with zero fluff. Every feature is built to give your business an edge without subscriptions or registrations.</p>
+      <span
+        data-i18n="featuresEyebrow"
+        class="block text-xs font-mono uppercase tracking-widest font-medium text-(--color-body-warm) dark:text-(--color-body-dark)"
+      >
+        Why Quote Generator Free
+      </span>
+      <h2
+        data-i18n="featuresTitle"
+        class="font-serif font-semibold text-[clamp(1.35rem,2.15vw,1.75rem)] tracking-[-0.02em] leading-[1.12] text-(--color-ink-warm) dark:text-(--color-ink-dark)"
+      >
+        Everything you need for quotes &amp; invoices
+      </h2>
+      <p
+        data-i18n="featuresSubtitle"
+        class="text-sm text-(--color-body-warm) dark:text-(--color-body-dark)"
+      >
+        Engineered with zero fluff. Every feature is built to give your business an edge without subscriptions or registrations.
+      </p>
     </header>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {features.map((f) => (
-        <article class:list={['card', `card-${f.id}`, 'p-6 space-y-3']}>
-          <div class="top">
-            <span class="badge">
-              <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={f.icon} />
-            </span>
-            {f.id === 'preview' && <div class="paper" aria-hidden="true"><i></i><i></i><i></i></div>}
-            {f.id === 'templates' && <div class="dots" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>}
-            {f.id === 'languages' && <div class="chips" aria-hidden="true"><span>EN</span><span lang="ar">ع</span><span lang="ja">日</span></div>}
-          </div>
-          <h3 class="text-sm font-semibold">{f.title}</h3>
-          <p class="text-sm leading-relaxed">{f.text}</p>
-        </article>
+    <!-- StageShow 5-Tile Bento Showcase -->
+    <FeatureBentoShowcase client:visible />
+
+    <!-- Supporting Capability Strip -->
+    <div class="grid grid-cols-1 md:grid-cols-3 rounded-2xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) divide-y md:divide-y-0 md:divide-x divide-(--color-hairline-warm) dark:divide-(--color-hairline-dark) shadow-whisper">
+      {extraCapabilities.map((item) => (
+        <div class="p-5 space-y-1.5">
+          <h3 class="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+            {item.title}
+          </h3>
+          <p class="text-xs sm:text-[13px] leading-relaxed text-(--color-body-warm) dark:text-(--color-body-dark)">
+            {item.text}
+          </p>
+        </div>
       ))}
     </div>
   </div>
 </section>
-
-<style>
-  .card { border: 1px solid var(--line); border-radius: 1rem; background: var(--sheet); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
-  .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--ink) 35%, transparent); box-shadow: 0 18px 40px -24px rgb(0 0 0 / .45); }
-  .top { display: flex; align-items: center; justify-content: space-between; height: 2.25rem; }
-  .badge { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .6rem; background: var(--ink); color: var(--sheet); transition: transform .25s ease; }
-  .card:hover .badge { transform: rotate(-6deg) scale(1.06); }
-  h3 { color: var(--ink); }
-  p { color: var(--body); }
-
-  .paper { width: 1.75rem; height: 2.25rem; padding: .35rem .3rem; border-radius: .2rem; background: #fff; border: 1px solid var(--line); transform: rotate(6deg); transition: transform .25s ease; }
-  .paper i { display: block; height: 3px; margin-bottom: 4px; border-radius: 9px; background: #cbc6bd; }
-  .paper i:first-child { width: 60%; background: #2b2825; }
-  .card:hover .paper { transform: none; }
-
-  .dots { display: flex; }
-  .dots b { width: 1.1rem; height: 1.1rem; margin-left: -.3rem; border-radius: 50%; border: 2px solid var(--sheet); background: #2b2825; }
-  .dots b:nth-child(2) { background: #27496d; }
-  .dots b:nth-child(3) { background: #a4475f; }
-  .dots b:nth-child(4) { background: #5d7c6f; }
-  .dots b:nth-child(5) { background: #4b4f8a; }
-
-  .chips { display: flex; gap: .35rem; }
-  .chips span { padding: .15rem .55rem; font-size: .75rem; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); }
-
-  .card-privacy { background: var(--ink); }
-  .card-privacy h3, .card-privacy p { color: var(--sheet); }
-  .card-privacy .badge { background: var(--sheet); color: var(--ink); }
-
-  @media (prefers-reduced-motion: reduce) {
-    .card, .badge, .paper { transition: none; }
-    .card:hover, .card:hover .badge { transform: none; }
-  }
-</style>

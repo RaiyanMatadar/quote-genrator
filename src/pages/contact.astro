@@ -14,32 +14,32 @@ import Footer from "../components/landing/Footer.astro";
 >
   <Header />
 
-  <main id="main-content" tabindex="-1" class="flex-1 w-full bg-[#fafafa] dark:bg-[#09090b] text-[#171717] dark:text-[#ededed] py-12 sm:py-16 focus:outline-none">
+  <main id="main-content" tabindex="-1" class="flex-1 w-full bg-(--color-desk) dark:bg-(--color-desk-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) py-12 sm:py-16 focus:outline-none transition-colors">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Breadcrumb -->
-      <nav class="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400 mb-8 font-mono">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-(--color-body-warm) dark:text-(--color-body-dark) mb-8 font-mono">
         <a
           href="/"
-          class="hover:text-neutral-900 dark:hover:text-white transition-colors"
+          class="hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors"
         >
           Home
         </a>
-        <span class="text-neutral-300 dark:text-neutral-700">/</span>
-        <span class="text-neutral-900 dark:text-neutral-100 font-semibold">
+        <span class="opacity-40">/</span>
+        <span class="text-(--color-ink-warm) dark:text-(--color-ink-dark) font-semibold">
           Contact Us
         </span>
       </nav>
 
       <!-- Page Header -->
-      <div class="border-b border-neutral-200 dark:border-neutral-800 pb-8 mb-12">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-700 mb-4 font-mono">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          Direct Support & Community Feedback
+      <div class="border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark) pb-8 mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) mb-4 font-mono shadow-whisper">
+          <span class="w-2 h-2 rounded-full bg-(--color-positive) dark:bg-(--color-positive-dark)" aria-hidden="true"></span>
+          Direct Support &amp; Community Feedback
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950 dark:text-white">
+        <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)">
           Get in Touch
         </h1>
-        <p class="mt-3 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed">
+        <p class="mt-3 text-sm sm:text-base text-(--color-body-warm) dark:text-(--color-body-dark) max-w-2xl leading-relaxed">
           Have an idea for a new quote or invoice template, discovered an issue,
           or want to share feedback? We value every inquiry and respond to
           messages attentively.
@@ -47,17 +47,18 @@ import Footer from "../components/landing/Footer.astro";
       </div>
 
       <!-- Two-Column Grid: Contact Information & Interactive Contact Form -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <!-- Left Column: Contact Cards & Info (lg:col-span-5) -->
-        <div class="lg:col-span-5 space-y-6">
+        <div class="lg:col-span-5 space-y-5">
           <!-- Direct Email Cards -->
-          <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#121215] border border-neutral-200 dark:border-neutral-800 space-y-4 shadow-2xs">
-            <h2 class="text-base font-bold text-neutral-950 dark:text-white flex items-center gap-2.5">
+          <div class="p-6 rounded-2xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) space-y-4 shadow-whisper">
+            <h2 class="text-base font-bold text-(--color-ink-warm) dark:text-(--color-ink-dark) flex items-center gap-2.5">
               <svg
-                class="w-4 h-4 text-neutral-600 dark:text-neutral-400"
+                class="w-4 h-4 text-(--color-accent) dark:text-(--color-accent-text-dark)"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
+                aria-hidden="true"
               >
                 <path
                   stroke-linecap="round"
@@ -69,38 +70,38 @@ import Footer from "../components/landing/Footer.astro";
               Direct Email Support
             </h2>
 
-            <div class="space-y-3 text-xs sm:text-sm">
-              <div class="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800">
-                <span class="text-neutral-600 dark:text-neutral-400 block font-mono text-[10px] uppercase tracking-wider mb-1">
-                  Help & Inquiries
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-(--color-surface-card)/60 dark:bg-(--color-surface-card-dark)/60 border border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-soft)">
+                <span class="text-(--color-body-warm) dark:text-(--color-body-dark) block font-mono text-[10px] uppercase tracking-wider mb-1">
+                  Help &amp; Inquiries
                 </span>
                 <a
                   href="mailto:support@quotegeneratorfree.com"
-                  class="font-semibold text-neutral-900 dark:text-neutral-100 hover:underline"
+                  class="font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:text-(--color-accent) dark:hover:text-(--color-accent-text-dark) transition-colors"
                 >
                   support@quotegeneratorfree.com
                 </a>
               </div>
 
-              <div class="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800">
-                <span class="text-neutral-600 dark:text-neutral-400 block font-mono text-[10px] uppercase tracking-wider mb-1">
-                  Feedback & Template Ideas
+              <div class="p-3.5 rounded-xl bg-(--color-surface-card)/60 dark:bg-(--color-surface-card-dark)/60 border border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-soft)">
+                <span class="text-(--color-body-warm) dark:text-(--color-body-dark) block font-mono text-[10px] uppercase tracking-wider mb-1">
+                  Feedback &amp; Template Ideas
                 </span>
                 <a
                   href="mailto:feedback@quotegeneratorfree.com"
-                  class="font-semibold text-neutral-900 dark:text-neutral-100 hover:underline"
+                  class="font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:text-(--color-accent) dark:hover:text-(--color-accent-text-dark) transition-colors"
                 >
                   feedback@quotegeneratorfree.com
                 </a>
               </div>
 
-              <div class="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-neutral-800">
-                <span class="text-neutral-600 dark:text-neutral-400 block font-mono text-[10px] uppercase tracking-wider mb-1">
-                  Commercial & Partnerships
+              <div class="p-3.5 rounded-xl bg-(--color-surface-card)/60 dark:bg-(--color-surface-card-dark)/60 border border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-soft)">
+                <span class="text-(--color-body-warm) dark:text-(--color-body-dark) block font-mono text-[10px] uppercase tracking-wider mb-1">
+                  Commercial &amp; Partnerships
                 </span>
                 <a
                   href="mailto:partnerships@quotegeneratorfree.com"
-                  class="font-semibold text-neutral-900 dark:text-neutral-100 hover:underline"
+                  class="font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:text-(--color-accent) dark:hover:text-(--color-accent-text-dark) transition-colors"
                 >
                   partnerships@quotegeneratorfree.com
                 </a>
@@ -109,13 +110,13 @@ import Footer from "../components/landing/Footer.astro";
           </div>
 
           <!-- FAQ & Quick Answers Box -->
-          <div class="p-6 sm:p-7 rounded-2xl bg-neutral-100/70 dark:bg-neutral-900/70 border border-neutral-200 dark:border-neutral-800 space-y-4">
-            <h2 class="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+          <div class="p-6 rounded-2xl bg-(--color-surface-card)/65 dark:bg-(--color-surface-card-dark)/65 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) space-y-4">
+            <h2 class="text-sm font-bold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
               Frequently Asked Support Topics
             </h2>
-            <ul class="text-sm text-neutral-600 dark:text-neutral-400 space-y-3.5">
+            <ul class="text-sm text-(--color-body-warm) dark:text-(--color-body-dark) space-y-3.5">
               <li>
-                <strong class="text-neutral-900 dark:text-neutral-200 block mb-0.5">
+                <strong class="text-(--color-ink-warm) dark:text-(--color-ink-dark) block mb-0.5">
                   Where are my quote and invoice drafts saved?
                 </strong>
                 <p class="leading-relaxed">
@@ -125,7 +126,7 @@ import Footer from "../components/landing/Footer.astro";
                 </p>
               </li>
               <li>
-                <strong class="text-neutral-900 dark:text-neutral-200 block mb-0.5">
+                <strong class="text-(--color-ink-warm) dark:text-(--color-ink-dark) block mb-0.5">
                   Are there any hidden fees or limits?
                 </strong>
                 <p class="leading-relaxed">
@@ -135,21 +136,21 @@ import Footer from "../components/landing/Footer.astro";
                 </p>
               </li>
               <li>
-                <strong class="text-neutral-900 dark:text-neutral-200 block mb-0.5">
+                <strong class="text-(--color-ink-warm) dark:text-(--color-ink-dark) block mb-0.5">
                   Looking for more answers?
                 </strong>
                 <p class="leading-relaxed">
                   Explore our full{" "}
                   <a
                     href="/#faq"
-                    class="text-neutral-950 dark:text-white underline underline-offset-2 font-medium hover:text-neutral-700"
+                    class="text-(--color-ink-warm) dark:text-(--color-ink-dark) underline underline-offset-2 font-medium hover:text-(--color-accent) dark:hover:text-(--color-accent-text-dark)"
                   >
                     FAQ Section
                   </a>{" "}
                   or read our{" "}
                   <a
                     href="/privacy-policy/"
-                    class="text-neutral-950 dark:text-white underline underline-offset-2 font-medium hover:text-neutral-700"
+                    class="text-(--color-ink-warm) dark:text-(--color-ink-dark) underline underline-offset-2 font-medium hover:text-(--color-accent) dark:hover:text-(--color-accent-text-dark)"
                   >
                     Privacy Policy
                   </a>
@@ -160,12 +161,13 @@ import Footer from "../components/landing/Footer.astro";
           </div>
 
           <!-- Response Commitment -->
-          <div class="flex items-center gap-3 p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40 text-xs sm:text-sm text-emerald-900 dark:text-emerald-300">
+          <div class="flex items-center gap-3 p-4 rounded-xl bg-(--color-positive-soft) dark:bg-(--color-positive-soft-dark) border border-(--color-positive-border) dark:border-(--color-positive-border-dark) text-xs sm:text-sm text-(--color-positive) dark:text-(--color-positive-dark)">
             <svg
               class="w-5 h-5 shrink-0"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
+              aria-hidden="true"
             >
               <path
                 stroke-linecap="round"
@@ -183,16 +185,16 @@ import Footer from "../components/landing/Footer.astro";
 
         <!-- Right Column: Interactive Contact Form (lg:col-span-7) -->
         <div class="lg:col-span-7">
-          <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#121215] border border-neutral-200 dark:border-neutral-800 shadow-sm">
-            <h2 class="text-lg sm:text-xl font-bold text-neutral-950 dark:text-white mb-2">
+          <div class="p-6 sm:p-8 rounded-2xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-whisper">
+            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) mb-2">
               Send a Message
             </h2>
-            <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-6 leading-relaxed">
+            <p class="text-sm text-(--color-body-warm) dark:text-(--color-body-dark) mb-6 leading-relaxed">
               Complete the form below to get in touch. You can also email us
               directly at{" "}
               <a
                 href="mailto:support@quotegeneratorfree.com"
-                class="font-mono text-neutral-900 dark:text-neutral-200 underline font-medium"
+                class="font-mono text-(--color-ink-warm) dark:text-(--color-ink-dark) underline font-medium hover:text-(--color-accent) dark:hover:text-(--color-accent-text-dark)"
               >
                 support@quotegeneratorfree.com
               </a>
@@ -202,12 +204,12 @@ import Footer from "../components/landing/Footer.astro";
             <form id="contact-form" class="space-y-5">
               <!-- Name & Email Row -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="space-y-2">
+                <div class="space-y-1.5">
                   <label
                     for="contact-name"
-                    class="block text-xs font-semibold text-neutral-700 dark:text-neutral-300"
+                    class="block text-xs font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)"
                   >
-                    Your Name <span class="text-red-500">*</span>
+                    Your Name <span class="text-(--color-error-deep) dark:text-(--color-error-text-dark)">*</span>
                   </label>
                   <input
                     type="text"
@@ -215,16 +217,16 @@ import Footer from "../components/landing/Footer.astro";
                     name="name"
                     required
                     placeholder="e.g. Sarah Jenkins"
-                    class="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:border-neutral-900 dark:focus:border-white transition-colors"
+                    class="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/70 dark:placeholder:text-(--color-body-dark)/65 focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/20 focus:outline-none transition-colors"
                   />
                 </div>
 
-                <div class="space-y-2">
+                <div class="space-y-1.5">
                   <label
                     for="contact-email"
-                    class="block text-xs font-semibold text-neutral-700 dark:text-neutral-300"
+                    class="block text-xs font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)"
                   >
-                    Your Email <span class="text-red-500">*</span>
+                    Your Email <span class="text-(--color-error-deep) dark:text-(--color-error-text-dark)">*</span>
                   </label>
                   <input
                     type="email"
@@ -232,25 +234,25 @@ import Footer from "../components/landing/Footer.astro";
                     name="email"
                     required
                     placeholder="sarah@example.com"
-                    class="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:border-neutral-900 dark:focus:border-white transition-colors"
+                    class="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/70 dark:placeholder:text-(--color-body-dark)/65 focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/20 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
 
               <!-- Subject / Topic Dropdown -->
-              <div class="space-y-2">
+              <div class="space-y-1.5">
                 <label
                   for="contact-topic"
-                  class="block text-xs font-semibold text-neutral-700 dark:text-neutral-300"
+                  class="block text-xs font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)"
                 >
-                  Topic / Category <span class="text-red-500">*</span>
+                  Topic / Category <span class="text-(--color-error-deep) dark:text-(--color-error-text-dark)">*</span>
                 </label>
                 <div class="relative">
                   <select
                     id="contact-topic"
                     name="topic"
                     required
-                    class="w-full pl-3.5 pr-8 py-2.5 text-base sm:text-sm rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white cursor-pointer"
+                    class="w-full pl-3.5 pr-8 py-2.5 text-base sm:text-sm rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/20 focus:outline-none cursor-pointer transition-colors"
                   >
                     <option value="General Inquiry">General Inquiry</option>
                     <option value="Feature Suggestion">
@@ -268,12 +270,12 @@ import Footer from "../components/landing/Footer.astro";
               </div>
 
               <!-- Message Field -->
-              <div class="space-y-2">
+              <div class="space-y-1.5">
                 <label
                   for="contact-message"
-                  class="block text-xs font-semibold text-neutral-700 dark:text-neutral-300"
+                  class="block text-xs font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)"
                 >
-                  Your Message <span class="text-red-500">*</span>
+                  Your Message <span class="text-(--color-error-deep) dark:text-(--color-error-text-dark)">*</span>
                 </label>
                 <textarea
                   id="contact-message"
@@ -281,7 +283,7 @@ import Footer from "../components/landing/Footer.astro";
                   rows="5"
                   required
                   placeholder="Tell us what is on your mind, what template or feature you would like to see, or any questions you have..."
-                  class="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:border-neutral-900 dark:focus:border-white transition-colors resize-y leading-relaxed"
+                  class="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/70 dark:placeholder:text-(--color-body-dark)/65 focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/20 focus:outline-none transition-colors resize-y leading-relaxed"
                 ></textarea>
               </div>
 
@@ -290,13 +292,14 @@ import Footer from "../components/landing/Footer.astro";
                 <button
                   type="submit"
                   id="contact-submit-btn"
-                  class="w-full sm:w-auto px-7 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-100 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+                  class="w-full sm:w-auto min-h-11 px-7 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) active:scale-[0.98] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] shadow-whisper flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <svg
                     class="w-3.5 h-3.5"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
+                    aria-hidden="true"
                   >
                     <path
                       stroke-linecap="round"
@@ -308,7 +311,7 @@ import Footer from "../components/landing/Footer.astro";
                   <span>Send Message</span>
                 </button>
 
-                <span class="text-[11px] text-neutral-400 text-center sm:text-right font-mono">
+                <span class="text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) text-center sm:text-right font-mono">
                   100% Client-Side Privacy Guaranteed
                 </span>
               </div>
@@ -316,14 +319,15 @@ import Footer from "../components/landing/Footer.astro";
               <!-- Success Alert (Hidden by default) -->
               <div
                 id="contact-success-alert"
-                class="hidden p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-xs sm:text-sm text-emerald-800 dark:text-emerald-300 space-y-1.5"
+                class="hidden p-4 rounded-xl bg-(--color-positive-soft) dark:bg-(--color-positive-soft-dark) border border-(--color-positive-border) dark:border-(--color-positive-border-dark) text-xs sm:text-sm text-(--color-positive) dark:text-(--color-positive-dark) space-y-1.5"
               >
                 <div class="font-bold flex items-center gap-1.5">
                   <svg
-                    class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0"
+                    class="w-4 h-4 shrink-0"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
+                    aria-hidden="true"
                   >
                     <path
                       stroke-linecap="round"
@@ -352,12 +356,12 @@ import Footer from "../components/landing/Footer.astro";
       </div>
 
       <!-- Helpful Support & Troubleshooting Guide -->
-      <section class="mt-14 pt-10 border-t border-neutral-200 dark:border-neutral-800 space-y-8">
+      <section class="mt-14 pt-10 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark) space-y-6">
         <div class="max-w-3xl space-y-2">
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950 dark:text-white">
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)">
             Quick Support &amp; Troubleshooting Guide
           </h2>
-          <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          <p class="text-sm text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed">
             Before sending a support request, review these common solutions for
             PDF exports, logo uploads, tax setup, and browser storage. Because
             Quote Generator Free runs entirely inside your web browser with no
@@ -366,9 +370,9 @@ import Footer from "../components/landing/Footer.astro";
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-          <div class="p-6 rounded-2xl bg-white dark:bg-[#121215] border border-neutral-200 dark:border-neutral-800 space-y-2.5">
-            <h3 class="text-sm sm:text-base font-bold text-neutral-950 dark:text-white">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed">
+          <div class="p-6 rounded-2xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-whisper space-y-2">
+            <h3 class="text-sm sm:text-base font-bold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
               PDF Export, Page Breaks, and Print Formatting
             </h3>
             <p>
@@ -382,8 +386,8 @@ import Footer from "../components/landing/Footer.astro";
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-white dark:bg-[#121215] border border-neutral-200 dark:border-neutral-800 space-y-2.5">
-            <h3 class="text-sm sm:text-base font-bold text-neutral-950 dark:text-white">
+          <div class="p-6 rounded-2xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-whisper space-y-2">
+            <h3 class="text-sm sm:text-base font-bold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
               Company Logo Uploads &amp; Brand Colors
             </h3>
             <p>
@@ -396,8 +400,8 @@ import Footer from "../components/landing/Footer.astro";
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-white dark:bg-[#121215] border border-neutral-200 dark:border-neutral-800 space-y-2.5">
-            <h3 class="text-sm sm:text-base font-bold text-neutral-950 dark:text-white">
+          <div class="p-6 rounded-2xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-whisper space-y-2">
+            <h3 class="text-sm sm:text-base font-bold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
               Local Draft Storage &amp; Switching Devices
             </h3>
             <p>
@@ -411,8 +415,8 @@ import Footer from "../components/landing/Footer.astro";
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-white dark:bg-[#121215] border border-neutral-200 dark:border-neutral-800 space-y-2.5">
-            <h3 class="text-sm sm:text-base font-bold text-neutral-950 dark:text-white">
+          <div class="p-6 rounded-2xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-whisper space-y-2">
+            <h3 class="text-sm sm:text-base font-bold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
               Reporting Bugs &amp; Requesting New Templates
             </h3>
             <p>
@@ -429,10 +433,10 @@ import Footer from "../components/landing/Footer.astro";
       </section>
 
       <!-- Bottom Navigation / Call to Action -->
-      <div class="mt-14 pt-8 border-t border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="mt-14 pt-8 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark) flex flex-col sm:flex-row items-center justify-between gap-4">
         <a
           href="/"
-          class="text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-100 hover:underline flex items-center gap-1.5"
+          class="text-xs sm:text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:text-(--color-accent) dark:hover:text-(--color-accent-text-dark) transition-colors flex items-center gap-1.5"
         >
           <svg
             class="w-4 h-4"
@@ -450,24 +454,24 @@ import Footer from "../components/landing/Footer.astro";
           </svg>
           Return to Quote &amp; Invoice Generator
         </a>
-        <div class="flex items-center gap-4 text-xs text-neutral-500 dark:text-neutral-400">
+        <div class="flex items-center gap-4 text-xs text-(--color-body-warm) dark:text-(--color-body-dark)">
           <a
             href="/about/"
-            class="hover:text-neutral-900 dark:hover:text-white transition-colors"
+            class="hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors"
           >
             About Us
           </a>
           <span>·</span>
           <a
             href="/privacy-policy/"
-            class="hover:text-neutral-900 dark:hover:text-white transition-colors"
+            class="hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors"
           >
             Privacy Policy
           </a>
           <span>·</span>
           <a
             href="/terms/"
-            class="hover:text-neutral-900 dark:hover:text-white transition-colors"
+            class="hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors"
           >
             Terms of Service
           </a>

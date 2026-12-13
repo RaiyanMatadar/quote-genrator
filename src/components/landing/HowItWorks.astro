@@ -1,7 +1,7 @@
 ---
 // src/components/landing/HowItWorks.astro
-import HowItWorksStepCard from "./HowItWorksStepCard.astro";
-import type { StepTabVariant } from "./HowItWorksStepCard.astro";
+import { WorkflowStepCard } from "../stageshow/WorkflowStageShowcase";
+import type { WorkflowTabDef } from "../stageshow/WorkflowStageShowcase";
 import { buildEditorTypeHref } from "../../utils/documentSelection";
 
 interface WorkflowStep {
@@ -9,7 +9,7 @@ interface WorkflowStep {
   title: string;
   description: string;
   tablistLabel: string;
-  tabs: StepTabVariant[];
+  tabs: WorkflowTabDef[];
 }
 
 const WORKFLOW_STEPS: WorkflowStep[] = [
@@ -20,38 +20,10 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
       "Pick Quote, Invoice, Estimate, or Receipt from the document chooser, then switch between 5 designer templates and brand accent colors.",
     tablistLabel: "Step 1 template and document type views",
     tabs: [
-      {
-        id: "quote",
-        label: "Quote",
-        windowLabel: "Document chooser · Quote",
-        lightSrc: "/how-it-works/step-1-quote.webp",
-        darkSrc: "/how-it-works/step-1-quote-dark.webp",
-        alt: "Quote Generator Free document chooser with Quote selected and live sample sheet preview",
-      },
-      {
-        id: "invoice",
-        label: "Invoice",
-        windowLabel: "Document chooser · Invoice",
-        lightSrc: "/how-it-works/step-1-invoice.webp",
-        darkSrc: "/how-it-works/step-1-invoice-dark.webp",
-        alt: "Quote Generator Free document chooser with Invoice selected and balance due sample",
-      },
-      {
-        id: "estimate",
-        label: "Estimate",
-        windowLabel: "Document chooser · Estimate",
-        lightSrc: "/how-it-works/step-1-estimate.webp",
-        darkSrc: "/how-it-works/step-1-estimate-dark.webp",
-        alt: "Quote Generator Free document chooser with Estimate selected and cost range sample",
-      },
-      {
-        id: "receipt",
-        label: "Receipt",
-        windowLabel: "Document chooser · Receipt",
-        lightSrc: "/how-it-works/step-1-receipt.webp",
-        darkSrc: "/how-it-works/step-1-receipt-dark.webp",
-        alt: "Quote Generator Free document chooser with Receipt selected and paid stamp sample",
-      },
+      { id: "quote", label: "Quote", windowLabel: "Document chooser · Quote" },
+      { id: "invoice", label: "Invoice", windowLabel: "Document chooser · Invoice" },
+      { id: "estimate", label: "Estimate", windowLabel: "Document chooser · Estimate" },
+      { id: "receipt", label: "Receipt", windowLabel: "Document chooser · Receipt" },
     ],
   },
   {
@@ -61,30 +33,9 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
       "Add your company logo, client details, and line items. Percentage or fixed discounts, multi-tax rows, shipping, and balance due calculate beside you.",
     tablistLabel: "Step 2 live form editor views",
     tabs: [
-      {
-        id: "line-items",
-        label: "Line items",
-        windowLabel: "Live editor · Line items & preview",
-        lightSrc: "/how-it-works/step-2-line-items.webp",
-        darkSrc: "/how-it-works/step-2-line-items-dark.webp",
-        alt: "Live invoice editor showing 6 itemized rows with quantities, rates, tax toggles, and real-time A4 preview",
-      },
-      {
-        id: "branding",
-        label: "Logo & branding",
-        windowLabel: "Live editor · Logo, template & accent",
-        lightSrc: "/how-it-works/step-2-branding.webp",
-        darkSrc: "/how-it-works/step-2-branding-dark.webp",
-        alt: "Toolbar template selector, accent color swatches, and uploaded company logo with size and alignment controls",
-      },
-      {
-        id: "totals",
-        label: "Tax & totals",
-        windowLabel: "Live editor · Discounts, taxes & balance",
-        lightSrc: "/how-it-works/step-2-totals.webp",
-        darkSrc: "/how-it-works/step-2-totals-dark.webp",
-        alt: "Discounts, VAT tax rows, shipping fee, amount paid, and live computed balance due summary",
-      },
+      { id: "line-items", label: "Line items", windowLabel: "Live editor · Line items & preview" },
+      { id: "branding", label: "Logo & branding", windowLabel: "Live editor · Logo, template & accent" },
+      { id: "totals", label: "Tax & totals", windowLabel: "Live editor · Discounts, taxes & balance" },
     ],
   },
   {
@@ -94,30 +45,9 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
       "Export a clean A4 PDF in one click, inspect or print in the full-screen viewer, and reopen or switch any saved draft locally from History.",
     tablistLabel: "Step 3 export and document management views",
     tabs: [
-      {
-        id: "download",
-        label: "Download PDF",
-        windowLabel: "Export · Instant A4 PDF & type switch",
-        lightSrc: "/how-it-works/step-3-download.webp",
-        darkSrc: "/how-it-works/step-3-download-dark.webp",
-        alt: "Downloaded PDF confirmation bar with Download Again, Create Another Invoice, and Switch to Quote actions",
-      },
-      {
-        id: "viewer",
-        label: "Full Viewer",
-        windowLabel: "Full Viewer · Zoom, print & PDF export",
-        lightSrc: "/how-it-works/step-3-viewer.webp",
-        darkSrc: "/how-it-works/step-3-viewer-dark.webp",
-        alt: "Full-screen PDF viewer showing crisp A4 invoice sheet with zoom, print, and Download PDF controls",
-      },
-      {
-        id: "saved",
-        label: "Saved documents",
-        windowLabel: "History · Local drafts on your device",
-        lightSrc: "/how-it-works/step-3-saved.webp",
-        darkSrc: "/how-it-works/step-3-saved-dark.webp",
-        alt: "Saved Drafts dialog listing recent browser-stored quotes and invoices ready to restore",
-      },
+      { id: "download", label: "Download PDF", windowLabel: "Export · Instant A4 PDF & type switch" },
+      { id: "viewer", label: "Full Viewer", windowLabel: "Full Viewer · Zoom, print & PDF export" },
+      { id: "saved", label: "Saved documents", windowLabel: "History · Local drafts on your device" },
     ],
   },
 ];
@@ -129,7 +59,6 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
   class="hiw-section py-16 sm:py-24 border-t border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-faint) transition-colors no-print"
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Section Header -->
     <header class="text-center max-w-2xl mx-auto space-y-3 mb-14 sm:mb-20">
       <span class="inline-block text-xs font-mono uppercase tracking-[0.18em] text-(--color-accent) dark:text-(--color-accent-text-dark) font-semibold">
         SIMPLE FLOW
@@ -143,12 +72,10 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
       </p>
     </header>
 
-    <!-- 3-Step Zigzag Flow with Desktop Center Connector -->
     <ol
       id="hiw-steps-list"
       class="relative space-y-14 sm:space-y-20 lg:space-y-24 list-none p-0 m-0"
     >
-      <!-- Desktop Center Vertical Connector Line -->
       <div
         aria-hidden="true"
         class="hidden lg:block pointer-events-none absolute left-1/2 -translate-x-1/2 top-16 bottom-16 w-px bg-gradient-to-b from-transparent via-(--color-hairline-warm-strong)/75 to-transparent dark:via-(--color-hairline-dark-strong)/80"
@@ -161,20 +88,19 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
             data-hiw-step
             class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_48px_minmax(0,1fr)] gap-7 sm:gap-9 lg:gap-8 items-center"
           >
-            {/* Visual Card Column (always above text on mobile; alternates left/right on desktop) */}
             <div
               class={`order-1 min-w-0 ${
                 isEvenStep ? "lg:order-3" : "lg:order-1"
               }`}
             >
-              <HowItWorksStepCard
+              <WorkflowStepCard
+                client:visible
                 stepNumber={step.number}
                 tabs={step.tabs}
                 tablistLabel={step.tablistLabel}
               />
             </div>
 
-            {/* Desktop Center Numbered Connector Node */}
             <div
               aria-hidden="true"
               class="hidden lg:flex lg:order-2 items-center justify-center relative z-10"
@@ -184,7 +110,6 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
               </span>
             </div>
 
-            {/* Text Column */}
             <div
               class={`order-2 min-w-0 space-y-3 ${
                 isEvenStep ? "lg:order-1 lg:pe-4" : "lg:order-3 lg:ps-4"
@@ -207,7 +132,6 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
       })}
     </ol>
 
-    <!-- Closing Mini-CTA -->
     <div class="mt-14 sm:mt-20 flex flex-col items-center text-center">
       <a
         href={buildEditorTypeHref("quote")}
@@ -293,202 +217,3 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
     }
   }
 </style>
-
-<script>
-  (function () {
-    const section = document.getElementById("how-it-works");
-    if (!section) return;
-
-    const reducedMotionMq = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    );
-    const cards = Array.from(
-      section.querySelectorAll<HTMLElement>("[data-hiw-card]"),
-    );
-
-    // 1. Accessible Tabs + Optional 5s Auto-Advance (paused on hover/focus, off in reduced motion)
-    let isSectionInView = false;
-
-    cards.forEach((card) => {
-      const tabs = Array.from(
-        card.querySelectorAll<HTMLButtonElement>("[data-hiw-tab]"),
-      );
-      const panels = Array.from(
-        card.querySelectorAll<HTMLElement>("[data-hiw-panel]"),
-      );
-      const windowLabelEl = card.querySelector<HTMLElement>(
-        "[data-hiw-window-label]",
-      );
-      if (tabs.length === 0 || panels.length === 0) return;
-
-      let activeIndex = 0;
-      let isPaused = false;
-      let autoTimer: ReturnType<typeof setInterval> | null = null;
-
-      function activateTab(nextIdx: number, moveFocus: boolean) {
-        const bounded =
-          ((nextIdx % tabs.length) + tabs.length) % tabs.length;
-        activeIndex = bounded;
-        card.setAttribute("data-active-index", String(bounded));
-
-        tabs.forEach((tab, idx) => {
-          const selected = idx === bounded;
-          tab.setAttribute("aria-selected", selected ? "true" : "false");
-          tab.setAttribute("tabindex", selected ? "0" : "-1");
-          if (selected && windowLabelEl) {
-            const label = tab.getAttribute("data-window-label");
-            if (label) windowLabelEl.textContent = label;
-          }
-          if (selected && moveFocus) {
-            tab.focus();
-          }
-        });
-
-        panels.forEach((panel, idx) => {
-          const selected = idx === bounded;
-          panel.setAttribute("data-active", selected ? "true" : "false");
-          panel.setAttribute("aria-hidden", selected ? "false" : "true");
-        });
-      }
-
-      function stopAutoAdvance() {
-        if (autoTimer !== null) {
-          clearInterval(autoTimer);
-          autoTimer = null;
-        }
-      }
-
-      function startAutoAdvance() {
-        stopAutoAdvance();
-        if (
-          reducedMotionMq.matches ||
-          isPaused ||
-          !isSectionInView ||
-          tabs.length < 2
-        ) {
-          return;
-        }
-        autoTimer = setInterval(() => {
-          if (!reducedMotionMq.matches && !isPaused && isSectionInView) {
-            activateTab(activeIndex + 1, false);
-          }
-        }, 5000);
-      }
-
-      tabs.forEach((tab, idx) => {
-        tab.addEventListener("click", () => {
-          activateTab(idx, false);
-          startAutoAdvance();
-        });
-
-        tab.addEventListener("keydown", (e) => {
-          const isRtl = document.documentElement.dir === "rtl";
-          const nextKey = isRtl ? "ArrowLeft" : "ArrowRight";
-          const prevKey = isRtl ? "ArrowRight" : "ArrowLeft";
-
-          if (e.key === nextKey) {
-            e.preventDefault();
-            activateTab(idx + 1, true);
-          } else if (e.key === prevKey) {
-            e.preventDefault();
-            activateTab(idx - 1, true);
-          } else if (e.key === "Home") {
-            e.preventDefault();
-            activateTab(0, true);
-          } else if (e.key === "End") {
-            e.preventDefault();
-            activateTab(tabs.length - 1, true);
-          }
-        });
-      });
-
-      card.addEventListener("pointerenter", () => {
-        isPaused = true;
-        stopAutoAdvance();
-      });
-
-      card.addEventListener("pointerleave", () => {
-        isPaused = false;
-        startAutoAdvance();
-      });
-
-      card.addEventListener("focusin", () => {
-        isPaused = true;
-        stopAutoAdvance();
-      });
-
-      card.addEventListener("focusout", (e) => {
-        const nextFocus = e.relatedTarget as Node | null;
-        if (!nextFocus || !card.contains(nextFocus)) {
-          isPaused = false;
-          startAutoAdvance();
-        }
-      });
-
-      card.addEventListener("hiw:sync-timer", () => {
-        if (isSectionInView && !isPaused && !reducedMotionMq.matches) {
-          startAutoAdvance();
-        } else {
-          stopAutoAdvance();
-        }
-      });
-    });
-
-    if (typeof IntersectionObserver !== "undefined") {
-      const viewObserver = new IntersectionObserver(
-        (entries) => {
-          isSectionInView = entries.some((e) => e.isIntersecting);
-          cards.forEach((c) => c.dispatchEvent(new CustomEvent("hiw:sync-timer")));
-        },
-        { threshold: 0.1 },
-      );
-      viewObserver.observe(section);
-    }
-
-    reducedMotionMq.addEventListener("change", () => {
-      cards.forEach((c) => c.dispatchEvent(new CustomEvent("hiw:sync-timer")));
-    });
-
-    // 2. Staggered Scroll-Reveal Animation (one-shot, always visible if JS/observer unavailable)
-    const stepEls = Array.from(
-      section.querySelectorAll<HTMLElement>("[data-hiw-step]"),
-    );
-    if (
-      stepEls.length > 0 &&
-      typeof IntersectionObserver !== "undefined" &&
-      typeof Element.prototype.animate === "function"
-    ) {
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          if (!entries.some((e) => e.isIntersecting)) return;
-          revealObserver.disconnect();
-
-          stepEls.forEach((el, idx) => {
-            if (reducedMotionMq.matches) {
-              el.animate([{ opacity: 0 }, { opacity: 1 }], {
-                duration: 140,
-                easing: "ease-out",
-                fill: "backwards",
-              });
-            } else {
-              el.animate(
-                [
-                  { opacity: 0, transform: "translateY(14px)" },
-                  { opacity: 1, transform: "translateY(0)" },
-                ],
-                {
-                  duration: 360,
-                  delay: idx * 90,
-                  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-                  fill: "backwards",
-                },
-              );
-            }
-          });
-        },
-        { threshold: 0.08 },
-      );
-      revealObserver.observe(section);
-    }
-  })();
-</script>
