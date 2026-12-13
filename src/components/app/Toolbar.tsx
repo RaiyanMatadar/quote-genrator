@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import type { Branding, QuoteData } from '../../types/quote';
 import { TEMPLATES, ACCENT_COLORS } from '../../data/templates';
 import { CurrencySelector } from './CurrencySelector';
+import { CountrySelector } from './CountrySelector';
 import { SUPPORTED_LANGUAGES } from '../../data/translations';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
 import {
@@ -10,11 +11,10 @@ import {
   History,
   Palette,
   Check,
-  Globe2,
 } from 'lucide-react';
 import { getDocumentType } from '../../utils/documentMode';
 import { getDocumentTypeConfig } from '../../data/documentTypes';
-import { COUNTRY_SUMMARIES, normalizeCountryCode } from '../../data/countries/index';
+import { normalizeCountryCode } from '../../data/countries/index';
 import type { SavedDraftSummary } from '../../utils/storage';
 import { ModernModal } from '../ui/ModernModal';
 import { HistoryModal } from './HistoryModal';
@@ -144,26 +144,12 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
             </div>
           </div>
 
-          <div className="col-span-2 sm:col-span-1 relative flex items-center min-w-0">
-            <Globe2
-              className="w-3.5 h-3.5 text-(--color-body-warm) dark:text-(--color-body-dark) pointer-events-none absolute left-2.5"
-              aria-hidden="true"
-            />
-            <select
-              id="country-region-select"
-              value={activeCountryCode}
-              onChange={(e) => onCountryChange(e.target.value)}
-              title="Country / Tax Region"
-              aria-label="Country / Tax Region"
-              className={`${controlBase} w-full max-w-full min-w-0 sm:max-w-[210px] pl-8 truncate`}
-            >
-              {COUNTRY_SUMMARIES.map((country) => (
-                <option key={country.code} value={country.code} suppressHydrationWarning>
-                  {country.name}
-                </option>
-              ))}
-            </select>
-          </div>
+          <CountrySelector
+            value={activeCountryCode}
+            onChange={onCountryChange}
+            label="Country / Tax Region"
+            className="col-span-2 sm:col-span-1 w-full sm:w-auto"
+          />
 
           <CurrencySelector
             value={quote.currency}

@@ -152,9 +152,11 @@ const KNOWN_SUMMARY_META: Record<string, SummaryMeta> = {
   KY: { status: 'secondary', taxSystemName: 'No VAT / General Sales Tax' },
 };
 
-const POPULAR_PRIORITY = new Set([
+export const POPULAR_COUNTRY_CODES: readonly string[] = [
   'US', 'CA', 'GB', 'IN', 'AU', 'DE', 'FR', 'SG', 'AE', 'SA', 'JP', 'ZA',
-]);
+];
+
+const POPULAR_PRIORITY = new Set(POPULAR_COUNTRY_CODES);
 
 function buildCountrySummaries(): CountrySummary[] {
   const summaries: CountrySummary[] = ALL_SUPPORTED_REGION_CODES.map((code) => {
