@@ -1,163 +1,97 @@
+import { CheckCircle2, Download, Plus, User } from 'lucide-react';
+import { DEMO_SAMPLE } from '../../data/demoSample.mjs';
 import './kit/stageshow.css';
 import './hero-stage.css';
 
 import {
-  Bar,
   Button,
   Collapse,
   Count,
-  Divider,
-  Icon,
-  Menu,
-  Popover,
+  Field,
   Roll,
-  Segmented,
   Stage,
   Window,
 } from './kit';
 import type { Script } from './kit';
 import { useDocumentTheme } from './useDocumentTheme';
 
-type CountryKey = 'us' | 'uk' | 'au';
-
-interface CountrySpec {
-  label: string;
-  compactLabel: string;
-  symbol: string;
-  taxLabel: string;
-  rate: number;
-  menuIdx: number;
-}
-
-const COUNTRIES: Record<CountryKey, CountrySpec> = {
-  us: {
-    label: 'United States',
-    compactLabel: 'US · $',
-    symbol: '$',
-    taxLabel: 'Sales Tax (0%)',
-    rate: 0,
-    menuIdx: 0,
-  },
-  uk: {
-    label: 'United Kingdom',
-    compactLabel: 'UK · £',
-    symbol: '£',
-    taxLabel: 'VAT (20%)',
-    rate: 0.2,
-    menuIdx: 1,
-  },
-  au: {
-    label: 'Australia',
-    compactLabel: 'AU · A$',
-    symbol: 'A$',
-    taxLabel: 'GST (10%)',
-    rate: 0.1,
-    menuIdx: 2,
-  },
-};
-
 type State = {
-  docIdx: 0 | 1;
-  country: CountryKey;
-  countryMenu: boolean;
+  clientName: string;
+  clientFocused: boolean;
   itemAdded: boolean;
-  pdfOpen: boolean;
+  downloaded: boolean;
+  fadingOut: boolean;
 };
 
 const INITIAL: State = {
-  docIdx: 0,
-  country: 'us',
-  countryMenu: false,
+  clientName: '',
+  clientFocused: false,
   itemAdded: false,
-  pdfOpen: false,
+  downloaded: false,
+  fadingOut: false,
 };
 
-// Complete settled payoff frame: Quote selected, United Kingdom (GBP / VAT 20%),
-// 2 line items (GBP 1,600 subtotal + GBP 320 VAT = GBP 1,920.00), PDF sheet in frame.
+// Settled payoff frame for reduced motion and initial poster:
+// Client filled, second line item added, total updated to $2,050.00, PDF Downloaded.
 const POSTER: State = {
-  docIdx: 1,
-  country: 'uk',
-  countryMenu: false,
+  clientName: DEMO_SAMPLE.to.name,
+  clientFocused: false,
   itemAdded: true,
-  pdfOpen: true,
+  downloaded: true,
+  fadingOut: false,
 };
 
-// Safe resting park in stage coordinates inside clean margin without obscuring controls or PDF sheet.
 const REST = {
-  wide: { x: 688, y: 80 },
-  compact: { x: 326, y: 40 },
+  wide: { x: 678, y: 84 },
+  compact: { x: 326, y: 44 },
 };
 
-function formatAmount(value: number): string {
-  return value.toLocaleString('en-US', {
+const ITEM_1 = DEMO_SAMPLE.items[0];
+const ITEM_2 = DEMO_SAMPLE.items[1];
+
+function formatUsd(value: number): string {
+  return `$${value.toLocaleString('en-US', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
-  });
+  })}`;
 }
 
 const script: Script<State> = async (act) => {
   act.mark('initial');
-  await act.wait(450);
-
-  // Beat 1: Pick "Quote" (click trailing edge so cursor never covers text)
-  await act.move({ at: 'seg-quote', x: 0.88, y: 0.6 });
-  await act.click();
-  await act.set({ docIdx: 1 });
-  act.mark('quote');
   await act.wait(500);
 
-  // Beat 2: Select United Kingdom (currency & tax update from GB profile rules)
-  await act.move({ at: 'country', x: 0.88, y: 0.6 });
+  // Beat 1: Click Bill To (Client) input and type client name
+  await act.move({ at: 'client-input', x: 0.72, y: 0.55 });
   await act.click();
-  await act.set({ countryMenu: true });
-  await act.wait(380);
-  await act.move({ at: 'opt-uk', x: 0.86, y: 0.55 });
-  await act.click();
-  await act.set({ country: 'uk', countryMenu: false });
-  act.mark('country');
-  await act.wait(820);
+  await act.set({ clientFocused: true });
+  await act.type('clientName', DEMO_SAMPLE.to.name, { interval: 45 });
+  act.mark('client');
+  await act.wait(280);
+  await act.set({ clientFocused: false });
 
-  // Beat 3: Add a second line item -> tax & total recalculate smoothly
-  await act.move({ at: 'add-item', x: 0.88, y: 0.58 });
+  // Beat 2: Click "+ Add Item" -> second line item enters and total updates
+  await act.move({ at: 'add-item', x: 0.84, y: 0.56 });
   await act.click();
   await act.set({ itemAdded: true });
   act.mark('item');
-  await act.wait(820);
+  await act.wait(850);
 
-  // Beat 4: Click Download PDF -> finished quote PDF slides into view
-  await act.move({ at: 'download', x: 0.86, y: 0.6 });
+  // Beat 3: Click "Download PDF" -> button confirms "PDF Downloaded!"
+  await act.move({ at: 'download', x: 0.84, y: 0.55 });
   await act.click();
-  await act.set({ pdfOpen: true });
+  await act.set({ downloaded: true });
   await act.move(REST, { duration: 420 });
-  act.mark('pdf');
+  act.mark('downloaded');
 
-  // Payoff hold (matches POSTER for still & reduced-motion frame)
+  // Payoff hold
   await act.wait(2000);
 
-  // Beat 5: Caused reset back to initial state so the loop wraps cleanly
-  await act.move({ at: 'close-pdf', x: 0.5, y: 0.5 });
-  await act.click();
-  await act.set({ pdfOpen: false });
-  await act.wait(360);
-  await act.set(INITIAL);
-  await act.move(REST, { duration: 420 });
-  await act.wait(820);
+  // Clean fade-reset so data never rewinds in view
+  await act.set({ fadingOut: true });
+  await act.wait(240);
+  await act.snap(INITIAL);
+  await act.wait(180);
 };
-
-const MENU_ITEMS = [
-  <span className="qgf-menu-row" key="us">
-    <span>United States</span>
-    <span className="qgf-menu-meta">USD · $</span>
-  </span>,
-  <span className="qgf-menu-row" key="uk">
-    <span>United Kingdom</span>
-    <span className="qgf-menu-meta">VAT 20% · £</span>
-  </span>,
-  <span className="qgf-menu-row" key="au">
-    <span>Australia</span>
-    <span className="qgf-menu-meta">GST 10% · A$</span>
-  </span>,
-];
 
 export function HeroStageDemo() {
   const theme = useDocumentTheme();
@@ -174,230 +108,236 @@ export function HeroStageDemo() {
         cursor={{ at: REST, style: 'arrow', ripple: true }}
         accent={theme === 'dark' ? '#10B981' : '#047857'}
         theme={theme}
-        tokens={{ '--ss-row': '32px' }}
         className="qgf-hero-stage"
       >
-        {(s, rect, layout) => {
+        {(s, _rect, layout) => {
           const compact = layout === 'compact';
-          const spec = COUNTRIES[s.country];
-          const subtotal = s.itemAdded ? 1600 : 1200;
-          const taxAmount = Math.round(subtotal * spec.rate * 100) / 100;
-          const total = subtotal + taxAmount;
-          const isQuote = s.docIdx === 1;
-
-          const anchor = rect('country');
-          const stageWidth = compact ? 358 : 720;
-          const gutter = compact ? 16 : 24;
-          const menuWidth = compact ? 210 : 204;
-          const hasAnchor = anchor.width > 0;
-          const popLeft = hasAnchor
-            ? Math.max(gutter, Math.min(anchor.x, stageWidth - gutter - menuWidth))
-            : gutter;
-          const popTop = hasAnchor ? anchor.y + anchor.height + 6 : gutter + 36;
+          const subtotal = s.itemAdded ? ITEM_1.amount + ITEM_2.amount : ITEM_1.amount;
+          const total = subtotal;
 
           return (
-            <>
-              <Window
-                className="qgf-hw-main"
-                lights="grey"
-                receded={s.pdfOpen}
-                lead={
-                  <div className="qgf-toolbar-left">
-                    <Segmented
-                      items={['Invoice', 'Quote']}
-                      value={s.docIdx}
-                      targets={['seg-invoice', 'seg-quote']}
-                      cursor="pointer"
-                    />
-                    <Button
-                      variant="secondary"
-                      size="small"
-                      data-target="country"
-                      icon={<Icon name="globe" size={12} />}
-                      trailingIcon={<Icon name="chevron-down" size={12} />}
-                    >
-                      <span className="qgf-country-label">
-                        <Roll align="start">
-                          {compact ? spec.compactLabel : spec.label}
-                        </Roll>
-                      </span>
-                    </Button>
-                  </div>
-                }
-                toolbar={
-                  !compact ? (
-                    <div className="qgf-toolbar-right">
-                      <Button
-                        variant="primary"
-                        size="small"
-                        className="qgf-dl-btn"
-                        data-target="download"
-                        icon={<Icon name={s.pdfOpen ? 'check' : 'file'} size={12} />}
-                      >
-                        Download PDF
-                      </Button>
-                    </div>
-                  ) : undefined
-                }
+            <Window
+              className="qgf-hw-main"
+              lights="grey"
+              url="quotegeneratorfree.com/#editor"
+              urlShape="pill"
+            >
+              <div
+                className="qgf-workspace"
+                data-fading={s.fadingOut || undefined}
               >
-                <div className="qgf-editor-body">
-                  <div className="qgf-editor-left">
-                    <div className="qgf-doc-strip">
-                      <span className="qgf-doc-pill" data-quote={isQuote || undefined}>
-                        <Roll variant="fade">{isQuote ? 'QUOTE' : 'INVOICE'}</Roll>
+                {/* Left Column: Real Editor Cards (Bill To + Line Items) */}
+                <div className="qgf-editor-col">
+                  {!compact && (
+                    <div className="qgf-editor-meta">
+                      <span className="qgf-editor-heading">INVOICE FORM EDITOR</span>
+                      <span className="qgf-saved-badge">
+                        <CheckCircle2 size={11} strokeWidth={2.2} aria-hidden="true" />
+                        <span>Saved in browser</span>
                       </span>
-                      <Button
-                        variant="tertiary"
-                        size="small"
-                        data-target="add-item"
-                        icon={<Icon name={s.itemAdded ? 'check' : 'plus'} size={12} />}
-                      >
-                        Add item
-                      </Button>
+                    </div>
+                  )}
+
+                  {/* PartyDetailsCard: Bill To (Client) */}
+                  <div className="qgf-card">
+                    <div className="qgf-card-head">
+                      <div className="qgf-card-title-group">
+                        <span className="qgf-accent-bar" aria-hidden="true" />
+                        {!compact && (
+                          <span className="qgf-icon-chip" aria-hidden="true">
+                            <User size={12} strokeWidth={2} />
+                          </span>
+                        )}
+                        <span className="qgf-card-title">Bill To (Client)</span>
+                      </div>
                     </div>
 
-                    <div className="qgf-lines-stack">
-                      <div className="qgf-line-item">
-                        <span className="qgf-line-name">Web &amp; UX design</span>
-                        <span className="qgf-money">
-                          <Roll>{`${spec.symbol}1,200.00`}</Roll>
+                    <Field
+                      className="qgf-client-field"
+                      value={s.clientName}
+                      placeholder="Client or Company Name"
+                      focused={s.clientFocused}
+                      box={{ 'data-target': 'client-input' }}
+                    />
+                  </div>
+
+                  {/* LineItemsEditor */}
+                  <div className="qgf-card qgf-items-card">
+                    <div className="qgf-card-head">
+                      <div className="qgf-card-title-group">
+                        <span className="qgf-accent-bar" aria-hidden="true" />
+                        <span className="qgf-card-title">Line Items</span>
+                        <span className="qgf-count-badge">
+                          <Roll>{s.itemAdded ? '2' : '1'}</Roll>
                         </span>
                       </div>
 
+                      <Button
+                        variant="secondary"
+                        size="small"
+                        className="qgf-add-item-btn"
+                        data-target="add-item"
+                        icon={<Plus size={12} strokeWidth={2.4} />}
+                      >
+                        Add Item
+                      </Button>
+                    </div>
+
+                    <div className="qgf-items-list">
+                      <div className="qgf-item-row">
+                        <span className="qgf-item-index">01</span>
+                        <div className="qgf-item-main">
+                          <span className="qgf-item-desc">{ITEM_1.description}</span>
+                          {!compact && (
+                            <span className="qgf-item-qty">
+                              {ITEM_1.quantity} {ITEM_1.unit} × {formatUsd(ITEM_1.rate)}
+                            </span>
+                          )}
+                        </div>
+                        <span className="qgf-item-amount">{formatUsd(ITEM_1.amount)}</span>
+                      </div>
+
                       <Collapse open={s.itemAdded} reveal="drop">
-                        <div className="qgf-line-item">
-                          <span className="qgf-line-name">Brand guidelines</span>
-                          <span className="qgf-money">
-                            <Roll>{`${spec.symbol}400.00`}</Roll>
-                          </span>
+                        <div className="qgf-item-row qgf-item-row--added">
+                          <span className="qgf-item-index">02</span>
+                          <div className="qgf-item-main">
+                            <span className="qgf-item-desc">{ITEM_2.description}</span>
+                            {!compact && (
+                              <span className="qgf-item-qty">
+                                {ITEM_2.quantity} {ITEM_2.unit} × {formatUsd(ITEM_2.rate)}
+                              </span>
+                            )}
+                          </div>
+                          <span className="qgf-item-amount">{formatUsd(ITEM_2.amount)}</span>
                         </div>
                       </Collapse>
                     </div>
+                  </div>
+                </div>
 
-                    {!compact && (
-                      <div className="qgf-faux-notes">
-                        <Bar w={220} h={8} tone={1} />
-                        <Bar w={164} h={8} tone={1} />
-                        <Bar w={196} h={8} tone={1} />
+                {/* Right Column (Desktop) / Bottom Action (Compact): Live Preview + Download PDF */}
+                {!compact ? (
+                  <div className="qgf-preview-col">
+                    <div className="qgf-preview-head">
+                      <div className="qgf-preview-head-left">
+                        <span className="qgf-preview-label">LIVE PREVIEW</span>
+                        <span className="qgf-preview-chip">85%</span>
+                        <span className="qgf-preview-chip">Letter</span>
                       </div>
-                    )}
-                  </div>
+                    </div>
 
-                  <div className="qgf-summary-card">
-                    <div className="qgf-sum-row">
-                      <span>Subtotal</span>
-                      <span className="qgf-money">
-                        <Count
-                          value={subtotal}
-                          format={(n) => `${spec.symbol}${formatAmount(n)}`}
-                          duration={260}
-                        />
-                      </span>
-                    </div>
-                    <div className="qgf-sum-row">
-                      <Roll align="start">{spec.taxLabel}</Roll>
-                      <span className="qgf-money">
-                        <Count
-                          value={taxAmount}
-                          format={(n) => `${spec.symbol}${formatAmount(n)}`}
-                          duration={260}
-                        />
-                      </span>
-                    </div>
-                    <Divider />
-                    <div className="qgf-sum-total">
-                      <span>Total</span>
-                      <span className="qgf-total-value">
-                        <Count
-                          value={total}
-                          format={(n) => `${spec.symbol}${formatAmount(n)}`}
-                          duration={280}
-                        />
-                      </span>
-                    </div>
-                  </div>
+                    <div className="qgf-preview-canvas">
+                      <div className="qgf-paper-sheet">
+                        <div className="qgf-paper-top">
+                          <span className="qgf-paper-title">INVOICE</span>
+                          <span className="qgf-paper-num">{DEMO_SAMPLE.numbers.invoice}</span>
+                        </div>
 
-                  {compact && (
-                    <div className="qgf-actions-bar">
+                        <div className="qgf-paper-parties">
+                          <div>
+                            <span className="qgf-paper-kicker">FROM</span>
+                            <span className="qgf-paper-party">{DEMO_SAMPLE.from.name}</span>
+                          </div>
+                          <div className="qgf-paper-billto">
+                            <span className="qgf-paper-kicker">BILL TO</span>
+                            <span
+                              className="qgf-paper-party"
+                              data-empty={!s.clientName || undefined}
+                            >
+                              {s.clientName || 'Client Name'}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="qgf-paper-table">
+                          <div className="qgf-paper-th">
+                            <span>DESCRIPTION</span>
+                            <span>AMOUNT</span>
+                          </div>
+                          <div className="qgf-paper-tr">
+                            <span>{ITEM_1.description}</span>
+                            <span className="qgf-paper-mono">{formatUsd(ITEM_1.amount)}</span>
+                          </div>
+                          <Collapse open={s.itemAdded} reveal="drop">
+                            <div className="qgf-paper-tr">
+                              <span>{ITEM_2.description}</span>
+                              <span className="qgf-paper-mono">{formatUsd(ITEM_2.amount)}</span>
+                            </div>
+                          </Collapse>
+                        </div>
+
+                        <div className="qgf-paper-totals">
+                          <div className="qgf-paper-sum-row">
+                            <span>Subtotal</span>
+                            <span className="qgf-paper-mono">
+                              <Count value={subtotal} format={formatUsd} duration={260} />
+                            </span>
+                          </div>
+                          <div
+                            className="qgf-paper-total-row"
+                            data-updated={s.itemAdded || undefined}
+                          >
+                            <span>Total</span>
+                            <span className="qgf-paper-total-val">
+                              <Count value={total} format={formatUsd} duration={280} />
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="qgf-preview-footer">
                       <Button
                         variant="primary"
-                        size="small"
+                        size="medium"
                         className="qgf-dl-btn"
                         data-target="download"
-                        icon={<Icon name={s.pdfOpen ? 'check' : 'file'} size={12} />}
+                        icon={
+                          s.downloaded ? (
+                            <CheckCircle2 size={13} strokeWidth={2.2} />
+                          ) : (
+                            <Download size={13} strokeWidth={2.2} />
+                          )
+                        }
                       >
-                        Download PDF
+                        {s.downloaded ? 'PDF Downloaded!' : 'Download PDF'}
                       </Button>
+                      <span className="qgf-footer-hint">
+                        <Roll variant="fade">
+                          {s.downloaded
+                            ? `${DEMO_SAMPLE.numbers.invoice}.pdf`
+                            : 'Instant download · No sign-up required'}
+                        </Roll>
+                      </span>
                     </div>
-                  )}
-                </div>
-              </Window>
-
-              <Popover
-                show={s.countryMenu}
-                origin="top left"
-                style={{
-                  top: popTop,
-                  left: popLeft,
-                  width: menuWidth,
-                }}
-              >
-                <Menu
-                  items={MENU_ITEMS}
-                  value={spec.menuIdx}
-                  targets={['opt-us', 'opt-uk', 'opt-au']}
-                />
-              </Popover>
-
-              <div className="qgf-pdf-sheet" data-open={s.pdfOpen || undefined}>
-                <div className="qgf-pdf-top">
-                  <div className="qgf-pdf-head">
-                    <div className="qgf-pdf-title-group">
-                      <span className="qgf-pdf-badge">QUOTE</span>
-                      <span className="qgf-pdf-file">quote-uk.pdf</span>
+                  </div>
+                ) : (
+                  <div className="qgf-compact-footer">
+                    <div className="qgf-compact-total" data-updated={s.itemAdded || undefined}>
+                      <span>Total:</span>
+                      <span className="qgf-compact-total-val">
+                        <Count value={total} format={formatUsd} duration={280} />
+                      </span>
                     </div>
-                    <button
-                      type="button"
-                      className="qgf-pdf-close"
-                      data-target="close-pdf"
-                      tabIndex={-1}
-                      aria-hidden="true"
+                    <Button
+                      variant="primary"
+                      size="medium"
+                      className="qgf-dl-btn"
+                      data-target="download"
+                      icon={
+                        s.downloaded ? (
+                          <CheckCircle2 size={13} strokeWidth={2.2} />
+                        ) : (
+                          <Download size={13} strokeWidth={2.2} />
+                        )
+                      }
                     >
-                      <Icon name="close" size={11} />
-                    </button>
+                      {s.downloaded ? 'PDF Downloaded!' : 'Download PDF'}
+                    </Button>
                   </div>
-
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
-                    <Bar w={132} h={7} tone={2} />
-                    <Bar w={92} h={7} tone={1} />
-                  </div>
-                </div>
-
-                <div className="qgf-pdf-body">
-                  <div className="qgf-pdf-rows">
-                    <div className="qgf-pdf-row">
-                      <span>Web &amp; UX design</span>
-                      <strong>{spec.symbol}1,200.00</strong>
-                    </div>
-                    <div className="qgf-pdf-row">
-                      <span>Brand guidelines</span>
-                      <strong>{spec.symbol}400.00</strong>
-                    </div>
-                    <div className="qgf-pdf-row">
-                      <span>{spec.taxLabel}</span>
-                      <strong>{spec.symbol}{formatAmount(taxAmount)}</strong>
-                    </div>
-                  </div>
-
-                  <div className="qgf-pdf-footer">
-                    <span>Total</span>
-                    <span className="qgf-pdf-total">
-                      {spec.symbol}{formatAmount(total)}
-                    </span>
-                  </div>
-                </div>
+                )}
               </div>
-            </>
+            </Window>
           );
         }}
       </Stage>

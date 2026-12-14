@@ -13,6 +13,7 @@
     "lint": "oxlint .",
     "test": "vitest run",
     "generate:howitworks": "node scripts/generate-how-it-works-images.js",
+    "generate:video": "node scripts/generate-demo-video.mjs",
     "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {

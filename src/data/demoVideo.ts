@@ -1,15 +1,22 @@
 /**
  * Demo walkthrough video configuration for the home landing section.
  *
- * To swap in a new recording:
- * 1. Replace `public/videos/demo.mp4` (and optional `public/videos/demo-poster.png` / `.vtt` captions), OR
- * 2. Update the fields below.
+ * Re-generate light and dark 30-second recordings + posters with:
+ *   npm run generate:video
  */
 export interface DemoVideoConfig {
-  /** Local video asset path served from `public/` (must not be a third-party hotlink). */
+  /** Light-mode WebM recording path served from `public/`. */
   src: string;
-  /** Optional local poster image path served from `public/` (falls back to the HTML editor mockup when empty). */
+  /** Dark-mode WebM recording path served from `public/`. */
+  darkSrc: string;
+  /** Optional light-mode MP4 recording path served from `public/`. */
+  mp4Src?: string;
+  /** Optional dark-mode MP4 recording path served from `public/`. */
+  darkMp4Src?: string;
+  /** Light-mode poster image path served from `public/`. */
   poster: string;
+  /** Dark-mode poster image path served from `public/`. */
+  darkPoster: string;
   /** Human duration badge displayed on the poster overlay (e.g. "0:30"). */
   durationLabel: string;
   /** Optional WebVTT captions track path served from `public/`. */
@@ -17,8 +24,12 @@ export interface DemoVideoConfig {
 }
 
 export const DEMO_VIDEO: DemoVideoConfig = {
-  src: '/videos/demo.mp4',
-  poster: '',
+  src: '/videos/demo.webm',
+  darkSrc: '/videos/demo-dark.webm',
+  mp4Src: '/videos/demo.mp4',
+  darkMp4Src: '/videos/demo-dark.mp4',
+  poster: '/videos/demo-poster.webp',
+  darkPoster: '/videos/demo-poster-dark.webp',
   durationLabel: '0:30',
   captionsSrc: undefined,
 };

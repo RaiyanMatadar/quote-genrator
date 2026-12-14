@@ -126,8 +126,8 @@ const cardId = `hiw-card-${stepNumber}`;
       color-mix(in srgb, var(--color-accent) 4%, var(--color-surface-card))
     );
     box-shadow:
-      0 2px 6px rgba(24, 22, 20, 0.04),
-      0 18px 36px -14px rgba(24, 22, 20, 0.12);
+      0 2px 6px rgba(15, 23, 42, 0.04),
+      0 18px 36px -14px rgba(15, 23, 42, 0.12);
     transition:
       transform var(--dur-med) var(--ease-out-expo),
       box-shadow var(--dur-med) var(--ease-out-expo),
@@ -150,8 +150,8 @@ const cardId = `hiw-card-${stepNumber}`;
       transform: translateY(-4px);
       border-color: var(--color-hairline-warm-strong);
       box-shadow:
-        0 6px 14px rgba(24, 22, 20, 0.06),
-        0 26px 48px -16px rgba(24, 22, 20, 0.18);
+        0 6px 14px rgba(15, 23, 42, 0.06),
+        0 26px 48px -16px rgba(15, 23, 42, 0.18);
     }
 
     :global(html.dark) .hiw-card:hover {
@@ -250,3 +250,62 @@ const cardId = `hiw-card-${stepNumber}`;
     }
   }
 </style>
+
+<script is:inline>
+  (function () {
+    const cards = Array.from(document.querySelectorAll("[data-hiw-card]"));
+    cards.forEach((card) => {
+      if (card.getAttribute("data-hiw-bound") === "true") return;
+      card.setAttribute("data-hiw-bound", "true");
+
+      const tabs = Array.from(card.querySelectorAll("[data-hiw-tab]"));
+      const panels = Array.from(card.querySelectorAll("[data-hiw-panel]"));
+      const labelEl = card.querySelector("[data-hiw-window-label]");
+      if (tabs.length === 0 || panels.length === 0) return;
+
+      function activate(idx, moveFocus) {
+        const safeIdx = ((idx % tabs.length) + tabs.length) % tabs.length;
+        card.setAttribute("data-active-index", String(safeIdx));
+        tabs.forEach((t, tIdx) => {
+          const on = tIdx === safeIdx;
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.setAttribute("tabindex", on ? "0" : "-1");
+          if (on && labelEl) {
+            const nextLabel = t.getAttribute("data-window-label");
+            if (nextLabel) labelEl.textContent = nextLabel;
+          }
+          if (on && moveFocus) {
+            t.focus();
+          }
+        });
+        panels.forEach((p, pIdx) => {
+          const on = pIdx === safeIdx;
+          p.setAttribute("data-active", on ? "true" : "false");
+          p.setAttribute("aria-hidden", on ? "false" : "true");
+        });
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => activate(idx, false));
+        tab.addEventListener("keydown", (e) => {
+          const isRtl = document.documentElement.dir === "rtl";
+          const nextKey = isRtl ? "ArrowLeft" : "ArrowRight";
+          const prevKey = isRtl ? "ArrowRight" : "ArrowLeft";
+          if (e.key === nextKey) {
+            e.preventDefault();
+            activate(idx + 1, true);
+          } else if (e.key === prevKey) {
+            e.preventDefault();
+            activate(idx - 1, true);
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            activate(0, true);
+          } else if (e.key === "End") {
+            e.preventDefault();
+            activate(tabs.length - 1, true);
+          }
+        });
+      });
+    });
+  })();
+</script>

@@ -1,7 +1,7 @@
 ---
 // src/components/landing/HowItWorks.astro
-import { WorkflowStepCard } from "../stageshow/WorkflowStageShowcase";
-import type { WorkflowTabDef } from "../stageshow/WorkflowStageShowcase";
+import HowItWorksStepCard from "./HowItWorksStepCard.astro";
+import type { StepTabVariant } from "./HowItWorksStepCard.astro";
 import { buildEditorTypeHref } from "../../utils/documentSelection";
 
 interface WorkflowStep {
@@ -9,7 +9,7 @@ interface WorkflowStep {
   title: string;
   description: string;
   tablistLabel: string;
-  tabs: WorkflowTabDef[];
+  tabs: StepTabVariant[];
 }
 
 const WORKFLOW_STEPS: WorkflowStep[] = [
@@ -20,10 +20,38 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
       "Pick from 11 document types—including Quote, Invoice, Estimate, Receipt, Purchase Order, and Credit Note—then choose your country, currency, and one of 5 templates with 7 accent colors.",
     tablistLabel: "Step 1 template and document type views",
     tabs: [
-      { id: "quote", label: "Quote", windowLabel: "Document chooser · Quote" },
-      { id: "invoice", label: "Invoice", windowLabel: "Document chooser · Invoice" },
-      { id: "estimate", label: "Estimate", windowLabel: "Document chooser · Estimate" },
-      { id: "receipt", label: "Receipt", windowLabel: "Document chooser · Receipt" },
+      {
+        id: "quote",
+        label: "Quote",
+        windowLabel: "Document chooser · Quote",
+        lightSrc: "/how-it-works/step-1-quote.webp",
+        darkSrc: "/how-it-works/step-1-quote-dark.webp",
+        alt: "Real Quote Generator Free document chooser with Quote selected",
+      },
+      {
+        id: "invoice",
+        label: "Invoice",
+        windowLabel: "Document chooser · Invoice",
+        lightSrc: "/how-it-works/step-1-invoice.webp",
+        darkSrc: "/how-it-works/step-1-invoice-dark.webp",
+        alt: "Real Quote Generator Free document chooser with Invoice selected",
+      },
+      {
+        id: "estimate",
+        label: "Estimate",
+        windowLabel: "Document chooser · Estimate",
+        lightSrc: "/how-it-works/step-1-estimate.webp",
+        darkSrc: "/how-it-works/step-1-estimate-dark.webp",
+        alt: "Real Quote Generator Free document chooser with Estimate selected",
+      },
+      {
+        id: "receipt",
+        label: "Receipt",
+        windowLabel: "Document chooser · Receipt",
+        lightSrc: "/how-it-works/step-1-receipt.webp",
+        darkSrc: "/how-it-works/step-1-receipt-dark.webp",
+        alt: "Real Quote Generator Free document chooser with Receipt selected",
+      },
     ],
   },
   {
@@ -33,9 +61,30 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
       "Add your company logo, client details, and line items. Percentage or fixed discounts, tax-inclusive or exclusive rates, shipping, deposits, and optional signatures update the preview beside you.",
     tablistLabel: "Step 2 live form editor views",
     tabs: [
-      { id: "line-items", label: "Line items", windowLabel: "Live editor · Line items & preview" },
-      { id: "branding", label: "Logo & branding", windowLabel: "Live editor · Logo, template & accent" },
-      { id: "totals", label: "Tax & totals", windowLabel: "Live editor · Discounts, taxes & balance" },
+      {
+        id: "line-items",
+        label: "Line items",
+        windowLabel: "Live editor · Line items & preview",
+        lightSrc: "/how-it-works/step-2-line-items.webp",
+        darkSrc: "/how-it-works/step-2-line-items-dark.webp",
+        alt: "Real Quote Generator Free line items editor beside the live preview",
+      },
+      {
+        id: "branding",
+        label: "Logo & branding",
+        windowLabel: "Live editor · Logo, template & accent",
+        lightSrc: "/how-it-works/step-2-branding.webp",
+        darkSrc: "/how-it-works/step-2-branding-dark.webp",
+        alt: "Real Quote Generator Free toolbar, logo uploader, and live preview",
+      },
+      {
+        id: "totals",
+        label: "Tax & totals",
+        windowLabel: "Live editor · Discounts, taxes & balance",
+        lightSrc: "/how-it-works/step-2-totals.webp",
+        darkSrc: "/how-it-works/step-2-totals-dark.webp",
+        alt: "Real Quote Generator Free financial summary and live totals preview",
+      },
     ],
   },
   {
@@ -45,9 +94,30 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
       "Export an A4 or US Letter PDF in one click, zoom and pan in the Full Viewer, print directly, or manage saved drafts and JSON backups locally in History.",
     tablistLabel: "Step 3 export and document management views",
     tabs: [
-      { id: "download", label: "Download PDF", windowLabel: "Export · Instant A4 PDF & type switch" },
-      { id: "viewer", label: "Full Viewer", windowLabel: "Full Viewer · Zoom, print & PDF export" },
-      { id: "saved", label: "Saved documents", windowLabel: "History · Local drafts on your device" },
+      {
+        id: "download",
+        label: "Download PDF",
+        windowLabel: "Export · Instant PDF & type switch",
+        lightSrc: "/how-it-works/step-3-download.webp",
+        darkSrc: "/how-it-works/step-3-download-dark.webp",
+        alt: "Real Quote Generator Free Download PDF confirmation and post-download actions",
+      },
+      {
+        id: "viewer",
+        label: "Full Viewer",
+        windowLabel: "Full Viewer · Zoom, print & PDF export",
+        lightSrc: "/how-it-works/step-3-viewer.webp",
+        darkSrc: "/how-it-works/step-3-viewer-dark.webp",
+        alt: "Real Quote Generator Free full-screen PDF viewer modal",
+      },
+      {
+        id: "saved",
+        label: "Saved documents",
+        windowLabel: "History · Local drafts on your device",
+        lightSrc: "/how-it-works/step-3-saved.webp",
+        darkSrc: "/how-it-works/step-3-saved-dark.webp",
+        alt: "Real Quote Generator Free saved drafts History modal",
+      },
     ],
   },
 ];
@@ -96,8 +166,7 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
                 isEvenStep ? "lg:order-3" : "lg:order-1"
               }`}
             >
-              <WorkflowStepCard
-                client:visible
+              <HowItWorksStepCard
                 stepNumber={step.number}
                 tabs={step.tabs}
                 tablistLabel={step.tablistLabel}

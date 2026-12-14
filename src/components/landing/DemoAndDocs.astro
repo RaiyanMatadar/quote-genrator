@@ -21,8 +21,14 @@ function resolvePublicFile(publicUrlPath: string | undefined): boolean {
   }
 }
 
-const hasVideoFile = resolvePublicFile(DEMO_VIDEO.src);
-const hasPosterImage = resolvePublicFile(DEMO_VIDEO.poster);
+const hasLightWebm = resolvePublicFile(DEMO_VIDEO.src);
+const hasDarkWebm = resolvePublicFile(DEMO_VIDEO.darkSrc);
+const hasLightMp4 = resolvePublicFile(DEMO_VIDEO.mp4Src);
+const hasDarkMp4 = resolvePublicFile(DEMO_VIDEO.darkMp4Src);
+const hasVideoFile = hasLightWebm || hasLightMp4 || hasDarkWebm || hasDarkMp4;
+const hasLightPoster = resolvePublicFile(DEMO_VIDEO.poster);
+const hasDarkPoster = resolvePublicFile(DEMO_VIDEO.darkPoster);
+const hasPosterImage = hasLightPoster || hasDarkPoster;
 const hasCaptionsFile = resolvePublicFile(DEMO_VIDEO.captionsSrc);
 
 const BENEFIT_ITEMS = [
@@ -74,13 +80,20 @@ const BENEFIT_ITEMS = [
         {hasVideoFile && (
           <video
             id="demo-video-element"
-            class="w-full h-full object-cover bg-(--color-desk) dark:bg-[#171614]"
+            class="w-full h-full object-cover bg-(--color-desk) dark:bg-(--color-desk-dark)"
             preload="none"
             playsinline
-            poster={hasPosterImage ? DEMO_VIDEO.poster : undefined}
+            poster={hasLightPoster ? DEMO_VIDEO.poster : undefined}
+            data-light-webm={hasLightWebm ? DEMO_VIDEO.src : undefined}
+            data-dark-webm={hasDarkWebm ? DEMO_VIDEO.darkSrc : undefined}
+            data-light-mp4={hasLightMp4 ? DEMO_VIDEO.mp4Src : undefined}
+            data-dark-mp4={hasDarkMp4 ? DEMO_VIDEO.darkMp4Src : undefined}
+            data-light-poster={hasLightPoster ? DEMO_VIDEO.poster : undefined}
+            data-dark-poster={hasDarkPoster ? DEMO_VIDEO.darkPoster : undefined}
             aria-label="30-second product walkthrough showing invoice editing and PDF export"
           >
-            <source src={DEMO_VIDEO.src} type="video/mp4" />
+            {hasLightMp4 && <source src={DEMO_VIDEO.mp4Src} type="video/mp4" />}
+            {hasLightWebm && <source src={DEMO_VIDEO.src} type="video/webm" />}
             {hasCaptionsFile && DEMO_VIDEO.captionsSrc && (
               <track
                 kind="captions"
@@ -96,17 +109,27 @@ const BENEFIT_ITEMS = [
         <!-- Poster Layer (rendered immediately, replaced only on Play click) -->
         <div
           id="demo-poster-overlay"
-          class="absolute inset-0 z-10 flex flex-col justify-between bg-(--color-desk) dark:bg-[#161513] transition-opacity duration-200"
+          class="absolute inset-0 z-10 flex flex-col justify-between bg-(--color-desk) dark:bg-(--color-desk-dark) transition-opacity duration-200"
         >
           {hasPosterImage ? (
-            <img
-              src={DEMO_VIDEO.poster}
-              alt="Quote Generator Free editor and live invoice preview"
-              width="1280"
-              height="720"
-              decoding="async"
-              class="w-full h-full object-cover"
-            />
+            <>
+              <img
+                src={DEMO_VIDEO.poster}
+                alt="Quote Generator Free editor and live invoice preview"
+                width="1280"
+                height="720"
+                decoding="async"
+                class="demo-poster-img-light w-full h-full object-cover"
+              />
+              <img
+                src={hasDarkPoster ? DEMO_VIDEO.darkPoster : DEMO_VIDEO.poster}
+                alt="Quote Generator Free editor and live invoice preview"
+                width="1280"
+                height="720"
+                decoding="async"
+                class="demo-poster-img-dark w-full h-full object-cover"
+              />
+            </>
           ) : (
             <div
               class="w-full h-full pointer-events-none select-none"
@@ -338,6 +361,18 @@ const BENEFIT_ITEMS = [
     transition: transform var(--dur-fast) var(--ease-out-expo);
   }
 
+  .demo-poster-img-dark {
+    display: none;
+  }
+
+  :global(html.dark) .demo-poster-img-light {
+    display: none;
+  }
+
+  :global(html.dark) .demo-poster-img-dark {
+    display: block;
+  }
+
   .my-docs-primary-btn {
     transition:
       transform var(--dur-fast) var(--ease-out-expo),
@@ -466,7 +501,69 @@ const BENEFIT_ITEMS = [
 
     if (playBtn && posterOverlay) {
       if (hasVideo && videoEl) {
+        function getThemeVideoUrl() {
+          const isDark = document.documentElement.classList.contains("dark");
+          const lightUrl =
+            videoEl.getAttribute("data-light-mp4") ||
+            videoEl.getAttribute("data-light-webm") ||
+            "";
+          const darkUrl =
+            videoEl.getAttribute("data-dark-mp4") ||
+            videoEl.getAttribute("data-dark-webm") ||
+            lightUrl;
+          return isDark ? darkUrl : lightUrl;
+        }
+
+        function syncThemeVideoMedia() {
+          const isDark = document.documentElement.classList.contains("dark");
+          const nextPoster = isDark
+            ? videoEl.getAttribute("data-dark-poster") ||
+              videoEl.getAttribute("data-light-poster")
+            : videoEl.getAttribute("data-light-poster");
+          if (nextPoster) {
+            videoEl.setAttribute("poster", nextPoster);
+          }
+
+          const nextSrc = getThemeVideoUrl();
+          if (!nextSrc) return;
+          const currentAttr = videoEl.getAttribute("data-active-src") || "";
+          if (currentAttr !== nextSrc) {
+            const wasPlaying = !videoEl.paused && !videoEl.ended && posterOverlay.hidden;
+            const currentTime = videoEl.currentTime || 0;
+            videoEl.setAttribute("data-active-src", nextSrc);
+            videoEl.src = nextSrc;
+            if (wasPlaying) {
+              videoEl.addEventListener(
+                "loadedmetadata",
+                () => {
+                  try {
+                    if (currentTime > 0 && currentTime < videoEl.duration) {
+                      videoEl.currentTime = currentTime;
+                    }
+                    void videoEl.play();
+                  } catch {
+                    // Ignore playback seek errors
+                  }
+                },
+                { once: true },
+              );
+              videoEl.load();
+            }
+          }
+        }
+
+        syncThemeVideoMedia();
+
+        if (typeof MutationObserver !== "undefined") {
+          const themeObserver = new MutationObserver(syncThemeVideoMedia);
+          themeObserver.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ["class"],
+          });
+        }
+
         playBtn.addEventListener("click", () => {
+          syncThemeVideoMedia();
           posterOverlay.hidden = true;
           videoEl.controls = true;
           const playPromise = videoEl.play();
