@@ -489,7 +489,7 @@ const BENEFIT_ITEMS = [
     if (!section) return;
 
     const myDocsHref =
-      section.getAttribute("data-my-documents-href") || "/#editor";
+      section.getAttribute("data-my-documents-href") || "/documents/";
     const hasVideo = section.getAttribute("data-has-video") === "true";
 
     // 1. Video / Walkthrough Play + Out-of-View Auto-Pause
@@ -708,8 +708,24 @@ const BENEFIT_ITEMS = [
       }
     }
 
+    const DOC_TYPE_LABELS = {
+      invoice: ["Invoice", "INV"],
+      quotation: ["Quotation", "QUO"],
+      quote: ["Quote", "QUO"],
+      estimate: ["Estimate", "EST"],
+      "tax-invoice": ["Tax Invoice", "TAX"],
+      "proforma-invoice": ["Proforma", "PRO"],
+      "commercial-invoice": ["Commercial", "EXP"],
+      receipt: ["Receipt", "REC"],
+      "purchase-order": ["Purchase Order", "PO"],
+      "credit-note": ["Credit Note", "CN"],
+      "payment-reminder": ["Reminder", "REM"],
+    };
+
     function normalizeDocType(value) {
-      return value === "invoice" ? "invoice" : "quotation";
+      return typeof value === "string" && value in DOC_TYPE_LABELS
+        ? value
+        : "quotation";
     }
 
     function isRealClientName(raw) {
@@ -774,7 +790,7 @@ const BENEFIT_ITEMS = [
     }
 
     function formatHumanTitle(docType, rawClientName, formattedAmount) {
-      const typeLabel = docType === "invoice" ? "Invoice" : "Quote";
+      const typeLabel = (DOC_TYPE_LABELS[docType] || ["Document"])[0];
       if (isRealClientName(rawClientName)) {
         return `${typeLabel} for ${rawClientName.trim()}`;
       }
@@ -940,16 +956,9 @@ const BENEFIT_ITEMS = [
       return deduped;
     }
 
-    function navigateToDocuments() {
-      const targetUrl = new URL(myDocsHref, window.location.origin);
-      const isSamePageHash =
-        targetUrl.pathname === window.location.pathname && targetUrl.hash;
-      if (isSamePageHash) {
-        window.location.hash = targetUrl.hash;
-        window.location.reload();
-      } else {
-        window.location.assign(myDocsHref);
-      }
+    function navigateToDocuments(docType) {
+      const targetHref = docType ? `/${docType}-generator/#editor` : myDocsHref;
+      window.location.assign(targetHref);
     }
 
     function loadSourcePayload(doc) {
@@ -970,15 +979,17 @@ const BENEFIT_ITEMS = [
           // Ignore storage quota errors
         }
       }
-      navigateToDocuments();
+      navigateToDocuments(doc.documentType);
     }
 
     function duplicateDocument(doc) {
       const payload = loadSourcePayload(doc);
       if (!payload || typeof payload !== "object") {
-        navigateToDocuments();
+        navigateToDocuments(doc.documentType);
         return;
       }
+
+      let nextType = doc.documentType;
 
       try {
         const now = new Date();
@@ -991,6 +1002,7 @@ const BENEFIT_ITEMS = [
         const vD = String(valid.getDate()).padStart(2, "0");
 
         const clone = structuredClone(payload);
+        nextType = normalizeDocType(clone.documentType);
         clone.id =
           "quote-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
         clone.lastUpdated = now.toISOString();
@@ -1037,8 +1049,7 @@ const BENEFIT_ITEMS = [
         // Ignore storage errors
       }
 
-      window.location.hash = "editor";
-      window.location.reload();
+      navigateToDocuments(nextType);
     }
 
     function buildMiniThumb(doc) {
@@ -1054,7 +1065,7 @@ const BENEFIT_ITEMS = [
         "flex items-center justify-between pb-1 border-b border-[#EAE4D8] dark:border-[#3C3630]";
       const tag = document.createElement("span");
       tag.className = "text-[6px] font-bold tracking-wider uppercase";
-      tag.textContent = doc.documentType === "invoice" ? "INV" : "QUO";
+      tag.textContent = (DOC_TYPE_LABELS[doc.documentType] || ["", "DOC"])[1];
       const bar = document.createElement("span");
       bar.className =
         "h-1 w-3 rounded-full bg-[#534D46]/35 dark:bg-[#B5AEA3]/35";

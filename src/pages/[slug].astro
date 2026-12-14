@@ -1,0 +1,63 @@
+---
+// src/pages/[slug].astro
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/landing/Header.astro";
+import Footer from "../components/landing/Footer.astro";
+import DocumentLandingTemplate from "../components/documents/DocumentLandingTemplate.astro";
+import { NAV_GENERATOR_ITEMS } from "../data/navigation";
+
+export async function getStaticPaths() {
+  const allDocs = await getCollection("documents");
+  const byDocType = new Map(allDocs.map((entry) => [entry.data.docType, entry]));
+
+  return NAV_GENERATOR_ITEMS.map((item) => {
+    const slug = item.href.replace(/^\/|\/$/g, "");
+    const entry = byDocType.get(item.docType);
+    if (!entry) {
+      throw new Error(`Missing documents collection entry for ${item.docType}`);
+    }
+    return {
+      params: { slug },
+      props: { entry, allDocs },
+    };
+  });
+}
+
+interface Props {
+  entry: CollectionEntry<"documents">;
+  allDocs: CollectionEntry<"documents">[];
+}
+
+const { entry, allDocs } = Astro.props;
+const doc = entry.data;
+const canonicalPath = `/${entry.id}/`;
+---
+
+<Layout
+  title={doc.seo.title}
+  description={doc.seo.description}
+  keywords={doc.seo.keywords}
+  canonicalPath={canonicalPath}
+  breadcrumbTitle={doc.breadcrumbLabel}
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Documents", path: "/documents/" },
+    { name: doc.breadcrumbLabel, path: canonicalPath },
+  ]}
+  softwareApplication={{
+    name: `${doc.hero.h1} – Quote Generator Free`,
+    description: doc.seo.description,
+    featureList: doc.softwareFeatures,
+  }}
+  preloadDisplayFont={true}
+>
+  <Header />
+
+  <main id="main-content" tabindex="-1" class="flex-1 w-full focus:outline-none">
+    <DocumentLandingTemplate entry={entry} allDocs={allDocs} />
+  </main>
+
+  <Footer bottomPaddingClass="pb-24 lg:pb-8" variant="deep" />
+</Layout>

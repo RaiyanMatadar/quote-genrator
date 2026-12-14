@@ -1,0 +1,182 @@
+{
+  "docType": "quotation",
+  "order": 3,
+  "name": "Quotation",
+  "breadcrumbLabel": "Quotation Generator",
+  "categoryLabel": "Quotes and estimates",
+  "summary": "A formal itemized price list with SKU descriptions, unit pricing, taxes, and validity terms for B2B buyers and tenders.",
+  "seo": {
+    "title": "Free Quotation Generator – PDF | Quote Generator Free",
+    "description": "Create a formal itemized quotation PDF with SKU lines, unit prices, taxes, and sign-off terms. Free in your browser with no sign-up required.",
+    "keywords": "quotation generator, formal quotation pdf, quotation template free, business quotation maker, tender quotation"
+  },
+  "hero": {
+    "eyebrow": "Formal B2B Offers",
+    "h1": "Free Online Quotation Generator",
+    "subtitle": "Prepare a structured, itemized quotation with agreed unit prices, reference numbers, regional taxes, and formal acceptance terms for business buyers and tenders.",
+    "ctaLabel": "Create Free Quotation"
+  },
+  "whatIs": {
+    "heading": "What is a quotation and when is it preferred?",
+    "paragraphs": [
+      "A quotation is a formal commercial offer listing exact items, part numbers or SKUs, quantities, agreed unit prices, and tax totals. In the UK, India, Singapore, Malaysia, the UAE, and many B2B procurement workflows, buyers specifically ask for an official quotation before issuing a purchase order.",
+      "While an informal quote may summarize a job in a few lines, a quotation presents a structured commercial schedule designed for purchasing managers, schools, clinics, and corporate procurement teams."
+    ],
+    "whenToUse": [
+      "Responding to a buyer's Request for Quotation (RFQ) or formal tender.",
+      "Supplying hardware, equipment, wholesale stock, or multi-line deliverables.",
+      "When a corporate buyer needs an official PDF quotation before raising a Purchase Order.",
+      "Cross-border or domestic B2B deals where unit pricing and tax treatment must be explicit."
+    ]
+  },
+  "fieldsToInclude": {
+    "heading": "Essential fields for a formal quotation",
+    "intro": "Our Quotation template emphasizes commercial precision, clear item schedules, and formal approval terms.",
+    "fields": [
+      {
+        "name": "Quotation Number & P.O. / Ref #",
+        "description": "Tracks the formal quotation ID (QUO-) alongside any tender, RFQ, or buyer reference number.",
+        "required": true
+      },
+      {
+        "name": "Issue Date & Valid Until Date",
+        "description": "Defines the exact date the commercial offer was issued and when the quoted prices expire.",
+        "required": true
+      },
+      {
+        "name": "Supplier & Client Tax / Legal Names",
+        "description": "Full registered business names, addresses, and optional VAT, GSTIN, ABN, or EIN numbers.",
+        "required": true
+      },
+      {
+        "name": "Item / SKU Schedule & Agreed Unit Price",
+        "description": "Line-by-line specifications, units (pcs, boxes, licenses, hours), unit prices, and line totals.",
+        "required": true
+      },
+      {
+        "name": "Discounts, Shipping & Tax Breakdown",
+        "description": "Itemized GST, VAT, or sales tax lines (inclusive or exclusive), plus shipping or handling if applicable.",
+        "required": false
+      },
+      {
+        "name": "Commercial Terms & Acceptance Sign-Off",
+        "description": "Validity window, delivery lead times, scope exclusions, and authorized signature lines.",
+        "required": false
+      }
+    ]
+  },
+  "differences": {
+    "heading": "Quotation vs. quote vs. proforma invoice",
+    "intro": "Choosing the exact term your buyer expects keeps approvals moving smoothly.",
+    "comparisons": [
+      {
+        "otherSlug": "quote-generator",
+        "otherName": "Quote",
+        "keyDifference": "A quotation uses formal B2B tender structure and terminology; a quote is lighter and common for trades and freelancers.",
+        "whenToChooseOther": "Choose Quote for quick local service or freelance project proposals."
+      },
+      {
+        "otherSlug": "proforma-invoice-generator",
+        "otherName": "Proforma Invoice",
+        "keyDifference": "A quotation is an offer made before the buyer commits to buy; a proforma invoice is sent after an order is agreed to arrange advance payment or shipping.",
+        "whenToChooseOther": "Choose a proforma invoice once the buyer has accepted your price and needs a pre-shipment bill for deposit."
+      },
+      {
+        "otherSlug": "purchase-order-generator",
+        "otherName": "Purchase Order",
+        "keyDifference": "The seller sends a quotation to offer prices; the buyer sends back a purchase order to place the order.",
+        "whenToChooseOther": "Choose a purchase order when you are the buyer ordering goods from a supplier."
+      }
+    ]
+  },
+  "howToCreate": {
+    "heading": "How to generate a quotation PDF online",
+    "intro": "Create a clean B2B quotation in five steps with no login or spreadsheet formatting.",
+    "steps": [
+      {
+        "title": "Start with the Quotation editor",
+        "detail": "Click Create Free Quotation above to open the workspace with QUOTATION headers, VALID OFFER stamp, and formal line columns."
+      },
+      {
+        "title": "Select seller country & tax rules",
+        "detail": "Pick your country and currency so VAT, GST, or sales tax lines reflect local conventions."
+      },
+      {
+        "title": "Add company logo and buyer details",
+        "detail": "Enter your legal name, tax ID, and the recipient organization's billing and shipping details if needed."
+      },
+      {
+        "title": "Fill in items, unit prices, and terms",
+        "detail": "Enter SKUs or service deliverables, quantities, units, agreed unit prices, and any delivery or validity terms."
+      },
+      {
+        "title": "Export PDF and retain your draft",
+        "detail": "Download the high-resolution PDF immediately, or switch templates (such as Corporate or Nordic) in one click."
+      }
+    ]
+  },
+  "sample": {
+    "caption": "Sample formal quotation for an audio hardware upgrade and staff training package.",
+    "docTitle": "QUOTATION",
+    "docNumber": "QUO-2026-088",
+    "stamp": "VALID OFFER",
+    "fromName": "Meridian AV Systems Ltd.",
+    "fromMeta": "London, UK • VAT GB 394 8120 44",
+    "toLabel": "Quote to",
+    "toName": "Bayside Community Center",
+    "toMeta": "Attn: Facilities Office • RFQ #BCC-19",
+    "dates": [
+      { "label": "Date", "value": "2026-12-04" },
+      { "label": "Valid Until", "value": "2027-01-03" }
+    ],
+    "extraTags": [
+      { "label": "Ref", "value": "RFQ #BCC-19" },
+      { "label": "Currency", "value": "GBP" }
+    ],
+    "items": [
+      { "description": "Wireless PA mixer & dual receiver unit (SKU AV-402)", "qty": "2 pcs", "rate": "£1,150.00", "amount": "£2,300.00" },
+      { "description": "Wall-mount acoustic speaker pair", "qty": "2 pairs", "rate": "£325.00", "amount": "£650.00" },
+      { "description": "On-site installation & 2-day staff training", "qty": "1 lot", "rate": "£450.00", "amount": "£450.00" }
+    ],
+    "subtotal": "£3,400.00",
+    "taxLabel": "UK VAT (20%)",
+    "taxAmount": "£680.00",
+    "totalLabel": "Quoted Total",
+    "totalAmount": "£4,080.00",
+    "footerNote": "Valid 30 days. Excludes structural cabling beyond main hall."
+  },
+  "faqs": [
+    {
+      "question": "What is the difference between a Quote and a Quotation in this tool?",
+      "answer": "Both let you offer prices before a job starts, but Quotation uses formal commercial labels (such as Quote To, P.O. / Ref #, Quoted Total, and VALID OFFER) suited to tenders and B2B procurement."
+    },
+    {
+      "question": "Can I include SKU or part numbers in my quotation line items?",
+      "answer": "Yes. Each line item has a main description field plus an optional details line underneath where you can list SKU numbers, part specs, or warranty notes."
+    },
+    {
+      "question": "Can I show tax-inclusive or tax-exclusive pricing?",
+      "answer": "Yes. You can switch between tax-exclusive (tax added on top of line items) and tax-inclusive calculation modes inside the tax settings."
+    },
+    {
+      "question": "Can I translate the quotation PDF into another language?",
+      "answer": "Yes. The tool supports 12 document languages—including English, Spanish, French, German, Portuguese, Italian, Dutch, Polish, Arabic (RTL), Hindi, Japanese, and Chinese."
+    },
+    {
+      "question": "Is there any limit on how many line items I can add?",
+      "answer": "No. You can add as many line items as your quotation requires, and the PDF exporter automatically paginates multi-page documents."
+    }
+  ],
+  "relatedSlugs": [
+    "quote-generator",
+    "estimate-generator",
+    "proforma-invoice-generator",
+    "purchase-order-generator"
+  ],
+  "softwareFeatures": [
+    "Formal QUOTATION layout with item/SKU and agreed unit price columns",
+    "Multi-currency support across 156 currencies and 12 PDF languages",
+    "Automatic VAT, GST, or custom tax breakdown",
+    "Multi-page A4 and US Letter PDF export with zero overlay watermarks"
+  ]
+}

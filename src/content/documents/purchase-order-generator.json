@@ -1,0 +1,177 @@
+{
+  "docType": "purchase-order",
+  "order": 9,
+  "name": "Purchase Order",
+  "breadcrumbLabel": "Purchase Order Generator",
+  "categoryLabel": "Buying",
+  "summary": "A buyer-issued order sent to a vendor or supplier specifying items, quantities, agreed prices, shipping address, and expected delivery date.",
+  "seo": {
+    "title": "Free Purchase Order Generator | Quote Generator Free",
+    "description": "Create an official purchase order PDF with P.O. number, vendor details, ship-to address, and expected delivery date. Free in your browser.",
+    "keywords": "purchase order generator, po generator free, purchase order template pdf, vendor order form, buying order maker"
+  },
+  "hero": {
+    "eyebrow": "Purchasing & Procurement",
+    "h1": "Free Purchase Order Generator",
+    "subtitle": "Issue a clear, authorized Purchase Order to your supplier with a P.O. number, requisition reference, ship-to address, and expected delivery date.",
+    "ctaLabel": "Create Purchase Order"
+  },
+  "whatIs": {
+    "heading": "What is a purchase order and why do buyers send one?",
+    "paragraphs": [
+      "A purchase order (P.O.) is an official buying document sent by a buyer to a supplier or vendor to authorize a purchase of goods or services. It locks in what is being ordered, in what quantity, at what agreed unit price, and where and when it should arrive.",
+      "Using numbered purchase orders prevents duplicate orders, helps warehouse teams verify packing slips on arrival, and lets your accounts payable team match the supplier's eventual invoice against the approved P.O. number."
+    ],
+    "whenToUse": [
+      "Ordering wholesale inventory, raw materials, packaging, or office equipment from a vendor.",
+      "Approving a supplier's quotation and formalizing the order internally.",
+      "When your supplier requires an official P.O. number before dispatching goods or offering Net 30 terms.",
+      "Coordinating deliveries to a job site, store branch, or warehouse different from your billing office."
+    ]
+  },
+  "fieldsToInclude": {
+    "heading": "Key fields on a vendor-ready purchase order",
+    "intro": "Purchase Order mode flips the party labels to Buyer and Vendor and opens delivery fields automatically.",
+    "fields": [
+      {
+        "name": "P.O. Number (PO-) & Requisition #",
+        "description": "Tracks the purchase order across packing slips, shipping labels, and the supplier's final invoice.",
+        "required": true
+      },
+      {
+        "name": "Order Date & Expected Delivery Date",
+        "description": "Records when the order was placed and the target date for supplier delivery.",
+        "required": true
+      },
+      {
+        "name": "Buyer (Issuing Company) & Vendor / Supplier",
+        "description": "Identifies your purchasing company and the vendor fulfilling the order.",
+        "required": true
+      },
+      {
+        "name": "Ship To Delivery Address",
+        "description": "Opened by default in Purchase Order mode so warehouse or job-site delivery instructions are never missed.",
+        "required": true
+      },
+      {
+        "name": "Items / SKUs Requested & Agreed Unit Price",
+        "description": "Itemized product descriptions, SKUs, units, quantities, and unit prices from the vendor's quote.",
+        "required": true
+      },
+      {
+        "name": "Shipping, Taxes & Approver Signature",
+        "description": "Projected taxes, shipping charges, delivery terms, and an authorized buyer signature.",
+        "required": false
+      }
+    ]
+  },
+  "differences": {
+    "heading": "Purchase order vs. quotation vs. invoice",
+    "intro": "Remember who sends each document: buyers send purchase orders; sellers send quotations and invoices.",
+    "comparisons": [
+      {
+        "otherSlug": "quotation-generator",
+        "otherName": "Quotation",
+        "keyDifference": "The seller sends a quotation to propose pricing; the buyer sends a purchase order to accept and place the order.",
+        "whenToChooseOther": "Choose a quotation when you are the seller quoting a price to a prospective customer."
+      },
+      {
+        "otherSlug": "invoice-generator",
+        "otherName": "Invoice",
+        "keyDifference": "A purchase order authorizes a purchase before delivery; an invoice is sent by the vendor afterward to request payment.",
+        "whenToChooseOther": "Choose an invoice when you are billing a customer for completed work or shipped stock."
+      },
+      {
+        "otherSlug": "proforma-invoice-generator",
+        "otherName": "Proforma Invoice",
+        "keyDifference": "A purchase order comes from the buyer; a proforma invoice comes from the seller as a pre-delivery bill for deposit.",
+        "whenToChooseOther": "Choose a proforma invoice when you are the seller requesting advance payment on a confirmed order."
+      }
+    ]
+  },
+  "howToCreate": {
+    "heading": "How to create a purchase order PDF online",
+    "intro": "Send clean, traceable vendor orders without spreadsheet templates.",
+    "steps": [
+      {
+        "title": "Open Purchase Order mode",
+        "detail": "Click Create Purchase Order to load PO- numbering, Buyer/Vendor labels, Expected Delivery, and the APPROVED ORDER stamp."
+      },
+      {
+        "title": "Fill in Buyer, Vendor, and Ship To details",
+        "detail": "Enter your company info, the supplier's details, and the warehouse or site Ship To address."
+      },
+      {
+        "title": "Add Requisition # and Expected Delivery Date",
+        "detail": "Link internal approval codes under Requisition # and set the delivery deadline."
+      },
+      {
+        "title": "List items, SKUs, quantities, and unit prices",
+        "detail": "Enter each item requested, unit type, agreed price, shipping, and applicable taxes."
+      },
+      {
+        "title": "Sign and export your P.O. PDF",
+        "detail": "Add an authorized signature if needed, instruct the vendor to quote the P.O. number on invoices, and download the PDF."
+      }
+    ]
+  },
+  "sample": {
+    "caption": "Sample purchase order issued to a paper supplier with Requisition #, Ship To address, and expected delivery date.",
+    "docTitle": "PURCHASE ORDER",
+    "docNumber": "PO-2026-409",
+    "stamp": "APPROVED ORDER",
+    "fromName": "Harbor Press & Packaging",
+    "fromMeta": "Seattle, WA • purchasing@harborpress.example",
+    "toLabel": "Vendor / Supplier",
+    "toName": "Pacific Paper & Print Supply",
+    "toMeta": "Ship To: Dock B, 410 Pier Ave, Seattle",
+    "dates": [
+      { "label": "Order Date", "value": "2026-12-09" },
+      { "label": "Expected Delivery", "value": "2026-12-18" }
+    ],
+    "extraTags": [
+      { "label": "Requisition", "value": "REQ-118" },
+      { "label": "Currency", "value": "USD" }
+    ],
+    "items": [
+      { "description": "Recycled A4 100gsm paper reams (SKU PP-A4R)", "qty": "40 boxes", "rate": "$24.00", "amount": "$960.00" },
+      { "description": "Reinforced kraft packing tape (36-roll case)", "qty": "4 cases", "rate": "$35.00", "amount": "$140.00" }
+    ],
+    "subtotal": "$1,100.00",
+    "taxLabel": "Sales Tax (0% Resale)",
+    "taxAmount": "$0.00",
+    "totalLabel": "Order Total",
+    "totalAmount": "$1,100.00",
+    "footerNote": "Quote PO-2026-409 on all packing slips, shipping labels, and invoices."
+  },
+  "faqs": [
+    {
+      "question": "Who sends a purchase order—the buyer or the seller?",
+      "answer": "The buyer issues the purchase order to the vendor or supplier to authorize the order and specify delivery details."
+    },
+    {
+      "question": "Does Purchase Order mode include a Ship To address automatically?",
+      "answer": "Yes. Purchase Order mode opens the Ship To shipping address section by default so you can specify a warehouse, branch, or job-site delivery address."
+    },
+    {
+      "question": "Can I add a Requisition number or internal approval reference?",
+      "answer": "Yes. Purchase Order mode replaces the generic reference field with Requisition # so internal approvals link directly to the vendor order."
+    },
+    {
+      "question": "Should a purchase order show my bank payment instructions?",
+      "answer": "No—since the buyer is paying the vendor later, Purchase Order mode hides seller bank instructions automatically and includes standard vendor delivery terms instead."
+    }
+  ],
+  "relatedSlugs": [
+    "quotation-generator",
+    "proforma-invoice-generator",
+    "commercial-invoice-generator",
+    "invoice-generator"
+  ],
+  "softwareFeatures": [
+    "Buyer and Vendor party labels with PO- sequential numbering",
+    "Expected Delivery Date, Requisition #, and Ship To address open by default",
+    "Authorized buyer signature block and APPROVED ORDER stamp",
+    "Clean multi-template PDF output with zero sign-up"
+  ]
+}

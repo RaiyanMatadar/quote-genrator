@@ -1,0 +1,181 @@
+{
+  "docType": "tax-invoice",
+  "order": 5,
+  "name": "Tax Invoice",
+  "breadcrumbLabel": "Tax Invoice Generator",
+  "categoryLabel": "Invoices",
+  "summary": "A formal invoice for tax-registered businesses showing VAT, GST, or sales tax lines, supplier and buyer tax IDs, and tax-point dates.",
+  "seo": {
+    "title": "Free Tax Invoice Generator (VAT/GST) | Quote Generator Free",
+    "description": "Create a clear tax invoice PDF showing VAT, GST, or sales tax lines, tax IDs, and balance due. Free browser tool with regional tax presets.",
+    "keywords": "tax invoice generator, gst invoice generator, vat invoice generator, tax invoice template pdf, sales tax invoice"
+  },
+  "hero": {
+    "eyebrow": "VAT, GST & Sales Tax",
+    "h1": "Free Tax Invoice Generator",
+    "subtitle": "Generate a clearly structured Tax Invoice with supplier and recipient tax IDs, itemized VAT/GST/sales tax lines, and payment instructions—free in your browser.",
+    "ctaLabel": "Create Free Tax Invoice"
+  },
+  "whatIs": {
+    "heading": "What is a tax invoice and when do businesses need one?",
+    "paragraphs": [
+      "A tax invoice is an invoice issued by a business registered for Value Added Tax (VAT), Goods and Services Tax (GST), or regional sales tax. Unlike a plain invoice, it clearly labels the document as a Tax Invoice and breaks out tax rates and amounts so business buyers can reconcile records or claim input tax credits where permitted.",
+      "Requirements vary by country—such as Australia (ABN & GST), New Zealand, Singapore, India (GSTIN & CGST/SGST/IGST), the UK, EU member states, UAE, Saudi Arabia, South Africa, and Canada. Quote Generator Free provides regional tax presets as helpful starting points; always verify mandatory local invoice fields and e-invoicing rules with a qualified tax professional."
+    ],
+    "whenToUse": [
+      "When your business is VAT- or GST-registered and must issue a labeled Tax Invoice.",
+      "When B2B clients ask for your Tax ID (GSTIN, VAT number, ABN, TRN) and a separate tax line.",
+      "When billing across Canadian provinces (GST/HST/PST/QST), US states, or Indian intra-state/inter-state supply.",
+      "When switching between tax-exclusive pricing and tax-inclusive totals."
+    ]
+  },
+  "fieldsToInclude": {
+    "heading": "Standard fields on a tax invoice",
+    "intro": "Tax Invoice mode pre-configures tax-ready labels and calculation options across 250 countries and territories.",
+    "fields": [
+      {
+        "name": "TAX INVOICE Heading & Tax Invoice #",
+        "description": "Prominent TAX INVOICE title and sequential TAX- number so accounting teams immediately recognize the document.",
+        "required": true
+      },
+      {
+        "name": "Tax Point / Issue Date & Due Date",
+        "description": "Records both the tax point (date of supply/issue) and when payment is due.",
+        "required": true
+      },
+      {
+        "name": "Supplier & Recipient Tax IDs",
+        "description": "Dedicated Tax ID fields for VAT, GSTIN, ABN, EIN, or TRN on both the supplier and recipient cards.",
+        "required": true
+      },
+      {
+        "name": "Taxable Line Items & HSN / SAC / Tax Overrides",
+        "description": "Per-line taxable toggles, optional per-line tax rate overrides, and optional HSN/SAC or zero-rated flags.",
+        "required": true
+      },
+      {
+        "name": "Itemized Tax Breakdown & Tax Mode",
+        "description": "Supports single or multi-tier taxes (e.g., CGST + SGST, GST + QST), tax-exclusive vs. tax-inclusive mode, and reverse-charge toggle.",
+        "required": true
+      },
+      {
+        "name": "Payment Details & Total Incl. Tax",
+        "description": "Bank routing/IBAN/instant pay details, amount paid, and final balance due.",
+        "required": false
+      }
+    ]
+  },
+  "differences": {
+    "heading": "Tax invoice vs. regular invoice vs. proforma invoice",
+    "intro": "Using the right invoice label keeps tax filings and buyer audits straightforward.",
+    "comparisons": [
+      {
+        "otherSlug": "invoice-generator",
+        "otherName": "Invoice",
+        "keyDifference": "A standard invoice works for general or non-tax-registered billing; a tax invoice highlights tax-point dates, registered tax IDs, and Total Incl. Tax.",
+        "whenToChooseOther": "Choose a regular Invoice if you are not VAT/GST registered or do not charge itemized tax."
+      },
+      {
+        "otherSlug": "proforma-invoice-generator",
+        "otherName": "Proforma Invoice",
+        "keyDifference": "A proforma invoice is a preliminary pre-work statement explicitly marked as NOT a tax invoice; a tax invoice is the final taxable bill.",
+        "whenToChooseOther": "Choose a proforma invoice before dispatch or supply when asking for an advance deposit."
+      },
+      {
+        "otherSlug": "credit-note-generator",
+        "otherName": "Credit Note",
+        "keyDifference": "A tax invoice charges for goods or services; a credit note reverses or reduces tax and charges on a previously issued invoice.",
+        "whenToChooseOther": "Choose a credit note when refunding part of an already-issued tax invoice."
+      }
+    ]
+  },
+  "howToCreate": {
+    "heading": "How to make a tax invoice PDF in your browser",
+    "intro": "Configure your country's tax mode once and export clean tax invoices whenever needed.",
+    "steps": [
+      {
+        "title": "Open Tax Invoice mode",
+        "detail": "Click Create Free Tax Invoice above to load the TAX INVOICE header, TAX- numbering, and Tax Point date field."
+      },
+      {
+        "title": "Select seller & client country",
+        "detail": "Choose your country (and state/province where supported) to load regional tax presets, or customize tax names and percentages manually."
+      },
+      {
+        "title": "Enter legal names and Tax IDs",
+        "detail": "Add your registered business name, VAT/GSTIN/ABN/TRN number, and the recipient's legal name and Tax ID."
+      },
+      {
+        "title": "Add line items and verify tax settings",
+        "detail": "Toggle taxability per line, choose tax-exclusive or tax-inclusive calculation, or enable reverse charge if applicable to cross-border B2B work."
+      },
+      {
+        "title": "Verify locally and download PDF",
+        "detail": "Double-check all tax figures against your local authority rules (presets are guidance only), then export your PDF locally."
+      }
+    ]
+  },
+  "sample": {
+    "caption": "Sample tax invoice for an Australian-registered bookkeeping firm showing ABN, tax-point date, and 10% GST.",
+    "docTitle": "TAX INVOICE",
+    "docNumber": "TAX-2026-209",
+    "stamp": "TAX INVOICE",
+    "fromName": "Harbourview Advisory Pty Ltd",
+    "fromMeta": "Sydney NSW • ABN 51 824 753 556",
+    "toLabel": "Bill to",
+    "toName": "Northside Bakery Co.",
+    "toMeta": "Melbourne VIC • ABN 38 611 904 210",
+    "dates": [
+      { "label": "Tax Point Date", "value": "2026-12-02" },
+      { "label": "Due Date", "value": "2026-12-16" }
+    ],
+    "extraTags": [
+      { "label": "Tax Mode", "value": "Exclusive" },
+      { "label": "Currency", "value": "AUD" }
+    ],
+    "items": [
+      { "description": "Quarterly BAS preparation & reconciliation", "qty": "1", "rate": "A$800.00", "amount": "A$800.00" },
+      { "description": "Payroll compliance & STP review", "qty": "2 hrs", "rate": "A$125.00", "amount": "A$250.00" }
+    ],
+    "subtotal": "A$1,050.00",
+    "taxLabel": "GST (10%)",
+    "taxAmount": "A$105.00",
+    "totalLabel": "Total Incl. Tax",
+    "totalAmount": "A$1,155.00",
+    "footerNote": "BSB 062-000 • Retain this tax invoice for input tax credit records."
+  },
+  "faqs": [
+    {
+      "question": "Does this tool guarantee legal tax or e-invoicing compliance in my country?",
+      "answer": "No. Built-in tax presets and compliance checklists are guidance only. Always confirm mandatory wording, tax rates, and government e-invoicing mandates with your accountant or local tax authority."
+    },
+    {
+      "question": "Can I switch between tax-exclusive and tax-inclusive calculations?",
+      "answer": "Yes. Inside the tax card you can toggle between tax-exclusive (tax added to unit prices) and tax-inclusive (tax backed out of tax-included prices), as well as per-line or per-invoice rounding."
+    },
+    {
+      "question": "Does it support multi-part taxes like India CGST + SGST or Canada GST + QST?",
+      "answer": "Yes. Selecting India or Canadian provinces loads multi-tax rows automatically, and you can also add or edit custom tax rows manually."
+    },
+    {
+      "question": "Can I mark specific line items as tax-exempt or zero-rated?",
+      "answer": "Yes. Each line item has a taxable checkbox so you can exclude non-taxable reimbursements or zero-rated lines from tax calculations."
+    },
+    {
+      "question": "Does it support reverse charge for cross-border B2B services?",
+      "answer": "Yes. You can specify the client's country and apply a reverse-charge note and zeroed seller tax where appropriate."
+    }
+  ],
+  "relatedSlugs": [
+    "invoice-generator",
+    "proforma-invoice-generator",
+    "credit-note-generator",
+    "commercial-invoice-generator"
+  ],
+  "softwareFeatures": [
+    "Dedicated TAX INVOICE header, TAX- prefix, and Tax Point date",
+    "Regional tax presets across 250 countries and territories",
+    "Tax-exclusive, tax-inclusive, reverse-charge, and per-line taxability",
+    "Supplier and recipient Tax ID fields (VAT, GSTIN, ABN, EIN, TRN)"
+  ]
+}

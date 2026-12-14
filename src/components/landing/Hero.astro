@@ -26,11 +26,10 @@ import { HeroStageDemo } from "../stageshow/HeroStageDemo";
 
         <div class="mt-6 w-full flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
           <a
-            href="/?type=quote#editor"
-            data-select-doc-type="quote"
+            href="#document-generators"
             class="hero-primary-btn w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-(--color-accent-ink) bg-(--color-accent) hover:bg-(--color-accent-hover) rounded-lg whitespace-nowrap select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) dark:focus-visible:outline-(--color-accent-text-dark)"
           >
-            <span>Create free quote</span>
+            <span>Choose a document</span>
             <svg
               class="hero-primary-arrow w-4 h-4 shrink-0"
               fill="none"
@@ -48,8 +47,7 @@ import { HeroStageDemo } from "../stageshow/HeroStageDemo";
           </a>
 
           <a
-            href="/?type=invoice#editor"
-            data-select-doc-type="invoice"
+            href="/invoice-generator/#editor"
             class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-1.5 py-2 text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) underline decoration-(--color-hairline-warm) dark:decoration-(--color-hairline-dark-strong) hover:decoration-current underline-offset-4 whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) dark:focus-visible:outline-(--color-accent-text-dark)"
           >
             Create invoice
@@ -78,7 +76,7 @@ import { HeroStageDemo } from "../stageshow/HeroStageDemo";
       class="hero-scroll-cue hidden lg:flex items-center gap-2 mt-8 text-xs text-(--color-body-warm) dark:text-(--color-body-dark) select-none"
     >
       <a
-        href="#editor"
+        href="#document-generators"
         class="inline-flex items-center gap-2 py-1 hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors duration-150"
       >
         <span>Scroll to start</span>

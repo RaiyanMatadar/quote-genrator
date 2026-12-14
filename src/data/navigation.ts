@@ -52,9 +52,9 @@ export const NAV_GENERATOR_ITEMS: NavGeneratorItem[] =
     shortLabel: dt.shortLabel,
     description: dt.description,
     categoryLabel: dt.categoryLabel,
-    href: buildEditorTypeHref(dt.id),
+    href: `/${dt.id}-generator/`,
     docType: dt.id,
-    hasDedicatedPage: false,
+    hasDedicatedPage: true,
   }));
 
 export const NAV_LINKS: NavLinkItem[] = [

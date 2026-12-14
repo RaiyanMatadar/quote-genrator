@@ -1,5 +1,7 @@
 ---
 // src/components/landing/Footer.astro
+import { NAV_GENERATOR_ITEMS } from "../../data/navigation";
+
 interface Props {
   bottomPaddingClass?: string;
   variant?: "default" | "deep";
@@ -80,13 +82,16 @@ const isDeep = variant === "deep";
         <p class:list={["text-[11px] font-mono uppercase tracking-wider font-semibold", isDeep ? "text-(--color-footer-ink) dark:text-(--color-ink-dark)" : "text-(--color-ink-warm) dark:text-(--color-ink-dark)"]}>Product</p>
         <ul class="space-y-1.5">
           <li>
-            <a href="/#editor" data-focus-editor="true" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Quote &amp; Invoice Builder</a>
+            <a href="/documents/" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>All 11 Documents</a>
+          </li>
+          <li>
+            <a href="/invoice-generator/#editor" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Quote &amp; Invoice Builder</a>
           </li>
           <li>
             <a href="/#features" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Features & Tools</a>
           </li>
           <li>
-            <a href="/#editor" data-focus-editor="true" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Quote &amp; Invoice Templates</a>
+            <a href="/#document-generators" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Quote &amp; Invoice Templates</a>
           </li>
           <li>
             <a href="/#seo-overview" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Quote &amp; Invoice Guide</a>
@@ -135,6 +140,40 @@ const isDeep = variant === "deep";
         </ul>
       </div>
 
+    </div>
+
+    <!-- All 11 Document Generators Directory -->
+    <div
+      class:list={[
+        "py-7 border-b space-y-3",
+        isDeep
+          ? "border-white/12 dark:border-(--color-hairline-dark-faint)"
+          : "border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-faint)",
+      ]}
+    >
+      <p class:list={["text-[11px] font-mono uppercase tracking-wider font-semibold", isDeep ? "text-(--color-footer-ink) dark:text-(--color-ink-dark)" : "text-(--color-ink-warm) dark:text-(--color-ink-dark)"]}>
+        Document Generators
+      </p>
+      <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-6 gap-y-1.5">
+        {NAV_GENERATOR_ITEMS.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}
+            >
+              {item.label} Generator
+            </a>
+          </li>
+        ))}
+        <li>
+          <a
+            href="/documents/"
+            class:list={["inline-flex min-h-[32px] items-center font-semibold transition-colors", isDeep ? "text-(--color-footer-ink) hover:text-white dark:text-(--color-accent-text-dark)" : "text-(--color-accent) hover:underline dark:text-(--color-accent-text-dark)"]}
+          >
+            All 11 Documents →
+          </a>
+        </li>
+      </ul>
     </div>
 
     <!-- Bottom Attribution & Copyright -->

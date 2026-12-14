@@ -124,7 +124,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
           { id: 'var-services', label: 'Services', href: '/service-invoice-generator/', routeReady: false },
         ],
         href: '/invoice-generator/',
-        routeReady: false,
+        routeReady: true,
         stageSample: {
           sheetHeader: 'INVOICE',
           sheetNumber: 'INV-014',
@@ -152,7 +152,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         iconPaths:
           '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /><path d="M9 14h6" /><path d="M12 11v6" />',
         href: '/proforma-invoice-generator/',
-        routeReady: false,
+        routeReady: true,
         stageSample: {
           sheetHeader: 'PROFORMA',
           sheetNumber: 'PRO-008',
@@ -180,7 +180,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         iconPaths:
           '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /><line x1="9" y1="17" x2="15" y2="11" /><circle cx="9.5" cy="11.5" r="0.75" /><circle cx="14.5" cy="16.5" r="0.75" />',
         href: '/tax-invoice-generator/',
-        routeReady: false,
+        routeReady: true,
         stageSample: {
           sheetHeader: 'TAX INVOICE',
           sheetNumber: 'TAX-209',
@@ -208,7 +208,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         iconPaths:
           '<circle cx="12" cy="12" r="9" /><line x1="3.6" y1="9" x2="20.4" y2="9" /><line x1="3.6" y1="15" x2="20.4" y2="15" /><path d="M11.5 3a17 17 0 0 0 0 18" /><path d="M12.5 3a17 17 0 0 1 0 18" />',
         href: '/commercial-invoice-generator/',
-        routeReady: false,
+        routeReady: true,
         stageSample: {
           sheetHeader: 'COMMERCIAL',
           sheetNumber: 'EXP-412',
@@ -242,12 +242,12 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         iconPaths:
           '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /><line x1="8" y1="9" x2="16" y2="9" /><line x1="8" y1="13" x2="12" y2="13" />',
         variants: [
-          { id: 'var-quote', label: 'Quote', href: '/quote-generator/', editorType: 'quote', routeReady: false },
-          { id: 'var-estimate', label: 'Estimate', href: '/estimate-generator/', editorType: 'estimate', routeReady: false },
-          { id: 'var-quotation', label: 'Quotation', href: '/quotation-generator/', editorType: 'quotation', routeReady: false },
+          { id: 'var-quote', label: 'Quote', href: '/quote-generator/', editorType: 'quote', routeReady: true },
+          { id: 'var-estimate', label: 'Estimate', href: '/estimate-generator/', editorType: 'estimate', routeReady: true },
+          { id: 'var-quotation', label: 'Quotation', href: '/quotation-generator/', editorType: 'quotation', routeReady: true },
         ],
         href: '/quote-generator/',
-        routeReady: false,
+        routeReady: true,
         stageSample: {
           sheetHeader: 'QUOTE',
           sheetNumber: 'QUO-031',
@@ -275,7 +275,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         iconPaths:
           '<rect x="4" y="2" width="16" height="20" rx="2" /><line x1="8" y1="6" x2="16" y2="6" /><line x1="8" y1="11" x2="10" y2="11" /><line x1="14" y1="11" x2="16" y2="11" /><line x1="8" y1="15" x2="10" y2="15" /><line x1="14" y1="15" x2="16" y2="15" />',
         href: '/estimate-generator/',
-        routeReady: false,
+        routeReady: true,
         stageSample: {
           sheetHeader: 'ESTIMATE',
           sheetNumber: 'EST-104',
@@ -303,7 +303,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         iconPaths:
           '<path d="M8 6h13" /><path d="M8 12h13" /><path d="M8 18h13" /><path d="M3 6h.01" /><path d="M3 12h.01" /><path d="M3 18h.01" />',
         href: '/quotation-generator/',
-        routeReady: false,
+        routeReady: true,
         stageSample: {
           sheetHeader: 'QUOTATION',
           sheetNumber: 'QTN-088',
@@ -337,7 +337,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         iconPaths:
           '<path d="M4 3h16v18l-2.5-1.5L15 21l-3-1.5L9 21l-2.5-1.5L4 21V3z" /><path d="M8.5 11.5l2.2 2.2 4.8-4.8" />',
         href: '/receipt-generator/',
-        routeReady: false,
+        routeReady: true,
         stageSample: {
           sheetHeader: 'RECEIPT',
           sheetNumber: 'REC-319',
@@ -371,7 +371,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         iconPaths:
           '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 0 1-8 0" />',
         href: '/purchase-order-generator/',
-        routeReady: false,
+        routeReady: true,
         stageSample: {
           sheetHeader: 'PO #409',
           sheetNumber: 'PO-409',
@@ -405,7 +405,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         iconPaths:
           '<path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><polyline points="3 3 3 8 8 8" /><line x1="9" y1="12" x2="15" y2="12" />',
         href: '/credit-note-generator/',
-        routeReady: false,
+        routeReady: true,
         stageSample: {
           sheetHeader: 'CREDIT NOTE',
           sheetNumber: 'CN-042',
@@ -433,7 +433,7 @@ export const CATALOG_GROUPS: CatalogGroup[] = [
         iconPaths:
           '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" />',
         href: '/payment-reminder-generator/',
-        routeReady: false,
+        routeReady: true,
         stageSample: {
           sheetHeader: 'REMINDER',
           sheetNumber: 'INV-007',

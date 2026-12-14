@@ -41,6 +41,7 @@ import {
 } from '../utils/documentMode';
 import { getDocumentTypeConfig, isValidDocumentType } from '../data/documentTypes';
 import {
+  buildEditorTypeHref,
   consumePendingDocumentType,
   focusFirstEditorField,
   parseDocumentTypeFromLocation,
@@ -203,8 +204,16 @@ export function resolveQuoteUpdate(
   return { quote: updated };
 }
 
-export function useQuoteDocument() {
-  const [quote, setQuote] = useState<QuoteData>(() => createDefaultQuote());
+export interface UseQuoteDocumentOptions {
+  initialDocumentType?: DocumentType;
+  navigateOnTypeSwitch?: boolean;
+}
+
+export function useQuoteDocument(options: UseQuoteDocumentOptions = {}) {
+  const { initialDocumentType, navigateOnTypeSwitch = false } = options;
+  const [quote, setQuote] = useState<QuoteData>(() =>
+    createDefaultQuote(undefined, initialDocumentType)
+  );
   const [countryProfile, setCountryProfile] = useState<CountryProfile | null>(null);
   const [countrySource, setCountrySource] = useState<CountrySource>('generic');
   const [subRegionPromptDismissed, setSubRegionPromptDismissed] = useState<boolean>(false);
@@ -258,24 +267,38 @@ export function useQuoteDocument() {
   const commitDocumentTypeChange = useCallback(
     (
       nextType: DocumentType,
-      options: { focusFirstField?: boolean; syncUrl?: 'push' | 'replace' | 'none' } = {}
+      opts: { focusFirstField?: boolean; syncUrl?: 'push' | 'replace' | 'none' } = {}
     ) => {
-      const { focusFirstField = false, syncUrl = 'push' } = options;
+      const { focusFirstField = false, syncUrl = 'push' } = opts;
       savePreferredDocumentType(nextType);
+
+      if (navigateOnTypeSwitch && typeof window !== 'undefined') {
+        const current = quoteRef.current;
+        const switched =
+          getDocumentType(current) === nextType
+            ? current
+            : switchQuoteDocumentType(current, nextType);
+        saveCurrentQuote(switched);
+        activeDocRef.current = { id: switched.id, type: nextType };
+        trackDocumentCreatedOnce(switched.id, nextType, 'type_switch');
+        setQuote(switched);
+        window.location.assign(buildEditorTypeHref(nextType));
+        return;
+      }
 
       if (syncUrl !== 'none') {
         syncUrlWithDocumentType(nextType, syncUrl);
       }
 
-        setQuote((prev) => {
-          const currentType = getDocumentType(prev);
-          if (currentType === nextType) return prev;
-          const switched = switchQuoteDocumentType(prev, nextType);
-          activeDocRef.current = { id: switched.id, type: nextType };
-          trackDocumentCreatedOnce(switched.id, nextType, 'type_switch');
-          return switched;
-        });
-        setNextDocNumberState(getNextDocumentNumber(nextType));
+      setQuote((prev) => {
+        const currentType = getDocumentType(prev);
+        if (currentType === nextType) return prev;
+        const switched = switchQuoteDocumentType(prev, nextType);
+        activeDocRef.current = { id: switched.id, type: nextType };
+        trackDocumentCreatedOnce(switched.id, nextType, 'type_switch');
+        return switched;
+      });
+      setNextDocNumberState(getNextDocumentNumber(nextType));
       setSaveStatus('Saving...');
 
       if (focusFirstField) {
@@ -286,7 +309,7 @@ export function useQuoteDocument() {
         });
       }
     },
-    []
+    [navigateOnTypeSwitch]
   );
 
   // Hydrate draft, URL deep-link type, locale/timezone country, and global selection listeners
@@ -309,7 +332,8 @@ export function useQuoteDocument() {
 
     const pendingSelection = consumePendingDocumentType();
     const urlType = parseDocumentTypeFromLocation();
-    const requestedType = pendingSelection?.documentType ?? urlType;
+    const requestedType =
+      initialDocumentType ?? pendingSelection?.documentType ?? urlType;
 
     const saved = hasSavedCurrentQuote() ? loadCurrentQuote() : null;
     let initialQuote: QuoteData;
@@ -321,6 +345,9 @@ export function useQuoteDocument() {
         requestedType && requestedType !== savedType
           ? switchQuoteDocumentType(saved, requestedType)
           : saved;
+      if (requestedType && requestedType !== savedType) {
+        saveCurrentQuote(initialQuote);
+      }
     } else {
       const initialDocType = requestedType || getPreferredDocumentType() || 'quotation';
       const initialCurrency = resolveDocumentCurrency({
@@ -450,7 +477,7 @@ export function useQuoteDocument() {
       window.removeEventListener('popstate', handlePopState);
       window.removeEventListener('site-language-changed', handleGlobalLang);
     };
-  }, [commitDocumentTypeChange]);
+  }, [commitDocumentTypeChange, initialDocumentType]);
 
   useEffect(() => {
     if (!hasHydratedRef.current) return;
@@ -890,15 +917,29 @@ export function useQuoteDocument() {
       const docType = getDocumentType(loaded);
       markDocumentCreationKnown(loaded.id, docType);
       activeDocRef.current = { id: loaded.id, type: docType };
-      syncUrlWithDocumentType(docType, 'push');
       savePreferredDocumentType(docType);
+      saveCurrentQuote(loaded);
+
+      if (
+        navigateOnTypeSwitch &&
+        typeof window !== 'undefined' &&
+        initialDocumentType &&
+        docType !== initialDocumentType
+      ) {
+        window.location.assign(buildEditorTypeHref(docType));
+        return true;
+      }
+
+      if (!initialDocumentType) {
+        syncUrlWithDocumentType(docType, 'push');
+      }
       // Restore draft verbatim so historical totals and frozen taxRulesSnapshot stay intact
       setQuote(loaded);
       setSaveStatus('Restored from history');
       addToast(`Restored draft ${loaded.meta.quoteNumber}`, 'info');
       return true;
     },
-    [addToast]
+    [addToast, initialDocumentType, navigateOnTypeSwitch]
   );
 
   const deleteDraft = useCallback(

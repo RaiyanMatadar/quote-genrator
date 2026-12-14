@@ -119,7 +119,7 @@ export function HeroStageDemo() {
             <Window
               className="qgf-hw-main"
               lights="grey"
-              url="quotegeneratorfree.com/#editor"
+              url="quotegeneratorfree.com/quote-generator/"
               urlShape="pill"
             >
               <div

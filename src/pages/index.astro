@@ -5,15 +5,15 @@ import Header from "../components/landing/Header.astro";
 import Hero from "../components/landing/Hero.astro";
 import ContinueDrafts from "../components/landing/ContinueDrafts.astro";
 import QuickStarts from "../components/landing/QuickStarts.astro";
-import DemoAndDocs from "../components/landing/DemoAndDocs.astro";
 import ToolCatalog from "../components/landing/ToolCatalog.astro";
+import DemoAndDocs from "../components/landing/DemoAndDocs.astro";
+import DocumentGeneratorsGrid from "../components/landing/DocumentGeneratorsGrid.astro";
 import Features from "../components/landing/Features.astro";
 import HowItWorks from "../components/landing/HowItWorks.astro";
 import CountryTaxSupport from "../components/landing/CountryTaxSupport.astro";
 import SeoContent from "../components/landing/SeoContent.astro";
 import Faq from "../components/landing/Faq.astro";
 import Footer from "../components/landing/Footer.astro";
-import { QuoteApp } from "../components/app/QuoteApp";
 ---
 
 <Layout
@@ -30,7 +30,7 @@ import { QuoteApp } from "../components/app/QuoteApp";
   >
     <Hero />
 
-    <!-- Calm Workspace Shelf: White Band Separating Hero Off-White from Editor Off-White -->
+    <!-- Calm Workspace Shelf: White Band Separating Hero Off-White from Generators Grid -->
     <div class="bg-(--color-sheet) dark:bg-(--color-desk-dark) border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark-faint) py-8 sm:py-12 transition-colors">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ContinueDrafts />
@@ -40,10 +40,8 @@ import { QuoteApp } from "../components/app/QuoteApp";
       </div>
     </div>
 
-    <!-- Interactive Quote Application Island (Off-White Tinted Editor Canvas) -->
-    <section id="editor" class="scroll-mt-14 bg-(--color-desk) dark:bg-(--color-desk-dark) pt-8 sm:pt-10 pb-12 sm:pb-16 w-full transition-colors">
-      <QuoteApp client:idle />
-    </section>
+    <!-- All 11 Dedicated Document Editors Grid -->
+    <DocumentGeneratorsGrid />
 
     <Features />
     <HowItWorks />
@@ -52,58 +50,5 @@ import { QuoteApp } from "../components/app/QuoteApp";
     <Faq />
   </main>
 
-  <Footer bottomPaddingClass="pb-24 lg:pb-8" variant="deep" />
-
-  <script>
-    import { isValidDocumentType } from "../data/documentTypes";
-    import { focusEditorContainer, triggerDocumentTypeSelection } from "../utils/documentSelection";
-
-    declare global {
-      interface Window {
-        __selectDocType?: (docType: string) => void;
-      }
-    }
-
-    window.__selectDocType = (rawType: string) => {
-      if (isValidDocumentType(rawType)) {
-        triggerDocumentTypeSelection(rawType, {
-          scrollToEditor: true,
-          focusFirstField: true,
-          historyMode: "push",
-        });
-      }
-    };
-
-    document.addEventListener("click", (e) => {
-      const rawTarget = e.target;
-      if (!rawTarget || typeof (rawTarget as Element).closest !== "function") return;
-      const anchor = (rawTarget as Element).closest<HTMLElement>("[data-select-doc-type]");
-      if (anchor) {
-        // On mobile/tablet (<lg), catalog list rows toggle their inline accordion instead of jumping immediately
-        if (
-          anchor.hasAttribute("data-picker-link") &&
-          !window.matchMedia("(min-width: 1024px)").matches
-        ) {
-          return;
-        }
-
-        const rawType = anchor.getAttribute("data-select-doc-type");
-        if (!isValidDocumentType(rawType)) return;
-
-        e.preventDefault();
-        triggerDocumentTypeSelection(rawType, {
-          scrollToEditor: true,
-          focusFirstField: true,
-          historyMode: "push",
-        });
-        return;
-      }
-
-      const jumpAnchor = (rawTarget as Element).closest<HTMLElement>("[data-focus-editor]");
-      if (jumpAnchor) {
-        e.preventDefault();
-        focusEditorContainer();
-      }
-    });
-  </script>
+  <Footer variant="deep" />
 </Layout>

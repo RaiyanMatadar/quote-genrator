@@ -14,8 +14,12 @@ interface PendingWindow extends Window {
   __PENDING_DOC_TYPE__?: DocumentSelectionDetail | null;
 }
 
+export function buildDocumentPageHref(docType: DocumentType): string {
+  return `/${encodeURIComponent(docType)}-generator/`;
+}
+
 export function buildEditorTypeHref(docType: DocumentType): string {
-  return `/?type=${encodeURIComponent(docType)}#editor`;
+  return `/${encodeURIComponent(docType)}-generator/#editor`;
 }
 
 export function parseDocumentTypeFromLocation(): DocumentType | null {

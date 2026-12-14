@@ -1,0 +1,184 @@
+{
+  "docType": "invoice",
+  "order": 1,
+  "name": "Invoice",
+  "breadcrumbLabel": "Invoice Generator",
+  "categoryLabel": "Invoices",
+  "summary": "A payment bill you send after delivering work or goods, showing due dates, itemized charges, taxes, and payment instructions.",
+  "seo": {
+    "title": "Free Invoice Generator – PDF Maker | Quote Generator Free",
+    "description": "Create and download a free PDF invoice online with due dates, taxes, logo, and payment details. No sign-up, and drafts stay in your browser.",
+    "keywords": "free invoice generator, online invoice maker, pdf invoice template, billing invoice generator, freelance invoice pdf"
+  },
+  "hero": {
+    "eyebrow": "Billing & Payments",
+    "h1": "Free Online Invoice Generator",
+    "subtitle": "Build a clean, itemized invoice with your logo, due date, tax calculation, and bank or payment link details—then download a print-ready PDF in seconds.",
+    "ctaLabel": "Create Free Invoice"
+  },
+  "whatIs": {
+    "heading": "What is an invoice and when should you send one?",
+    "paragraphs": [
+      "An invoice is a formal request for payment sent by a freelancer, contractor, or business after completing a job, hitting a project milestone, or delivering goods. It gives your client an itemized record of what they owe, when payment is due, and exactly how to pay you.",
+      "Unlike a quote or estimate sent before work starts, an invoice records a real amount owed. Keeping your invoices clear and consistent helps clients approve payments faster and simplifies bookkeeping at the end of the month."
+    ],
+    "whenToUse": [
+      "After finishing a freelance project, consulting engagement, or trade job.",
+      "When billing a scheduled milestone or monthly retainer fee.",
+      "After shipping physical goods or completing a local service call.",
+      "Whenever a buyer's accounts team needs a numbered bill with a purchase order reference."
+    ]
+  },
+  "fieldsToInclude": {
+    "heading": "Fields every clear invoice should include",
+    "intro": "Our invoice editor pre-labels these standard billing fields so clients have everything required to release payment on time.",
+    "fields": [
+      {
+        "name": "Unique Invoice Number (INV-)",
+        "description": "Sequential tracking code (such as INV-2026-042) that prevents duplicate payments and helps both parties match bank transfers.",
+        "required": true
+      },
+      {
+        "name": "Invoice Date & Due Date",
+        "description": "The issue date and payment deadline (for example Net 7, Net 15, Net 30, or Due on Receipt).",
+        "required": true
+      },
+      {
+        "name": "Seller & Bill-To Details",
+        "description": "Your business name, address, email, and optional Tax ID alongside the client's billing name and address.",
+        "required": true
+      },
+      {
+        "name": "Itemized Line Items",
+        "description": "Clear service or product descriptions, quantities, units, agreed unit rates, and per-line taxability toggles.",
+        "required": true
+      },
+      {
+        "name": "Tax, Discount & Late Fee Rows",
+        "description": "Subtotal, optional percentage or fixed discount, regional tax or custom tax rates, and optional late fee.",
+        "required": false
+      },
+      {
+        "name": "Payment Instructions & Balance Due",
+        "description": "Bank name, IBAN/SWIFT or local routing code (ACH, Sort Code, IFSC, BSB), instant pay ID, payment link, amount already paid, and final balance due.",
+        "required": false
+      }
+    ]
+  },
+  "differences": {
+    "heading": "How an invoice differs from similar billing documents",
+    "intro": "Sending the right document avoids confusion with client finance teams. Here is how a standard invoice compares to close alternatives.",
+    "comparisons": [
+      {
+        "otherSlug": "quote-generator",
+        "otherName": "Quote",
+        "keyDifference": "A quote sets a firm price before you start work; an invoice asks for payment after work or a milestone is delivered.",
+        "whenToChooseOther": "Choose a quote when the client has not approved the price or job yet."
+      },
+      {
+        "otherSlug": "tax-invoice-generator",
+        "otherName": "Tax Invoice",
+        "keyDifference": "A tax invoice highlights registered VAT, GST, or sales tax numbers and tax-point dates for tax-credit claims.",
+        "whenToChooseOther": "Choose a tax invoice when you are VAT/GST registered and the buyer needs a formal tax invoice for input tax credits."
+      },
+      {
+        "otherSlug": "receipt-generator",
+        "otherName": "Receipt",
+        "keyDifference": "An invoice requests money still owed (or partially paid); a receipt confirms payment has already been received.",
+        "whenToChooseOther": "Choose a receipt after the client has settled the invoice and wants proof of payment."
+      }
+    ]
+  },
+  "howToCreate": {
+    "heading": "How to create an invoice with Quote Generator Free",
+    "intro": "You can prepare and export a finished PDF invoice straight from your browser in five quick steps.",
+    "steps": [
+      {
+        "title": "Open the editor in Invoice mode",
+        "detail": "Click Create Free Invoice above to jump into the workspace with the INV- prefix, Due Date, and payment fields already enabled."
+      },
+      {
+        "title": "Pick your country, currency, and template",
+        "detail": "Select from 250 countries and territories for regional tax presets, pick any of 156 currencies, and choose one of 5 clean PDF layouts."
+      },
+      {
+        "title": "Add your business and client details",
+        "detail": "Upload your logo, enter your company and client contact info, and add a P.O. number if your buyer supplied one."
+      },
+      {
+        "title": "Enter line items and payment info",
+        "detail": "List your deliverables, quantities, and rates, apply discounts or taxes, record any deposit under Amount Paid, and add bank or payment link instructions."
+      },
+      {
+        "title": "Preview and download your PDF",
+        "detail": "Review the live A4 or US Letter preview, click Download PDF to save locally, and keep up to 20 recent drafts saved in your browser."
+      }
+    ]
+  },
+  "sample": {
+    "caption": "Sample invoice generated in the Minimalist layout showing itemized work, Net 14 due date, partial deposit credit, and balance due.",
+    "docTitle": "INVOICE",
+    "docNumber": "INV-2026-042",
+    "stamp": "PARTIALLY PAID",
+    "fromName": "Northstar Web & Design LLC",
+    "fromMeta": "Austin, TX • hello@northstarstudio.example",
+    "toLabel": "Bill to",
+    "toName": "Harborline Logistics Inc.",
+    "toMeta": "Seattle, WA • P.O. #HL-884",
+    "dates": [
+      { "label": "Invoice Date", "value": "2026-12-01" },
+      { "label": "Due Date", "value": "2026-12-15" }
+    ],
+    "extraTags": [
+      { "label": "Terms", "value": "Net 14" },
+      { "label": "Currency", "value": "USD" }
+    ],
+    "items": [
+      { "description": "Marketing site redesign & responsive templates", "qty": "1", "rate": "$1,800.00", "amount": "$1,800.00" },
+      { "description": "Accessibility audit & contrast fixes", "qty": "4 hrs", "rate": "$110.00", "amount": "$440.00" },
+      { "description": "Asset compression & launch handoff", "qty": "2 hrs", "rate": "$110.00", "amount": "$220.00" }
+    ],
+    "subtotal": "$2,460.00",
+    "taxLabel": "Sales Tax (8.25%)",
+    "taxAmount": "$202.95",
+    "extraTotalLine": { "label": "Deposit Paid", "value": "-$1,000.00" },
+    "totalLabel": "Balance Due",
+    "totalAmount": "$1,662.95",
+    "footerNote": "ACH Routing 111000025 • Include INV-2026-042 on transfer"
+  },
+  "faqs": [
+    {
+      "question": "Is this online invoice generator really free with no sign-up?",
+      "answer": "Yes. You can create, customize, and download PDF invoices without creating an account, entering a credit card, or hitting monthly document limits. Downloaded PDFs have no overlay watermarks—only a small bottom page footer."
+    },
+    {
+      "question": "Where are my client names and invoice drafts stored?",
+      "answer": "All invoice details, logos, and up to 20 recent drafts stay locally in your browser storage. Nothing is uploaded to our servers, and you can export or import a JSON backup file anytime."
+    },
+    {
+      "question": "Can I show a deposit or partial payment on my invoice?",
+      "answer": "Yes. Enter any advance or partial payment in the Amount Paid field and the invoice automatically calculates the remaining Balance Due and updates the payment status."
+    },
+    {
+      "question": "Does the invoice generator support different currencies and tax modes?",
+      "answer": "Yes. You can choose from 156 currencies, switch between tax-exclusive and tax-inclusive pricing, and load regional tax presets across 250 countries and territories as a starting reference."
+    },
+    {
+      "question": "Can I switch between A4 and US Letter before downloading?",
+      "answer": "Yes. Use the paper size selector in the workspace toolbar to format your invoice PDF for either A4 or US Letter, as well as your preferred date format."
+    }
+  ],
+  "relatedSlugs": [
+    "tax-invoice-generator",
+    "proforma-invoice-generator",
+    "receipt-generator",
+    "payment-reminder-generator"
+  ],
+  "softwareFeatures": [
+    "Pre-filled INV- numbering, due dates, and payment terms",
+    "Partial payment and balance due calculation",
+    "5 customizable PDF templates in A4 and US Letter",
+    "156 currencies and 250 regional tax presets",
+    "Client-side PDF export with local browser draft storage"
+  ]
+}

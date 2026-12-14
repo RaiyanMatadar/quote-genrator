@@ -1,13 +1,9 @@
 ---
 // src/components/landing/ContinueDrafts.astro
-import { resolveDraftHref } from "../../data/quickStarts";
-
-const defaultDraftHref = resolveDraftHref(false);
 ---
 
 <section
   id="continue-drafts-section"
-  data-draft-href={defaultDraftHref}
   aria-labelledby="continue-drafts-heading"
   hidden
   class="continue-drafts-section mb-[var(--space-8)] md:mb-[var(--space-12)] no-print"
@@ -21,7 +17,7 @@ const defaultDraftHref = resolveDraftHref(false);
     </h2>
 
     <a
-      href="/#editor"
+      href="/documents/"
       class="inline-flex items-center gap-1.5 min-h-[44px] py-2 text-sm font-medium text-(--color-body-warm) dark:text-[#B5AEA3] hover:text-(--color-ink-warm) dark:hover:text-[#F4EFE6] underline decoration-(--color-hairline-warm) dark:decoration-[#3A3530] hover:decoration-current underline-offset-4 whitespace-nowrap transition-colors duration-150"
     >
       <span>My Documents</span>
@@ -193,7 +189,6 @@ const defaultDraftHref = resolveDraftHref(false);
     const grid = document.getElementById("continue-drafts-grid");
     if (!section || !grid) return;
 
-    const draftHref = section.getAttribute("data-draft-href") || "/#editor";
     const HISTORY_KEY = "quote_history_list";
     const CURRENT_KEY = "quote_current_draft";
 
@@ -224,8 +219,24 @@ const defaultDraftHref = resolveDraftHref(false);
       }
     }
 
+    const DOC_TYPE_LABELS = {
+      invoice: ["Invoice", "INV"],
+      quotation: ["Quotation", "QUO"],
+      quote: ["Quote", "QUO"],
+      estimate: ["Estimate", "EST"],
+      "tax-invoice": ["Tax Invoice", "TAX"],
+      "proforma-invoice": ["Proforma", "PRO"],
+      "commercial-invoice": ["Commercial", "EXP"],
+      receipt: ["Receipt", "REC"],
+      "purchase-order": ["Purchase Order", "PO"],
+      "credit-note": ["Credit Note", "CN"],
+      "payment-reminder": ["Reminder", "REM"],
+    };
+
     function normalizeDocType(value) {
-      return value === "invoice" ? "invoice" : "quotation";
+      return typeof value === "string" && value in DOC_TYPE_LABELS
+        ? value
+        : "quotation";
     }
 
     function isRealClientName(raw) {
@@ -255,7 +266,7 @@ const defaultDraftHref = resolveDraftHref(false);
     }
 
     function formatHumanTitle(docType, rawClientName, formattedAmount) {
-      const typeLabel = docType === "invoice" ? "Invoice" : "Quote";
+      const typeLabel = (DOC_TYPE_LABELS[docType] || ["Document"])[0];
       if (isRealClientName(rawClientName)) {
         return `${typeLabel} for ${rawClientName.trim()}`;
       }
@@ -491,7 +502,7 @@ const defaultDraftHref = resolveDraftHref(false);
       const typeBadge = document.createElement("span");
       typeBadge.className =
         "text-[6.5px] font-semibold tracking-wider uppercase";
-      typeBadge.textContent = chip.documentType === "invoice" ? "INV" : "QUO";
+      typeBadge.textContent = (DOC_TYPE_LABELS[chip.documentType] || ["", "DOC"])[1];
 
       const dot = document.createElement("span");
       dot.className =
@@ -593,11 +604,23 @@ const defaultDraftHref = resolveDraftHref(false);
       timeEl.textContent = chip.relativeTime;
 
       const openLink = document.createElement("a");
-      openLink.href = draftHref;
+      openLink.href = `/${chip.documentType}-generator/#editor`;
       openLink.className =
         "draft-open-link inline-flex items-center gap-1 font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] select-none";
       openLink.setAttribute("aria-label", `Open ${chip.humanTitle}`);
       openLink.appendChild(createArrowIcon());
+      openLink.addEventListener("click", () => {
+        try {
+          if (chip.source === "history") {
+            const rawDraft = window.localStorage.getItem(`quote_draft_${chip.id}`);
+            if (rawDraft) {
+              window.localStorage.setItem(CURRENT_KEY, rawDraft);
+            }
+          }
+        } catch {
+          // Ignore storage errors
+        }
+      });
 
       subRow.appendChild(timeEl);
       subRow.appendChild(openLink);

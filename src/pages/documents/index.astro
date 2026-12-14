@@ -1,0 +1,300 @@
+---
+// src/pages/documents/index.astro
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/landing/Header.astro";
+import Footer from "../../components/landing/Footer.astro";
+import { SITE_URL } from "../../config/site";
+import { buildEditorTypeHref } from "../../utils/documentSelection";
+
+const allDocs = (await getCollection("documents")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const CATEGORY_ORDER = [
+  "Invoices",
+  "Quotes and estimates",
+  "Money received",
+  "Buying",
+  "Corrections",
+] as const;
+
+const groupedDocs = CATEGORY_ORDER.map((category) => ({
+  category,
+  items: allDocs.filter((entry) => entry.data.categoryLabel === category),
+})).filter((group) => group.items.length > 0);
+
+const pageTitle = "Free Business Document Generators | Quote Generator Free";
+const pageDescription =
+  "Browse 11 free browser-based business document generators: invoices, quotes, estimates, tax invoices, receipts, purchase orders, and credit notes.";
+
+const itemListJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "All 11 Business Document Generators",
+  description: pageDescription,
+  numberOfItems: allDocs.length,
+  itemListElement: allDocs.map((entry, idx) => ({
+    "@type": "ListItem",
+    position: idx + 1,
+    name: `${entry.data.name} Generator`,
+    description: entry.data.summary,
+    url: `${SITE_URL}/${entry.id}/`,
+  })),
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/documents/"
+  breadcrumbTitle="Documents"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Documents", path: "/documents/" },
+  ]}
+  pageType="CollectionPage"
+  softwareApplication={{
+    name: "Quote Generator Free – All 11 Business Document Generators",
+    description: pageDescription,
+    featureList: [
+      "11 specialized business document modes (invoices, quotes, estimates, receipts, POs, credit notes, reminders)",
+      "5 clean PDF templates in A4 and US Letter",
+      "156 currencies and regional tax presets across 250 countries and territories",
+      "12 UI and PDF languages including RTL Arabic",
+    ],
+  }}
+  preloadDisplayFont={true}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(itemListJsonLd)} />
+
+  <Header />
+
+  <main id="main-content" tabindex="-1" class="flex-1 w-full focus:outline-none">
+    <!-- Hero Section -->
+    <section
+      aria-labelledby="hub-heading"
+      class="bg-(--color-desk) dark:bg-(--color-desk-dark) border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark-faint) pt-8 pb-12 sm:pt-12 sm:pb-14 transition-colors no-print"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Visible Breadcrumb -->
+        <nav
+          aria-label="Breadcrumb"
+          class="flex items-center gap-2 text-xs text-(--color-body-warm) dark:text-(--color-body-dark) mb-6 font-mono"
+        >
+          <a href="/" class="hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">
+            Home
+          </a>
+          <span class="opacity-40" aria-hidden="true">/</span>
+          <span class="text-(--color-ink-warm) dark:text-(--color-ink-dark) font-semibold" aria-current="page">
+            Documents
+          </span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-8 lg:gap-10 items-center">
+          <div class="flex flex-col items-start min-w-0">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono font-medium bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) mb-4 shadow-whisper">
+              <span class="w-1.5 h-1.5 rounded-full bg-(--color-accent)" aria-hidden="true"></span>
+              <span>11 Free Document Tools</span>
+            </div>
+
+            <h1
+              id="hub-heading"
+              class="font-serif font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) tracking-[-0.025em] leading-[1.08] text-[clamp(2rem,3.6vw,3.125rem)] max-w-[18ch] text-balance"
+            >
+              Free Online Business Document Generators
+            </h1>
+
+            <p class="mt-4 text-[16px] sm:text-[17px] text-(--color-body-warm) dark:text-(--color-body-dark) leading-[1.55] max-w-[50ch] text-pretty">
+              Pick the exact document your workflow needs—from quotes and estimates before work starts, to tax invoices, customs commercial invoices, receipts, purchase orders, and credit notes.
+            </p>
+
+            <div class="mt-6 w-full flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+              <a
+                href="/invoice-generator/#editor"
+                class="hub-primary-cta w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-(--color-accent-ink) bg-(--color-accent) hover:bg-(--color-accent-hover) rounded-lg whitespace-nowrap select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
+              >
+                <span>Open PDF Editor</span>
+                <svg
+                  class="hub-primary-arrow w-4 h-4 shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+
+              <a
+                href="#all-documents"
+                class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-2 py-2 text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) underline decoration-(--color-hairline-warm) dark:decoration-(--color-hairline-dark-strong) hover:decoration-current underline-offset-4 whitespace-nowrap transition-colors duration-150"
+              >
+                Browse all 11 types
+              </a>
+            </div>
+          </div>
+
+          <!-- StageShow Hub Summary Stage (Corner-bleed framing, zero-JS) -->
+          <div class="min-w-0">
+            <div class="rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) pt-4 pl-4 sm:pt-5 sm:pl-5 overflow-hidden shadow-[var(--shadow-card)] dark:shadow-none">
+              <div class="rounded-tl-xl border-t border-l border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) overflow-hidden">
+                <div class="h-9 px-3.5 border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark) flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-mono text-(--color-muted-warm) dark:text-(--color-body-dark)">
+                    One workspace • 11 modes
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider bg-(--color-accent-soft) dark:bg-(--color-accent-soft-dark) text-(--color-accent) dark:text-(--color-accent-text-dark)">
+                    No Sign-Up
+                  </span>
+                </div>
+
+                <div class="p-4 sm:p-5 grid grid-cols-2 gap-2.5 text-xs">
+                  <div class="p-3 rounded-lg bg-(--color-desk) dark:bg-(--color-desk-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">
+                    <div class="font-mono text-[10px] uppercase tracking-wider text-(--color-muted-warm) dark:text-(--color-body-dark)">
+                      Before work
+                    </div>
+                    <div class="mt-1 font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+                      Quote, Quotation, Estimate
+                    </div>
+                  </div>
+                  <div class="p-3 rounded-lg bg-(--color-desk) dark:bg-(--color-desk-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">
+                    <div class="font-mono text-[10px] uppercase tracking-wider text-(--color-muted-warm) dark:text-(--color-body-dark)">
+                      Billing &amp; tax
+                    </div>
+                    <div class="mt-1 font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+                      Invoice, Tax, Proforma, Export
+                    </div>
+                  </div>
+                  <div class="p-3 rounded-lg bg-(--color-desk) dark:bg-(--color-desk-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">
+                    <div class="font-mono text-[10px] uppercase tracking-wider text-(--color-muted-warm) dark:text-(--color-body-dark)">
+                      Buying &amp; paid
+                    </div>
+                    <div class="mt-1 font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+                      Purchase Order &amp; Receipt
+                    </div>
+                  </div>
+                  <div class="p-3 rounded-lg bg-(--color-desk) dark:bg-(--color-desk-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">
+                    <div class="font-mono text-[10px] uppercase tracking-wider text-(--color-muted-warm) dark:text-(--color-body-dark)">
+                      Follow-up
+                    </div>
+                    <div class="mt-1 font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+                      Credit Note &amp; Reminder
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Document Categories -->
+    <div id="all-documents" class="scroll-mt-20 bg-(--color-sheet) dark:bg-(--color-desk-dark) transition-colors">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+        {groupedDocs.map((group) => (
+          <section aria-labelledby={`cat-${group.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} class="space-y-5">
+            <div class="flex items-baseline justify-between gap-4 border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark) pb-3">
+              <h2
+                id={`cat-${group.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)"
+              >
+                {group.category}
+              </h2>
+              <span class="text-xs font-mono text-(--color-muted-warm) dark:text-(--color-body-dark)">
+                {group.items.length} {group.items.length === 1 ? "type" : "types"}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {group.items.map((entry) => {
+                const d = entry.data;
+                const prefix = d.sample.docNumber.split("-")[0];
+                const editorHref = buildEditorTypeHref(d.docType);
+                return (
+                  <article class="rounded-xl bg-(--color-desk)/75 dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) p-5 flex flex-col justify-between gap-5 shadow-whisper hover:border-(--color-accent) dark:hover:border-(--color-accent-text-dark) transition-colors">
+                    <div class="space-y-3">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-(--color-sheet) dark:bg-(--color-surface-card-dark) text-(--color-accent) dark:text-(--color-accent-text-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">
+                          {prefix}-
+                        </span>
+                        <span class="text-[11px] font-mono text-(--color-muted-warm) dark:text-(--color-body-dark)">
+                          {d.sample.stamp}
+                        </span>
+                      </div>
+
+                      <div>
+                        <h3 class="font-serif text-lg font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+                          <a href={`/${entry.id}/`} class="hover:text-(--color-accent) dark:hover:text-(--color-accent-text-dark) transition-colors">
+                            {d.name} Generator
+                          </a>
+                        </h3>
+                        <p class="mt-1.5 text-sm text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed">
+                          {d.summary}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark) flex flex-wrap items-center justify-between gap-3">
+                      <a
+                        href={`/${entry.id}/`}
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:text-(--color-accent) dark:hover:text-(--color-accent-text-dark) transition-colors"
+                      >
+                        <span>Guide &amp; sample</span>
+                        <span aria-hidden="true">→</span>
+                      </a>
+
+                      <a
+                        href={editorHref}
+                        class="min-h-[36px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) transition-colors"
+                      >
+                        Open {d.name}
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </main>
+
+  <Footer variant="deep" />
+</Layout>
+
+<style>
+  .hub-primary-cta {
+    transition:
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hub-primary-arrow {
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hub-primary-cta:hover .hub-primary-arrow {
+      transform: translateX(3px);
+    }
+  }
+
+  .hub-primary-cta:active {
+    transform: scale(0.98);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hub-primary-cta,
+    .hub-primary-arrow {
+      transition: none !important;
+    }
+
+    .hub-primary-cta:hover .hub-primary-arrow,
+    .hub-primary-cta:active {
+      transform: none;
+    }
+  }
+</style>

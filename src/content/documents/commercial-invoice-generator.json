@@ -1,0 +1,181 @@
+{
+  "docType": "commercial-invoice",
+  "order": 7,
+  "name": "Commercial Invoice",
+  "breadcrumbLabel": "Commercial Invoice Generator",
+  "categoryLabel": "Invoices",
+  "summary": "An international shipping and customs invoice with HS tariff codes, country of origin, Incoterms, shipment weight, and consignee details.",
+  "seo": {
+    "title": "Free Commercial Invoice Generator | Quote Generator Free",
+    "description": "Generate a commercial invoice PDF with HS codes, Incoterms, country of origin, and shipment weight for international goods. Free, no sign-up.",
+    "keywords": "commercial invoice generator, export invoice pdf, customs commercial invoice, hs code invoice, incoterms invoice"
+  },
+  "hero": {
+    "eyebrow": "International Trade & Customs",
+    "h1": "Free Commercial Invoice Generator",
+    "subtitle": "Create an export-ready commercial invoice with HS tariff codes, Incoterms, country of origin, consignee shipping address, and declared customs value—free in your browser.",
+    "ctaLabel": "Create Commercial Invoice"
+  },
+  "whatIs": {
+    "heading": "What is a commercial invoice in international shipping?",
+    "paragraphs": [
+      "A commercial invoice is a mandatory customs declaration document used when shipping physical goods across international borders. Customs brokers, freight forwarders, and border authorities rely on it to classify goods using Harmonized System (HS) tariff codes, check country of origin, and assess import duties or taxes.",
+      "Unlike a standard domestic bill, a commercial invoice pairs Exporter and Consignee details with shipping-specific terms such as Incoterms (EXW, FOB, CIF, DAP, DDP), total shipment weight, and waybill or export reference numbers."
+    ],
+    "whenToUse": [
+      "Exporting commercial goods by air courier, sea freight, or cross-border trucking.",
+      "Sending wholesale inventory, samples, or manufactured components to an overseas buyer.",
+      "Whenever a freight forwarder or carrier asks for HS tariff codes, country of origin, and Incoterms.",
+      "Declaring the customs value of exported items alongside zero-rated export supply."
+    ]
+  },
+  "fieldsToInclude": {
+    "heading": "Customs and export fields included automatically",
+    "intro": "Switching to Commercial Invoice mode unlocks export-specific columns and customs declaration fields.",
+    "fields": [
+      {
+        "name": "Exporter / Shipper & Consignee Details",
+        "description": "Legal names, addresses, tax/EORI/importer IDs, plus a Ship To address panel opened automatically.",
+        "required": true
+      },
+      {
+        "name": "Commercial Inv # (EXP-) & Waybill / Export Ref",
+        "description": "Export invoice reference alongside the air waybill, bill of lading, or courier tracking reference.",
+        "required": true
+      },
+      {
+        "name": "Incoterms, Origin Country & Shipment Weight",
+        "description": "Dedicated customs fields for Incoterms (such as DAP, FOB, CIF, EXW, DDP), default origin country, and gross/net shipment weight.",
+        "required": true
+      },
+      {
+        "name": "Per-Line HS Tariff Code & Country of Origin",
+        "description": "Item rows include dedicated HS Code and Country of Origin inputs alongside goods description, unit value, and customs value.",
+        "required": true
+      },
+      {
+        "name": "Declared Customs Value & Freight",
+        "description": "Subtotal, optional freight/shipping line, zero-rated export tax options, and Declared Customs Value total.",
+        "required": true
+      },
+      {
+        "name": "Signed Export Declaration",
+        "description": "Built-in declaration confirming that the shipment details are true and accurate, plus drawn or typed exporter signature.",
+        "required": false
+      }
+    ]
+  },
+  "differences": {
+    "heading": "Commercial invoice vs. proforma invoice vs. tax invoice",
+    "intro": "Customs teams treat each trade document differently—here is when to send each one.",
+    "comparisons": [
+      {
+        "otherSlug": "proforma-invoice-generator",
+        "otherName": "Proforma Invoice",
+        "keyDifference": "A proforma invoice is preliminary before shipment to arrange deposits or letters of credit; a commercial invoice accompanies the shipped goods through customs.",
+        "whenToChooseOther": "Choose a proforma invoice before goods leave your warehouse when confirming order pricing or deposits."
+      },
+      {
+        "otherSlug": "tax-invoice-generator",
+        "otherName": "Tax Invoice",
+        "keyDifference": "A tax invoice handles domestic VAT/GST reporting; a commercial invoice includes HS codes, Incoterms, and origin fields for cross-border customs.",
+        "whenToChooseOther": "Choose a tax invoice for domestic sales subject to local VAT or GST."
+      },
+      {
+        "otherSlug": "purchase-order-generator",
+        "otherName": "Purchase Order",
+        "keyDifference": "The importer sends a purchase order to buy goods; the exporter issues the commercial invoice when shipping them.",
+        "whenToChooseOther": "Choose a purchase order when you are the buyer ordering stock from a supplier."
+      }
+    ]
+  },
+  "howToCreate": {
+    "heading": "How to build a commercial invoice PDF",
+    "intro": "Fill out all export and customs fields cleanly in one browser screen.",
+    "steps": [
+      {
+        "title": "Open Commercial Invoice mode",
+        "detail": "Click Create Commercial Invoice to load EXP- numbering, HS Code and Origin columns, and the Ship To address section."
+      },
+      {
+        "title": "Enter Exporter, Consignee, and Ship To details",
+        "detail": "Add exporter and consignee names, addresses, tax/importer IDs, and the delivery destination."
+      },
+      {
+        "title": "Set Incoterms, Waybill Ref, and Shipment Weight",
+        "detail": "Pick or type your agreed Incoterms (e.g., DAP, CIF, FOB), enter your waybill or export ref, and record total weight."
+      },
+      {
+        "title": "Add goods with HS Codes and Country of Origin",
+        "detail": "List each product, its 6-to-10 digit HS tariff code, origin country, quantity, and unit customs value."
+      },
+      {
+        "title": "Sign the export declaration and export PDF",
+        "detail": "Verify declared totals and export status with your carrier or customs broker, add your signature, and download the PDF."
+      }
+    ]
+  },
+  "sample": {
+    "caption": "Sample export commercial invoice with Incoterms DAP, HS tariff codes, origin country, and shipment weight.",
+    "docTitle": "COMMERCIAL INVOICE",
+    "docNumber": "EXP-2026-412",
+    "stamp": "EXPORT / CUSTOMS",
+    "fromName": "Kestrel Ceramics Ltd.",
+    "fromMeta": "Porto, PT • VAT PT 509 418 220",
+    "toLabel": "Consignee",
+    "toName": "Nordic Home Imports GmbH",
+    "toMeta": "Hamburg, DE • Waybill #AWB-77419",
+    "dates": [
+      { "label": "Export Date", "value": "2026-12-07" },
+      { "label": "Payment Due", "value": "2027-01-06" }
+    ],
+    "extraTags": [
+      { "label": "Incoterms", "value": "DAP Hamburg" },
+      { "label": "Weight", "value": "148 kg gross" }
+    ],
+    "items": [
+      { "description": "Glazed stoneware mugs (HS 6912.00 • Origin: PT)", "qty": "200 boxes", "rate": "€15.50", "amount": "€3,100.00" },
+      { "description": "Export palletization & air freight", "qty": "1 lot", "rate": "€420.00", "amount": "€420.00" }
+    ],
+    "subtotal": "€3,520.00",
+    "taxLabel": "Export Supply (0% Zero-Rated)",
+    "taxAmount": "€0.00",
+    "totalLabel": "Declared Customs Value",
+    "totalAmount": "€3,520.00",
+    "footerNote": "Declaration: Goods listed are true and accurate for customs clearance."
+  },
+  "faqs": [
+    {
+      "question": "What customs fields are built into Commercial Invoice mode?",
+      "answer": "Commercial Invoice mode enables Incoterms, Shipment Weight, Waybill / Export Ref, Ship To address, and per-line HS Code and Country of Origin fields."
+    },
+    {
+      "question": "Can I set a different country of origin per line item?",
+      "answer": "Yes. Alongside a document-level Origin Country field, each line item has its own Country of Origin input and HS Code input."
+    },
+    {
+      "question": "Does it support zero-rated exports?",
+      "answer": "Yes. You can mark line items non-taxable or set the client country to apply cross-border zero-rated export tax treatment, then confirm exact rules with your customs broker."
+    },
+    {
+      "question": "Can I add freight or shipping costs to the declared value?",
+      "answer": "Yes. You can include freight as a line item or use the Shipping field in the financial summary."
+    },
+    {
+      "question": "Does this tool submit customs declarations electronically?",
+      "answer": "No. It generates a clean, printable PDF commercial invoice locally in your browser that you can attach to shipments or send to your carrier."
+    }
+  ],
+  "relatedSlugs": [
+    "proforma-invoice-generator",
+    "tax-invoice-generator",
+    "purchase-order-generator",
+    "invoice-generator"
+  ],
+  "softwareFeatures": [
+    "Dedicated HS Tariff Code and Country of Origin line-item columns",
+    "Incoterms, Shipment Weight, Waybill Ref, and Ship To fields",
+    "Signed export declaration block with drawn or typed signature",
+    "156 currencies and 12 PDF languages for cross-border trade"
+  ]
+}

@@ -1,0 +1,407 @@
+---
+// src/components/documents/DocumentLandingTemplate.astro
+import type { CollectionEntry } from "astro:content";
+import DocumentStagePreview from "./DocumentStagePreview.astro";
+import { QuoteApp } from "../app/QuoteApp";
+
+type DocumentEntry = CollectionEntry<"documents">;
+
+interface Props {
+  entry: DocumentEntry;
+  allDocs: DocumentEntry[];
+}
+
+const { entry, allDocs } = Astro.props;
+const doc = entry.data;
+
+const docBySlug = new Map(allDocs.map((item) => [item.id, item]));
+const relatedDocs = doc.relatedSlugs
+  .map((slug) => docBySlug.get(slug))
+  .filter((item): item is DocumentEntry => Boolean(item));
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: doc.faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+
+<!-- 1. Compact Hero with Visible Breadcrumbs, H1 & Quick Jump -->
+<section
+  aria-labelledby="doc-hero-heading"
+  class="bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark-faint) pt-5 pb-6 sm:pt-7 sm:pb-8 transition-colors no-print"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Visible Breadcrumbs -->
+    <nav
+      aria-label="Breadcrumb"
+      class="flex flex-wrap items-center gap-2 text-xs text-(--color-body-warm) dark:text-(--color-body-dark) mb-3 font-mono"
+    >
+      <a href="/" class="hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">
+        Home
+      </a>
+      <span class="opacity-40" aria-hidden="true">/</span>
+      <a href="/documents/" class="hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">
+        Documents
+      </a>
+      <span class="opacity-40" aria-hidden="true">/</span>
+      <span class="text-(--color-ink-warm) dark:text-(--color-ink-dark) font-semibold" aria-current="page">
+        {doc.breadcrumbLabel}
+      </span>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div class="min-w-0 space-y-2 max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md text-[11px] font-mono font-medium bg-(--color-desk) dark:bg-(--color-desk-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">
+          <span class="w-1.5 h-1.5 rounded-full bg-(--color-accent)" aria-hidden="true"></span>
+          <span>{doc.hero.eyebrow}</span>
+        </div>
+
+        <h1
+          id="doc-hero-heading"
+          class="font-serif font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) tracking-[-0.025em] leading-[1.08] text-[clamp(1.75rem,3vw,2.65rem)] text-balance"
+        >
+          {doc.hero.h1}
+        </h1>
+
+        <p class="text-sm sm:text-base text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed text-pretty">
+          {doc.hero.subtitle}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a
+          href="#editor"
+          class="doc-hero-cta min-h-[42px] inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-(--color-accent-ink) bg-(--color-accent) hover:bg-(--color-accent-hover) rounded-lg whitespace-nowrap select-none"
+        >
+          <span>{doc.hero.ctaLabel}</span>
+          <svg
+            class="doc-hero-arrow w-4 h-4 shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+
+        <a
+          href="#what-is-heading"
+          class="min-h-[42px] inline-flex items-center justify-center px-2 py-2 text-xs sm:text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) underline decoration-(--color-hairline-warm) dark:decoration-(--color-hairline-dark-strong) hover:decoration-current underline-offset-4 whitespace-nowrap transition-colors"
+        >
+          Read guide &amp; FAQs
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Shared Interactive Quote/Invoice Workspace Preselected to This Document Type -->
+<section
+  id="editor"
+  aria-label={`${doc.name} Interactive Editor`}
+  class="scroll-mt-16 bg-(--color-desk) dark:bg-(--color-desk-dark) border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark-faint) pt-4 sm:pt-6 pb-8 sm:pb-12 w-full transition-colors"
+>
+  <QuoteApp
+    client:load
+    initialDocumentType={doc.docType}
+    navigateOnTypeSwitch={true}
+  />
+</section>
+
+<!-- 3. Static HTML SEO Guide Content Below Editor -->
+<div class="bg-(--color-sheet) dark:bg-(--color-desk-dark) transition-colors">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-14 sm:space-y-16">
+
+    <!-- What the document is and when to use it -->
+    <section id="what-is-heading-section" aria-labelledby="what-is-heading" class="scroll-mt-20 space-y-5">
+      <h2
+        id="what-is-heading"
+        class="scroll-mt-20 font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark) text-balance"
+      >
+        {doc.whatIs.heading}
+      </h2>
+
+      <div class="space-y-4 text-sm sm:text-base leading-relaxed text-(--color-body-warm) dark:text-(--color-body-dark) text-pretty">
+        {doc.whatIs.paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+
+      <div class="p-5 sm:p-6 rounded-xl bg-(--color-desk) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">
+        <h3 class="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) mb-3">
+          Common situations to use {doc.name.toLowerCase()}s
+        </h3>
+        <ul class="space-y-2.5 text-sm text-(--color-body-warm) dark:text-(--color-body-dark)">
+          {doc.whatIs.whenToUse.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-(--color-accent) shrink-0" aria-hidden="true"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Fields it should include -->
+    <section aria-labelledby="fields-heading" class="space-y-5">
+      <div class="space-y-2">
+        <h2
+          id="fields-heading"
+          class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark) text-balance"
+        >
+          {doc.fieldsToInclude.heading}
+        </h2>
+        <p class="text-sm sm:text-base text-(--color-body-warm) dark:text-(--color-body-dark) text-pretty">
+          {doc.fieldsToInclude.intro}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {doc.fieldsToInclude.fields.map((field) => (
+          <div class="p-5 rounded-xl bg-(--color-desk)/70 dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+                {field.name}
+              </h3>
+              <span
+                class:list={[
+                  "px-2 py-0.5 rounded text-[10px] font-mono font-medium uppercase tracking-wider shrink-0",
+                  field.required
+                    ? "bg-(--color-accent-soft) dark:bg-(--color-accent-soft-dark) text-(--color-accent) dark:text-(--color-accent-text-dark)"
+                    : "bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) text-(--color-muted-warm) dark:text-(--color-body-dark)",
+                ]}
+              >
+                {field.required ? "Key field" : "Optional"}
+              </span>
+            </div>
+            <p class="text-sm text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed">
+              {field.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- How it differs from similar documents -->
+    <section aria-labelledby="differences-heading" class="space-y-5">
+      <div class="space-y-2">
+        <h2
+          id="differences-heading"
+          class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark) text-balance"
+        >
+          {doc.differences.heading}
+        </h2>
+        <p class="text-sm sm:text-base text-(--color-body-warm) dark:text-(--color-body-dark) text-pretty">
+          {doc.differences.intro}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {doc.differences.comparisons.map((cmp) => (
+          <article class="p-5 rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) flex flex-col justify-between gap-4 shadow-whisper">
+            <div class="space-y-2.5">
+              <h3 class="text-base font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+                {doc.name} vs. {cmp.otherName}
+              </h3>
+              <p class="text-sm text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed">
+                {cmp.keyDifference}
+              </p>
+              <p class="text-xs text-(--color-muted-warm) dark:text-(--color-body-dark) leading-relaxed pt-1 border-t border-(--color-hairline-soft) dark:border-(--color-hairline-dark-faint)">
+                {cmp.whenToChooseOther}
+              </p>
+            </div>
+
+            <a
+              href={`/${cmp.otherSlug}/`}
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-(--color-accent) dark:text-(--color-accent-text-dark) hover:underline underline-offset-4"
+            >
+              <span>Open {cmp.otherName} editor</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- How to create it with this tool -->
+    <section aria-labelledby="how-to-heading" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <h2
+            id="how-to-heading"
+            class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark) text-balance"
+          >
+            {doc.howToCreate.heading}
+          </h2>
+          <p class="text-sm sm:text-base text-(--color-body-warm) dark:text-(--color-body-dark) text-pretty">
+            {doc.howToCreate.intro}
+          </p>
+        </div>
+
+        <a
+          href="#editor"
+          class="shrink-0 min-h-[42px] inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) transition-colors"
+        >
+          Back to editor ↑
+        </a>
+      </div>
+
+      <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {doc.howToCreate.steps.map((step, index) => (
+          <li class="p-5 rounded-xl bg-(--color-desk)/70 dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) space-y-2">
+            <div class="inline-flex items-center justify-center w-7 h-7 rounded-md text-xs font-mono font-semibold bg-(--color-sheet) dark:bg-(--color-surface-card-dark) text-(--color-accent) dark:text-(--color-accent-text-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">
+              {String(index + 1).padStart(2, "0")}
+            </div>
+            <h3 class="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+              {step.title}
+            </h3>
+            <p class="text-sm text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed">
+              {step.detail}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Realistic sample preview, clearly marked as sample data -->
+    <section id="sample-preview" aria-labelledby="sample-heading" class="scroll-mt-20 space-y-5">
+      <div class="space-y-2">
+        <h2
+          id="sample-heading"
+          class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark) text-balance"
+        >
+          Sample {doc.name} layout
+        </h2>
+        <p class="text-sm sm:text-base text-(--color-body-warm) dark:text-(--color-body-dark) text-pretty">
+          Below is a static example filled with fictional sample data showing the layout structure of a finished {doc.name.toLowerCase()}.
+        </p>
+      </div>
+
+      <DocumentStagePreview doc={doc} />
+    </section>
+
+    <!-- 4-6 FAQs specific to this type -->
+    <section aria-labelledby="doc-faq-heading" class="space-y-5">
+      <h2
+        id="doc-faq-heading"
+        class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark) text-balance"
+      >
+        {doc.name} FAQs
+      </h2>
+
+      <div class="rounded-xl bg-(--color-desk)/60 dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) px-5 sm:px-6 divide-y divide-(--color-hairline-warm) dark:divide-(--color-hairline-dark)">
+        {doc.faqs.map((faq, idx) => (
+          <details class="py-4 group" open={idx === 0}>
+            <summary class="flex items-start justify-between gap-4 cursor-pointer list-none text-left py-1">
+              <h3 class="text-sm sm:text-base font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+                {faq.question}
+              </h3>
+              <span
+                class="w-6 h-6 rounded-md border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-surface-card-dark) flex items-center justify-center shrink-0 text-(--color-body-warm) dark:text-(--color-body-dark) transition-transform duration-150 group-open:rotate-45"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <p class="mt-2.5 text-sm text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed pr-6">
+              {faq.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Links to related document pages -->
+    <section aria-labelledby="related-docs-heading" class="space-y-5 pt-4 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+        <h2
+          id="related-docs-heading"
+          class="font-serif text-2xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)"
+        >
+          Related business documents
+        </h2>
+        <a
+          href="/documents/"
+          class="text-xs sm:text-sm font-semibold text-(--color-accent) dark:text-(--color-accent-text-dark) hover:underline underline-offset-4"
+        >
+          View all 11 document generators →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {relatedDocs.map((rel) => (
+          <a
+            href={`/${rel.id}/`}
+            class="group p-4 rounded-xl bg-(--color-desk)/70 dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) hover:border-(--color-accent) dark:hover:border-(--color-accent-text-dark) transition-colors flex flex-col justify-between gap-3"
+          >
+            <div class="space-y-1">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-(--color-muted-warm) dark:text-(--color-body-dark)">
+                {rel.data.categoryLabel}
+              </div>
+              <div class="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) group-hover:text-(--color-accent) dark:group-hover:text-(--color-accent-text-dark) transition-colors">
+                {rel.data.name}
+              </div>
+              <p class="text-xs text-(--color-body-warm) dark:text-(--color-body-dark) line-clamp-2 leading-relaxed">
+                {rel.data.summary}
+              </p>
+            </div>
+            <span class="text-xs font-medium text-(--color-accent) dark:text-(--color-accent-text-dark)">
+              Open {rel.data.name} →
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .doc-hero-cta {
+    transition:
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .doc-hero-arrow {
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .doc-hero-cta:hover .doc-hero-arrow {
+      transform: translateY(2px);
+    }
+  }
+
+  .doc-hero-cta:active {
+    transform: scale(0.98);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .doc-hero-cta,
+    .doc-hero-arrow {
+      transition: none !important;
+    }
+
+    .doc-hero-cta:hover .doc-hero-arrow,
+    .doc-hero-cta:active {
+      transform: none;
+    }
+  }
+</style>

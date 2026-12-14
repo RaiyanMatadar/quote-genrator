@@ -1,0 +1,183 @@
+{
+  "docType": "estimate",
+  "order": 4,
+  "name": "Estimate",
+  "breadcrumbLabel": "Estimate Generator",
+  "categoryLabel": "Quotes and estimates",
+  "summary": "A non-binding cost projection with an optional low-to-high range when exact hours, quantities, or site conditions are not yet final.",
+  "seo": {
+    "title": "Free Estimate Generator – PDF | Quote Generator Free",
+    "description": "Share a realistic cost estimate PDF with optional low-to-high price ranges before hours are final. Free online, no account or watermark overlay.",
+    "keywords": "free estimate generator, cost estimate template, job estimate pdf, contractor estimate maker, project estimate"
+  },
+  "hero": {
+    "eyebrow": "Budget & Discovery",
+    "h1": "Free Online Estimate Generator",
+    "subtitle": "Give clients a realistic ballpark figure—or an explicit low-to-high cost range—before you commit to a final fixed quote or start on-site work.",
+    "ctaLabel": "Create Free Estimate"
+  },
+  "whatIs": {
+    "heading": "What is an estimate and why is it non-binding?",
+    "paragraphs": [
+      "An estimate is an educated cost approximation shared early in a conversation when exact labor hours, hidden repairs, or final material quantities cannot be verified yet. It helps clients check whether a project fits their budget before paying for a full inspection or discovery phase.",
+      "Because an estimate is non-binding, it should clearly state that final billing reflects actual hours, materials, and any approved changes. Our Estimate mode includes an APPROXIMATE stamp and built-in disclaimer so expectations stay clear."
+    ],
+    "whenToUse": [
+      "Early-stage home renovation, roofing, plumbing, or auto repair inquiries before opening walls or inspecting parts.",
+      "Software or creative retainers when requirements are still being scoped.",
+      "Budget planning discussions where the client asks for a rough low-to-high range.",
+      "Preliminary site visits before issuing a locked-in fixed quote."
+    ]
+  },
+  "fieldsToInclude": {
+    "heading": "Key fields on a professional cost estimate",
+    "intro": "Our Estimate workspace adds range fields and non-binding language designed for early budgeting.",
+    "fields": [
+      {
+        "name": "Estimate Number (EST-) & Job / Site Ref",
+        "description": "Identifies the preliminary estimate and ties it to a specific property, vehicle, or project brief.",
+        "required": true
+      },
+      {
+        "name": "Estimate Date & Valid Until Date",
+        "description": "Shows when the ballpark pricing was calculated and how long the assumptions stay current.",
+        "required": true
+      },
+      {
+        "name": "Optional Low–High Estimate Range",
+        "description": "Toggleable min/max range fields so you can communicate best-case and upper-bound project costs clearly.",
+        "required": false
+      },
+      {
+        "name": "Estimated Labor & Material Lines",
+        "description": "Approximate hours, units, and unit rates grouped cleanly so clients see what drives the total.",
+        "required": true
+      },
+      {
+        "name": "Non-Binding Disclaimer & Terms",
+        "description": "States clearly that final billing reflects measured quantities, actual hours, and approved scope changes.",
+        "required": true
+      },
+      {
+        "name": "Estimated Taxes",
+        "description": "Shows projected regional tax so the client is not surprised by the final out-of-pocket figure.",
+        "required": false
+      }
+    ]
+  },
+  "differences": {
+    "heading": "Estimate vs. quote vs. invoice",
+    "intro": "Knowing when to label a document an Estimate instead of a Quote protects both your margin and client trust.",
+    "comparisons": [
+      {
+        "otherSlug": "quote-generator",
+        "otherName": "Quote",
+        "keyDifference": "An estimate is an approximate, non-binding projection; a quote is a firm fixed price for an agreed scope.",
+        "whenToChooseOther": "Choose a quote once measurements and specifications are finalized and you are ready to lock in the price."
+      },
+      {
+        "otherSlug": "quotation-generator",
+        "otherName": "Quotation",
+        "keyDifference": "An estimate allows rough hour guesses and price ranges; a quotation lists exact SKUs and agreed unit prices for procurement.",
+        "whenToChooseOther": "Choose a quotation when responding to a formal tender or corporate RFQ."
+      },
+      {
+        "otherSlug": "invoice-generator",
+        "otherName": "Invoice",
+        "keyDifference": "An estimate is shared before work begins for budget planning; an invoice is sent after work is done to collect payment.",
+        "whenToChooseOther": "Choose an invoice once the job is finished and actual hours or materials are known."
+      }
+    ]
+  },
+  "howToCreate": {
+    "heading": "How to create an estimate with this tool",
+    "intro": "Put together a transparent cost estimate PDF in under two minutes.",
+    "steps": [
+      {
+        "title": "Open the editor in Estimate mode",
+        "detail": "Click Create Free Estimate to preselect Estimate with EST- numbering, the APPROXIMATE stamp, and non-binding terms."
+      },
+      {
+        "title": "Add your business and client details",
+        "detail": "Enter your company info, upload an optional logo, and add the client's name and site or job reference."
+      },
+      {
+        "title": "List projected labor and materials",
+        "detail": "Add line items for expected hours, equipment, or materials along with estimated unit rates."
+      },
+      {
+        "title": "Enable the Low–High Estimate Range (optional)",
+        "detail": "Turn on the Estimate Range toggle if you want to display a clear minimum-to-maximum range alongside the estimated total."
+      },
+      {
+        "title": "Download PDF or upgrade to a Quote later",
+        "detail": "Export your estimate PDF now, and later reopen your browser draft to switch it into a Quote or Invoice when the scope is final."
+      }
+    ]
+  },
+  "sample": {
+    "caption": "Sample roof repair estimate showing approximate labor hours, materials, and an explicit low-to-high range.",
+    "docTitle": "ESTIMATE",
+    "docNumber": "EST-2026-104",
+    "stamp": "APPROXIMATE",
+    "fromName": "Summit Ridge Roofing Co.",
+    "fromMeta": "Denver, CO • info@summitridge.example",
+    "toLabel": "Estimated for",
+    "toName": "Maple Street Residence",
+    "toMeta": "Job Ref: South Slope Roof Repair",
+    "dates": [
+      { "label": "Estimate Date", "value": "2026-12-05" },
+      { "label": "Valid Until", "value": "2026-12-26" }
+    ],
+    "extraTags": [
+      { "label": "Type", "value": "Non-Binding" },
+      { "label": "Range", "value": "$1,800 – $2,200" }
+    ],
+    "items": [
+      { "description": "Estimated roofing labor (14–18 hrs)", "qty": "16 hrs", "rate": "$70.00", "amount": "$1,120.00" },
+      { "description": "Replacement clay tiles & valley flashing", "qty": "1 lot", "rate": "$680.00", "amount": "$680.00" },
+      { "description": "Debris haul-away & underlayment check", "qty": "1", "rate": "$180.00", "amount": "$180.00" }
+    ],
+    "subtotal": "$1,980.00",
+    "taxLabel": "Estimated Tax (4.5%)",
+    "taxAmount": "$89.10",
+    "extraTotalLine": { "label": "Estimated Range", "value": "$1,800.00 – $2,200.00" },
+    "totalLabel": "Estimated Total",
+    "totalAmount": "$2,069.10",
+    "footerNote": "Non-binding estimate. Final invoice follows roof deck inspection."
+  },
+  "faqs": [
+    {
+      "question": "How do I show a low-to-high cost range on my estimate?",
+      "answer": "In Estimate mode, turn on the Estimate Range option in the editor and enter your low and high figures. The preview and downloaded PDF display the range right above the estimated total."
+    },
+    {
+      "question": "Does the estimate template clearly say it is not a fixed price?",
+      "answer": "Yes. Estimate mode includes an APPROXIMATE stamp plus default disclaimer and terms wording explaining that final billing reflects actual hours and materials."
+    },
+    {
+      "question": "Can I convert an estimate into a final quote or invoice later?",
+      "answer": "Yes. Because drafts save locally in your browser, you can reopen an estimate and switch the document type to Quote or Invoice once the final scope is confirmed."
+    },
+    {
+      "question": "Should I include taxes on a rough estimate?",
+      "answer": "Yes, showing estimated tax helps clients budget for the true total cost rather than just the pre-tax subtotal."
+    },
+    {
+      "question": "Can I use different units like hours, days, or square feet?",
+      "answer": "Yes. Every line item includes an optional unit field where you can type hrs, days, sq ft, pcs, or any custom unit."
+    }
+  ],
+  "relatedSlugs": [
+    "quote-generator",
+    "quotation-generator",
+    "invoice-generator",
+    "proforma-invoice-generator"
+  ],
+  "softwareFeatures": [
+    "Dedicated Estimate mode with EST- numbering and APPROXIMATE stamp",
+    "Optional low-to-high cost range display",
+    "Built-in non-binding disclaimer text you can customize",
+    "Instant browser draft saving and one-click conversion to Quote or Invoice"
+  ]
+}

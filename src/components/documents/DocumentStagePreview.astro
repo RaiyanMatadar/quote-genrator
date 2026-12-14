@@ -1,0 +1,291 @@
+---
+// src/components/documents/DocumentStagePreview.astro
+import type { CollectionEntry } from "astro:content";
+
+type DocumentData = CollectionEntry<"documents">["data"];
+
+interface Props {
+  doc: DocumentData;
+}
+
+const { doc } = Astro.props;
+const { sample } = doc;
+const pageSlug = `${doc.docType}-generator`;
+const editorHref = "#editor";
+---
+
+<figure class="doc-stage-figure not-prose">
+  <!-- StageShow Well (.look-qgf tokens in light & dark mode) -->
+  <div class="doc-stage-look rounded-2xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) overflow-hidden">
+    <div class="doc-stage-well relative px-3 pt-4 pb-0 sm:px-7 sm:pt-7">
+      <!-- Main StageShow Browser/App Window (pinned top/sides, crops softly at bottom edge) -->
+      <div class="doc-stage-window rounded-t-xl border border-b-0 overflow-hidden">
+        <!-- 38px Window Chrome Bar -->
+        <div class="doc-stage-chrome h-[38px] px-3 sm:px-4 flex items-center justify-between gap-2 border-b">
+          <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#CBD5E1] dark:bg-[#3B495E]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#CBD5E1] dark:bg-[#3B495E]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#CBD5E1] dark:bg-[#3B495E]"></span>
+          </div>
+
+          <div class="doc-stage-url-pill hidden min-[520px]:flex items-center justify-center px-3 py-0.5 rounded-full text-[11px] font-mono truncate max-w-full">
+            quotegeneratorfree.com/{pageSlug}/
+          </div>
+
+          <span class="doc-sample-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true"></span>
+            Sample Data
+          </span>
+        </div>
+
+        <!-- Workspace Body inside Window -->
+        <div class="doc-stage-body p-3 sm:p-6 pb-8 sm:pb-10">
+          <!-- Isolated Paper Sheet (always crisp light paper, just like the real PDF preview) -->
+          <div class="doc-stage-paper rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] p-4 sm:p-6 shadow-[0_2px_10px_rgba(15,23,42,0.06)]">
+            <!-- Paper Header -->
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+              <div class="min-w-0 space-y-1">
+                <div class="text-[10px] font-mono uppercase tracking-[0.12em] text-[#64748B]">
+                  {doc.categoryLabel}
+                </div>
+                <div class="text-lg sm:text-xl font-bold tracking-tight text-[#0F172A]">
+                  {sample.docTitle}
+                </div>
+                <div class="text-xs font-mono text-[#475569]">
+                  {sample.docNumber}
+                </div>
+              </div>
+
+              <div class="flex flex-col items-start sm:items-end gap-1.5">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]">
+                  {sample.stamp}
+                </span>
+                <span class="text-[10px] font-mono text-[#64748B]">
+                  Fictional sample preview
+                </span>
+              </div>
+            </div>
+
+            <!-- Parties & Dates Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4 border-b border-[#F1F5F9] text-xs">
+              <div class="min-w-0 space-y-0.5">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-[#64748B]">
+                  From
+                </div>
+                <div class="font-semibold text-[#0F172A] break-words">
+                  {sample.fromName}
+                </div>
+                <div class="text-[#475569] break-words">
+                  {sample.fromMeta}
+                </div>
+              </div>
+
+              <div class="min-w-0 space-y-0.5">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-[#64748B]">
+                  {sample.toLabel}
+                </div>
+                <div class="font-semibold text-[#0F172A] break-words">
+                  {sample.toName}
+                </div>
+                <div class="text-[#475569] break-words">
+                  {sample.toMeta}
+                </div>
+              </div>
+
+              <div class="min-w-0 space-y-1">
+                {sample.dates.map((d) => (
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[#64748B]">{d.label}</span>
+                    <span class="font-mono font-medium text-[#0F172A] tabular-nums">{d.value}</span>
+                  </div>
+                ))}
+                {sample.extraTags && sample.extraTags.map((tag) => (
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[#64748B]">{tag.label}</span>
+                    <span class="font-mono font-medium text-[#047857]">{tag.value}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <!-- Line Items Table -->
+            <div class="py-3 overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-[#E2E8F0] text-[10px] font-mono uppercase tracking-wider text-[#64748B]">
+                    <th class="py-2 pr-3 font-medium">Description</th>
+                    <th class="py-2 px-2 text-right font-medium">Qty</th>
+                    <th class="py-2 px-2 text-right font-medium hidden sm:table-cell">Rate</th>
+                    <th class="py-2 pl-2 text-right font-medium">Amount</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#F1F5F9]">
+                  {sample.items.map((item) => (
+                    <tr>
+                      <td class="py-2.5 pr-3 text-[#0F172A] font-medium">
+                        {item.description}
+                      </td>
+                      <td class="py-2.5 px-2 text-right text-[#475569] font-mono tabular-nums whitespace-nowrap">
+                        {item.qty}
+                      </td>
+                      <td class="py-2.5 px-2 text-right text-[#475569] font-mono tabular-nums whitespace-nowrap hidden sm:table-cell">
+                        {item.rate}
+                      </td>
+                      <td class="py-2.5 pl-2 text-right text-[#0F172A] font-mono font-semibold tabular-nums whitespace-nowrap">
+                        {item.amount}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Totals + Footer Note -->
+            <div class="pt-3 border-t border-[#E2E8F0] grid grid-cols-1 md:grid-cols-[1fr_240px] gap-4 items-end">
+              <div class="text-[11px] text-[#475569] leading-relaxed">
+                <span class="font-mono uppercase tracking-wider text-[10px] text-[#64748B] block mb-0.5">
+                  Notes &amp; Reference
+                </span>
+                {sample.footerNote}
+              </div>
+
+              <div class="space-y-1.5 text-xs">
+                <div class="flex items-center justify-between gap-3 text-[#475569]">
+                  <span>Subtotal</span>
+                  <span class="font-mono tabular-nums">{sample.subtotal}</span>
+                </div>
+                <div class="flex items-center justify-between gap-3 text-[#475569]">
+                  <span>{sample.taxLabel}</span>
+                  <span class="font-mono tabular-nums">{sample.taxAmount}</span>
+                </div>
+                {sample.extraTotalLine && (
+                  <div class="flex items-center justify-between gap-3 text-[#475569]">
+                    <span>{sample.extraTotalLine.label}</span>
+                    <span class="font-mono tabular-nums">{sample.extraTotalLine.value}</span>
+                  </div>
+                )}
+                <div class="pt-1.5 border-t border-[#E2E8F0] flex items-center justify-between gap-3 text-sm font-bold text-[#0F172A]">
+                  <span>{sample.totalLabel}</span>
+                  <span class="font-mono tabular-nums text-[#047857]">{sample.totalAmount}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- StageShow Satellite Card straddling lower-right margin -->
+          <div class="mt-4 sm:mt-0 sm:ml-auto sm:-mt-5 sm:mr-3 relative z-10 sm:w-[270px] doc-stage-satellite rounded-xl border p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-[10px] font-mono uppercase tracking-wider doc-stage-muted">
+                Ready in editor
+              </div>
+              <div class="text-xs font-semibold doc-stage-strong truncate">
+                {doc.name} ({sample.docNumber.split("-")[0]}-)
+              </div>
+            </div>
+            <a
+              href={editorHref}
+              class="shrink-0 min-h-[36px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) transition-colors duration-150"
+            >
+              Use layout
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <figcaption class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-(--color-body-warm) dark:text-(--color-body-dark)">
+    <span>
+      <strong class="font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">Sample data only:</strong>{" "}
+      {sample.caption}
+    </span>
+    <span class="font-mono text-[11px] shrink-0">
+      Fictional names &amp; amounts
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .doc-stage-look {
+    --ds-well: var(--color-surface-card, #eff1ec);
+    --ds-surface: var(--color-sheet, #ffffff);
+    --ds-chrome: var(--color-sheet, #ffffff);
+    --ds-line: var(--color-hairline-warm, #e2e8f0);
+    --ds-text-strong: var(--color-ink-warm, #0f172a);
+    --ds-text-muted: var(--color-muted-warm, #64748b);
+    --ds-pill-bg: var(--color-desk, #f6f7f4);
+    --ds-badge-bg: var(--color-accent-soft, #ecfdf5);
+    --ds-badge-text: var(--color-accent, #047857);
+    --ds-badge-border: var(--color-positive-border, #a7f3d0);
+    --ds-shadow-hero:
+      0 0 0 1px rgba(15, 23, 42, 0.05),
+      0 20px 44px -16px rgba(15, 23, 42, 0.14);
+    --ds-shadow-satellite:
+      0 12px 26px -8px rgba(15, 23, 42, 0.18),
+      0 2px 6px -2px rgba(15, 23, 42, 0.08);
+  }
+
+  :global(html.dark) .doc-stage-look {
+    --ds-well: var(--color-surface-card-dark, #1a2331);
+    --ds-surface: var(--color-sheet-dark, #131a24);
+    --ds-chrome: var(--color-sheet-dark, #131a24);
+    --ds-line: var(--color-hairline-dark, #232d3b);
+    --ds-text-strong: var(--color-ink-dark, #f1f5f9);
+    --ds-text-muted: var(--color-muted-dark, #94a3b8);
+    --ds-pill-bg: var(--color-desk-dark, #0b0f17);
+    --ds-badge-bg: var(--color-accent-soft-dark, rgba(16, 185, 129, 0.14));
+    --ds-badge-text: var(--color-accent-text-dark, #34d399);
+    --ds-badge-border: var(--color-positive-border-dark, #1f4e3d);
+    --ds-shadow-hero:
+      0 0 0 1px rgba(255, 255, 255, 0.04),
+      0 24px 48px -16px rgba(0, 0, 0, 0.65);
+    --ds-shadow-satellite:
+      0 16px 32px -10px rgba(0, 0, 0, 0.72),
+      0 4px 10px -4px rgba(0, 0, 0, 0.45);
+  }
+
+  .doc-stage-well {
+    background-color: var(--ds-well);
+  }
+
+  .doc-stage-window {
+    background-color: var(--ds-well);
+    border-color: var(--ds-line);
+    box-shadow: var(--ds-shadow-hero);
+  }
+
+  .doc-stage-chrome {
+    background-color: var(--ds-chrome);
+    border-color: var(--ds-line);
+  }
+
+  .doc-stage-url-pill {
+    background-color: var(--ds-pill-bg);
+    color: var(--ds-text-muted);
+    border: 1px solid var(--ds-line);
+  }
+
+  .doc-sample-badge {
+    background-color: var(--ds-badge-bg);
+    color: var(--ds-badge-text);
+    border: 1px solid var(--ds-badge-border);
+  }
+
+  .doc-stage-body {
+    background-color: var(--ds-pill-bg);
+  }
+
+  .doc-stage-satellite {
+    background-color: var(--ds-surface);
+    border-color: var(--ds-line);
+    box-shadow: var(--ds-shadow-satellite);
+  }
+
+  .doc-stage-strong {
+    color: var(--ds-text-strong);
+  }
+
+  .doc-stage-muted {
+    color: var(--ds-text-muted);
+  }
+</style>

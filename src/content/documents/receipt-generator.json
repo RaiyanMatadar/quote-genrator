@@ -1,0 +1,178 @@
+{
+  "docType": "receipt",
+  "order": 8,
+  "name": "Receipt",
+  "breadcrumbLabel": "Payment Receipt Generator",
+  "categoryLabel": "Money received",
+  "summary": "Proof of payment confirming that a customer has paid in full or in part, showing payment method, payment date, and settled invoice reference.",
+  "seo": {
+    "title": "Free Payment Receipt Generator | Quote Generator Free",
+    "description": "Issue a clean payment receipt PDF showing amount received, payment method, payment date, and PAID stamp. Free online tool, no account required.",
+    "keywords": "receipt generator, payment receipt maker, rent receipt pdf, proof of payment template, free receipt generator"
+  },
+  "hero": {
+    "eyebrow": "Proof of Payment",
+    "h1": "Free Payment Receipt Generator",
+    "subtitle": "Send a crisp payment receipt confirming the amount received, payment method, payment date, and invoice reference—stamped PAID and ready to save as PDF.",
+    "ctaLabel": "Create Free Receipt"
+  },
+  "whatIs": {
+    "heading": "What is a payment receipt and when should you issue one?",
+    "paragraphs": [
+      "A payment receipt is a written confirmation you give a customer after money changes hands. It proves that the payer settled an invoice, deposit, rent payment, or service fee via cash, card, bank transfer, or instant pay.",
+      "While an invoice asks for payment, a receipt closes the loop for both your records and your customer's expense reports, reimbursements, or tax audits."
+    ],
+    "whenToUse": [
+      "Immediately after a client pays an invoice by bank transfer, check, or cash.",
+      "When a freelancer or contractor receives an upfront booking deposit.",
+      "When a customer needs an expense-report PDF showing a PAID stamp and payment method.",
+      "Recording partial installment payments alongside the remaining balance."
+    ]
+  },
+  "fieldsToInclude": {
+    "heading": "What a clear payment receipt includes",
+    "intro": "Receipt mode swaps out unpaid-bill prompts for payment confirmation fields.",
+    "fields": [
+      {
+        "name": "Receipt Number (REC-) & Settled Invoice Ref #",
+        "description": "Links the receipt directly to the original invoice number so accounting records match cleanly.",
+        "required": true
+      },
+      {
+        "name": "Receipt Date & Payment Date",
+        "description": "Records both the date you issued the receipt and the exact date the funds cleared.",
+        "required": true
+      },
+      {
+        "name": "Issued By (Payee) & Received From (Payer)",
+        "description": "Identifies who received the money and which customer or company made the payment.",
+        "required": true
+      },
+      {
+        "name": "Payment Method",
+        "description": "Records how the payment was made—such as Bank Transfer, Credit Card, Cash, Check, or Instant Pay.",
+        "required": true
+      },
+      {
+        "name": "Items Covered & Total Billed",
+        "description": "Lists the services, goods, or invoice balance covered by the payment, including any taxes.",
+        "required": true
+      },
+      {
+        "name": "Amount Received & Remaining Balance",
+        "description": "Shows the exact payment received and automatically calculates $0.00 remaining (or any balance left on a partial payment).",
+        "required": true
+      }
+    ]
+  },
+  "differences": {
+    "heading": "Receipt vs. invoice vs. credit note",
+    "intro": "Keep your money-in and billing paperwork distinct with the right document type.",
+    "comparisons": [
+      {
+        "otherSlug": "invoice-generator",
+        "otherName": "Invoice",
+        "keyDifference": "An invoice asks a customer to pay; a receipt confirms they already paid and displays the PAID stamp and payment method.",
+        "whenToChooseOther": "Choose an invoice when payment has not been received yet."
+      },
+      {
+        "otherSlug": "credit-note-generator",
+        "otherName": "Credit Note",
+        "keyDifference": "A receipt confirms money received for goods or services; a credit note reduces or refunds part of an earlier invoice.",
+        "whenToChooseOther": "Choose a credit note when you owe the customer a credit or adjustment against a billed invoice."
+      },
+      {
+        "otherSlug": "payment-reminder-generator",
+        "otherName": "Payment Reminder",
+        "keyDifference": "A receipt confirms settlement; a payment reminder follows up on an invoice that is still overdue.",
+        "whenToChooseOther": "Choose a payment reminder when an invoice's due date has passed without payment."
+      }
+    ]
+  },
+  "howToCreate": {
+    "heading": "How to generate a payment receipt PDF",
+    "intro": "Turn any settled bill or new payment into a clean PDF receipt in under a minute.",
+    "steps": [
+      {
+        "title": "Open the editor in Receipt mode",
+        "detail": "Click Create Free Receipt to load REC- numbering, Payment Method, Payment Date, and the PAID stamp—or reopen a saved Invoice draft and switch its type to Receipt."
+      },
+      {
+        "title": "Enter Payee and Payer details",
+        "detail": "Fill in your business info and the customer's name, email, and address."
+      },
+      {
+        "title": "Record payment method, date, and invoice ref",
+        "detail": "Enter the settled invoice number, the date funds were received, and how the customer paid."
+      },
+      {
+        "title": "Verify Amount Received and Remaining Balance",
+        "detail": "Confirm the Amount Received matches the total (or enter a partial installment amount to show remaining balance)."
+      },
+      {
+        "title": "Download and send the PDF receipt",
+        "detail": "Export your high-resolution PDF locally and share it with your client for their records."
+      }
+    ]
+  },
+  "sample": {
+    "caption": "Sample payment receipt confirming bank transfer settlement against invoice INV-2026-038.",
+    "docTitle": "PAYMENT RECEIPT",
+    "docNumber": "REC-2026-319",
+    "stamp": "PAID",
+    "fromName": "Greenleaf Garden & Stone",
+    "fromMeta": "Bristol, UK • accounts@greenleafgarden.example",
+    "toLabel": "Received from",
+    "toName": "Claire Bennett",
+    "toMeta": "Settled Invoice: INV-2026-038",
+    "dates": [
+      { "label": "Receipt Date", "value": "2026-12-08" },
+      { "label": "Payment Date", "value": "2026-12-07" }
+    ],
+    "extraTags": [
+      { "label": "Method", "value": "Bank Transfer" },
+      { "label": "Status", "value": "Paid in Full" }
+    ],
+    "items": [
+      { "description": "Autumn patio stonework & re-pointing", "qty": "1 job", "rate": "£640.00", "amount": "£640.00" },
+      { "description": "Yorkstone mortar & sealer materials", "qty": "1 lot", "rate": "£200.00", "amount": "£200.00" }
+    ],
+    "subtotal": "£840.00",
+    "taxLabel": "Tax (0%)",
+    "taxAmount": "£0.00",
+    "extraTotalLine": { "label": "Amount Received", "value": "£840.00" },
+    "totalLabel": "Remaining Balance",
+    "totalAmount": "£0.00",
+    "footerNote": "Received with thanks. Retain this receipt for accounting records."
+  },
+  "faqs": [
+    {
+      "question": "Can I convert a saved Invoice draft directly into a Receipt?",
+      "answer": "Yes. Open your saved invoice from History and switch the document type to Receipt. Your line items carry over and Amount Paid defaults to the full total so the balance shows zero."
+    },
+    {
+      "question": "Can I record a partial payment on a receipt?",
+      "answer": "Yes. Set Amount Received to the installment paid, and the receipt clearly shows both Amount Received and the Remaining Balance still open."
+    },
+    {
+      "question": "What payment methods can I list?",
+      "answer": "You can enter any payment method—such as Bank Transfer, Card, Cash, Check, ACH, UPI, or PayPal—in the Payment Method field."
+    },
+    {
+      "question": "Does the receipt hide bank payment instructions?",
+      "answer": "Yes. Receipt mode hides payment-request bank instructions by default so the PDF reads purely as proof of completed payment."
+    }
+  ],
+  "relatedSlugs": [
+    "invoice-generator",
+    "tax-invoice-generator",
+    "credit-note-generator",
+    "payment-reminder-generator"
+  ],
+  "softwareFeatures": [
+    "Dedicated PAYMENT RECEIPT layout with REC- prefix and PAID stamp",
+    "Payment Method, Payment Date, and Settled Invoice # fields",
+    "Automatic Remaining Balance calculation for full or partial payments",
+    "One-click conversion from any saved Invoice draft"
+  ]
+}

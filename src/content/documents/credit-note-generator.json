@@ -1,0 +1,172 @@
+{
+  "docType": "credit-note",
+  "order": 10,
+  "name": "Credit Note",
+  "breadcrumbLabel": "Credit Note Generator",
+  "categoryLabel": "Corrections",
+  "summary": "An adjustment document reducing or crediting part of a previously issued invoice due to returned goods, discounts, or billing errors.",
+  "seo": {
+    "title": "Free Credit Note Generator Online | Quote Generator Free",
+    "description": "Generate a credit note PDF linked to an original invoice for returns, discounts, or billing fixes. Free online with instant browser PDF export.",
+    "keywords": "credit note generator, credit memo pdf, invoice credit note template, refund adjustment note"
+  },
+  "hero": {
+    "eyebrow": "Billing Adjustments",
+    "h1": "Free Credit Note Generator",
+    "subtitle": "Issue a clear credit note (credit memo) referencing the original invoice number and adjustment reason to fix overcharges, apply post-sale discounts, or credit returned goods.",
+    "ctaLabel": "Create Credit Note"
+  },
+  "whatIs": {
+    "heading": "What is a credit note and why shouldn't you just delete an invoice?",
+    "paragraphs": [
+      "A credit note—also called a credit memo—is a formal adjustment document issued by a seller to reduce the amount a buyer owes on an earlier invoice. Once an invoice has been sent or recorded in accounting, deleting or editing the old PDF breaks audit trails and leaves mismatched invoice numbers.",
+      "Instead, issuing a numbered credit note tied to the original invoice number cleanly documents returned items, cancelled line items, post-invoice discounts, or tax corrections for both your books and your client's accounts payable team."
+    ],
+    "whenToUse": [
+      "A customer returns damaged, unused, or excess goods after an invoice was issued.",
+      "You accidentally overbilled hours, quantities, or unit rates on an earlier invoice.",
+      "You agree to a goodwill discount or partial refund after sending the original bill.",
+      "Cancelling an invoice that was issued in error while keeping sequential invoice numbers intact."
+    ]
+  },
+  "fieldsToInclude": {
+    "heading": "Essential fields on a credit note",
+    "intro": "Credit Note mode focuses on traceability back to the original invoice and exact credit totals.",
+    "fields": [
+      {
+        "name": "Credit Note Number (CN-) & Original Invoice #",
+        "description": "Assigns a unique CN- reference while explicitly citing the original invoice number being credited.",
+        "required": true
+      },
+      {
+        "name": "Credit Date & Apply / Valid Until Date",
+        "description": "Records when the credit note was issued and any deadline if it can be applied to future invoices.",
+        "required": true
+      },
+      {
+        "name": "Adjustment Reason",
+        "description": "Short explanation—such as Returned goods, Billing rate correction, or Post-sale discount—so finance teams approve it quickly.",
+        "required": true
+      },
+      {
+        "name": "Credited Line Items & Tax Adjustment",
+        "description": "Lists only the credited items or differences along with proportional tax reductions.",
+        "required": true
+      },
+      {
+        "name": "Total Credit Issued",
+        "description": "Clearly summarizes the total credit value (and refund/remaining credit wording) so there is no ambiguity.",
+        "required": true
+      }
+    ]
+  },
+  "differences": {
+    "heading": "Credit note vs. invoice vs. receipt",
+    "intro": "Each document handles a different direction of money or adjustment.",
+    "comparisons": [
+      {
+        "otherSlug": "invoice-generator",
+        "otherName": "Invoice",
+        "keyDifference": "An invoice adds a charge the buyer owes; a credit note reduces or cancels part of an earlier invoice.",
+        "whenToChooseOther": "Choose an invoice when billing for new goods or services."
+      },
+      {
+        "otherSlug": "receipt-generator",
+        "otherName": "Receipt",
+        "keyDifference": "A receipt proves a customer paid money to you; a credit note records a credit or reduction owed back to the customer.",
+        "whenToChooseOther": "Choose a receipt when confirming a payment you received."
+      },
+      {
+        "otherSlug": "payment-reminder-generator",
+        "otherName": "Payment Reminder",
+        "keyDifference": "A credit note lowers an invoice balance; a payment reminder asks for payment on an overdue unpaid balance.",
+        "whenToChooseOther": "Choose a payment reminder when the original invoice amount is still owed and past due."
+      }
+    ]
+  },
+  "howToCreate": {
+    "heading": "How to issue a credit note PDF",
+    "intro": "Create an audit-friendly credit memo referencing your original invoice in five steps.",
+    "steps": [
+      {
+        "title": "Select Credit Note mode",
+        "detail": "Click Create Credit Note above to load CN- numbering, the CREDIT ADJUSTMENT stamp, and Original Invoice # fields."
+      },
+      {
+        "title": "Reference the Original Invoice # and reason",
+        "detail": "Enter the original invoice number and write a clear adjustment reason (for example, returned cables or overbilled hours)."
+      },
+      {
+        "title": "Confirm issuer and client details",
+        "detail": "Keep your company name, tax ID, and client billing details matching the original invoice."
+      },
+      {
+        "title": "Enter the credited items and tax",
+        "detail": "Add the returned items or credit amount and ensure taxes match the original invoice's tax treatment."
+      },
+      {
+        "title": "Download the Credit Note PDF",
+        "detail": "Review Total Credit Issued on the preview and download your PDF to send to the client."
+      }
+    ]
+  },
+  "sample": {
+    "caption": "Sample credit note reversing returned hardware and a late-delivery allowance against invoice INV-2026-011.",
+    "docTitle": "CREDIT NOTE",
+    "docNumber": "CN-2026-042",
+    "stamp": "CREDIT ADJUSTMENT",
+    "fromName": "Voltline Electrical Supply",
+    "fromMeta": "Manchester, UK • VAT GB 812 3309 11",
+    "toLabel": "Credit for",
+    "toName": "Harborline Logistics Ltd.",
+    "toMeta": "Original Invoice: INV-2026-011",
+    "dates": [
+      { "label": "Credit Date", "value": "2026-12-10" },
+      { "label": "Apply Until", "value": "2027-03-10" }
+    ],
+    "extraTags": [
+      { "label": "Orig. Invoice", "value": "INV-2026-011" },
+      { "label": "Reason", "value": "Returned stock" }
+    ],
+    "items": [
+      { "description": "Returned unused armored cables (6 pcs)", "qty": "6 pcs", "rate": "£50.00", "amount": "-£300.00" },
+      { "description": "Late-delivery goodwill credit", "qty": "1", "rate": "£50.00", "amount": "-£50.00" }
+    ],
+    "subtotal": "-£350.00",
+    "taxLabel": "UK VAT Adjustment (20%)",
+    "taxAmount": "-£70.00",
+    "totalLabel": "Total Credit Issued",
+    "totalAmount": "-£420.00",
+    "footerNote": "Apply toward INV-2026-011 open balance or future billing."
+  },
+  "faqs": [
+    {
+      "question": "Can I convert an existing saved Invoice draft into a Credit Note?",
+      "answer": "Yes. Open the saved invoice from your browser History, switch the document type to Credit Note, add the Original Invoice # and Adjustment Reason, and adjust the line items to what is being credited."
+    },
+    {
+      "question": "What is the difference between a credit note and a refund?",
+      "answer": "A credit note is the accounting document that reduces the billed amount on an invoice—either lowering an unpaid balance or documenting a cash/card refund back to the client."
+    },
+    {
+      "question": "Does Credit Note mode adjust tax totals too?",
+      "answer": "Yes. Any taxable line items on the credit note recalculate tax totals proportionally using the selected tax settings."
+    },
+    {
+      "question": "Can I state why the credit note was issued?",
+      "answer": "Yes. Credit Note mode includes a dedicated Adjustment Reason field that displays clearly on the document."
+    }
+  ],
+  "relatedSlugs": [
+    "invoice-generator",
+    "tax-invoice-generator",
+    "receipt-generator",
+    "payment-reminder-generator"
+  ],
+  "softwareFeatures": [
+    "Dedicated CREDIT NOTE header, CN- prefix, and CREDIT ADJUSTMENT stamp",
+    "Original Invoice # and Adjustment Reason tracking fields",
+    "Automatic tax and credit total calculation",
+    "Instant conversion from saved Invoice drafts in browser storage"
+  ]
+}

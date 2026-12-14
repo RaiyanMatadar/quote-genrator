@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://quotegeneratorfree.com/sitemap.xml

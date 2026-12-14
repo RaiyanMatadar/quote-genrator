@@ -48,7 +48,15 @@ function focusValidationIssue(issue: PdfValidationIssue): void {
   el.focus({ preventScroll: true });
 }
 
-export const QuoteApp: React.FC = () => {
+export interface QuoteAppProps {
+  initialDocumentType?: DocumentType;
+  navigateOnTypeSwitch?: boolean;
+}
+
+export const QuoteApp: React.FC<QuoteAppProps> = ({
+  initialDocumentType,
+  navigateOnTypeSwitch = false,
+}) => {
   const {
     quote,
     countryProfile,
@@ -80,7 +88,7 @@ export const QuoteApp: React.FC = () => {
     restoreDraft,
     deleteDraft,
     recordPdfDownloaded,
-  } = useQuoteDocument();
+  } = useQuoteDocument({ initialDocumentType, navigateOnTypeSwitch });
 
   const [activeTab, setActiveTab] = useState<'editor' | 'preview'>('editor');
   const [isFullViewerOpen, setIsFullViewerOpen] = useState<boolean>(false);

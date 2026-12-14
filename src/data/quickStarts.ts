@@ -36,13 +36,13 @@ export const DOC_TYPE_TINTS: Record<QuickStartDocType, { bg: string; border: str
   'credit-note': { bg: 'var(--tint-credit-bg)', border: 'var(--tint-credit-border)' },
 };
 
-export const GENERATOR_FALLBACK_HREF = '/#editor';
+export const GENERATOR_FALLBACK_HREF = '/documents/';
 
 /**
  * Single switchable constant for the "My Documents" destination.
  * Update `MY_DOCUMENTS_HREF` (e.g. to '/my-documents/') once the dedicated page exists.
  */
-export const MY_DOCUMENTS_HREF = '/#editor';
+export const MY_DOCUMENTS_HREF = '/documents/';
 
 export function resolveQuickStartHref(
   item: Pick<QuickStartItem, 'href' | 'routeReady' | 'documentType'>
@@ -65,7 +65,7 @@ export const QUICK_STARTS: QuickStartItem[] = [
     iconPaths:
       '<path stroke-linecap="round" stroke-linejoin="round" d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8" /><line stroke-linecap="round" x1="8" y1="13" x2="16" y2="13" /><line stroke-linecap="round" x1="8" y1="17" x2="13" y2="17" />',
     href: '/invoice-generator/',
-    routeReady: false,
+    routeReady: true,
   },
   {
     id: 'quote',
@@ -76,7 +76,7 @@ export const QUICK_STARTS: QuickStartItem[] = [
     iconPaths:
       '<path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /><line stroke-linecap="round" x1="8" y1="9" x2="16" y2="9" /><line stroke-linecap="round" x1="8" y1="13" x2="12" y2="13" />',
     href: '/quote-generator/',
-    routeReady: false,
+    routeReady: true,
   },
   {
     id: 'estimate',
@@ -87,7 +87,7 @@ export const QUICK_STARTS: QuickStartItem[] = [
     iconPaths:
       '<rect x="4" y="2" width="16" height="20" rx="2" stroke-linecap="round" stroke-linejoin="round" /><line stroke-linecap="round" x1="8" y1="6" x2="16" y2="6" /><line stroke-linecap="round" x1="8" y1="11" x2="10" y2="11" /><line stroke-linecap="round" x1="14" y1="11" x2="16" y2="11" /><line stroke-linecap="round" x1="8" y1="15" x2="10" y2="15" /><line stroke-linecap="round" x1="14" y1="15" x2="16" y2="15" />',
     href: '/estimate-generator/',
-    routeReady: false,
+    routeReady: true,
   },
   {
     id: 'receipt',
@@ -98,7 +98,7 @@ export const QUICK_STARTS: QuickStartItem[] = [
     iconPaths:
       '<path stroke-linecap="round" stroke-linejoin="round" d="M4 3h16v18l-2.5-1.5L15 21l-3-1.5L9 21l-2.5-1.5L4 21V3z" /><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 11.5l2.2 2.2 4.8-4.8" />',
     href: '/receipt-generator/',
-    routeReady: false,
+    routeReady: true,
   },
   {
     id: 'purchase-order',
@@ -109,7 +109,7 @@ export const QUICK_STARTS: QuickStartItem[] = [
     iconPaths:
       '<path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><line stroke-linecap="round" x1="3" y1="6" x2="21" y2="6" /><path stroke-linecap="round" stroke-linejoin="round" d="M16 10a4 4 0 0 1-8 0" />',
     href: '/purchase-order-generator/',
-    routeReady: false,
+    routeReady: true,
   },
   {
     id: 'credit-note',
@@ -120,6 +120,6 @@ export const QUICK_STARTS: QuickStartItem[] = [
     iconPaths:
       '<path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 3-6.7L3 8" /><polyline stroke-linecap="round" stroke-linejoin="round" points="3 3 3 8 8 8" /><line stroke-linecap="round" x1="9" y1="12" x2="15" y2="12" />',
     href: '/credit-note-generator/',
-    routeReady: false,
+    routeReady: true,
   },
 ];

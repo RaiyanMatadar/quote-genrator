@@ -1,0 +1,182 @@
+{
+  "docType": "quote",
+  "order": 2,
+  "name": "Quote",
+  "breadcrumbLabel": "Quote Generator",
+  "categoryLabel": "Quotes and estimates",
+  "summary": "A firm, fixed-price offer sent before work starts so clients can review the scope and approve the exact cost.",
+  "seo": {
+    "title": "Free Quote Generator – Online PDF | Quote Generator Free",
+    "description": "Build a firm, fixed-price PDF quote online with valid-until dates, item totals, and client signature lines. Free to use with no account needed.",
+    "keywords": "free quote generator, price quote maker, contractor quote template, pdf quote generator, fixed price quote"
+  },
+  "hero": {
+    "eyebrow": "Pre-Work Pricing",
+    "h1": "Free Online Quote Generator",
+    "subtitle": "Send a clear, fixed-price quote with an expiration date, itemized deliverables, and an optional client sign-off block so projects start without misunderstandings.",
+    "ctaLabel": "Create Free Quote"
+  },
+  "whatIs": {
+    "heading": "What is a quote and when should you send one?",
+    "paragraphs": [
+      "A quote is a firm price offer you send to a prospective client after you understand the exact scope of work, materials, and timeline. Once the customer accepts or signs the quote, you are both aligned on the deliverables and total price.",
+      "Sending a structured PDF quote looks far more trustworthy than typing numbers into a text message or email body, and it gives you a clean reference when converting the job into a final invoice later."
+    ],
+    "whenToUse": [
+      "Before starting a fixed-scope trade, repair, design, or development project.",
+      "When a client asks for a firm price they can present to a partner or manager for approval.",
+      "When you want a Valid Until deadline so material or labor rates do not stay open indefinitely.",
+      "Whenever you want a written signature or acceptance notice before booking dates."
+    ]
+  },
+  "fieldsToInclude": {
+    "heading": "What to include on a client-ready quote",
+    "intro": "The Quote layout strips away payment-due clutter and focuses on scope, valid-until dates, and clear approval.",
+    "fields": [
+      {
+        "name": "Quote Number (QUO-) & Project Ref",
+        "description": "A distinct reference code so you and the client can track revisions and match future invoices.",
+        "required": true
+      },
+      {
+        "name": "Quote Date & Valid Until Date",
+        "description": "Sets a clear window (often 14 or 30 days) during which your quoted prices remain locked.",
+        "required": true
+      },
+      {
+        "name": "Prepared For & Business Info",
+        "description": "Your company details and logo at the top, paired with the client's name, address, and contact email.",
+        "required": true
+      },
+      {
+        "name": "Scope & Line-Item Pricing",
+        "description": "Each task, product, quantity, unit, and agreed price broken down so there are no surprises.",
+        "required": true
+      },
+      {
+        "name": "Taxes & Discounts",
+        "description": "Transparent tax lines and any promotional or bundle discount applied to the subtotal.",
+        "required": false
+      },
+      {
+        "name": "Terms & Client Signature",
+        "description": "Deposit terms, exclusions for out-of-scope changes, and a drawn or typed signature line for approval.",
+        "required": false
+      }
+    ]
+  },
+  "differences": {
+    "heading": "Quote vs. estimate vs. quotation",
+    "intro": "Clients often use these words interchangeably, but choosing the right label sets clearer expectations.",
+    "comparisons": [
+      {
+        "otherSlug": "estimate-generator",
+        "otherName": "Estimate",
+        "keyDifference": "A quote commits to a firm price for a known scope; an estimate gives an approximate range before exact hours or materials are confirmed.",
+        "whenToChooseOther": "Choose an estimate during early discovery or before an on-site inspection."
+      },
+      {
+        "otherSlug": "quotation-generator",
+        "otherName": "Quotation",
+        "keyDifference": "A quote is concise and conversational for everyday service jobs; a quotation uses formal tender language and itemized SKU pricing.",
+        "whenToChooseOther": "Choose a quotation for formal procurement requests, RFQs, or corporate tenders."
+      },
+      {
+        "otherSlug": "invoice-generator",
+        "otherName": "Invoice",
+        "keyDifference": "A quote asks the client to approve a price before work begins; an invoice requests payment after work is done.",
+        "whenToChooseOther": "Choose an invoice once the quoted work has been approved and delivered."
+      }
+    ]
+  },
+  "howToCreate": {
+    "heading": "How to build a quote PDF in minutes",
+    "intro": "Turn your project scope into a polished quote PDF without leaving your browser.",
+    "steps": [
+      {
+        "title": "Launch the editor in Quote mode",
+        "detail": "Select Create Free Quote to load the QUO- number prefix, Valid Until date, and FIRM QUOTE stamp."
+      },
+      {
+        "title": "Set your currency and tax preferences",
+        "detail": "Choose your country preset and currency so tax rates and formatting match your client's region."
+      },
+      {
+        "title": "Describe the deliverables and unit rates",
+        "detail": "Add as many line items as needed with quantities, units (hours, days, sq ft, items), and clear descriptions."
+      },
+      {
+        "title": "Add terms and signature approval",
+        "detail": "Customize validity terms (such as 30 days) and enable the signature block if you want written client sign-off."
+      },
+      {
+        "title": "Download PDF or switch to Invoice later",
+        "detail": "Export your quote as a PDF and save it in browser drafts so you can convert the same draft to an invoice when the job finishes."
+      }
+    ]
+  },
+  "sample": {
+    "caption": "Sample fixed-price quote for a commercial clinic painting job, showing Valid Until date and clear scope lines.",
+    "docTitle": "QUOTE",
+    "docNumber": "QUO-2026-031",
+    "stamp": "FIRM QUOTE",
+    "fromName": "Alder & Brush Decorating",
+    "fromMeta": "Portland, OR • estimates@alderbrush.example",
+    "toLabel": "Prepared for",
+    "toName": "Oakridge Dental Clinic",
+    "toMeta": "Suite 200 • Ref: Waiting Room Refresh",
+    "dates": [
+      { "label": "Quote Date", "value": "2026-12-03" },
+      { "label": "Valid Until", "value": "2027-01-02" }
+    ],
+    "extraTags": [
+      { "label": "Scope", "value": "Fixed Price" },
+      { "label": "Currency", "value": "USD" }
+    ],
+    "items": [
+      { "description": "Wall prep, patching & two-coat matte finish", "qty": "1 job", "rate": "$1,250.00", "amount": "$1,250.00" },
+      { "description": "Zero-VOC washable commercial paint (4 gal)", "qty": "4 gal", "rate": "$60.00", "amount": "$240.00" },
+      { "description": "Trim, baseboards & weekend scheduling", "qty": "1", "rate": "$210.00", "amount": "$210.00" }
+    ],
+    "subtotal": "$1,700.00",
+    "taxLabel": "Materials Tax (0%)",
+    "taxAmount": "$0.00",
+    "totalLabel": "Quoted Price",
+    "totalAmount": "$1,700.00",
+    "footerNote": "Valid for 30 days. Reply or sign to schedule work."
+  },
+  "faqs": [
+    {
+      "question": "Can I convert my saved quote into an invoice once the client says yes?",
+      "answer": "Yes. Your drafts stay saved in your browser. Reopen the saved quote in the editor and switch the document type to Invoice—your client details, line items, and taxes carry straight over."
+    },
+    {
+      "question": "Should I show payment bank details on a quote?",
+      "answer": "Usually no, which is why our Quote mode hides payment instructions by default so clients do not confuse a quote with a bill. If you require an upfront deposit, you can note it in the Terms box."
+    },
+    {
+      "question": "How long should a quote remain valid?",
+      "answer": "Thirty days is common for service work, while 7 to 14 days works better when material or hardware prices change quickly. You can set any Valid Until date in the editor."
+    },
+    {
+      "question": "Can I include a signature line for the client to approve?",
+      "answer": "Yes. Enable the signature block to include an acceptance declaration and either draw or type a signature, or leave a blank signed-date line for the client."
+    },
+    {
+      "question": "Are quotes legally binding?",
+      "answer": "Whether a quote creates a binding agreement depends on your local laws and wording. Always review your terms and consult a legal advisor if you need contract-grade wording."
+    }
+  ],
+  "relatedSlugs": [
+    "estimate-generator",
+    "quotation-generator",
+    "invoice-generator",
+    "proforma-invoice-generator"
+  ],
+  "softwareFeatures": [
+    "Dedicated Quote mode with QUO- prefix and Valid Until date",
+    "Client acceptance declaration and signature block",
+    "One-click conversion from saved Quote draft to Invoice",
+    "5 clean PDF templates with custom logo and accent color"
+  ]
+}

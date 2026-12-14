@@ -1,0 +1,173 @@
+{
+  "docType": "payment-reminder",
+  "order": 11,
+  "name": "Payment Reminder",
+  "breadcrumbLabel": "Payment Reminder Generator",
+  "categoryLabel": "Corrections",
+  "summary": "A polite, structured follow-up statement reminding a client about an overdue invoice, days past due, optional late fee, and payment instructions.",
+  "seo": {
+    "title": "Free Payment Reminder Generator | Quote Generator Free",
+    "description": "Send a polite payment reminder PDF referencing the overdue invoice, days past due, and payment instructions. Free online with no sign-up.",
+    "keywords": "payment reminder generator, overdue invoice reminder, late payment notice pdf, past due statement"
+  },
+  "hero": {
+    "eyebrow": "Overdue Follow-Up",
+    "h1": "Free Payment Reminder Generator",
+    "subtitle": "Follow up professionally on an unpaid invoice with a clean statement showing the overdue invoice number, days past due, any partial payments, and direct payment details.",
+    "ctaLabel": "Create Payment Reminder"
+  },
+  "whatIs": {
+    "heading": "What is a payment reminder and when should you send one?",
+    "paragraphs": [
+      "A payment reminder is a polite follow-up notice sent after an invoice's due date has passed without full payment. Most late payments happen because an invoice got buried in an inbox or missed a weekly payment run—not because a client refuses to pay.",
+      "Attaching a crisp Payment Reminder PDF with the original invoice number, original due date, amount paid so far, and bank or payment link details makes it effortless for the client's accounts team to settle right away."
+    ],
+    "whenToUse": [
+      "A few days after an invoice due date passes (a gentle first nudge).",
+      "14 to 30 days past due when an accounts payable team asks for a current statement of open balance.",
+      "Following up on a partially paid invoice to confirm the remaining Amount Overdue.",
+      "Applying an agreed late fee after prior reminders went unanswered."
+    ]
+  },
+  "fieldsToInclude": {
+    "heading": "What to include in an effective payment reminder",
+    "intro": "Payment Reminder mode surfaces overdue tracking and payment details while keeping the tone courteous.",
+    "fields": [
+      {
+        "name": "Reminder Number (REM-) & Overdue Invoice #",
+        "description": "Tracks your follow-up sequence while linking directly to the overdue invoice number.",
+        "required": true
+      },
+      {
+        "name": "Reminder Date, Original Due Date & Days Overdue",
+        "description": "Shows when the reminder was sent, when payment was originally due, and how many days past due it is.",
+        "required": true
+      },
+      {
+        "name": "Overdue Note / Reason",
+        "description": "Space for a polite message—such as 'Friendly nudge regarding invoice INV-007; disregard if payment is already in transit.'",
+        "required": false
+      },
+      {
+        "name": "Invoice Total, Paid So Far & Amount Overdue",
+        "description": "Summarizes the original billed items, any partial payments already received, optional late fee, and the exact open balance.",
+        "required": true
+      },
+      {
+        "name": "Payment Instructions",
+        "description": "Repeats your bank transfer, routing, instant pay, or payment link details so the client doesn't have to hunt for the original email.",
+        "required": true
+      }
+    ]
+  },
+  "differences": {
+    "heading": "Payment reminder vs. invoice vs. receipt",
+    "intro": "Choose the document that matches the invoice's current payment state.",
+    "comparisons": [
+      {
+        "otherSlug": "invoice-generator",
+        "otherName": "Invoice",
+        "keyDifference": "An invoice is the initial bill with a future due date; a payment reminder follows up after that due date has passed.",
+        "whenToChooseOther": "Choose an invoice when billing for newly completed work."
+      },
+      {
+        "otherSlug": "credit-note-generator",
+        "otherName": "Credit Note",
+        "keyDifference": "A payment reminder asks for money still overdue; a credit note reduces what the client owes.",
+        "whenToChooseOther": "Choose a credit note if the client hasn't paid because part of the invoice needs to be credited or corrected."
+      },
+      {
+        "otherSlug": "receipt-generator",
+        "otherName": "Receipt",
+        "keyDifference": "A payment reminder chases an unpaid balance; a receipt confirms the client has paid.",
+        "whenToChooseOther": "Choose a receipt as soon as the overdue balance arrives."
+      }
+    ]
+  },
+  "howToCreate": {
+    "heading": "How to create a payment reminder PDF",
+    "intro": "Turn any overdue invoice into a polite, actionable reminder PDF in seconds.",
+    "steps": [
+      {
+        "title": "Open Payment Reminder mode",
+        "detail": "Click Create Payment Reminder—or reopen an existing Invoice draft from History and switch its document type to Payment Reminder."
+      },
+      {
+        "title": "Enter Overdue Invoice #, Original Due Date, and Days Overdue",
+        "detail": "Link the unpaid invoice reference so the client's accounting team can locate the original bill instantly."
+      },
+      {
+        "title": "Add an optional late fee or partial payment",
+        "detail": "Record any Paid So Far amount or contractual late fee so Amount Overdue is 100% accurate."
+      },
+      {
+        "title": "Include direct payment instructions",
+        "detail": "Add your bank details, routing code, or payment link right on the reminder so they can pay immediately."
+      },
+      {
+        "title": "Download PDF and send politely",
+        "detail": "Export your GENTLE REMINDER PDF locally and attach it to a short, courteous follow-up email."
+      }
+    ]
+  },
+  "sample": {
+    "caption": "Sample polite payment reminder referencing overdue invoice INV-2026-007 (7 days past due).",
+    "docTitle": "PAYMENT REMINDER",
+    "docNumber": "REM-2026-014",
+    "stamp": "GENTLE REMINDER",
+    "fromName": "Cairn Bookkeeping Studio",
+    "fromMeta": "Dublin, IE • billing@cairnstudio.example",
+    "toLabel": "Reminder for",
+    "toName": "Westbrook Carpentry Ltd.",
+    "toMeta": "Overdue Invoice: INV-2026-007",
+    "dates": [
+      { "label": "Reminder Date", "value": "2026-12-14" },
+      { "label": "Original Due Date", "value": "2026-12-07" }
+    ],
+    "extraTags": [
+      { "label": "Overdue", "value": "7 days" },
+      { "label": "Status", "value": "Open Balance" }
+    ],
+    "items": [
+      { "description": "Invoice INV-2026-007 — Monthly site payroll & bookkeeping", "qty": "1", "rate": "€950.00", "amount": "€950.00" },
+      { "description": "Invoice INV-2026-007 — VAT return filing & reconciliation", "qty": "1", "rate": "€250.00", "amount": "€250.00" }
+    ],
+    "subtotal": "€1,200.00",
+    "taxLabel": "Late Fee Applied",
+    "taxAmount": "€0.00",
+    "extraTotalLine": { "label": "Paid So Far", "value": "€0.00" },
+    "totalLabel": "Amount Overdue",
+    "totalAmount": "€1,200.00",
+    "footerNote": "Disregard if already paid. Please quote INV-2026-007 on transfer."
+  },
+  "faqs": [
+    {
+      "question": "Can I convert a saved overdue Invoice directly into a Payment Reminder?",
+      "answer": "Yes. Open the unpaid invoice from History in the editor and switch the document type to Payment Reminder. Line items, client details, and payment instructions carry over automatically."
+    },
+    {
+      "question": "Does Payment Reminder mode let me show Days Overdue and a Late Fee?",
+      "answer": "Yes. You can enter the Overdue Invoice #, Original Due Date, Days Overdue, and an optional Late Fee amount."
+    },
+    {
+      "question": "What if the client already paid part of the invoice?",
+      "answer": "Enter the amount already received under Paid So Far, and the summary highlights the exact Amount Overdue remaining."
+    },
+    {
+      "question": "Does this tool send reminder emails automatically?",
+      "answer": "No. Quote Generator Free runs entirely in your browser without accounts or email servers—you download the PDF and send it from your own email client."
+    }
+  ],
+  "relatedSlugs": [
+    "invoice-generator",
+    "receipt-generator",
+    "credit-note-generator",
+    "tax-invoice-generator"
+  ],
+  "softwareFeatures": [
+    "Dedicated PAYMENT REMINDER header, REM- prefix, and GENTLE REMINDER stamp",
+    "Overdue Invoice #, Original Due Date, and Days Overdue fields",
+    "Paid So Far, optional Late Fee, and Amount Overdue breakdown",
+    "Repeats payment instructions directly on the follow-up PDF"
+  ]
+}

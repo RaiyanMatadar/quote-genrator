@@ -1,0 +1,178 @@
+{
+  "docType": "proforma-invoice",
+  "order": 6,
+  "name": "Proforma Invoice",
+  "breadcrumbLabel": "Proforma Invoice Generator",
+  "categoryLabel": "Invoices",
+  "summary": "A preliminary, non-tax invoice sent before work or shipment begins so the buyer can approve totals and arrange an advance deposit.",
+  "seo": {
+    "title": "Free Proforma Invoice Generator | Quote Generator Free",
+    "description": "Send a preliminary proforma invoice PDF before delivery or work starts, with deposit and balance lines. Free online with instant PDF download.",
+    "keywords": "proforma invoice generator, proforma invoice template pdf, advance deposit invoice, pre-shipment proforma"
+  },
+  "hero": {
+    "eyebrow": "Pre-Supply & Deposits",
+    "h1": "Free Proforma Invoice Generator",
+    "subtitle": "Issue a clear preliminary proforma invoice showing agreed items, advance deposit, and balance on delivery—explicitly marked as a non-tax preliminary statement.",
+    "ctaLabel": "Create Free Proforma"
+  },
+  "whatIs": {
+    "heading": "What is a proforma invoice and why do buyers request one?",
+    "paragraphs": [
+      "A proforma invoice is a preliminary bill issued after a buyer commits to an order, but before goods are shipped or work is delivered. Unlike a final tax invoice, it is not recorded as accounts receivable or used to claim input tax credits—it acts as a good-faith payment request for an advance deposit, letter of credit, or internal finance sign-off.",
+      "Once the goods ship or the service is completed, the seller issues a final Invoice or Tax Invoice. Our Proforma mode includes a clear PROFORMA stamp and built-in disclaimer stating it is not a tax invoice."
+    ],
+    "whenToUse": [
+      "Requesting an upfront deposit or milestone advance before manufacturing or custom work begins.",
+      "Giving a buyer's finance team an invoice-formatted document to wire advance funds.",
+      "Helping international buyers open a letter of credit or obtain import financing before dispatch.",
+      "Summarizing final agreed quantities and shipping charges right before fulfillment."
+    ]
+  },
+  "fieldsToInclude": {
+    "heading": "What goes on a proforma invoice",
+    "intro": "Our Proforma Invoice preset separates preliminary billing clearly from final tax documents.",
+    "fields": [
+      {
+        "name": "PROFORMA INVOICE Title & PRO- Number",
+        "description": "Clearly labels the document as PROFORMA with a distinct PRO- sequence so accounting teams do not double-book it.",
+        "required": true
+      },
+      {
+        "name": "Issue Date, Valid Until & Contract / P.O. #",
+        "description": "Records when the proforma was issued, when it expires, and the buyer's purchase order or contract reference.",
+        "required": true
+      },
+      {
+        "name": "Seller / Exporter & Buyer Details",
+        "description": "Full company names, addresses, and optional shipping destination.",
+        "required": true
+      },
+      {
+        "name": "Agreed Goods or Deliverables",
+        "description": "Exact item descriptions, quantities, units, and agreed unit prices.",
+        "required": true
+      },
+      {
+        "name": "Advance Deposit & Balance on Delivery",
+        "description": "Shows the total proforma value, any advance deposit requested or received, and the remaining balance due upon delivery.",
+        "required": false
+      },
+      {
+        "name": "Payment Instructions & Non-Tax Disclaimer",
+        "description": "Bank transfer details for the deposit alongside a clear notice that a final tax invoice will follow upon dispatch.",
+        "required": true
+      }
+    ]
+  },
+  "differences": {
+    "heading": "Proforma invoice vs. quotation vs. commercial invoice",
+    "intro": "Each pre-delivery document sits at a distinct stage of the order lifecycle.",
+    "comparisons": [
+      {
+        "otherSlug": "quotation-generator",
+        "otherName": "Quotation",
+        "keyDifference": "A quotation proposes prices while the buyer is still deciding; a proforma invoice confirms an agreed order before shipment or deposit.",
+        "whenToChooseOther": "Choose a quotation when the buyer is comparing bids and has not confirmed the order yet."
+      },
+      {
+        "otherSlug": "commercial-invoice-generator",
+        "otherName": "Commercial Invoice",
+        "keyDifference": "A proforma invoice is preliminary before shipping; a commercial invoice travels with the actual international shipment for customs clearance.",
+        "whenToChooseOther": "Choose a commercial invoice once goods are packed and ready to clear export/import customs with HS codes and Incoterms."
+      },
+      {
+        "otherSlug": "tax-invoice-generator",
+        "otherName": "Tax Invoice",
+        "keyDifference": "A proforma invoice is explicitly not a tax invoice; a tax invoice creates the official tax point for VAT/GST reporting.",
+        "whenToChooseOther": "Choose a tax invoice once goods are supplied or payment triggers final tax reporting."
+      }
+    ]
+  },
+  "howToCreate": {
+    "heading": "How to create a proforma invoice online",
+    "intro": "Prepare a proforma PDF ready for advance payment approval in minutes.",
+    "steps": [
+      {
+        "title": "Select Proforma Invoice mode",
+        "detail": "Click Create Free Proforma above to load PRO- numbering, the PROFORMA stamp, and the non-tax-invoice disclaimer."
+      },
+      {
+        "title": "Enter buyer, seller, and P.O. details",
+        "detail": "Add your company logo and contact info, the buyer's details, and the buyer's Contract or P.O. #."
+      },
+      {
+        "title": "Add line items, shipping, and taxes",
+        "detail": "Enter agreed items, unit prices, shipping charges, and projected taxes."
+      },
+      {
+        "title": "Record advance deposit & bank info",
+        "detail": "Use Advance Deposit if part is paid or note the deposit schedule in Terms, and include bank routing or IBAN/SWIFT details."
+      },
+      {
+        "title": "Download PDF and convert later",
+        "detail": "Export your Proforma PDF immediately, and reopen your browser draft later to switch it into a final Invoice or Commercial Invoice."
+      }
+    ]
+  },
+  "sample": {
+    "caption": "Sample proforma invoice for custom joinery work showing a 40% advance deposit and balance on delivery.",
+    "docTitle": "PROFORMA INVOICE",
+    "docNumber": "PRO-2026-008",
+    "stamp": "PROFORMA",
+    "fromName": "Timbercraft Millwork Co.",
+    "fromMeta": "Vancouver, BC • orders@timbercraft.example",
+    "toLabel": "Prepared for",
+    "toName": "Cedar & Pine Builders",
+    "toMeta": "Calgary, AB • Contract #CP-410",
+    "dates": [
+      { "label": "Issue Date", "value": "2026-12-06" },
+      { "label": "Valid Until", "value": "2026-12-20" }
+    ],
+    "extraTags": [
+      { "label": "Notice", "value": "Not a Tax Invoice" },
+      { "label": "Currency", "value": "CAD" }
+    ],
+    "items": [
+      { "description": "Custom white-oak shelving units (12 pcs)", "qty": "12 pcs", "rate": "CA$200.00", "amount": "CA$2,400.00" },
+      { "description": "Protective crating & scheduled site delivery", "qty": "1", "rate": "CA$300.00", "amount": "CA$300.00" }
+    ],
+    "subtotal": "CA$2,700.00",
+    "taxLabel": "GST (5%)",
+    "taxAmount": "CA$135.00",
+    "extraTotalLine": { "label": "Advance Deposit (40%)", "value": "CA$1,134.00" },
+    "totalLabel": "Balance on Delivery",
+    "totalAmount": "CA$1,701.00",
+    "footerNote": "Preliminary proforma statement. Final tax invoice issued on dispatch."
+  },
+  "faqs": [
+    {
+      "question": "Is a proforma invoice the same as a tax invoice?",
+      "answer": "No. A proforma invoice is a preliminary document sent before supply or shipment. Our template marks it PROFORMA and includes a disclaimer noting that a final tax invoice will follow upon dispatch."
+    },
+    {
+      "question": "Can I use a proforma invoice to request an advance deposit?",
+      "answer": "Yes. It includes payment instructions for bank transfers or payment links, plus Advance Deposit and Balance on Delivery rows."
+    },
+    {
+      "question": "When should I switch from a Proforma Invoice to an Invoice?",
+      "answer": "Once the goods ship or the job is delivered, reopen your saved draft in the editor and switch the document type to Invoice, Tax Invoice, or Commercial Invoice."
+    },
+    {
+      "question": "Can I add a shipping address if the buyer's warehouse differs from billing?",
+      "answer": "Yes. Enable the Ship To address toggle in the client card to display a separate delivery address on the proforma PDF."
+    }
+  ],
+  "relatedSlugs": [
+    "commercial-invoice-generator",
+    "quotation-generator",
+    "tax-invoice-generator",
+    "invoice-generator"
+  ],
+  "softwareFeatures": [
+    "Dedicated PROFORMA INVOICE header, PRO- prefix, and non-tax disclaimer",
+    "Advance Deposit and Balance on Delivery calculation rows",
+    "Bank transfer, IBAN/SWIFT, routing, and payment link support",
+    "Instant conversion from saved Proforma draft to final Invoice"
+  ]
+}

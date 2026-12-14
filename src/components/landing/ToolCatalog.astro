@@ -9,8 +9,9 @@ import {
   resolveCatalogVariantHref,
 } from "../../data/catalog";
 import { DOC_TYPE_TINTS } from "../../data/quickStarts";
+import { SITE_URL } from "../../config/site";
 
-const siteRoot = "https://quotegeneratorfree.com";
+const siteRoot = SITE_URL;
 const initialItem = CATALOG_ITEMS[0];
 const initialTint =
   DOC_TYPE_TINTS[initialItem.documentType] ?? DOC_TYPE_TINTS.invoice;
