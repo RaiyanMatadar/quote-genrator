@@ -83,7 +83,7 @@ function HeroPreviewTile() {
   return (
     <section className="qgf-tile qgf-tile--hero" data-crop>
       <p className="qgf-copy">
-        <b>Live A4 preview as you type.</b> Edit line items, discounts, and logos while the print-ready page updates beside you.
+        <b>Live A4 &amp; Letter preview.</b> Edit line items, discounts, and logos while the print-ready page updates beside you.
       </p>
       <div ref={picRef} aria-hidden="true" className="qgf-pic" style={{ height: compact ? 255 : 268 }}>
         <Stage<BeatState>
@@ -187,7 +187,7 @@ function TaxRulesTile() {
   return (
     <section className="qgf-tile qgf-tile--tax" data-crop>
       <p className="qgf-copy">
-        <b>195+ countries &amp; tax rules.</b> Automatic VAT, GST, CGST/SGST, and reverse charge formatting.
+        <b>250 countries &amp; tax rules.</b> Regional VAT, GST, CGST/SGST, and reverse charge presets with manual override.
       </p>
       <div ref={picRef} aria-hidden="true" className="qgf-pic" style={{ height: 186 }}>
         <Stage<BeatState>

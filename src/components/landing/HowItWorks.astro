@@ -15,9 +15,9 @@ interface WorkflowStep {
 const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     number: 1,
-    title: "Choose a template",
+    title: "Choose a document & style",
     description:
-      "Pick Quote, Invoice, Estimate, or Receipt from the document chooser, then switch between 5 designer templates and brand accent colors.",
+      "Pick from 11 document types—including Quote, Invoice, Estimate, Receipt, Purchase Order, and Credit Note—then choose your country, currency, and one of 5 templates with 7 accent colors.",
     tablistLabel: "Step 1 template and document type views",
     tabs: [
       { id: "quote", label: "Quote", windowLabel: "Document chooser · Quote" },
@@ -30,7 +30,7 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
     number: 2,
     title: "Fill the live form",
     description:
-      "Add your company logo, client details, and line items. Percentage or fixed discounts, multi-tax rows, shipping, and balance due calculate beside you.",
+      "Add your company logo, client details, and line items. Percentage or fixed discounts, tax-inclusive or exclusive rates, shipping, deposits, and optional signatures update the preview beside you.",
     tablistLabel: "Step 2 live form editor views",
     tabs: [
       { id: "line-items", label: "Line items", windowLabel: "Live editor · Line items & preview" },
@@ -40,9 +40,9 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
   },
   {
     number: 3,
-    title: "Download, share & manage",
+    title: "Download, print & back up",
     description:
-      "Export a clean A4 PDF in one click, inspect or print in the full-screen viewer, and reopen or switch any saved draft locally from History.",
+      "Export an A4 or US Letter PDF in one click, zoom and pan in the Full Viewer, print directly, or manage saved drafts and JSON backups locally in History.",
     tablistLabel: "Step 3 export and document management views",
     tabs: [
       { id: "download", label: "Download PDF", windowLabel: "Export · Instant A4 PDF & type switch" },
@@ -133,27 +133,27 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
     </ol>
 
     <div class="mt-14 sm:mt-20 flex flex-col items-center text-center">
-      <a
-        href={buildEditorTypeHref("quote")}
-        data-select-doc-type="quote"
-        class="hiw-cta-btn group min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) text-sm font-semibold shadow-whisper whitespace-nowrap select-none"
-      >
-        <span>Create your first quote — free, no signup</span>
-        <svg
-          class="hiw-cta-arrow w-4 h-4 shrink-0"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-          aria-hidden="true"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
-          />
-        </svg>
-      </a>
+<a
+  href={buildEditorTypeHref("quote")}
+  data-select-doc-type="quote"
+  class="hiw-cta-btn group min-h-[44px] max-w-full inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) text-[13px] sm:text-sm leading-snug font-semibold text-center shadow-whisper select-none"
+>
+  <span class="min-w-0 text-balance">Create your first quote — free, no signup</span>
+  <svg
+    class="hiw-cta-arrow w-4 h-4 shrink-0"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    stroke-width="2"
+    aria-hidden="true"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+    />
+  </svg>
+</a>
     </div>
   </div>
 </section>

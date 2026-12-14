@@ -4,16 +4,28 @@ import { FeatureBentoShowcase } from "../stageshow/FeatureBentoShowcase";
 
 const extraCapabilities = [
   {
-    title: "5 Designer Templates & Logos",
-    text: "Minimalist, Corporate, Creative, Nordic, and Compact layouts with PNG, JPG, WebP, or SVG logo upload and sizing.",
+    title: "11 Business Document Types",
+    text: "Create Invoices, Tax, Proforma & Commercial Invoices, Quotes, Quotations, Estimates, Receipts, Purchase Orders, Credit Notes, and Payment Reminders.",
   },
   {
-    title: "Digital Signature Pad",
-    text: "Draw a signature with mouse or touch, or type an authorized name with signer role, date stamp, and acceptance text.",
+    title: "5 Templates, 7 Colors & Logos",
+    text: "Switch between Modern Minimalist, Executive Corporate, Creative Studio, Nordic Clean, and Compact Tech, and upload PNG, JPG, SVG, WebP, or GIF logos.",
   },
   {
-    title: "Balance Due & Bank Links",
-    text: "Track deposits, amounts paid, unpaid/paid badges, and add bank wire details or direct Stripe/PayPal payment links.",
+    title: "Tax Modes, Discounts & Balance Due",
+    text: "Calculate tax-inclusive or tax-exclusive totals, per-line or per-invoice rounding, withholding/TDS, late fees, deposits, and automatic Paid/Unpaid status.",
+  },
+  {
+    title: "Built-In Digital Signature Pad",
+    text: "Draw a signature with mouse or touch, or type an authorized name with signer title, date, and customizable acceptance wording.",
+  },
+  {
+    title: "Country Checklists & Paper Sizes",
+    text: "Automatic A4 or US Letter sizing, regional tax ID hints, and compliance checklists across 250 regions (guidance only—verify with a tax professional).",
+  },
+  {
+    title: "Local Draft History & JSON Backup",
+    text: "Auto-saves your active draft and up to 20 recent drafts in your browser, with JSON backup export and import to move work between devices.",
   },
 ];
 ---
@@ -40,7 +52,7 @@ const extraCapabilities = [
         data-i18n="featuresSubtitle"
         class="text-sm text-(--color-body-warm) dark:text-(--color-body-dark)"
       >
-        Engineered with zero fluff. Every feature is built to give your business an edge without subscriptions or registrations.
+        Create 11 types of business paperwork in your browser with live A4 or US Letter previews, regional tax presets, and instant PDF downloads—no sign-up needed.
       </p>
     </header>
 
@@ -48,9 +60,9 @@ const extraCapabilities = [
     <FeatureBentoShowcase client:visible />
 
     <!-- Supporting Capability Strip -->
-    <div class="grid grid-cols-1 md:grid-cols-3 rounded-2xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) divide-y md:divide-y-0 md:divide-x divide-(--color-hairline-warm) dark:divide-(--color-hairline-dark) shadow-whisper">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-px overflow-hidden rounded-2xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-hairline-warm) dark:bg-(--color-hairline-dark) shadow-whisper">
       {extraCapabilities.map((item) => (
-        <div class="p-5 space-y-1.5">
+        <div class="p-5 space-y-1.5 bg-(--color-sheet) dark:bg-(--color-sheet-dark)">
           <h3 class="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
             {item.title}
           </h3>

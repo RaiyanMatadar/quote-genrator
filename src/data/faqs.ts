@@ -10,127 +10,127 @@ export const faqs: FaqItem[] = [
   {
     id: 'faq-what-is-quote-generator',
     category: 'Overview',
-    question: 'What is an online quote and invoice generator and how does it work?',
+    question: 'What does Quote Generator Free do?',
     answerText:
-      'An online quote and invoice generator is a web-based business tool that lets freelancers, contractors, agencies, and small businesses create, calculate, and export professional quotes, estimates, and invoices. You choose Quotation or Invoice at the top of the editor, fill in your company details, client information, line items, taxes, and discounts, and the generator computes subtotals, taxes, and balance due in real time to produce an instant print-ready PDF.',
+      'Quote Generator Free is a free browser-based tool for creating, previewing, printing, and downloading PDF business documents. It supports 11 document types—including invoices, tax invoices, proforma invoices, commercial invoices, quotations, quotes, estimates, receipts, purchase orders, credit notes, and payment reminders—with live financial calculations, country-aware tax presets, custom branding, and an optional digital signature pad.',
     answerHtml:
-      '<p>An <strong>online quote and invoice generator</strong> is a web-based tool that lets freelancers, contractors, agencies, and small businesses create, calculate, and export professional quotes, estimates, and invoices.</p><p>Simply choose <strong>Quotation</strong> or <strong>Invoice</strong> at the top of the editor, enter your company and client details, list your items, and set taxes or discounts. The generator calculates subtotals, taxes, and balance due in real time, producing an instant print-ready PDF in your browser.</p>'
+      '<p><strong>Quote Generator Free</strong> is a free browser-based tool for creating, previewing, printing, and downloading PDF business documents without creating an account.</p><p>It supports <strong>11 document types</strong>—invoices, tax invoices, proforma invoices, commercial invoices, quotations, quotes, estimates, receipts, purchase orders, credit notes, and payment reminders—with live totals, country-aware tax presets, custom logos, and an optional signature pad.</p>'
   },
   {
-    id: 'faq-create-quote-free',
+    id: 'faq-how-to-use',
     category: 'Getting Started',
-    question: 'How do I create a professional quote or invoice for free?',
+    question: 'How do I create and download a quote or invoice?',
     answerText:
-      'Creating a quote or invoice on Quote Generator Free takes under two minutes: 1) Select Quotation or Invoice at the top of the editor. 2) Fill in your business details and upload your company logo. 3) Enter client billing and optional shipping details. 4) Add line items with descriptions, quantities, units, and rates. 5) Configure tax rates (VAT, GST, Sales Tax), discounts, and for invoices add a due date, amount paid, bank details, or payment link. 6) Choose one of 5 designer templates and click "Download PDF" or "Print".',
+      '1) Pick a document type at the top of the editor (or from the quick-start cards). 2) Choose your country/tax region, currency, template, and accent color in the toolbar. 3) Enter your business details, upload a logo if needed, and add your client details. 4) Add line items with quantities, units, and rates, then set any discounts, taxes, shipping, or amount paid. 5) Optionally add notes, terms, payment details, and a signature. 6) Review the live preview or Full Viewer and click Download PDF or Print.',
     answerHtml:
-      '<p>Creating a professional quote or invoice is completely free and takes under two minutes:</p><ol class="list-decimal pl-5 space-y-1 my-2"><li><strong>Choose Document Type:</strong> Select <em>Quotation</em> or <em>Invoice</em> at the top of the editor.</li><li><strong>Business Profile:</strong> Enter your company details, contact info, and upload your logo.</li><li><strong>Client Information:</strong> Add your client’s name, billing address, and optional shipping location.</li><li><strong>Line Items:</strong> Itemize your services or products with descriptions, quantities, units, and rates.</li><li><strong>Taxes, Discounts &amp; Payment:</strong> Set VAT/GST/sales tax, apply discounts, and for invoices add a due date, amount paid, bank details, or a payment link.</li><li><strong>Branding &amp; Export:</strong> Pick from 5 designer templates and click <em>Download PDF</em> or <em>Print</em> immediately.</li></ol>'
+      '<p>You can finish a document in a couple of minutes:</p><ol class="list-decimal pl-5 space-y-1 my-2"><li><strong>Choose a document type:</strong> Pick <em>Quotation</em>, <em>Invoice</em>, or any of the 11 document types in the editor selector.</li><li><strong>Set region &amp; style:</strong> Pick your country/tax region, currency, template, and accent color from the toolbar.</li><li><strong>Add business &amp; client details:</strong> Fill in your details, upload an optional logo, and enter your client’s billing or shipping info.</li><li><strong>Enter line items &amp; totals:</strong> Add items with quantities, units, and rates, plus discounts, tax rows, shipping, late fees, or amounts paid.</li><li><strong>Add notes, payment info &amp; signature:</strong> Include bank or payment link details and an optional typed or drawn signature.</li><li><strong>Download or print:</strong> Check the live preview (or Full Viewer) and click <em>Download PDF</em> or <em>Print</em>.</li></ol>'
   },
   {
-    id: 'faq-is-invoice-generator-free',
+    id: 'faq-document-types-and-convert',
+    category: 'Document Types',
+    question: 'What document types are supported, and can I turn a quote into an invoice?',
+    answerText:
+      'You can create 11 document types: Invoice, Tax Invoice, Proforma Invoice, Commercial Invoice, Quotation, Quote, Estimate (with an optional low–high ballpark range), Receipt, Purchase Order, Credit Note, and Payment Reminder. You can switch between types—such as turning an accepted Quotation into an Invoice—from the top of the editor or the post-download bar while keeping your business details, client details, logo, currency, and line items intact.',
+    answerHtml:
+      '<p>The editor supports <strong>11 document types</strong>: Invoice, Tax Invoice, Proforma Invoice, Commercial Invoice (with HS codes and Incoterms), Quotation, Quote, Estimate (with an optional ballpark range), Receipt, Purchase Order, Credit Note, and Payment Reminder.</p><p>To turn an accepted quote into an invoice, switch the document type at the top of the editor (or use the one-click switch button after downloading). Your sender details, client info, logo, currency, and line items stay intact while the title, number prefix, date labels, and invoice payment fields update automatically.</p>'
+  },
+  {
+    id: 'faq-cost-and-footer',
     category: 'Pricing',
-    question: 'Is the invoice generator really free without overlay watermarks?',
+    question: 'Is it really free, and are there any watermarks on the PDF?',
     answerText:
-      'Yes. Both the quote generator and the free invoice generator are 100% free to use with no subscriptions, no usage limits, no sign-up, and no overlay watermarks blocking your document content. Downloaded PDFs include only a small bottom page footer ("Quote Generator Free", page number, and "quotegeneratorfree.com").',
+      'Yes, every feature—all 11 document types, 5 templates, logo uploads, tax calculations, JSON backups, and PDF downloads—is free to use with no subscription or document limits. There are no overlay watermarks covering your document content. Downloaded PDFs include only a small bottom footer showing "Quote Generator Free", the page number, and "quotegeneratorfree.com". If you use your browser’s Print dialog to save as PDF, that PDF footer is not added.',
     answerHtml:
-      '<p><strong>Yes.</strong> Both the quote generator and our <strong>free invoice generator</strong> are 100% free to use with no monthly plans, no document limits, no sign-up required, and <strong>no overlay watermarks</strong> blocking your document content. Downloaded PDFs include only a small bottom page footer (<em>Quote Generator Free</em>, page number, and <em>quotegeneratorfree.com</em>).</p>'
-  },
-  {
-    id: 'faq-quote-vs-estimate-vs-invoice',
-    category: 'Overview',
-    question: 'What is the difference between a quote, an estimate, and an invoice?',
-    answerText:
-      'While all three are essential commercial documents, they serve different stages of a job: 1) An Estimate is a preliminary approximation of project costs that may adjust if scope changes. 2) A Quotation (Quote) is a formal price offer sent before work starts for the client to accept within a validity window. 3) An Invoice is a formal request for payment issued after work or delivery, including a due date, amount paid, balance due, and payment details. You can switch between Quotation and Invoice at the top of the editor and customize the document title.',
-    answerHtml:
-      '<p>Although related, these documents fulfill distinct roles in your workflow:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Estimate:</strong> A preliminary cost projection subject to scope changes before work begins.</li><li><strong>Quotation (Quote):</strong> A formal price offer sent before the job starts, typically paired with a <em>Valid Until</em> date and client acceptance signature.</li><li><strong>Invoice:</strong> A formal request for payment issued for completed work or milestones, featuring a <em>Due Date</em>, <em>Bill To</em> details, amount paid, balance due, and payment instructions.</li></ul><p>With Quote Generator Free, you can switch between <em>Quotation</em> and <em>Invoice</em> at the top of the editor and customize the document title (such as Quote, Estimate, or Invoice) in seconds.</p>'
-  },
-  {
-    id: 'faq-convert-quote-to-invoice',
-    category: 'Billing',
-    question: 'Can I turn a quote into an invoice without retyping everything?',
-    answerText:
-      'Yes. Converting an approved quotation into an invoice takes one click. Switch the Document Type selector at the top of the editor from Quotation to Invoice: your line items, pricing, client details, logo, and tax calculations stay intact, while the document title updates to INVOICE, default QUO- numbers swap to INV-, Valid Until switches to Due Date, Quote To switches to Bill To, and invoice payment fields (amount paid, balance due, bank details, payment link) appear automatically.',
-    answerHtml:
-      '<p><strong>Yes.</strong> Turning an approved quote into an invoice takes a single click:</p><ol class="list-decimal pl-5 space-y-1 my-2"><li>Switch the <strong>Document Type</strong> selector at the top of the editor from <em>Quotation</em> to <em>Invoice</em>.</li><li>Your line items, client details, logo, and tax rows stay intact automatically.</li><li>The document title updates to <code>INVOICE</code>, standard <code>QUO-</code> prefixes switch to <code>INV-</code>, <em>Valid Until</em> updates to <em>Due Date</em>, and invoice payment fields (amount paid, balance due, bank details, and payment link) unlock immediately.</li><li>Review the due date and click <strong>Download PDF</strong> or <strong>Print</strong>.</li></ol>'
-  },
-  {
-    id: 'faq-taxes-gst-vat-discounts',
-    category: 'Calculations',
-    question: 'Can I add GST, VAT, or sales tax and discounts to quotes and invoices?',
-    answerText:
-      'Yes. The calculation engine computes all totals in real time for both quotes and invoices. You can add multiple tax rows (GST, VAT, CGST/SGST, or sales tax) with custom labels and rates, toggle tax per line item, apply percentage or fixed discounts, and include shipping fees and amounts paid.',
-    answerHtml:
-      '<p><strong>Yes.</strong> The calculation engine handles all financial totals dynamically in real time for both quotes and invoices:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Multi-Tax Rows (GST, VAT, Sales Tax):</strong> Add one or more custom tax lines (e.g., GST, VAT, CGST/SGST, or local sales tax) with your exact rates.</li><li><strong>Line-Level Tax Toggles:</strong> Mark individual line items as taxable or tax-exempt.</li><li><strong>Flexible Discounts:</strong> Apply discounts as either a percentage (%) or a fixed amount.</li><li><strong>Shipping &amp; Amount Paid:</strong> Include shipping fees and record deposits or payments made on invoices to compute the exact balance due.</li></ul>'
-  },
-  {
-    id: 'faq-invoice-payment-tracking',
-    category: 'Billing',
-    question: 'Can I include due dates, bank details, payment links, and balance due on invoices?',
-    answerText:
-      'Yes. When Invoice mode is selected, you can set a Due Date, enter any Deposit or Amount Paid, and the generator automatically calculates the remaining Balance Due and displays the payment status (Unpaid, Partially Paid, or Paid). You can also add your bank name, account or wire number, and a direct online payment link such as Stripe or PayPal.',
-    answerHtml:
-      '<p><strong>Yes.</strong> In <strong>Invoice</strong> mode, you get dedicated billing controls built right into the editor:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Due Date &amp; Payment Status:</strong> Set an invoice due date and automatically display <em>Unpaid</em>, <em>Partially Paid</em>, or <em>Paid</em> status based on the amount paid.</li><li><strong>Amount Paid &amp; Balance Due:</strong> Record partial deposits or payments received and show the exact remaining balance due.</li><li><strong>Bank Details &amp; Payment Link:</strong> Include your bank name, account/wire number, and a direct online payment link (e.g., Stripe, PayPal, or payment portal).</li></ul>'
-  },
-  {
-    id: 'faq-pdf-and-share',
-    category: 'Export & Sharing',
-    question: 'Can I download my quote or invoice as a PDF and print it?',
-    answerText:
-      'Yes. You can instantly export and download your quote or invoice as a high-resolution PDF calibrated for A4 printing, or print it directly. The PDF is generated client-side in your browser for maximum privacy and speed so you can attach it to an email, WhatsApp message, or Slack conversation.',
-    answerHtml:
-      '<p><strong>Yes.</strong> You can instantly download your quote or invoice as a high-resolution PDF calibrated for A4 printing, or use the Print button. Generation happens 100% client-side in your browser for fast export and complete privacy, ready to attach to emails, WhatsApp, or client portals.</p>'
-  },
-  {
-    id: 'faq-terms-payments-signatures',
-    category: 'Compliance & Legal',
-    question: 'Can I include terms and conditions and digital signatures?',
-    answerText:
-      'Yes. Quote Generator Free lets you add custom notes, commercial terms and conditions, and an optional built-in Digital Signature Pad. You or your client can sign by drawing with a mouse or touchscreen, or by typing an authorized name with signer title and date.',
-    answerHtml:
-      '<p><strong>Yes.</strong> You can include custom notes, terms and conditions, and an optional built-in <strong>Digital Signature Pad</strong>:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Notes &amp; Terms:</strong> Specify quotation validity windows, project scope, or invoice payment terms (e.g., Net 15 or Net 30).</li><li><strong>Digital Signature Pad:</strong> Sign directly using a mouse, trackpad, or touchscreen, or type an authorized name with title, date, and acceptance or payment statement.</li></ul>'
-  },
-  {
-    id: 'faq-standard-quote-elements',
-    category: 'Best Practices',
-    question: 'What should be included in a standard business quote or invoice?',
-    answerText:
-      'A complete business quote or invoice should include: 1) Header with your business name, logo, contact details, and tax ID (VAT/GST/EIN). 2) Document number, issue date, and either Valid Until date (for quotes) or Due Date (for invoices). 3) Client billing and optional shipping details. 4) Itemized descriptions, quantities, units, and rates. 5) Subtotal, discounts, taxes, shipping, and total (plus amount paid and balance due on invoices). 6) Terms, bank/payment details, and signature when required.',
-    answerHtml:
-      '<p>A complete, professional business quote or invoice should include:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Header &amp; Branding:</strong> Company name, logo, contact info, and business tax ID (VAT, GST, or EIN).</li><li><strong>Document Tracking:</strong> Unique reference number (e.g., <code>QUO-2026-01</code> or <code>INV-2026-01</code>), issue date, and <em>Valid Until</em> (quotes) or <em>Due Date</em> (invoices).</li><li><strong>Client Information:</strong> Client name, company, email, phone, and billing or shipping address.</li><li><strong>Itemized Breakdown:</strong> Descriptions, quantities, units, and unit rates.</li><li><strong>Financial Summary:</strong> Subtotal, discounts, itemized taxes (VAT/GST/Sales Tax), shipping, and total—plus amount paid and balance due on invoices.</li><li><strong>Payment &amp; Terms:</strong> Payment instructions, bank details or payment link, terms, and signature block when needed.</li></ul>'
-  },
-  {
-    id: 'faq-logo-and-brand-customization',
-    category: 'Customization',
-    question: 'Can I customize the quote and invoice templates with my logo and brand colors?',
-    answerText:
-      'Yes! Quote Generator Free accepts PNG, JPG, JPEG, SVG, WebP, and GIF logos with adjustable sizing. You can choose from 5 designer templates (Modern Minimalist, Executive Corporate, Creative Studio, Nordic Clean, and Compact Tech) and apply your brand accent color.',
-    answerHtml:
-      '<p><strong>Yes.</strong> You have full control over your document branding:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Universal Logo Engine:</strong> Upload company logos in PNG, JPG, JPEG, SVG, WebP, or GIF formats and adjust the logo size.</li><li><strong>5 Designer Templates:</strong> Switch instantly between Modern Minimalist, Executive Corporate, Creative Studio, Nordic Clean, and Compact Tech for both quotes and invoices.</li><li><strong>Brand Accent Colors:</strong> Pick from preset accent colors to style headings, tables, and highlights.</li></ul>'
-  },
-  {
-    id: 'faq-multiple-currencies',
-    category: 'International',
-    question: 'Can I create quotes and invoices in multiple currencies?',
-    answerText:
-      'Yes. Quote Generator Free supports 150+ international currencies, including USD ($), EUR (€), GBP (£), CAD ($), AUD ($), JPY (¥), INR (₹), AED, CHF, SGD, and more. Switching currency automatically updates symbols and formatting across every line item, tax, and total.',
-    answerHtml:
-      '<p><strong>Yes.</strong> Quote Generator Free supports over <strong>150 world currencies</strong>, including USD ($), EUR (€), GBP (£), CAD ($), AUD ($), JPY (¥), INR (₹), AED, CHF, and SGD.</p><p>Switching currencies automatically formats all line items, taxes, subtotals, totals, and balances due with the appropriate currency symbol.</p>'
+      '<p><strong>Yes.</strong> All 11 document types, 5 templates, logo uploads, tax tools, and PDF downloads are completely free with no subscriptions or document limits.</p><p>There are <strong>no overlay watermarks</strong> across your content. Downloaded PDFs include only a small bottom page footer (<em>Quote Generator Free</em>, page number, and <em>quotegeneratorfree.com</em>). If you print or save via your browser’s <em>Print</em> button, that PDF footer is not added.</p>'
   },
   {
     id: 'faq-no-signup-required',
-    category: 'Privacy & Security',
-    question: 'Do I need to sign up or create an account to create a quote or invoice?',
+    category: 'Account & Access',
+    question: 'Do I need to sign up or create an account?',
     answerText:
-      'No registration, sign-up, or account creation is required. Quote Generator Free runs 100% client-side in your browser. Your commercial data, client information, pricing, and logos are never sent to external servers and are saved locally in your browser storage.',
+      'No. There is no sign-up, login, email verification, or credit card required. You can open the homepage and start creating documents immediately.',
     answerHtml:
-      '<p><strong>No.</strong> Quote Generator Free is completely registration-free. You do not need an account, email address, or credit card to create and download unlimited quotes and invoices.</p><p>The app runs <strong>100% in your browser</strong>. Your business details, client info, pricing, and logos are processed client-side and saved locally in your browser’s <code>localStorage</code> for privacy.</p>'
+      '<p><strong>No.</strong> There is no sign-up, login, or account creation. You can open the editor and start making quotes or invoices right away.</p>'
+  },
+  {
+    id: 'faq-data-privacy-and-analytics',
+    category: 'Data Privacy',
+    question: 'Where is my data stored, and do you upload my quotes or client details?',
+    answerText:
+      'Your documents, client details, prices, uploaded logos, and signatures are processed inside your browser and saved locally in your browser’s localStorage—they are never uploaded to our servers. The site does load Google Analytics to measure anonymous aggregate usage statistics (such as page views and counts of PDF downloads, document creations, and logo image formats), never your document text, client names, or amounts.',
+    answerHtml:
+      '<p>Your quotes, invoices, client names, prices, logos, and signatures stay inside your web browser and are saved locally in your device’s <code>localStorage</code>—nothing is uploaded to a server or stored in a remote database.</p><p>We use <strong>Google Analytics</strong> solely for anonymous aggregate usage statistics (such as page views and counts of document creations or PDF downloads). Your business details, client info, and financial figures are never sent to analytics.</p>'
+  },
+  {
+    id: 'faq-save-drafts-and-backup',
+    category: 'Storage & Backups',
+    question: 'How do saved drafts work, and how can I move them to another device?',
+    answerText:
+      'Your active draft saves automatically in your browser as you type, and the History panel stores up to 20 recent drafts on that device. Recent drafts also appear at the top of the home page so you can reopen or duplicate them. Because drafts live only in your current browser, clearing site data or switching devices starts fresh—use "Export backup" in History to save a JSON backup file you can restore later with "Import backup".',
+    answerHtml:
+      '<p>Your active document auto-saves in your browser as you type, and <strong>History</strong> keeps up to <strong>20 recent drafts</strong> on your device. Recent drafts also appear on the home page so you can reopen them or duplicate your last document.</p><p>Because drafts are stored only in your current browser, open <strong>History → Export backup</strong> to download a JSON file if you want to back up your drafts or move them to another computer or browser using <strong>Import backup</strong>.</p>'
+  },
+  {
+    id: 'faq-downloads-and-paper-sizes',
+    category: 'Downloads & Printing',
+    question: 'How do PDF downloads, paper sizes, and printing work?',
+    answerText:
+      'Clicking Download PDF builds a multi-page PDF directly in your browser—calibrated to US Letter or A4 based on your selected country—with automatic page breaks and repeated table headers on longer documents. You can also inspect the document in the Full Viewer (with zoom, drag-to-pan, and keyboard shortcuts) or click Print to print on paper or save via your browser print dialog.',
+    answerHtml:
+      '<p>Clicking <strong>Download PDF</strong> generates a high-resolution, multi-page PDF directly in your browser. Paper size automatically matches your selected country (<strong>A4</strong> or <strong>US Letter</strong>), and multi-page tables repeat column headers cleanly across page breaks.</p><p>You can also open the <strong>Full Viewer</strong> to zoom and pan before exporting, or use the <strong>Print</strong> button to print directly or save a PDF through your browser’s print dialog.</p>'
+  },
+  {
+    id: 'faq-supported-countries-and-taxes',
+    category: 'Countries & Taxes',
+    question: 'Which countries and tax systems are supported?',
+    answerText:
+      'The country picker covers 250 countries and territories plus a Generic/Other option. 44 countries and territories (including all 27 EU member states, the UK, Canada, India, Australia, New Zealand, Singapore, UAE, Saudi Arabia, South Africa, Switzerland, and Norway) have verified tax presets and checklists; 79 more (including US states’ base sales tax rates) include regional tax system info; and the rest support manual tax names and rates. Country features include India CGST/SGST vs. IGST and HSN/SAC fields, EU B2B reverse charge, Canadian provincial GST/HST/PST/QST, withholding/TDS, tax-inclusive or tax-exclusive mode, and per-line or per-invoice rounding. Tax rules and rates are provided as guidance only—please confirm exact rates and local compliance requirements with a qualified tax professional.',
+    answerHtml:
+      '<p>You can choose from <strong>250 countries and territories</strong> (plus a Generic/Other option). Selecting a country sets local defaults for currency, paper size (A4 or US Letter), date format, tax ID labels, and payment routing fields:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>44 verified tax profiles:</strong> Including all 27 EU member states (with intra-EU B2B reverse charge), UK, Canada (provincial GST/HST/PST/QST), India (CGST+SGST vs. IGST, HSN/SAC, and TDS), Australia, New Zealand, Singapore, UAE, Saudi Arabia, South Africa, Switzerland, and Norway.</li><li><strong>79 additional profiles:</strong> Including all 50 US states + DC (state base sales tax rates only—city/county taxes must be added manually) and major VAT/GST regions.</li><li><strong>Manual fallback for all other regions:</strong> Enter any custom tax name and rate row, switch between tax-exclusive and tax-inclusive pricing, and choose per-line or per-invoice rounding.</li></ul><p class="text-xs opacity-90"><em>Note: Tax presets and compliance checklists are for guidance only and are not tax or legal advice. Always verify rates and statutory invoice rules with a tax professional or local tax authority.</em></p>'
+  },
+  {
+    id: 'faq-currencies-and-languages',
+    category: 'International',
+    question: 'What currencies and languages does it support?',
+    answerText:
+      'You can format amounts in 156 world currencies (including USD, EUR, GBP, CAD, AUD, INR, JPY, AED, SAR, CHF, SGD, and more) using a searchable currency selector. Both the website interface and your PDF document labels support 12 languages: English, Spanish, French, German, Portuguese, Italian, Dutch, Polish, Arabic (with full right-to-left layout), Hindi, Japanese, and Simplified Chinese. You can set the PDF language independently from the website language.',
+    answerHtml:
+      '<p>The currency selector includes <strong>156 world currencies</strong> with automatic symbol and decimal formatting.</p><p>Both the interface and your generated PDF labels support <strong>12 languages</strong>: English, Spanish, French, German, Portuguese, Italian, Dutch, Polish, Arabic (with right-to-left layout), Hindi, Japanese, and Simplified Chinese—and you can choose the <strong>PDF language</strong> separately from the site language inside the editor.</p>'
+  },
+  {
+    id: 'faq-branding-templates-signatures',
+    category: 'Customization',
+    question: 'Can I add my logo, change templates, and include a signature?',
+    answerText:
+      'Yes. You can switch between 5 document templates (Modern Minimalist, Executive Corporate, Creative Studio, Nordic Clean, and Compact Tech), pick from 7 accent colors, and upload a company logo in PNG, JPG, SVG, WebP, or GIF format (up to 8 MB) with adjustable size (60px–220px) and left, center, or right alignment. You can also turn on the built-in Digital Signature Pad to type a signatory name or draw a signature with mouse or touch, along with signer title, date, and acceptance wording.',
+    answerHtml:
+      '<p><strong>Yes.</strong> You can customize every document with:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>5 templates &amp; 7 accent colors:</strong> Switch anytime between Modern Minimalist, Executive Corporate, Creative Studio, Nordic Clean, and Compact Tech.</li><li><strong>Logo upload:</strong> Add a PNG, JPG, SVG, WebP, or GIF logo (up to 8 MB) and adjust its width and alignment.</li><li><strong>Digital Signature Pad:</strong> Toggle the signature block on or off, draw with a mouse or finger, or type an authorized name with title, date, and acceptance text.</li></ul>'
+  },
+  {
+    id: 'faq-discounts-and-payment-fields',
+    category: 'Calculations & Billing',
+    question: 'Can I add discounts, shipping, deposits, and payment links?',
+    answerText:
+      'Yes. You can apply a percentage or fixed-amount discount, mark individual line items as taxable or tax-exempt, add multiple tax rows, add shipping and (on invoices and reminders) late fees, and record any deposit or amount already paid so Balance Due and the Paid / Partially Paid / Unpaid badge update automatically. On invoices and related payment documents, you can also enter bank transfer details (including IBAN/SWIFT or local routing/IFSC/UPI/Interac/Zelle fields) and paste an online payment link.',
+    answerHtml:
+      '<p><strong>Yes.</strong> The editor calculates subtotals, percentage or fixed discounts, per-item taxability, multiple tax rows, shipping, late fees, and withholding/TDS in real time.</p><p>On invoices, receipts, proforma invoices, and payment reminders, you can enter an <strong>Amount Paid</strong> to calculate <strong>Balance Due</strong> and display an automatic <em>Paid</em>, <em>Partially Paid</em>, or <em>Unpaid</em> badge, plus include bank details and a payment link.</p>'
+  },
+  {
+    id: 'faq-limitations',
+    category: 'Limitations',
+    question: 'What are the current limitations I should know about?',
+    answerText:
+      'Because the app runs entirely in your browser with no user accounts, there are a few practical limits: 1) No automatic cloud sync—drafts stay in the browser you used unless you export and import a JSON backup, and History keeps up to 20 drafts. 2) No built-in email sending or payment processing—you download or print the PDF to send it yourself, and payment links are plain URLs you paste. 3) Downloaded PDFs are high-resolution image-based PDFs (use your browser Print → Save as PDF if you need selectable text). 4) Regional tax rules are guidance only; in countries with mandatory government e-invoicing portals (such as India IRN/QR or Saudi ZATCA), a PDF alone may not replace an official e-invoice. Check with a tax professional for legal compliance.',
+    answerHtml:
+      '<p>Because Quote Generator Free runs locally in your browser without accounts or servers, keep these limits in mind:</p><ul class="list-disc pl-5 space-y-1 my-2"><li><strong>Local storage only:</strong> There is no automatic cloud sync across devices, and History keeps up to 20 drafts per browser. Clearing browser data removes local drafts unless you save a JSON backup.</li><li><strong>Manual sending &amp; payments:</strong> The tool creates PDFs—it does not email clients for you or process payments (payment links are URLs you paste into your invoice).</li><li><strong>PDF text vs. image:</strong> The <em>Download PDF</em> button exports a high-resolution image-based PDF; if you want selectable text in your PDF, use the <em>Print</em> button and choose your browser’s “Save as PDF”.</li><li><strong>E-invoicing &amp; local tax rules:</strong> In regions with mandatory government e-invoicing (such as India IRN or Saudi ZATCA) or local US city/county sales taxes, a PDF alone may not meet statutory requirements. Always verify with a tax professional.</li></ul>'
   },
   {
     id: 'faq-mobile-phone-support',
-    category: 'Accessibility',
-    question: 'Can I create and send quotes and invoices from my mobile phone?',
+    category: 'Devices',
+    question: 'Does it work on a phone or tablet?',
     answerText:
-      'Yes. Quote Generator Free is responsive and works on smartphones and tablets (iOS and Android). You can enter items, upload logos from your device, sign on the touch-friendly signature pad, preview the formatted document, and download the PDF directly from your mobile browser.',
+      'Yes. The editor and preview adapt to mobile and tablet screens with separate Edit and Preview tabs, a bottom action bar, touch-friendly signature drawing, and full-screen pinch/zoom PDF viewing.',
     answerHtml:
-      '<p><strong>Yes.</strong> The web app is fully responsive and works seamlessly on smartphones and tablets (iOS and Android). You can add items on the go, upload logos from your photo library, sign with your finger on the signature pad, inspect the live preview, and download your PDF quote or invoice directly from your mobile browser.</p>'
+      '<p><strong>Yes.</strong> On phones and tablets, the workspace switches to dedicated <em>Edit</em> and <em>Preview</em> tabs with a bottom bar for quick previewing and PDF downloads, plus touch support on the signature pad.</p>'
   }
 ];

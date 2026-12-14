@@ -40,12 +40,12 @@ export const CHROME_TRANSLATIONS: Record<string, ChromeUiDictionary> = {
     "heroHeadline": "Free Quote & Invoice Generator",
     "heroSubtitle": "A fast, free online quote and invoice generator for freelancers, contractors, and businesses. Create quotes, estimates, and invoices, add your logo, calculate taxes, preview in real time, and download PDFs instantly.",
     "badgeLogoEngine": "Custom Logo Upload",
-    "badgePdfPreview": "Live A4 PDF Preview",
+    "badgePdfPreview": "Live A4 & Letter Preview",
     "badgeLanguages": "12+ Languages & Currencies",
     "badgePrivate": "Quotes Stay in Your Browser",
     "featuresEyebrow": "Why Quote Generator Free",
     "featuresTitle": "Everything you need for quotes & invoices",
-    "featuresSubtitle": "Engineered with zero fluff. Every feature is built to give your business an edge without subscriptions or registrations.",
+    "featuresSubtitle": "Create 11 types of business paperwork in your browser with live A4 or US Letter previews, regional tax presets, and instant PDF downloads—no sign-up needed.",
     "howTitle": "How to create quotes & invoices in minutes",
     "howSubtitle": "Simple 3-Step Workflow",
     "step1Title": "Fill in Details & Logo",
@@ -53,7 +53,7 @@ export const CHROME_TRANSLATIONS: Record<string, ChromeUiDictionary> = {
     "step2Title": "Add Items, Discounts & Taxes",
     "step2Desc": "List your products or services, set quantities, units, and rates. Apply percentage or fixed discounts, multi-tax rows, shipping, and amounts paid.",
     "step3Title": "Preview & Download PDF",
-    "step3Desc": "Pick your favorite designer template, inspect the real-time A4 preview, and click Download PDF or Print for instant vector export.",
+    "step3Desc": "Pick your favorite template, inspect the real-time A4 or US Letter preview, and click Download PDF or Print.",
     "faqEyebrow": "Got Questions?",
     "faqTitle": "Frequently Asked Questions",
     "footerCopyright": "Quote Generator Free. 100% Free & Open In-Browser Tool.",
@@ -86,7 +86,7 @@ export const CHROME_TRANSLATIONS: Record<string, ChromeUiDictionary> = {
     "faqEyebrow": "¿Tienes Dudas?",
     "faqTitle": "Preguntas Frecuentes",
     "footerCopyright": "Quote Generator Free. Herramienta 100% gratuita y privada.",
-    "footerNotice": "Sin cookies · Sin base de datos · Cero rastreo"
+    "footerNotice": "Documentos permanecen en tu navegador · Google Analytics para estadísticas anónimas"
   },
   "fr": {
     "brandName": "Quote Generator Free",
@@ -115,7 +115,7 @@ export const CHROME_TRANSLATIONS: Record<string, ChromeUiDictionary> = {
     "faqEyebrow": "Des Questions ?",
     "faqTitle": "Foire Aux Questions",
     "footerCopyright": "Quote Generator Free. Outil 100% gratuit et privé.",
-    "footerNotice": "Pas de cookies · Aucune base de données"
+    "footerNotice": "Vos documents restent dans votre navigateur · Google Analytics pour des statistiques anonymes"
   },
   "de": {
     "brandName": "Quote Generator Free",
@@ -144,7 +144,7 @@ export const CHROME_TRANSLATIONS: Record<string, ChromeUiDictionary> = {
     "faqEyebrow": "Häufige Fragen",
     "faqTitle": "Fragen & Antworten",
     "footerCopyright": "Quote Generator Free. 100% kostenlos und datenschutzfreundlich.",
-    "footerNotice": "Keine Cookies · Keine Cloud-Speicherung"
+    "footerNotice": "Dokumente bleiben im Browser · Google Analytics für anonyme Nutzungsstatistiken"
   },
   "pt": {
     "brandName": "Quote Generator Free",
@@ -173,7 +173,7 @@ export const CHROME_TRANSLATIONS: Record<string, ChromeUiDictionary> = {
     "faqEyebrow": "Dúvidas?",
     "faqTitle": "Perguntas Frequentes",
     "footerCopyright": "Quote Generator Free. Ferramenta 100% gratuita no navegador.",
-    "footerNotice": "Sem cookies · Sem base de dados · Privacidade total"
+    "footerNotice": "Os documentos ficam no navegador · Google Analytics para estatísticas anónimas"
   },
   "it": {
     "brandName": "Quote Generator Free",
@@ -202,7 +202,7 @@ export const CHROME_TRANSLATIONS: Record<string, ChromeUiDictionary> = {
     "faqEyebrow": "Domande?",
     "faqTitle": "Domande Frequenti",
     "footerCopyright": "Quote Generator Free. Strumento 100% gratuito nel browser.",
-    "footerNotice": "Zero cookie · Nessun database · Massima riservatezza"
+    "footerNotice": "I documenti restano nel browser · Google Analytics per statistiche anonime"
   },
   "nl": {
     "brandName": "Quote Generator Free",
@@ -231,7 +231,7 @@ export const CHROME_TRANSLATIONS: Record<string, ChromeUiDictionary> = {
     "faqEyebrow": "Vragen?",
     "faqTitle": "Veelgestelde Vragen",
     "footerCopyright": "Quote Generator Free. 100% gratis in-browser tool.",
-    "footerNotice": "Geen cookies · Geen database · Volledig vertrouwelijk"
+    "footerNotice": "Documenten blijven in uw browser · Google Analytics voor anonieme gebruiksstatistieken"
   },
   "pl": {
     "brandName": "Quote Generator Free",
@@ -260,7 +260,7 @@ export const CHROME_TRANSLATIONS: Record<string, ChromeUiDictionary> = {
     "faqEyebrow": "Pytania?",
     "faqTitle": "Często Zadawane Pytania",
     "footerCopyright": "Quote Generator Free. W 100% darmowe narzędzie.",
-    "footerNotice": "Bez plików cookie · Brak bazy danych · Pełna prywatność"
+    "footerNotice": "Dokumenty zostają w przeglądarce · Google Analytics do anonimowych statystyk"
   },
   "ar": {
     "brandName": "Quote Generator Free",
@@ -289,7 +289,7 @@ export const CHROME_TRANSLATIONS: Record<string, ChromeUiDictionary> = {
     "faqEyebrow": "لديك استفسار؟",
     "faqTitle": "الأسئلة الأكثر تكراراً",
     "footerCopyright": "Quote Generator Free. أداة مجانية 100% داخل المتصفح.",
-    "footerNotice": "بدون ملفات تعريف · لا يتم حفظ أي بيانات على الخوادم"
+    "footerNotice": "تبقى المستندات في متصفحك · تحليلات Google لإحصاءات الاستخدام المجهولة"
   },
   "hi": {
     "brandName": "Quote Generator Free",
@@ -318,7 +318,7 @@ export const CHROME_TRANSLATIONS: Record<string, ChromeUiDictionary> = {
     "faqEyebrow": "प्रश्न?",
     "faqTitle": "अक्सर पूछे जाने वाले प्रश्न",
     "footerCopyright": "Quote Generator Free. 100% मुफ़्त ऑनलाइन टूल।",
-    "footerNotice": "कोई कुकीज़ नहीं · कोई डेटा संग्रह नहीं"
+    "footerNotice": "दस्तावेज़ आपके ब्राउज़र में रहते हैं · अनाम उपयोग आंकड़ों के लिए Google Analytics"
   },
   "ja": {
     "brandName": "Quote Generator Free",
@@ -347,7 +347,7 @@ export const CHROME_TRANSLATIONS: Record<string, ChromeUiDictionary> = {
     "faqEyebrow": "ご不明点ですか？",
     "faqTitle": "よくあるご質問",
     "footerCopyright": "Quote Generator Free. ブラウザ完結の無料ツール。",
-    "footerNotice": "Cookie不使用 · サーバー保存なしの安心設計"
+    "footerNotice": "書類はブラウザ内に保存 · 匿名利用統計にGoogleアナリティクスを使用"
   },
   "zh": {
     "brandName": "Quote Generator Free",
@@ -372,10 +372,10 @@ export const CHROME_TRANSLATIONS: Record<string, ChromeUiDictionary> = {
     "step2Title": "添加明细与计算税费",
     "step2Desc": "录入产品与单价，设置税率、折扣、运费及已付金额。",
     "step3Title": "预览并下载高清PDF",
-    "step3Desc": "挑选心仪的排版风格，一键导出矢量级打印PDF。",
+    "step3Desc": "挑选心仪的排版风格，一键导出高清打印PDF。",
     "faqEyebrow": "常见疑问",
     "faqTitle": "关于Quote Generator Free的解答",
     "footerCopyright": "Quote Generator Free. 100% 免费纯前端在线工具。",
-    "footerNotice": "不收集Cookie · 不上传云端数据库 · 保障商业隐私"
+    "footerNotice": "单据保存在本地浏览器 · 使用 Google Analytics 统计匿名访问量"
   }
 };

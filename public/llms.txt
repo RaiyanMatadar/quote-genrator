@@ -1,18 +1,18 @@
 # Quote Generator Free
 
-> Free, privacy-first in-browser quote, estimate, and invoice generator with real-time A4 PDF preview, 5 designer templates, 150+ currencies, multi-tax calculations, and digital signatures—no sign-up or watermarks.
+> Free, in-browser business document generator supporting 11 document types with real-time A4 and US Letter PDF preview, 5 templates, 156 currencies, 250 countries/territories, and digital signatures—no sign-up and no overlay watermarks.
 
 ## Core Capabilities
-- **Quotation & Invoice Modes**: Switch between Quotation/Estimate and Invoice in one click while keeping all client details, line items, logos, and tax rows intact.
-- **Real-Time A4 PDF Preview & Export**: Instant 60fps A4 preview with zoom controls, full-screen PDF viewer, direct print support, and watermark-free PDF downloads.
-- **Designer Templates & Branding**: Choose from Minimalist, Corporate, Creative, Nordic, and Compact templates with custom brand accent colors and logo uploads (PNG, JPG, SVG, WebP, GIF).
-- **Financial & Tax Engine**: Automatic subtotals, percentage or fixed discounts, per-item taxability, multiple tax rows (VAT, GST, sales tax), shipping, deposits, amount paid, and balance due tracking.
-- **Global Support**: 150+ currencies with localized formatting and 12 interface and document languages (including RTL Arabic).
-- **100% Client-Side Privacy**: All drafts, client records, pricing, and logos are processed locally in the browser via `localStorage` with zero server uploads.
+- **11 Business Document Types**: Create Invoices, Tax Invoices, Proforma Invoices, Commercial Invoices (with HS codes & Incoterms), Quotations, Quotes, Estimates (with optional range), Receipts, Purchase Orders, Credit Notes, and Payment Reminders—with one-click Quote-to-Invoice conversion.
+- **Real-Time A4 & US Letter Preview & Export**: Instant preview with zoom controls, Full-Screen Viewer (zoom/pan), direct browser print, and high-resolution PDF downloads (with a small bottom page footer).
+- **Templates & Branding**: Choose from Modern Minimalist, Executive Corporate, Creative Studio, Nordic Clean, and Compact Tech with 7 accent colors and logo uploads (PNG, JPG, SVG, WebP, GIF up to 8 MB).
+- **Financial & Tax Engine**: Subtotals, percentage or fixed discounts, per-item taxability, multiple tax rows (VAT, GST, sales tax), tax-inclusive or tax-exclusive mode, per-line or per-invoice rounding, withholding/TDS, shipping, late fees, deposits, and balance due. Regional presets cover 250 countries/territories (44 verified, 79 secondary, manual fallback) as guidance only—users should verify tax compliance with a tax professional.
+- **Global Support**: 156 currencies and 12 website and PDF languages (including right-to-left Arabic).
+- **In-Browser Storage & Privacy**: Drafts (up to 20 in History), logos, and preferences stay in browser `localStorage` with JSON backup export/import; Google Analytics collects anonymous aggregate usage statistics only.
 
 ## Key Pages
-- [Home & Quote/Invoice Generator](https://quotegeneratorfree.com/): Interactive quote and invoice builder, feature overview, comparison guide, and FAQs.
-- [About Us](https://quotegeneratorfree.com/about/): Story, privacy-first principles, and supported industries.
-- [Contact Us](https://quotegeneratorfree.com/contact/): Support email channels, troubleshooting guide, and feedback form.
-- [Privacy Policy](https://quotegeneratorfree.com/privacy-policy/): Details on 100% client-side processing, local storage, and zero tracking.
-- [Terms & Conditions](https://quotegeneratorfree.com/terms/): Free commercial and personal use terms.
+- [Home & Quote/Invoice Generator](https://quotegeneratorfree.com/): Interactive document builder, quick starts, document catalog, feature overview, comparison guide, and FAQs.
+- [About Us](https://quotegeneratorfree.com/about/): Story, in-browser privacy principles, and supported users.
+- [Contact Us](https://quotegeneratorfree.com/contact/): Support email links, troubleshooting guide, and `mailto:` contact form.
+- [Privacy Policy](https://quotegeneratorfree.com/privacy-policy/): Details on client-side processing, `localStorage`, and anonymous Google Analytics usage stats.
+- [Terms & Conditions](https://quotegeneratorfree.com/terms/): Commercial and personal use terms and tax verification disclaimer.

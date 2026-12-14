@@ -61,9 +61,9 @@ export const NAV_LINKS: NavLinkItem[] = [
   {
     id: 'how-it-works',
     label: 'How It Works',
-    href: '/#seo-overview',
+    href: '/#how-it-works',
     matchPath: '/',
-    matchHash: '#seo-overview',
+    matchHash: '#how-it-works',
   },
   {
     id: 'faq',
