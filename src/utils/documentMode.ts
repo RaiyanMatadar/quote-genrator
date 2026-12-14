@@ -66,67 +66,6 @@ const DEFAULT_TERMS = new Set<string>([
   ...ALL_DOCUMENT_TYPES.map((d) => d.defaultTerms),
 ]);
 
-const DETAIL_FIELD_LABELS: Record<keyof DocumentTypeDetails, string> = {
-  originalInvoiceNumber: 'Original Invoice #',
-  adjustmentReason: 'Adjustment / Overdue Reason',
-  paymentMethod: 'Payment Method',
-  paymentDate: 'Payment Date',
-  deliveryDate: 'Expected Delivery Date',
-  requisitionNumber: 'Requisition #',
-  incoterms: 'Incoterms',
-  originCountry: 'Country of Origin',
-  shipmentWeight: 'Shipment Weight',
-  showEstimateRange: 'Estimate Range',
-  estimateLow: 'Estimate Low Range',
-  estimateHigh: 'Estimate High Range',
-  daysOverdue: 'Days Overdue',
-};
-
-/**
- * Returns human-readable labels for any populated type-specific fields
- * on `quote` that are not shown in `nextType`, so the UI can ask confirmation.
- */
-export function getHiddenSpecificFieldsOnSwitch(
-  quote: QuoteData,
-  nextType: DocumentType
-): string[] {
-  const currentType = getDocumentType(quote);
-  if (currentType === nextType) return [];
-
-  const currentCfg = getDocumentTypeConfig(currentType);
-  const nextCfg = getDocumentTypeConfig(nextType);
-  const nextKeys = new Set(nextCfg.specificDetailKeys);
-  const details = quote.typeDetails;
-  if (!details) return [];
-
-  const hidden: string[] = [];
-  for (const key of currentCfg.specificDetailKeys) {
-    if (nextKeys.has(key)) continue;
-    const val = details[key];
-    // Ignore untouched auto-seeded defaults so browsing between types does not false-trigger confirmation.
-    if (key === 'paymentMethod' && val === 'Bank Transfer') continue;
-    if (key === 'paymentDate' && val === quote.meta.issueDate) continue;
-    if (key === 'incoterms' && val === 'DAP') continue;
-    const hasValue =
-      typeof val === 'boolean'
-        ? val
-        : typeof val === 'number'
-          ? Number.isFinite(val) && val > 0
-          : typeof val === 'string'
-            ? val.trim().length > 0
-            : false;
-    if (hasValue) {
-      hidden.push(DETAIL_FIELD_LABELS[key] || key);
-    }
-  }
-
-  if ((quote.financials.lateFee || 0) > 0 && !nextCfg.totalsRows.showLateFee) {
-    hidden.push('Late Fee');
-  }
-
-  return hidden;
-}
-
 function resolveDefaultTitleForLanguage(
   nextType: DocumentType,
   language: string

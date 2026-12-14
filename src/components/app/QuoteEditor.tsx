@@ -1,6 +1,5 @@
 import React from 'react';
 import type {
-  DocumentType,
   DocumentTypeDetails,
   LineItem,
   PaymentTermsPreset,
@@ -20,26 +19,17 @@ import { computeFinancials } from '../../utils/calculations';
 import { buildIndiaGstRows } from '../../utils/taxEngine';
 import { getDocumentType, getPaymentStatus } from '../../utils/documentMode';
 import type { PaymentStatusKey } from '../../utils/documentMode';
-import {
-  ALL_DOCUMENT_TYPES,
-  getDocumentTypeConfig,
-  isValidDocumentType,
-} from '../../data/documentTypes';
+import { getDocumentTypeConfig } from '../../data/documentTypes';
 import { SUPPORTED_LANGUAGES } from '../../data/translations';
 import type { CountryProfile, CountryTaxPreset } from '../../data/countries/types';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
 import type { PdfExportStatus } from '../../hooks/usePdfExport';
 import type { ValidationErrorsMap } from '../../utils/pdfValidation';
 import { DownloadPdfButton } from './DownloadPdfButton';
-import { SectionCard } from '../ui/SectionCard';
-import { SegmentedControl } from '../ui/SegmentedControl';
-import { StatusBadge } from '../ui/StatusBadge';
 import {
   Building,
   User,
   CreditCard,
-  FileText,
-  Receipt,
   Package,
 } from 'lucide-react';
 
@@ -96,7 +86,6 @@ interface QuoteEditorProps {
   exportStatus: PdfExportStatus;
   onChange: (updated: QuoteData) => void;
   onNextDocNumberChange?: (nextVal: string) => void;
-  onDocumentTypeChange: (nextType: DocumentType) => void;
   onSubRegionChange: (subRegionCode: string) => void;
   onSupplyScopeChange: (scope: SupplyScope) => void;
   onClientLocationChange: (selection: string) => void;
@@ -115,7 +104,6 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
   exportStatus,
   onChange,
   onNextDocNumberChange,
-  onDocumentTypeChange,
   onSubRegionChange,
   onSupplyScopeChange,
   onClientLocationChange,
@@ -224,8 +212,6 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
     });
   };
 
-  const isQuotationBucket = docType === 'quotation' || docType === 'quote';
-  const isInvoiceBucket = docType === 'invoice';
   const paymentStatus = getPaymentStatus(
     quote.financials.total,
     quote.financials.amountPaid,
@@ -251,74 +237,8 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
   const instantPlaceholder = countryProfile?.localPaymentFields.instantPayPlaceholder;
   const showIban = countryProfile ? countryProfile.localPaymentFields.showIban : true;
 
-  const quickDocValue = isQuotationBucket
-    ? 'quotation'
-    : isInvoiceBucket
-      ? 'invoice'
-      : '';
-
   return (
     <div className="@container space-y-2.5 md:space-y-3 text-xs text-(--color-body-warm) dark:text-(--color-body-dark) [&_select]:min-h-10 md:[&_select]:min-h-8 [&_select]:rounded-xl">
-      {/* 0. Document Type Bar */}
-      <SectionCard className="space-y-2.5">
-        <div className="flex flex-col @2xl:flex-row @2xl:items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 min-w-0">
-            <span className="w-1 h-4 rounded-full bg-(--color-accent) dark:bg-(--color-accent-text-dark) shrink-0" aria-hidden="true" />
-            <span className="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) block">
-              {ui.docTypeLabel}
-            </span>
-            {cfg.disclaimer && (
-              <StatusBadge tone="warning">{cfg.disclaimer}</StatusBadge>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 w-full @2xl:w-auto @2xl:shrink-0">
-            <SegmentedControl<string>
-              role="radiogroup"
-              ariaLabel={ui.docTypeLabel}
-              size="sm"
-              value={quickDocValue}
-              onChange={(next) => {
-                if (isValidDocumentType(next)) {
-                  onDocumentTypeChange(next);
-                }
-              }}
-              className="flex-1 @2xl:flex-none"
-              options={[
-                {
-                  value: 'quotation',
-                  label: ui.docTypeQuotation,
-                  icon: <FileText className="w-3.5 h-3.5" aria-hidden="true" />,
-                },
-                {
-                  value: 'invoice',
-                  label: ui.docTypeInvoice,
-                  icon: <Receipt className="w-3.5 h-3.5" aria-hidden="true" />,
-                },
-              ]}
-            />
-
-            <select
-              id="doc-type-select"
-              aria-label="Document Type Selector"
-              value={docType}
-              onChange={(e) => {
-                if (isValidDocumentType(e.target.value)) {
-                  onDocumentTypeChange(e.target.value);
-                }
-              }}
-              className="flex-1 @2xl:flex-none min-w-[155px] text-base md:text-xs font-semibold rounded-xl"
-            >
-              {ALL_DOCUMENT_TYPES.map((dt) => (
-                <option key={dt.id} value={dt.id}>
-                  {dt.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-      </SectionCard>
-
       {/* Unified Tax & Location Card */}
       <TaxLocationCard
         quote={quote}

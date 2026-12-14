@@ -3,6 +3,8 @@
 import LanguageSelect from "./LanguageSelect.astro";
 import {
   NAV_BRAND,
+  NAV_GENERATORS_DROPDOWN,
+  NAV_GENERATOR_ITEMS,
   NAV_LINKS,
   NAV_PRIMARY_CTA,
   isNavLinkActive,
@@ -69,6 +71,57 @@ const MOON_PATH =
       aria-label="Main navigation"
       class="hidden lg:flex min-w-0 items-center justify-center gap-0.5 xl:gap-1 text-[13px] xl:text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark)"
     >
+      <!-- No "relative" here: the panel is positioned against .header-inner, so it can't leave the screen -->
+      <div id="header-generators-dropdown">
+        <button
+          id="header-generators-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-controls="header-generators-menu"
+          class:list={["header-nav-item inline-flex items-center gap-1 min-h-[40px] px-2 xl:px-3 rounded-lg hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150 cursor-pointer whitespace-nowrap select-none", focusRing]}
+        >
+          <span>{NAV_GENERATORS_DROPDOWN.label}</span>
+          <svg
+            id="header-generators-chevron"
+            class="w-3.5 h-3.5 opacity-75 transition-transform duration-150 ease-(--ease-out-expo)"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div
+          id="header-generators-menu"
+          hidden
+          class="header-generators-panel absolute inset-x-0 mx-auto top-[60px] z-50 p-3 rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-lift"
+        >
+          <ul class="grid grid-cols-2 xl:grid-cols-3 gap-1">
+            {NAV_GENERATOR_ITEMS.map((item) => (
+              <li class="min-w-0">
+                <a
+                  href={item.href}
+                  data-doc-type-nav={item.docType}
+                  title={item.description}
+                  class="header-generator-item flex h-full flex-col gap-0.5 px-3 py-2.5 rounded-lg border border-transparent hover:bg-(--color-desk) dark:hover:bg-white/5 hover:border-(--color-hairline-warm) dark:hover:border-(--color-hairline-dark) transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--color-accent)"
+                >
+                  <span class="truncate text-[13px] font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+                    {item.label}
+                  </span>
+                  <span class="line-clamp-2 text-xs leading-snug font-normal text-(--color-body-warm) dark:text-(--color-body-dark)">
+                    {item.description}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
       {NAV_LINKS.map((link) => {
         const isActive = isNavLinkActive(link, currentPathname);
         return (
@@ -196,9 +249,58 @@ const MOON_PATH =
 
     <nav
       aria-label="Mobile navigation"
-      class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-3"
+      class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-3 divide-y divide-(--color-hairline-warm)/70 dark:divide-(--color-hairline-dark)"
     >
-      <div class="py-1 space-y-1">
+      <div class="pb-1">
+        <button
+          type="button"
+          class:list={["mobile-accordion-trigger w-full min-h-[48px] px-3 flex items-center justify-between gap-3 text-left text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-lg cursor-pointer select-none", focusRing]}
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel-generators"
+        >
+          <span>{NAV_GENERATORS_DROPDOWN.label}</span>
+          <svg
+            class="mobile-accordion-chevron w-4 h-4 text-(--color-body-warm) dark:text-(--color-body-dark) shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div
+          id="mobile-nav-panel-generators"
+          data-open="false"
+          aria-hidden="true"
+          inert
+          class="mobile-accordion-content"
+        >
+          <div class="mobile-accordion-inner">
+            <ul class="pb-2 grid grid-cols-1 sm:grid-cols-2 gap-1">
+              {NAV_GENERATOR_ITEMS.map((item) => (
+                <li class="min-w-0">
+                  <a
+                    href={item.href}
+                    data-doc-type-nav={item.docType}
+                    class="mobile-nav-link header-generator-item h-full min-h-[52px] px-3 py-2 rounded-lg border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) flex flex-col justify-center gap-0.5 text-sm hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--color-accent)"
+                  >
+                    <span class="font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+                      {item.label}
+                    </span>
+                    <span class="line-clamp-2 text-xs leading-snug text-(--color-body-warm) dark:text-(--color-body-dark)">
+                      {item.description}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="py-2 space-y-1">
         {NAV_LINKS.map((link) => {
           const isActive = isNavLinkActive(link, currentPathname);
           return (
@@ -265,11 +367,25 @@ const MOON_PATH =
     box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.6);
   }
 
+  /* Desktop generators panel. Width is relative to the header, so it always fits. */
+  .header-generators-panel {
+    width: min(46rem, calc(100% - 2rem));
+    max-height: min(75vh, 34rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .header-generator-item.is-active-generator {
+    border-color: var(--color-accent);
+  }
+
+  .header-generators-panel,
   #mobile-menu nav {
     scrollbar-width: thin;
     scrollbar-color: rgba(160, 145, 125, 0.5) transparent;
   }
 
+  :global(html.dark) .header-generators-panel,
   :global(html.dark) #mobile-menu nav {
     scrollbar-color: rgba(190, 180, 165, 0.4) transparent;
   }
@@ -283,6 +399,15 @@ const MOON_PATH =
   .theme-moon-icon,
   :global(html.dark) .theme-sun-icon {
     display: block;
+  }
+
+  /* Mobile "Document Types" list: collapse when closed, flip the arrow when open */
+  .mobile-accordion-content[data-open="false"] {
+    display: none;
+  }
+
+  .mobile-accordion-trigger[aria-expanded="true"] .mobile-accordion-chevron {
+    transform: rotate(180deg);
   }
 </style>
 
@@ -315,9 +440,9 @@ const MOON_PATH =
     );
   })();
 
-  // Active hash highlighting inside header and mobile drawer
+  // Active hash + active document type highlighting inside header and mobile drawer
   (function () {
-    function syncActiveHeaderState() {
+    function syncActiveHeaderState(explicitDocType) {
       const normalizedPath =
         window.location.pathname.replace(/\/+$/, "") || "/";
       const currentHash = window.location.hash;
@@ -356,12 +481,143 @@ const MOON_PATH =
             }
           }
         });
+
+      const params = new URLSearchParams(window.location.search);
+      const docPageMatch = normalizedPath.match(/^\/([a-z-]+)-generator$/);
+      const activeType =
+        explicitDocType ||
+        (docPageMatch ? docPageMatch[1] : null) ||
+        (normalizedPath === "/" ? params.get("type") : null);
+      const trigger = document.getElementById("header-generators-trigger");
+      let matchedAny = false;
+
+      document
+        .querySelectorAll(".header-generator-item[data-doc-type-nav]")
+        .forEach((item) => {
+          const itemType = item.getAttribute("data-doc-type-nav");
+          const isCurrent = Boolean(activeType && itemType === activeType);
+          if (isCurrent) {
+            matchedAny = true;
+            item.classList.add("is-active-generator");
+            item.setAttribute("aria-current", "true");
+          } else {
+            item.classList.remove("is-active-generator");
+            item.removeAttribute("aria-current");
+          }
+        });
+
+      if (trigger) {
+        trigger.classList.toggle("text-(--color-ink-warm)", matchedAny);
+        trigger.classList.toggle("dark:text-(--color-ink-dark)", matchedAny);
+      }
     }
 
     syncActiveHeaderState();
-    window.addEventListener("hashchange", syncActiveHeaderState);
-    window.addEventListener("popstate", syncActiveHeaderState);
+    window.addEventListener("hashchange", () => syncActiveHeaderState());
+    window.addEventListener("popstate", () => syncActiveHeaderState());
+    window.addEventListener("quote-select-document-type", (e) => {
+      const docType =
+        e && e.detail && e.detail.documentType ? e.detail.documentType : null;
+      syncActiveHeaderState(docType);
+    });
   })();
+
+  // Desktop Generators dropdown controller with full keyboard navigation
+  const generatorsContainer = document.getElementById(
+    "header-generators-dropdown",
+  );
+  const generatorsTrigger = document.getElementById(
+    "header-generators-trigger",
+  );
+  const generatorsMenu = document.getElementById("header-generators-menu");
+  const generatorsChevron = document.getElementById(
+    "header-generators-chevron",
+  );
+
+  function getGeneratorLinks() {
+    if (!generatorsMenu) return [];
+    return Array.from(generatorsMenu.querySelectorAll("a[href]"));
+  }
+
+  function setGeneratorsOpen(open) {
+    if (!generatorsTrigger || !generatorsMenu) return;
+    generatorsTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+    generatorsMenu.hidden = !open;
+    generatorsMenu.classList.toggle("is-open", open);
+    if (generatorsChevron) {
+      generatorsChevron.style.transform = open ? "rotate(180deg)" : "";
+    }
+  }
+
+  if (generatorsContainer && generatorsTrigger && generatorsMenu) {
+    generatorsTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = generatorsTrigger.getAttribute("aria-expanded") === "true";
+      setGeneratorsOpen(!isOpen);
+    });
+
+    generatorsTrigger.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const links = getGeneratorLinks();
+        if (links.length === 0) return;
+        setGeneratorsOpen(true);
+        const target = e.key === "ArrowUp" ? links[links.length - 1] : links[0];
+        target.focus();
+      }
+    });
+
+    generatorsMenu.addEventListener("keydown", (e) => {
+      const links = getGeneratorLinks();
+      if (links.length === 0) return;
+      const currentIdx = links.indexOf(document.activeElement);
+
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+        e.preventDefault();
+        const nextIdx = currentIdx >= 0 ? (currentIdx + 1) % links.length : 0;
+        links[nextIdx].focus();
+      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const prevIdx =
+          currentIdx >= 0
+            ? (currentIdx - 1 + links.length) % links.length
+            : links.length - 1;
+        links[prevIdx].focus();
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        links[0].focus();
+      } else if (e.key === "End") {
+        e.preventDefault();
+        links[links.length - 1].focus();
+      }
+    });
+
+    generatorsContainer.addEventListener("focusout", (e) => {
+      if (e.relatedTarget && !generatorsContainer.contains(e.relatedTarget)) {
+        setGeneratorsOpen(false);
+      }
+    });
+
+    generatorsMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setGeneratorsOpen(false));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!generatorsContainer.contains(e.target)) {
+        setGeneratorsOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (
+        e.key === "Escape" &&
+        generatorsTrigger.getAttribute("aria-expanded") === "true"
+      ) {
+        setGeneratorsOpen(false);
+        generatorsTrigger.focus();
+      }
+    });
+  }
 
   // Mobile full-width accessible menu controller
   const menuBtn = document.getElementById("mobile-menu-toggle-btn");
@@ -371,12 +627,30 @@ const MOON_PATH =
   const menuCloseBtn = document.getElementById("mobile-menu-close-btn");
   const hamburgerIcon = document.getElementById("hamburger-icon");
   const closeIcon = document.getElementById("close-icon");
+  const accordionTriggers = document.querySelectorAll(
+    ".mobile-accordion-trigger",
+  );
 
   let isMenuOpen = false;
   let closeTimer = null;
   let savedHtmlOverflow = "";
   let savedBodyOverflow = "";
   let savedBodyPaddingRight = "";
+
+  function setAccordionState(trigger, expand) {
+    const panelId = trigger.getAttribute("aria-controls");
+    const panel = panelId ? document.getElementById(panelId) : null;
+    trigger.setAttribute("aria-expanded", expand ? "true" : "false");
+    if (panel) {
+      panel.setAttribute("data-open", expand ? "true" : "false");
+      panel.setAttribute("aria-hidden", expand ? "false" : "true");
+      if (expand) {
+        panel.removeAttribute("inert");
+      } else {
+        panel.setAttribute("inert", "");
+      }
+    }
+  }
 
   function setBackgroundInert(inert) {
     const targets = document.querySelectorAll(
@@ -500,6 +774,14 @@ const MOON_PATH =
         toggleMobileMenu(false, { restoreFocusToTrigger: true });
       });
     }
+
+    accordionTriggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const isCurrentlyExpanded =
+          trigger.getAttribute("aria-expanded") === "true";
+        setAccordionState(trigger, !isCurrentlyExpanded);
+      });
+    });
 
     mobileMenu.querySelectorAll(".mobile-nav-link").forEach((link) => {
       link.addEventListener("click", () => {

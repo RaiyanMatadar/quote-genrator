@@ -17,7 +17,7 @@ const DOCUMENT_TYPE_VALUES = [
 ] as const;
 
 const documents = defineCollection({
-  loader: glob({ pattern: '*.json', base: './src/content/documents' }),
+  loader: glob({ pattern: '*.json', base: './src/content/generators' }),
   schema: z.object({
     docType: z.enum(DOCUMENT_TYPE_VALUES),
     order: z.number().int().min(1).max(20),

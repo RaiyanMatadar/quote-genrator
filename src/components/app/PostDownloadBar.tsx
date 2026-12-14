@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeftRight, CheckCircle2, FilePlus2, RotateCw, X } from 'lucide-react';
+import { CheckCircle2, FilePlus2, RotateCw, X } from 'lucide-react';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
 
 interface PostDownloadBarProps {
@@ -12,14 +12,11 @@ interface PostDownloadBarProps {
     | 'downloadAgain'
     | 'createAnotherQuote'
     | 'createAnotherInvoice'
-    | 'switchToInvoice'
-    | 'switchToQuote'
     | 'close'
   >;
   variant?: 'default' | 'dark-modal';
   onDownloadAgain: () => void;
   onCreateAnother: () => void;
-  onSwitchType: () => void;
   onDismiss: () => void;
 }
 
@@ -31,16 +28,12 @@ export const PostDownloadBar: React.FC<PostDownloadBarProps> = ({
   variant = 'default',
   onDownloadAgain,
   onCreateAnother,
-  onSwitchType,
   onDismiss,
 }) => {
   const isDarkModal = variant === 'dark-modal';
   const createAnotherLabel = isInvoice
     ? ui.createAnotherInvoice || 'Create Another Invoice'
     : ui.createAnotherQuote || 'Create Another Quote';
-  const switchLabel = isInvoice
-    ? ui.switchToQuote || 'Switch to Quote'
-    : ui.switchToInvoice || 'Switch to Invoice';
 
   return (
     <div
@@ -114,19 +107,6 @@ export const PostDownloadBar: React.FC<PostDownloadBarProps> = ({
         >
           <FilePlus2 className="w-3 h-3 shrink-0" aria-hidden="true" />
           <span>{createAnotherLabel}</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={onSwitchType}
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium border active:scale-[0.98] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
-            isDarkModal
-              ? 'bg-(--color-viewer-chip) text-(--color-ink-dark) border-(--color-hairline-dark-soft) hover:bg-(--color-hairline-dark-soft)'
-              : 'bg-(--color-surface-card)/80 dark:bg-(--color-surface-card-dark)/80 text-(--color-body-warm) dark:text-(--color-body-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark)'
-          }`}
-        >
-          <ArrowLeftRight className="w-3 h-3 shrink-0" aria-hidden="true" />
-          <span>{switchLabel}</span>
         </button>
       </div>
     </div>

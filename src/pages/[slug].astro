@@ -5,7 +5,7 @@ import type { CollectionEntry } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/landing/Header.astro";
 import Footer from "../components/landing/Footer.astro";
-import DocumentLandingTemplate from "../components/documents/DocumentLandingTemplate.astro";
+import DocumentLandingTemplate from "../components/generators/DocumentLandingTemplate.astro";
 import { NAV_GENERATOR_ITEMS } from "../data/navigation";
 
 export async function getStaticPaths() {
@@ -40,11 +40,10 @@ const canonicalPath = `/${entry.id}/`;
   description={doc.seo.description}
   keywords={doc.seo.keywords}
   canonicalPath={canonicalPath}
-  breadcrumbTitle={doc.breadcrumbLabel}
+  breadcrumbTitle={doc.name}
   breadcrumbs={[
     { name: "Home", path: "/" },
-    { name: "Documents", path: "/documents/" },
-    { name: doc.breadcrumbLabel, path: canonicalPath },
+    { name: doc.name, path: canonicalPath },
   ]}
   softwareApplication={{
     name: `${doc.hero.h1} – Quote Generator Free`,

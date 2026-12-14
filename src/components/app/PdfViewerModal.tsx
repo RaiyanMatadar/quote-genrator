@@ -30,7 +30,6 @@ interface PdfViewerModalProps {
   lastDownloadedFilename: string | null;
   onDownloadPdf: () => void;
   onCreateAnother: () => void;
-  onSwitchType: () => void;
   onDismissPostDownload: () => void;
 }
 
@@ -44,7 +43,6 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
   lastDownloadedFilename,
   onDownloadPdf,
   onCreateAnother,
-  onSwitchType,
   onDismissPostDownload,
 }) => {
   const docType = getDocumentType(quote);
@@ -304,10 +302,6 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = React.memo(({
               onDownloadAgain={onDownloadPdf}
               onCreateAnother={() => {
                 onCreateAnother();
-                onClose();
-              }}
-              onSwitchType={() => {
-                onSwitchType();
                 onClose();
               }}
               onDismiss={onDismissPostDownload}

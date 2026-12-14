@@ -9,7 +9,6 @@ import { TRANSLATIONS } from '../data/translations';
 const CURRENT_QUOTE_KEY = 'quote_current_draft';
 const HISTORY_LIST_KEY = 'quote_history_list';
 const PREFERRED_CURRENCY_KEY = 'quote_preferred_currency';
-const PREFERRED_DOC_TYPE_KEY = 'quote_preferred_document_type';
 const PREFERRED_COUNTRY_KEY = 'quote_preferred_country';
 const PREFERRED_SUBREGION_KEY = 'quote_preferred_subregion';
 const SUBREGION_PROMPT_DISMISSED_PREFIX = 'quote_subregion_prompt_dismissed_';
@@ -42,30 +41,6 @@ function formatIsoDate(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
-}
-
-export function getPreferredDocumentType(): DocumentType | null {
-  const ls = getLocalStorageSafe();
-  if (!ls) return null;
-  try {
-    const raw = ls.getItem(PREFERRED_DOC_TYPE_KEY);
-    if (isValidDocumentType(raw)) return raw;
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-export function savePreferredDocumentType(docType: DocumentType): void {
-  const ls = getLocalStorageSafe();
-  if (!ls) return;
-  try {
-    if (isValidDocumentType(docType)) {
-      ls.setItem(PREFERRED_DOC_TYPE_KEY, docType);
-    }
-  } catch (e) {
-    console.warn('Unable to save preferred document type:', e);
-  }
 }
 
 export function getPreferredCountry(): { countryCode: string | null; subRegionCode?: string } {
@@ -478,7 +453,6 @@ export interface WorkspaceBackupPayload {
     countryCode: string | null;
     subRegionCode?: string;
     currency: string | null;
-    documentType: DocumentType | null;
     nextDocNumbers: Array<[string, string]>;
   };
 }
@@ -502,7 +476,6 @@ export function exportWorkspaceBackup(): WorkspaceBackupPayload {
       countryCode: preferred.countryCode,
       subRegionCode: preferred.subRegionCode,
       currency: getPreferredCurrency(),
-      documentType: getPreferredDocumentType(),
       nextDocNumbers: Array.from(readNextDocNumbersMap().entries()),
     },
   };
@@ -588,7 +561,6 @@ export function importWorkspaceBackup(rawJson: string):
       if (k === 'countryCode' && typeof v === 'string') prefCountry = v;
       else if (k === 'subRegionCode' && typeof v === 'string') prefSub = v;
       else if (k === 'currency' && typeof v === 'string') savePreferredCurrency(v);
-      else if (k === 'documentType' && isValidDocumentType(v)) savePreferredDocumentType(v);
       else if (k === 'nextDocNumbers' && Array.isArray(v)) {
         for (const pair of v) {
           if (Array.isArray(pair) && pair.length >= 2 && isValidDocumentType(pair[0]) && typeof pair[1] === 'string') {

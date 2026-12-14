@@ -36,13 +36,12 @@ export const DOC_TYPE_TINTS: Record<QuickStartDocType, { bg: string; border: str
   'credit-note': { bg: 'var(--tint-credit-bg)', border: 'var(--tint-credit-border)' },
 };
 
-export const GENERATOR_FALLBACK_HREF = '/documents/';
+export const GENERATOR_FALLBACK_HREF = '/quote-generator/#editor';
 
 /**
  * Single switchable constant for the "My Documents" destination.
- * Update `MY_DOCUMENTS_HREF` (e.g. to '/my-documents/') once the dedicated page exists.
  */
-export const MY_DOCUMENTS_HREF = '/documents/';
+export const MY_DOCUMENTS_HREF = '/invoice-generator/#editor';
 
 export function resolveQuickStartHref(
   item: Pick<QuickStartItem, 'href' | 'routeReady' | 'documentType'>

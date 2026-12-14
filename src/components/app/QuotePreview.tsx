@@ -19,7 +19,6 @@ interface QuotePreviewProps {
   onOpenFullViewer: () => void;
   onDownloadPdf: () => void;
   onCreateAnother: () => void;
-  onSwitchType: () => void;
   onDismissPostDownload: () => void;
 }
 
@@ -41,7 +40,6 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
   onOpenFullViewer,
   onDownloadPdf,
   onCreateAnother,
-  onSwitchType,
   onDismissPostDownload,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -233,7 +231,6 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
             ui={ui}
             onDownloadAgain={onDownloadPdf}
             onCreateAnother={onCreateAnother}
-            onSwitchType={onSwitchType}
             onDismiss={onDismissPostDownload}
           />
         )}

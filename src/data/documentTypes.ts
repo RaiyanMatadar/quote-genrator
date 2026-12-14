@@ -110,8 +110,6 @@ export interface DocumentTypeConfig {
   /** Type-specific keys in DocumentTypeDetails owned by this document type */
   specificDetailKeys: Array<keyof DocumentTypeDetails>;
   filenamePrefix: string;
-  /** Primary selector pills shown at top of editor */
-  isPrimaryRadio?: boolean;
 }
 
 type RawDocumentTypeConfig = Omit<
@@ -251,7 +249,6 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       'By signing above, the client accepts the pricing, scope, and terms outlined in this quotation.',
     specificDetailKeys: [],
     filenamePrefix: 'Quotation',
-    isPrimaryRadio: true,
   }),
   quote: buildConfig({
     id: 'quote',
@@ -443,7 +440,6 @@ export const DOCUMENT_TYPE_REGISTRY: Record<DocumentType, DocumentTypeConfig> = 
       'Payment is due by the due date specified on this invoice. Thank you for your business.',
     specificDetailKeys: [],
     filenamePrefix: 'Invoice',
-    isPrimaryRadio: true,
   }),
   'tax-invoice': buildConfig({
     id: 'tax-invoice',

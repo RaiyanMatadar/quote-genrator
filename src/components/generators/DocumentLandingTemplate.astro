@@ -1,5 +1,5 @@
 ---
-// src/components/documents/DocumentLandingTemplate.astro
+// src/components/generators/DocumentLandingTemplate.astro
 import type { CollectionEntry } from "astro:content";
 import DocumentStagePreview from "./DocumentStagePreview.astro";
 import { QuoteApp } from "../app/QuoteApp";
@@ -41,7 +41,7 @@ const faqJsonLd = {
   class="bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark-faint) pt-5 pb-6 sm:pt-7 sm:pb-8 transition-colors no-print"
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Visible Breadcrumbs -->
+    <!-- Visible Breadcrumbs: Home > [Document name] -->
     <nav
       aria-label="Breadcrumb"
       class="flex flex-wrap items-center gap-2 text-xs text-(--color-body-warm) dark:text-(--color-body-dark) mb-3 font-mono"
@@ -49,13 +49,9 @@ const faqJsonLd = {
       <a href="/" class="hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">
         Home
       </a>
-      <span class="opacity-40" aria-hidden="true">/</span>
-      <a href="/documents/" class="hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">
-        Documents
-      </a>
-      <span class="opacity-40" aria-hidden="true">/</span>
+      <span class="opacity-40" aria-hidden="true">&gt;</span>
       <span class="text-(--color-ink-warm) dark:text-(--color-ink-dark) font-semibold" aria-current="page">
-        {doc.breadcrumbLabel}
+        {doc.name}
       </span>
     </nav>
 
@@ -116,7 +112,6 @@ const faqJsonLd = {
   <QuoteApp
     client:load
     initialDocumentType={doc.docType}
-    navigateOnTypeSwitch={true}
   />
 </section>
 
@@ -325,20 +320,12 @@ const faqJsonLd = {
 
     <!-- Links to related document pages -->
     <section aria-labelledby="related-docs-heading" class="space-y-5 pt-4 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">
-      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-        <h2
-          id="related-docs-heading"
-          class="font-serif text-2xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)"
-        >
-          Related business documents
-        </h2>
-        <a
-          href="/documents/"
-          class="text-xs sm:text-sm font-semibold text-(--color-accent) dark:text-(--color-accent-text-dark) hover:underline underline-offset-4"
-        >
-          View all 11 document generators →
-        </a>
-      </div>
+      <h2
+        id="related-docs-heading"
+        class="font-serif text-2xl font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)"
+      >
+        Related business documents
+      </h2>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {relatedDocs.map((rel) => (

@@ -5,14 +5,12 @@ import { QuotePreview } from './QuotePreview';
 import { PdfViewerModal } from './PdfViewerModal';
 import { MobileActionBar } from './MobileActionBar';
 import { PostDownloadBar } from './PostDownloadBar';
-import { ModernModal } from '../ui/ModernModal';
 import { SegmentedControl } from '../ui/SegmentedControl';
 import { StatusBadge } from '../ui/StatusBadge';
 import { getSiteUiTranslation } from '../../data/uiTranslations';
 import { ToastNotification } from '../ui/ToastNotification';
 import { getDocumentType, isInvoiceStyleType } from '../../utils/documentMode';
 import { getDocumentTypeConfig } from '../../data/documentTypes';
-import { SELECT_DOCUMENT_TYPE_EVENT } from '../../utils/documentSelection';
 import { saveToHistory } from '../../utils/storage';
 import { trackLogoUploaded } from '../../utils/analytics';
 import { useQuoteDocument } from '../../hooks/useQuoteDocument';
@@ -50,12 +48,10 @@ function focusValidationIssue(issue: PdfValidationIssue): void {
 
 export interface QuoteAppProps {
   initialDocumentType?: DocumentType;
-  navigateOnTypeSwitch?: boolean;
 }
 
 export const QuoteApp: React.FC<QuoteAppProps> = ({
   initialDocumentType,
-  navigateOnTypeSwitch = false,
 }) => {
   const {
     quote,
@@ -66,15 +62,11 @@ export const QuoteApp: React.FC<QuoteAppProps> = ({
     siteLanguage,
     toasts,
     historyDrafts,
-    pendingTypeSwitch,
     addToast,
     removeToast,
     changeSiteLanguage,
     updateQuote,
     changeCurrency,
-    changeDocumentType,
-    confirmPendingTypeSwitch,
-    cancelPendingTypeSwitch,
     changeCountry,
     changeClientLocation,
     changeFallbackTax,
@@ -88,7 +80,7 @@ export const QuoteApp: React.FC<QuoteAppProps> = ({
     restoreDraft,
     deleteDraft,
     recordPdfDownloaded,
-  } = useQuoteDocument({ initialDocumentType, navigateOnTypeSwitch });
+  } = useQuoteDocument({ initialDocumentType });
 
   const [activeTab, setActiveTab] = useState<'editor' | 'preview'>('editor');
   const [isFullViewerOpen, setIsFullViewerOpen] = useState<boolean>(false);
@@ -188,21 +180,6 @@ export const QuoteApp: React.FC<QuoteAppProps> = ({
     [updateQuote]
   );
 
-  const handleDocumentTypeChange = useCallback(
-    (nextType: DocumentType) => {
-      changeDocumentType(nextType);
-      setValidationErrors({});
-      resetExportFeedback();
-    },
-    [changeDocumentType, resetExportFeedback]
-  );
-
-  const handleConfirmSwitch = useCallback(() => {
-    confirmPendingTypeSwitch();
-    setValidationErrors({});
-    resetExportFeedback();
-  }, [confirmPendingTypeSwitch, resetExportFeedback]);
-
   const handleResetDocument = useCallback(() => {
     resetDocument();
     setValidationErrors({});
@@ -221,20 +198,6 @@ export const QuoteApp: React.FC<QuoteAppProps> = ({
     [restoreDraft, resetExportFeedback]
   );
 
-  const handleSwitchAfterDownload = useCallback(() => {
-    saveToHistory(quote);
-    const nextType: DocumentType = isInvoice ? 'quotation' : 'invoice';
-    changeDocumentType(nextType);
-    setValidationErrors({});
-    resetExportFeedback();
-    addToast(
-      nextType === 'invoice'
-        ? 'Switched to Invoice — client & item details kept'
-        : 'Switched to Quotation — client & item details kept',
-      'info'
-    );
-  }, [quote, isInvoice, changeDocumentType, resetExportFeedback, addToast]);
-
   const triggerDownloadPdf = useCallback(() => {
     void handleDownloadPdf();
   }, [handleDownloadPdf]);
@@ -246,18 +209,6 @@ export const QuoteApp: React.FC<QuoteAppProps> = ({
   const closeFullViewer = useCallback(() => {
     setIsFullViewerOpen(false);
   }, []);
-
-  useEffect(() => {
-    const handleSelectSwitchToEditor = () => {
-      setActiveTab('editor');
-      setValidationErrors({});
-      resetExportFeedback();
-    };
-    window.addEventListener(SELECT_DOCUMENT_TYPE_EVENT, handleSelectSwitchToEditor);
-    return () => {
-      window.removeEventListener(SELECT_DOCUMENT_TYPE_EVENT, handleSelectSwitchToEditor);
-    };
-  }, [resetExportFeedback]);
 
   useEffect(() => {
     const el = workspaceRef.current;
@@ -274,10 +225,6 @@ export const QuoteApp: React.FC<QuoteAppProps> = ({
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-
-  const targetSwitchLabel = pendingTypeSwitch
-    ? getDocumentTypeConfig(pendingTypeSwitch.targetType).label
-    : '';
 
   return (
     <div
@@ -365,7 +312,6 @@ export const QuoteApp: React.FC<QuoteAppProps> = ({
               exportStatus={exportStatus}
               onChange={handleQuoteChange}
               onNextDocNumberChange={updateNextDocNumber}
-              onDocumentTypeChange={handleDocumentTypeChange}
               onSubRegionChange={changeSubRegion}
               onSupplyScopeChange={changeSupplyScope}
               onClientLocationChange={changeClientLocation}
@@ -392,7 +338,6 @@ export const QuoteApp: React.FC<QuoteAppProps> = ({
               onOpenFullViewer={openFullViewer}
               onDownloadPdf={triggerDownloadPdf}
               onCreateAnother={handleResetDocument}
-              onSwitchType={handleSwitchAfterDownload}
               onDismissPostDownload={dismissPostDownload}
             />
           </div>
@@ -413,7 +358,6 @@ export const QuoteApp: React.FC<QuoteAppProps> = ({
               ui={ui}
               onDownloadAgain={triggerDownloadPdf}
               onCreateAnother={handleResetDocument}
-              onSwitchType={handleSwitchAfterDownload}
               onDismiss={dismissPostDownload}
             />
           </div>
@@ -445,25 +389,9 @@ export const QuoteApp: React.FC<QuoteAppProps> = ({
           lastDownloadedFilename={lastDownloadedFilename}
           onDownloadPdf={triggerDownloadPdf}
           onCreateAnother={handleResetDocument}
-          onSwitchType={handleSwitchAfterDownload}
           onDismissPostDownload={dismissPostDownload}
         />
       )}
-
-      {/* Type-Switch Confirmation Modal (shown only when type-specific fields would be hidden) */}
-      <ModernModal
-        isOpen={Boolean(pendingTypeSwitch)}
-        title={`Switch to ${targetSwitchLabel}?`}
-        description={
-          pendingTypeSwitch
-            ? `Your sender, client, logo, currency, and line items will be kept. Fields specific to ${docCfg.label} (${pendingTypeSwitch.hiddenFields.join(', ')}) are not shown on a ${targetSwitchLabel}.`
-            : ''
-        }
-        confirmLabel={`Switch to ${targetSwitchLabel}`}
-        cancelLabel={ui.keepEditingBtn}
-        onConfirm={handleConfirmSwitch}
-        onCancel={cancelPendingTypeSwitch}
-      />
 
       {/* Modern Toast Notifications */}
       <ToastNotification toasts={toasts} onDismiss={removeToast} />

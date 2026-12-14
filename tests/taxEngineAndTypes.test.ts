@@ -13,10 +13,7 @@ import {
 } from '../src/data/documentTypes';
 import { CATALOG_ITEMS, resolveCatalogHref } from '../src/data/catalog';
 import { QUICK_STARTS, resolveQuickStartHref } from '../src/data/quickStarts';
-import {
-  getHiddenSpecificFieldsOnSwitch,
-  switchQuoteDocumentType,
-} from '../src/utils/documentMode';
+import { switchQuoteDocumentType } from '../src/utils/documentMode';
 import { createDefaultQuote, migrateLoadedQuote } from '../src/utils/storage';
 import {
   COUNTRY_SUMMARIES,
@@ -187,7 +184,7 @@ describe('Tax & Totals Engine', () => {
 });
 
 describe('Document Type Registry & Legacy Compatibility', () => {
-  it('covers all 11 document types, catalog items, and quick-starts with deep-link URLs', () => {
+  it('covers all 11 document types, catalog items, and quick-starts with dedicated route URLs', () => {
     for (const dt of ALL_DOCUMENT_TYPES) {
       expect(dt.previewVariant).toBeTruthy();
       expect(dt.totalsRows).toBeDefined();
@@ -198,19 +195,17 @@ describe('Document Type Registry & Legacy Compatibility', () => {
     for (const item of QUICK_STARTS) {
       expect(isValidDocumentType(item.documentType)).toBe(true);
       const href = resolveQuickStartHref(item);
-      expect(href).toContain(`type=${item.documentType}`);
-      expect(href).toContain('#editor');
+      expect(href).toMatch(new RegExp(`^/${item.documentType}-generator/(?:#editor)?$`));
     }
     for (const item of CATALOG_ITEMS) {
       expect(isValidDocumentType(item.editorType)).toBe(true);
       expect(DOCUMENT_TYPE_REGISTRY[item.editorType]).toBeDefined();
       const href = resolveCatalogHref(item);
-      expect(href).toContain(`type=${item.editorType}`);
-      expect(href).toContain('#editor');
+      expect(href).toMatch(new RegExp(`^/${item.editorType}-generator/(?:#editor)?$`));
     }
   });
 
-  it('preserves shared fields across switches and warns when type-specific fields would hide', () => {
+  it('preserves shared fields across document type conversions', () => {
     const cn = createDefaultQuote('USD', 'credit-note');
     cn.from.name = 'Nordic Studio AB';
     cn.to.name = 'Client Corp';
@@ -218,10 +213,6 @@ describe('Document Type Registry & Legacy Compatibility', () => {
       originalInvoiceNumber: 'INV-2026-88',
       adjustmentReason: 'Damaged shipment',
     };
-
-    const hidden = getHiddenSpecificFieldsOnSwitch(cn, 'invoice');
-    expect(hidden).toContain('Original Invoice #');
-    expect(hidden).toContain('Adjustment / Overdue Reason');
 
     const switched = switchQuoteDocumentType(cn, 'purchase-order');
     expect(switched.documentType).toBe('purchase-order');
