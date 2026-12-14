@@ -155,8 +155,8 @@
       "answer": "Yes. It includes payment instructions for bank transfers or payment links, plus Advance Deposit and Balance on Delivery rows."
     },
     {
-      "question": "When should I switch from a Proforma Invoice to an Invoice?",
-      "answer": "Once the goods ship or the job is delivered, reopen your saved draft in the editor and switch the document type to Invoice, Tax Invoice, or Commercial Invoice."
+      "question": "When should I move from a Proforma Invoice to an Invoice?",
+      "answer": "Once the goods ship or the job is delivered, open the Invoice, Tax Invoice, or Commercial Invoice generator from the Document Types menu and load your saved Proforma draft from History."
     },
     {
       "question": "Can I add a shipping address if the buyer's warehouse differs from billing?",
@@ -173,6 +173,6 @@
     "Dedicated PROFORMA INVOICE header, PRO- prefix, and non-tax disclaimer",
     "Advance Deposit and Balance on Delivery calculation rows",
     "Bank transfer, IBAN/SWIFT, routing, and payment link support",
-    "Instant conversion from saved Proforma draft to final Invoice"
+    "Reuse saved Proforma drafts across Invoice, Tax Invoice, and Commercial Invoice generators via History"
   ]
 }

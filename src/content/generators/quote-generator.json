@@ -6,13 +6,13 @@
   "categoryLabel": "Quotes and estimates",
   "summary": "A firm, fixed-price offer sent before work starts so clients can review the scope and approve the exact cost.",
   "seo": {
-    "title": "Free Quote Generator – Online PDF | Quote Generator Free",
+    "title": "Free Price Quote Generator | Quote Generator Free",
     "description": "Build a firm, fixed-price PDF quote online with valid-until dates, item totals, and client signature lines. Free to use with no account needed.",
-    "keywords": "free quote generator, price quote maker, contractor quote template, pdf quote generator, fixed price quote"
+    "keywords": "price quote generator, price quote maker, contractor quote template, fixed price quote pdf, client quote generator"
   },
   "hero": {
     "eyebrow": "Pre-Work Pricing",
-    "h1": "Free Online Quote Generator",
+    "h1": "Free Price Quote Generator",
     "subtitle": "Send a clear, fixed-price quote with an expiration date, itemized deliverables, and an optional client sign-off block so projects start without misunderstandings.",
     "ctaLabel": "Create Free Quote"
   },
@@ -148,7 +148,7 @@
   "faqs": [
     {
       "question": "Can I convert my saved quote into an invoice once the client says yes?",
-      "answer": "Yes. Your drafts stay saved in your browser. Reopen the saved quote in the editor and switch the document type to Invoice—your client details, line items, and taxes carry straight over."
+      "answer": "Yes. Your drafts stay saved in your browser. Open the Invoice generator from the Document Types menu and load your saved quote from History in the toolbar—your client details, line items, and taxes carry straight over."
     },
     {
       "question": "Should I show payment bank details on a quote?",

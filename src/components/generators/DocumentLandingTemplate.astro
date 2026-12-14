@@ -98,6 +98,18 @@ const faqJsonLd = {
         >
           Read guide &amp; FAQs
         </a>
+
+        <button
+          type="button"
+          id="doc-share-btn"
+          data-share-title={doc.seo.title}
+          class="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) rounded-lg border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-desk)/60 dark:bg-(--color-desk-dark) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) whitespace-nowrap transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span id="doc-share-label">Share</span>
+        </button>
       </div>
     </div>
   </div>
@@ -106,9 +118,10 @@ const faqJsonLd = {
 <!-- 2. Shared Interactive Quote/Invoice Workspace Preselected to This Document Type -->
 <section
   id="editor"
-  aria-label={`${doc.name} Interactive Editor`}
+  aria-labelledby="editor-heading"
   class="scroll-mt-16 bg-(--color-desk) dark:bg-(--color-desk-dark) border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark-faint) pt-4 sm:pt-6 pb-8 sm:pb-12 w-full transition-colors"
 >
+  <h2 id="editor-heading" class="sr-only">{doc.name} Editor</h2>
   <QuoteApp
     client:load
     initialDocumentType={doc.docType}
@@ -116,7 +129,7 @@ const faqJsonLd = {
 </section>
 
 <!-- 3. Static HTML SEO Guide Content Below Editor -->
-<div class="bg-(--color-sheet) dark:bg-(--color-desk-dark) transition-colors">
+<div lang="en" dir="ltr" class="bg-(--color-sheet) dark:bg-(--color-desk-dark) transition-colors">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-14 sm:space-y-16">
 
     <!-- What the document is and when to use it -->
@@ -392,3 +405,34 @@ const faqJsonLd = {
     }
   }
 </style>
+
+<script is:inline>
+  (() => {
+    const shareBtn = document.getElementById("doc-share-btn");
+    const shareLabel = document.getElementById("doc-share-label");
+    if (!shareBtn || !shareLabel) return;
+    let resetTimer = null;
+    shareBtn.addEventListener("click", async () => {
+      const shareUrl = window.location.origin + window.location.pathname;
+      const shareTitle = shareBtn.getAttribute("data-share-title") || document.title;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: shareTitle, url: shareUrl });
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        shareLabel.textContent = "Link copied";
+      } catch {
+        shareLabel.textContent = "Copy URL from bar";
+      }
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        shareLabel.textContent = "Share";
+      }, 2200);
+    });
+  })();
+</script>

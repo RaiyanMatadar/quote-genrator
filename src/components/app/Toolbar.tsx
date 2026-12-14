@@ -130,7 +130,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
                   title={color.name}
                   aria-label={color.name}
                   aria-pressed={quote.branding.accentColor === color.hex}
-                  className="w-6 h-6 rounded-full hover:scale-110 active:scale-[0.95] transition-transform duration-150 ease-[var(--ease-ui)] flex items-center justify-center shrink-0 cursor-pointer"
+                  className="w-8 h-8 sm:w-7 sm:h-7 rounded-full hover:scale-110 active:scale-[0.95] transition-transform duration-150 ease-[var(--ease-ui)] flex items-center justify-center shrink-0 cursor-pointer"
                 >
                   <span
                     className={`w-4 h-4 rounded-full flex items-center justify-center transition-shadow ${
@@ -231,6 +231,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
       <HistoryModal
         isOpen={showHistoryModal}
         isInvoice={isInvoice}
+        docLabel={docCfg.label}
         activeQuoteId={quote.id}
         drafts={historyDrafts}
         ui={ui}

@@ -141,8 +141,8 @@
   },
   "faqs": [
     {
-      "question": "Can I convert an existing saved Invoice draft into a Credit Note?",
-      "answer": "Yes. Open the saved invoice from your browser History, switch the document type to Credit Note, add the Original Invoice # and Adjustment Reason, and adjust the line items to what is being credited."
+      "question": "Can I reuse an existing saved Invoice draft for a Credit Note?",
+      "answer": "Yes. Open the Credit Note generator, click History in the toolbar to load the saved invoice draft, add the Original Invoice # and Adjustment Reason, and adjust the line items to reflect the credit."
     },
     {
       "question": "What is the difference between a credit note and a refund?",
@@ -167,6 +167,6 @@
     "Dedicated CREDIT NOTE header, CN- prefix, and CREDIT ADJUSTMENT stamp",
     "Original Invoice # and Adjustment Reason tracking fields",
     "Automatic tax and credit total calculation",
-    "Instant conversion from saved Invoice drafts in browser storage"
+    "Reuse saved Invoice drafts from browser History inside the Credit Note generator"
   ]
 }

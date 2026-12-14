@@ -105,7 +105,7 @@ export const TaxLocationCard: React.FC<TaxLocationCardProps> = React.memo(
                 type="button"
                 id="country-detection-change-btn"
                 onClick={focusCountryPicker}
-                className="text-[11px] font-medium text-(--color-accent) dark:text-(--color-accent-text-dark) hover:underline cursor-pointer"
+                className="inline-flex items-center min-h-8 sm:min-h-7 px-1.5 -mx-1.5 py-1 text-[11px] font-medium text-(--color-accent) dark:text-(--color-accent-text-dark) hover:underline cursor-pointer"
               >
                 Detected {config.countryName} · Change
               </button>
@@ -115,7 +115,7 @@ export const TaxLocationCard: React.FC<TaxLocationCardProps> = React.memo(
                 type="button"
                 id="country-detection-change-btn"
                 onClick={focusCountryPicker}
-                className="text-[11px] font-medium text-(--color-warning-deep) dark:text-(--color-warning-dark) hover:underline cursor-pointer"
+                className="inline-flex items-center min-h-8 sm:min-h-7 px-1.5 -mx-1.5 py-1 text-[11px] font-medium text-(--color-warning-deep) dark:text-(--color-warning-dark) hover:underline cursor-pointer"
               >
                 Pick a country
               </button>
@@ -281,7 +281,7 @@ export const TaxLocationCard: React.FC<TaxLocationCardProps> = React.memo(
               type="button"
               id="toggle-tax-id-btn"
               onClick={() => setManualTaxIdExpanded(true)}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-(--color-accent) dark:text-(--color-accent-text-dark) hover:underline cursor-pointer py-1"
+              className="inline-flex items-center gap-1 min-h-8 sm:min-h-7 px-1.5 -mx-1.5 py-1 text-[11px] font-semibold text-(--color-accent) dark:text-(--color-accent-text-dark) hover:underline cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Add {config.taxIdLabel} (Optional)</span>

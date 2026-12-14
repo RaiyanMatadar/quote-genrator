@@ -162,7 +162,7 @@ export const FinancialSummaryCard: React.FC<FinancialSummaryCardProps> = ({
               <button
                 type="button"
                 onClick={onAddTaxRow}
-                className="text-[11px] text-(--color-accent) dark:text-(--color-accent-text-dark) hover:text-(--color-accent-hover) dark:hover:text-(--color-accent-text-dark) hover:bg-(--color-accent)/10 dark:hover:bg-(--color-accent-text-dark)/15 font-semibold flex items-center gap-0.5 active:scale-[0.97] transition-[color,background-color,transform] duration-150 ease-[var(--ease-ui)] rounded-full px-2 py-0.5 cursor-pointer shrink-0"
+                className="min-h-8 sm:min-h-7 text-[11px] text-(--color-accent) dark:text-(--color-accent-text-dark) hover:text-(--color-accent-hover) dark:hover:text-(--color-accent-text-dark) hover:bg-(--color-accent)/10 dark:hover:bg-(--color-accent-text-dark)/15 font-semibold flex items-center gap-0.5 active:scale-[0.97] transition-[color,background-color,transform] duration-150 ease-[var(--ease-ui)] rounded-full px-2.5 py-1 cursor-pointer shrink-0"
               >
                 <Plus className="w-3 h-3" /> {ui.btnAddTaxRow}
               </button>
@@ -186,7 +186,7 @@ export const FinancialSummaryCard: React.FC<FinancialSummaryCardProps> = ({
                     key={preset.id}
                     type="button"
                     onClick={() => onApplyTaxPreset(preset)}
-                    className="px-2 py-0.5 rounded-full text-[10px] font-medium border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:border-(--color-ink-warm)/40 cursor-pointer transition-colors"
+                    className="min-h-8 sm:min-h-7 px-2.5 py-1 rounded-full text-[10px] font-medium border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:border-(--color-ink-warm)/40 cursor-pointer transition-colors"
                   >
                     {preset.label}
                   </button>

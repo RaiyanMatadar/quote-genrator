@@ -1,3 +1,4 @@
+https://www.quotegeneratorfree.com/* https://quotegeneratorfree.com/:splat 301
 /about /about/ 301
 /contact /contact/ 301
 /privacy-policy /privacy-policy/ 301
@@ -6,4 +7,17 @@
 /privacy/ /privacy-policy/ 301
 /terms-and-conditions /terms/ 301
 /terms-and-conditions/ /terms/ 301
+/documents / 301
+/documents/ / 301
+/invoice-generator /invoice-generator/ 301
+/quotation-generator /quotation-generator/ 301
+/quote-generator /quote-generator/ 301
+/estimate-generator /estimate-generator/ 301
+/tax-invoice-generator /tax-invoice-generator/ 301
+/proforma-invoice-generator /proforma-invoice-generator/ 301
+/commercial-invoice-generator /commercial-invoice-generator/ 301
+/receipt-generator /receipt-generator/ 301
+/purchase-order-generator /purchase-order-generator/ 301
+/credit-note-generator /credit-note-generator/ 301
+/payment-reminder-generator /payment-reminder-generator/ 301
 /index.html / 301

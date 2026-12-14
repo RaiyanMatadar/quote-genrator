@@ -142,8 +142,8 @@
   },
   "faqs": [
     {
-      "question": "Can I convert a saved overdue Invoice directly into a Payment Reminder?",
-      "answer": "Yes. Open the unpaid invoice from History in the editor and switch the document type to Payment Reminder. Line items, client details, and payment instructions carry over automatically."
+      "question": "Can I reuse a saved overdue Invoice draft for a Payment Reminder?",
+      "answer": "Yes. Open the Payment Reminder generator and load the unpaid invoice from History in the toolbar. Line items, client details, and payment instructions carry over automatically."
     },
     {
       "question": "Does Payment Reminder mode let me show Days Overdue and a Late Fee?",

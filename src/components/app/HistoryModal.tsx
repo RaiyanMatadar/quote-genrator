@@ -8,6 +8,7 @@ import { ModernModal } from '../ui/ModernModal';
 interface HistoryModalProps {
   isOpen: boolean;
   isInvoice: boolean;
+  docLabel?: string;
   activeQuoteId: string;
   drafts: SavedDraftSummary[];
   ui: SiteUiDictionary;
@@ -21,6 +22,7 @@ interface HistoryModalProps {
 export const HistoryModal: React.FC<HistoryModalProps> = ({
   isOpen,
   isInvoice,
+  docLabel,
   activeQuoteId,
   drafts,
   ui,
@@ -30,6 +32,7 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
   onImportBackup,
   onClose,
 }) => {
+  const docNoun = docLabel ? docLabel.toLowerCase() : isInvoice ? 'invoice' : 'document';
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [backupMessage, setBackupMessage] = useState<{ kind: 'ok' | 'err'; text: string } | null>(
     null
@@ -143,10 +146,12 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
               <History className="w-5 h-5" />
             </div>
             <p className="text-xs font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
-              {ui.noDrafts || 'No saved quotations found'}
+              {docLabel
+                ? `No saved ${docNoun} drafts found`
+                : ui.noDrafts || 'No saved document drafts found'}
             </p>
             <p className="text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) max-w-xs mx-auto leading-relaxed">
-              Quotations are automatically saved here as you work, download, or create new quotes.
+              Your {docNoun} drafts are automatically saved here as you work, download, or create new documents.
             </p>
           </div>
         ) : (
@@ -212,7 +217,9 @@ export const HistoryModal: React.FC<HistoryModalProps> = ({
                         ? 'Current'
                         : draft.documentType === 'invoice'
                           ? ui.openInvoice
-                          : ui.openQuote}
+                          : draft.documentType === 'quote' || draft.documentType === 'quotation'
+                            ? ui.openQuote
+                            : 'Open Draft'}
                       <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform duration-150" />
                     </span>
                   </div>

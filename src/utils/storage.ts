@@ -208,6 +208,13 @@ export function createDefaultQuote(
     currencyCode || DEFAULT_CURRENCY_CODE
   );
 
+  const defaultSecondaryRef =
+    cfg.id === 'receipt' || cfg.id === 'credit-note' || cfg.id === 'payment-reminder'
+      ? 'INV-2026-01'
+      : cfg.id === 'purchase-order'
+        ? 'REQ-2026-01'
+        : 'PO-9842';
+
   return {
     id: 'quote-' + Date.now(),
     documentType: cfg.id,
@@ -223,7 +230,7 @@ export function createDefaultQuote(
       quoteNumber: `${cfg.numberPrefix}2026-01`,
       issueDate: today,
       validUntil: validDate,
-      poNumber: 'PO-9842',
+      poNumber: defaultSecondaryRef,
     },
     branding: {
       logoUrl: '',

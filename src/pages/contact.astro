@@ -14,7 +14,7 @@ import Footer from "../components/landing/Footer.astro";
 >
   <Header />
 
-  <main id="main-content" tabindex="-1" class="flex-1 w-full bg-(--color-desk) dark:bg-(--color-desk-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) py-12 sm:py-16 focus:outline-none transition-colors">
+  <main id="main-content" lang="en" dir="ltr" tabindex="-1" class="flex-1 w-full bg-(--color-desk) dark:bg-(--color-desk-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) py-12 sm:py-16 focus:outline-none transition-colors">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Breadcrumb -->
       <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-(--color-body-warm) dark:text-(--color-body-dark) mb-8 font-mono">
@@ -130,7 +130,11 @@ import Footer from "../components/landing/Footer.astro";
                   Are there any hidden fees or limits?
                 </strong>
                 <p class="leading-relaxed">
-                  None. All 11 document types, 5 templates, instant PDF downloads,
+                  None. All 11 document types—including{" "}
+                  <a href="/invoice-generator/" class="underline underline-offset-2 font-medium text-(--color-ink-warm) dark:text-(--color-ink-dark)">invoices</a>,{" "}
+                  <a href="/quote-generator/" class="underline underline-offset-2 font-medium text-(--color-ink-warm) dark:text-(--color-ink-dark)">quotes</a>,{" "}
+                  <a href="/receipt-generator/" class="underline underline-offset-2 font-medium text-(--color-ink-warm) dark:text-(--color-ink-dark)">receipts</a>, and{" "}
+                  <a href="/tax-invoice-generator/" class="underline underline-offset-2 font-medium text-(--color-ink-warm) dark:text-(--color-ink-dark)">tax invoices</a>—along with 5 templates, instant PDF downloads,
                   JSON backups, and custom logo uploads are 100% free with no
                   overlay watermarks (downloaded PDFs include only a small bottom
                   page footer).
@@ -317,10 +321,11 @@ import Footer from "../components/landing/Footer.astro";
                 </span>
               </div>
 
-              <!-- Success Alert (Hidden by default) -->
+              <!-- Prepared Email Draft Notice (Hidden by default) -->
               <div
                 id="contact-success-alert"
-                class="hidden p-4 rounded-xl bg-(--color-positive-soft) dark:bg-(--color-positive-soft-dark) border border-(--color-positive-border) dark:border-(--color-positive-border-dark) text-xs sm:text-sm text-(--color-positive) dark:text-(--color-positive-dark) space-y-1.5"
+                role="status"
+                class="hidden p-4 rounded-xl bg-(--color-positive-soft) dark:bg-(--color-positive-soft-dark) border border-(--color-positive-border) dark:border-(--color-positive-border-dark) text-xs sm:text-sm text-(--color-positive) dark:text-(--color-positive-dark) space-y-2.5"
               >
                 <div class="font-bold flex items-center gap-1.5">
                   <svg
@@ -337,19 +342,28 @@ import Footer from "../components/landing/Footer.astro";
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  Thank you! Your message has been prepared.
+                  Email draft prepared.
                 </div>
                 <p class="leading-relaxed">
-                  Your email client has been launched with your note prefilled.
-                  You can also write to us directly at{" "}
+                  We asked your email app to open a draft to{" "}
                   <a
                     href="mailto:support@quotegeneratorfree.com"
                     class="underline font-semibold"
                   >
                     support@quotegeneratorfree.com
                   </a>
-                  .
+                  . If no email app opened, copy your message below and send it manually (your text above is kept safe).
                 </p>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    id="contact-copy-btn"
+                    class="min-h-9 px-3 py-1.5 rounded-lg text-xs font-semibold bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) border border-(--color-positive-border) dark:border-(--color-positive-border-dark) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) cursor-pointer transition-colors"
+                  >
+                    Copy message
+                  </button>
+                  <span id="contact-copy-status" class="text-xs font-mono" aria-live="polite"></span>
+                </div>
               </div>
             </form>
           </div>
@@ -487,9 +501,11 @@ import Footer from "../components/landing/Footer.astro";
 <script is:inline>
   const contactForm = document.getElementById("contact-form");
   const successAlert = document.getElementById("contact-success-alert");
-  const submitBtn = document.getElementById("contact-submit-btn");
+  const copyBtn = document.getElementById("contact-copy-btn");
+  const copyStatus = document.getElementById("contact-copy-status");
+  let lastPreparedMessage = "";
 
-  if (contactForm && successAlert && submitBtn) {
+  if (contactForm && successAlert) {
     contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
 
@@ -499,27 +515,29 @@ import Footer from "../components/landing/Footer.astro";
         document.getElementById("contact-topic")?.value || "General Inquiry";
       const message = document.getElementById("contact-message")?.value || "";
 
-      // Prepare mailto link with prefilled subject and body
+      const plainBody = `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${message}`;
+      lastPreparedMessage = `To: support@quotegeneratorfree.com\nSubject: [${topic}] from ${name}\n\n${plainBody}`;
+
       const mailtoSubject = encodeURIComponent(`[${topic}] from ${name}`);
-      const mailtoBody = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${message}`,
-      );
+      const mailtoBody = encodeURIComponent(plainBody);
       const mailtoUrl = `mailto:support@quotegeneratorfree.com?subject=${mailtoSubject}&body=${mailtoBody}`;
 
-      // Show success message
       successAlert.classList.remove("hidden");
-      submitBtn.disabled = true;
-      submitBtn.classList.add("opacity-50", "cursor-not-allowed");
+      if (copyStatus) copyStatus.textContent = "";
 
-      // Attempt to launch client email
       window.location.href = mailtoUrl;
+    });
+  }
 
-      // Reset form after short delay
-      setTimeout(() => {
-        contactForm.reset();
-        submitBtn.disabled = false;
-        submitBtn.classList.remove("opacity-50", "cursor-not-allowed");
-      }, 3000);
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      if (!lastPreparedMessage) return;
+      try {
+        await navigator.clipboard.writeText(lastPreparedMessage);
+        if (copyStatus) copyStatus.textContent = "Copied to clipboard";
+      } catch {
+        if (copyStatus) copyStatus.textContent = "Please copy manually from the fields above";
+      }
     });
   }
 </script>

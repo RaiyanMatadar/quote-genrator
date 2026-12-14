@@ -274,7 +274,7 @@ export function useQuoteDocument(options: UseQuoteDocumentOptions = {}) {
         manualCountryCode: preferredCountry.countryCode,
         detectedCountryCode: detectedCountry.countryCode,
       });
-      const fresh = createDefaultQuote(initialCurrency, routeDocType);
+      const fresh = createDefaultQuote(initialCurrency, routeDocType, new Date());
       initialQuote = {
         ...fresh,
         countryCode: initialCountryCode,

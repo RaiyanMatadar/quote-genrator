@@ -14,7 +14,7 @@ import Footer from '../components/landing/Footer.astro';
 >
   <Header />
 
-  <main id="main-content" tabindex="-1" class="flex-1 w-full bg-(--color-desk) dark:bg-(--color-desk-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) focus:outline-none transition-colors">
+  <main id="main-content" lang="en" dir="ltr" tabindex="-1" class="flex-1 w-full bg-(--color-desk) dark:bg-(--color-desk-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) focus:outline-none transition-colors">
 
     <!-- Editorial Hero Section -->
     <section class="relative py-14 sm:py-20 border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet)/65 dark:bg-(--color-sheet-dark)/65 overflow-hidden">
@@ -38,7 +38,11 @@ import Footer from '../components/landing/Footer.astro';
         </h1>
 
         <p class="mt-6 text-base sm:text-lg text-(--color-body-warm) dark:text-(--color-body-dark) max-w-2xl mx-auto leading-relaxed">
-          We built Quote Generator Free because creating a professional quote, estimate, or invoice shouldn't require monthly subscriptions, forced accounts, overlay watermarks, or handing over your client data.
+          We built Quote Generator Free because creating a professional{" "}
+          <a href="/quote-generator/" class="underline underline-offset-4 text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:text-(--color-accent) dark:hover:text-(--color-accent-text-dark)">quote</a>,{" "}
+          <a href="/estimate-generator/" class="underline underline-offset-4 text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:text-(--color-accent) dark:hover:text-(--color-accent-text-dark)">estimate</a>, or{" "}
+          <a href="/invoice-generator/" class="underline underline-offset-4 text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:text-(--color-accent) dark:hover:text-(--color-accent-text-dark)">invoice</a>{" "}
+          shouldn't require monthly subscriptions, forced accounts, overlay watermarks, or handing over your client data.
         </p>
 
         <div class="mt-8 flex flex-wrap justify-center items-center gap-3">

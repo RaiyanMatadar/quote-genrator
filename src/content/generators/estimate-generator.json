@@ -157,7 +157,7 @@
     },
     {
       "question": "Can I convert an estimate into a final quote or invoice later?",
-      "answer": "Yes. Because drafts save locally in your browser, you can reopen an estimate and switch the document type to Quote or Invoice once the final scope is confirmed."
+      "answer": "Yes. Because drafts save locally in your browser, you can open the Quote or Invoice generator page and click History in the toolbar to load your saved estimate draft with client details and items intact."
     },
     {
       "question": "Should I include taxes on a rough estimate?",

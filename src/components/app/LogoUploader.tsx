@@ -51,8 +51,11 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({ branding, onChange, 
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <label className="text-xs font-mono uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark) font-medium flex items-center gap-1.5">
-          <ImageIcon className="w-3.5 h-3.5" /> Company Logo
+        <label
+          htmlFor="company-logo-input"
+          className="text-xs font-mono uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark) font-medium flex items-center gap-1.5"
+        >
+          <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" /> Company Logo
         </label>
         {branding.logoUrl && (
           <button
@@ -69,7 +72,9 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({ branding, onChange, 
         <div>
           <input
             ref={fileInputRef}
+            id="company-logo-input"
             type="file"
+            aria-label="Upload company logo"
             accept="image/png,image/jpeg,image/svg+xml,image/webp,image/gif"
             className="hidden"
             onChange={(e) => {

@@ -147,8 +147,8 @@
   },
   "faqs": [
     {
-      "question": "Can I convert a saved Invoice draft directly into a Receipt?",
-      "answer": "Yes. Open your saved invoice from History and switch the document type to Receipt. Your line items carry over and Amount Paid defaults to the full total so the balance shows zero."
+      "question": "Can I reuse a saved Invoice draft to issue a Receipt?",
+      "answer": "Yes. Open the Receipt generator and select your saved invoice from History in the toolbar. Your client details and line items carry over automatically, and you can set Amount Paid to match the payment received."
     },
     {
       "question": "Can I record a partial payment on a receipt?",

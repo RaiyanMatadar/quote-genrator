@@ -3,15 +3,28 @@
 > Free, in-browser business document generator supporting 11 document types with real-time A4 and US Letter PDF preview, 5 templates, 156 currencies, 250 countries/territories, and digital signatures—no sign-up and no overlay watermarks.
 
 ## Core Capabilities
-- **11 Business Document Types**: Create Invoices, Tax Invoices, Proforma Invoices, Commercial Invoices (with HS codes & Incoterms), Quotations, Quotes, Estimates (with optional range), Receipts, Purchase Orders, Credit Notes, and Payment Reminders—with one-click Quote-to-Invoice conversion.
+- **11 Business Document Generators**: Dedicated pages for Invoices, Tax Invoices, Proforma Invoices, Commercial Invoices (with HS codes & Incoterms), Quotations, Quotes, Estimates (with optional range), Receipts, Purchase Orders, Credit Notes, and Payment Reminders. Saved browser drafts carry across pages via History.
 - **Real-Time A4 & US Letter Preview & Export**: Instant preview with zoom controls, Full-Screen Viewer (zoom/pan), direct browser print, and high-resolution PDF downloads (with a small bottom page footer).
 - **Templates & Branding**: Choose from Modern Minimalist, Executive Corporate, Creative Studio, Nordic Clean, and Compact Tech with 7 accent colors and logo uploads (PNG, JPG, SVG, WebP, GIF up to 8 MB).
 - **Financial & Tax Engine**: Subtotals, percentage or fixed discounts, per-item taxability, multiple tax rows (VAT, GST, sales tax), tax-inclusive or tax-exclusive mode, per-line or per-invoice rounding, withholding/TDS, shipping, late fees, deposits, and balance due. Regional presets cover 250 countries/territories (44 verified, 79 secondary, manual fallback) as guidance only—users should verify tax compliance with a tax professional.
 - **Global Support**: 156 currencies and 12 website and PDF languages (including right-to-left Arabic).
 - **In-Browser Storage & Privacy**: Drafts (up to 20 in History), logos, and preferences stay in browser `localStorage` with JSON backup export/import; Google Analytics collects anonymous aggregate usage statistics only.
 
+## Document Generator Pages
+- [Invoice Generator](https://quotegeneratorfree.com/invoice-generator/): Create standard billing invoices with due dates, taxes, deposits, and payment instructions.
+- [Quotation Generator](https://quotegeneratorfree.com/quotation-generator/): Create formal SKU and itemized commercial quotations for tenders and B2B procurement.
+- [Price Quote Generator](https://quotegeneratorfree.com/quote-generator/): Create fixed-price project and service quotes with Valid Until dates and approval signatures.
+- [Estimate Generator](https://quotegeneratorfree.com/estimate-generator/): Share project cost estimates with optional low-to-high ballpark ranges.
+- [Tax Invoice Generator](https://quotegeneratorfree.com/tax-invoice-generator/): Create VAT, GST (CGST/SGST/IGST), and sales tax invoices with Tax IDs and tax breakdowns.
+- [Proforma Invoice Generator](https://quotegeneratorfree.com/proforma-invoice-generator/): Prepare preliminary bills before shipment or work begins with deposit tracking.
+- [Commercial Invoice Generator](https://quotegeneratorfree.com/commercial-invoice-generator/): Create customs export invoices with HS codes, Incoterms, country of origin, and weight.
+- [Payment Receipt Generator](https://quotegeneratorfree.com/receipt-generator/): Issue proof-of-payment receipts showing payment method, date, and PAID status.
+- [Purchase Order Generator](https://quotegeneratorfree.com/purchase-order-generator/): Issue vendor purchase orders with P.O. numbers, shipping addresses, and delivery dates.
+- [Credit Note Generator](https://quotegeneratorfree.com/credit-note-generator/): Issue credit memos linked to an original invoice for returns or billing adjustments.
+- [Payment Reminder Generator](https://quotegeneratorfree.com/payment-reminder-generator/): Send overdue invoice payment notices with days past due and optional late fees.
+
 ## Key Pages
-- [Home & Quote/Invoice Generator](https://quotegeneratorfree.com/): Interactive document builder, quick starts, document catalog, feature overview, comparison guide, and FAQs.
+- [Home & Document Hub](https://quotegeneratorfree.com/): Directory of all 11 document generators, quick starts, walkthrough, feature overview, comparison guide, and FAQs.
 - [About Us](https://quotegeneratorfree.com/about/): Story, in-browser privacy principles, and supported users.
 - [Contact Us](https://quotegeneratorfree.com/contact/): Support email links, troubleshooting guide, and `mailto:` contact form.
 - [Privacy Policy](https://quotegeneratorfree.com/privacy-policy/): Details on client-side processing, `localStorage`, and anonymous Google Analytics usage stats.

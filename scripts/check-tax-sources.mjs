@@ -32,7 +32,7 @@ const visibleText = (html) =>
 for (const [code, { sourceUrl }] of Object.entries(countries)) {
   let hash;
   try {
-    const res = await fetch(sourceUrl, { signal: AbortSignal.timeout(30000) });
+    const res = await fetch(sourceUrl, { signal: AbortSignal.timeout(30_000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     hash = createHash('sha256').update(visibleText(await res.text())).digest('hex');
   } catch (error) {

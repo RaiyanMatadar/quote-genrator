@@ -121,7 +121,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
         <button
           type="button"
           onClick={addItem}
-          className="inline-flex h-8 sm:h-9 shrink-0 items-center gap-1.5 rounded-lg border border-transparent bg-(--color-ink-warm) px-3 sm:px-3.5 text-xs font-semibold text-(--color-sheet) transition-[opacity,background-color,transform] duration-150 ease-[var(--ease-ui)] hover:opacity-90 active:scale-[0.97] dark:border-(--color-hairline-dark-strong) dark:bg-(--color-paper-dark) dark:text-(--color-ink-dark) cursor-pointer select-none"
+          className="inline-flex min-h-10 sm:h-9 shrink-0 items-center gap-1.5 rounded-lg border border-transparent bg-(--color-ink-warm) px-3 sm:px-3.5 text-xs font-semibold text-(--color-sheet) transition-[opacity,background-color,transform] duration-150 ease-[var(--ease-ui)] hover:opacity-90 active:scale-[0.97] dark:border-(--color-hairline-dark-strong) dark:bg-(--color-paper-dark) dark:text-(--color-ink-dark) cursor-pointer select-none"
         >
           <Plus className="h-3.5 w-3.5 shrink-0" />
           <span>{ui.btnAddItem}</span>
@@ -273,13 +273,13 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
                 </span>
 
                 {showTaxCol && (
-                  <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 select-none">
+                  <label className="inline-flex min-h-10 sm:min-h-8 px-1.5 -mx-1.5 shrink-0 cursor-pointer items-center gap-1.5 select-none">
                     <input
                       type="checkbox"
                       aria-label={`Include item ${index + 1} in tax calculation`}
                       checked={item.isTaxable !== false}
                       onChange={(e) => handleItemChange(index, 'isTaxable', e.target.checked)}
-                      className="h-3.5 w-3.5 rounded accent-(--color-accent) cursor-pointer"
+                      className="h-4 w-4 rounded accent-(--color-accent) cursor-pointer"
                     />
                     <span className="text-[11px] font-medium text-(--color-body-warm) dark:text-(--color-body-dark)">
                       {ui.colTax}
@@ -296,7 +296,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
                   disabled={index === 0}
                   aria-label={`Move item ${index + 1} up`}
                   title="Move up"
-                  className="flex h-8 min-[420px]:w-8 items-center justify-center rounded-lg text-(--color-body-warm) transition-[background-color,transform] hover:bg-(--color-sheet) active:scale-[0.95] disabled:cursor-default disabled:opacity-30 dark:text-(--color-body-dark) dark:hover:bg-(--color-sheet-dark) cursor-pointer"
+                  className="flex min-h-10 sm:h-8 min-[420px]:w-9 sm:min-[420px]:w-8 items-center justify-center rounded-lg text-(--color-body-warm) transition-[background-color,transform] hover:bg-(--color-sheet) active:scale-[0.95] disabled:cursor-default disabled:opacity-30 dark:text-(--color-body-dark) dark:hover:bg-(--color-sheet-dark) cursor-pointer"
                 >
                   <ChevronUp className="h-3.5 w-3.5" />
                 </button>
@@ -306,7 +306,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
                   disabled={index === items.length - 1}
                   aria-label={`Move item ${index + 1} down`}
                   title="Move down"
-                  className="flex h-8 min-[420px]:w-8 items-center justify-center rounded-lg text-(--color-body-warm) transition-[background-color,transform] hover:bg-(--color-sheet) active:scale-[0.95] disabled:cursor-default disabled:opacity-30 dark:text-(--color-body-dark) dark:hover:bg-(--color-sheet-dark) cursor-pointer"
+                  className="flex min-h-10 sm:h-8 min-[420px]:w-9 sm:min-[420px]:w-8 items-center justify-center rounded-lg text-(--color-body-warm) transition-[background-color,transform] hover:bg-(--color-sheet) active:scale-[0.95] disabled:cursor-default disabled:opacity-30 dark:text-(--color-body-dark) dark:hover:bg-(--color-sheet-dark) cursor-pointer"
                 >
                   <ChevronDown className="h-3.5 w-3.5" />
                 </button>
@@ -315,7 +315,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
                   onClick={() => duplicateItem(index)}
                   aria-label={`Duplicate item ${index + 1}`}
                   title={`Duplicate item ${index + 1}`}
-                  className="flex h-8 min-[420px]:w-8 items-center justify-center rounded-lg text-(--color-body-warm) transition-[background-color,transform] hover:bg-(--color-sheet) active:scale-[0.95] dark:text-(--color-body-dark) dark:hover:bg-(--color-sheet-dark) cursor-pointer"
+                  className="flex min-h-10 sm:h-8 min-[420px]:w-9 sm:min-[420px]:w-8 items-center justify-center rounded-lg text-(--color-body-warm) transition-[background-color,transform] hover:bg-(--color-sheet) active:scale-[0.95] dark:text-(--color-body-dark) dark:hover:bg-(--color-sheet-dark) cursor-pointer"
                 >
                   <Copy className="h-3.5 w-3.5" />
                 </button>
@@ -324,7 +324,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
                   onClick={() => deleteItem(index)}
                   aria-label={`Delete item ${index + 1}`}
                   title={`Delete item ${index + 1}`}
-                  className="flex h-8 min-[420px]:w-8 items-center justify-center rounded-lg text-(--color-body-warm) transition-[background-color,color,transform] hover:bg-(--color-error)/10 hover:text-(--color-error-deep) active:scale-[0.95] dark:text-(--color-body-dark) dark:hover:text-(--color-error-text-dark) cursor-pointer"
+                  className="flex min-h-10 sm:h-8 min-[420px]:w-9 sm:min-[420px]:w-8 items-center justify-center rounded-lg text-(--color-body-warm) transition-[background-color,color,transform] hover:bg-(--color-error)/10 hover:text-(--color-error-deep) active:scale-[0.95] dark:text-(--color-body-dark) dark:hover:text-(--color-error-text-dark) cursor-pointer"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>

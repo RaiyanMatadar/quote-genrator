@@ -25,6 +25,7 @@ interface Props {
   breadcrumbs?: BreadcrumbItem[];
   softwareApplication?: SoftwareApplicationSchema;
   pageType?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  ogImageAlt?: string;
   noindex?: boolean;
   preloadDisplayFont?: boolean;
 }
@@ -38,6 +39,7 @@ const {
   breadcrumbs,
   softwareApplication,
   pageType = "WebPage",
+  ogImageAlt: customOgImageAlt,
   noindex = false,
   preloadDisplayFont = false,
 } = Astro.props;
@@ -53,7 +55,10 @@ const canonicalUrl = `${siteRoot}${normalizedPath}`;
 const ogImageUrl = `${siteRoot}/og-image.png`;
 const logoUrl = `${siteRoot}/web-app-manifest-512x512.png`;
 const ogImageAlt =
-  `${SITE_NAME} - Free Online Quote and Invoice Generator`;
+  customOgImageAlt ??
+  (normalizedPath === "/"
+    ? `${SITE_NAME} - Free Online Quote and Invoice Generator`
+    : title);
 
 // Note: Google ignores the keywords meta tag. Kept only for other crawlers.
 const defaultKeywords = [
@@ -206,16 +211,29 @@ const jsonLd = noindex
   <head>
     <meta charset="utf-8" />
 
-    <!-- Google tag (gtag.js) -->
+    <!-- Google tag (gtag.js) with Consent Mode v2 -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         window.dataLayer.push(arguments);
       }
       window.gtag = gtag;
-      gtag("js", new Date());
-      gtag("config", "G-M4QL7N5V6T");
-      (function () {
+      (() => {
+        let consentGranted;
+        try {
+          consentGranted = localStorage.getItem("analytics_consent") === "granted";
+        } catch {
+          consentGranted = false;
+        }
+        gtag("consent", "default", {
+          analytics_storage: consentGranted ? "granted" : "denied",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+        });
+        gtag("js", new Date());
+        gtag("config", "G-M4QL7N5V6T", { anonymize_ip: true });
+
         let loaded = false;
         function loadGtag() {
           if (loaded) return;
@@ -225,17 +243,37 @@ const jsonLd = noindex
           s.src = "https://www.googletagmanager.com/gtag/js?id=G-M4QL7N5V6T";
           document.head.appendChild(s);
         }
-        function scheduleGtag() {
-          if ("requestIdleCallback" in window) {
-            window.requestIdleCallback(loadGtag, { timeout: 2000 });
-          } else {
-            window.setTimeout(loadGtag, 1500);
+        window.__grantAnalyticsConsent = () => {
+          try {
+            localStorage.setItem("analytics_consent", "granted");
+          } catch {
+            // Ignore storage errors
           }
-        }
-        if (document.readyState === "complete") {
-          scheduleGtag();
-        } else {
-          window.addEventListener("load", scheduleGtag, { once: true });
+          gtag("consent", "update", { analytics_storage: "granted" });
+          loadGtag();
+        };
+        window.__denyAnalyticsConsent = () => {
+          try {
+            localStorage.setItem("analytics_consent", "denied");
+          } catch {
+            // Ignore storage errors
+          }
+          gtag("consent", "update", { analytics_storage: "denied" });
+        };
+
+        if (consentGranted) {
+          function scheduleGtag() {
+            if ("requestIdleCallback" in window) {
+              window.requestIdleCallback(loadGtag, { timeout: 2000 });
+            } else {
+              window.setTimeout(loadGtag, 1500);
+            }
+          }
+          if (document.readyState === "complete") {
+            scheduleGtag();
+          } else {
+            window.addEventListener("load", scheduleGtag, { once: true });
+          }
         }
       })();
     </script>
@@ -345,7 +383,7 @@ const jsonLd = noindex
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <meta name="keywords" content={seoKeywords} />
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <meta
       name="robots"
       content={
@@ -398,6 +436,73 @@ const jsonLd = noindex
     id="top"
     class="bg-(--color-desk) dark:bg-(--color-desk-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) min-h-screen flex flex-col font-sans selection:bg-(--color-ink-warm) dark:selection:bg-(--color-ink-dark) selection:text-(--color-sheet) dark:selection:text-(--color-ink-warm)"
   >
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-(--color-ink-warm) focus:text-(--color-sheet) dark:focus:bg-(--color-ink-dark) dark:focus:text-(--color-ink-warm) focus:text-xs focus:font-semibold focus:shadow-lift"
+    >
+      Skip to main content
+    </a>
     <slot />
+
+    <!-- Privacy-first Analytics Consent Prompt (no-print, zero CLS) -->
+    <div
+      id="analytics-consent-banner"
+      hidden
+      role="region"
+      aria-label="Analytics cookie preference"
+      class="fixed bottom-20 lg:bottom-4 left-3 right-3 sm:left-4 sm:right-auto sm:max-w-sm z-40 rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) p-3.5 shadow-lift text-xs text-(--color-body-warm) dark:text-(--color-body-dark) no-print"
+    >
+      <p class="leading-relaxed">
+        Your documents stay in your browser. Allow anonymous Google Analytics usage stats?
+        <a href="/privacy-policy/#cookies" class="underline underline-offset-2 font-medium text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+          Privacy Policy
+        </a>
+      </p>
+      <div class="mt-2.5 flex items-center gap-2">
+        <button
+          id="analytics-consent-accept"
+          type="button"
+          class="min-h-9 px-3 py-1.5 rounded-lg text-xs font-semibold bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) cursor-pointer transition-colors"
+        >
+          Allow stats
+        </button>
+        <button
+          id="analytics-consent-decline"
+          type="button"
+          class="min-h-9 px-3 py-1.5 rounded-lg text-xs font-medium border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) cursor-pointer transition-colors"
+        >
+          No thanks
+        </button>
+      </div>
+    </div>
+    <script is:inline>
+      (() => {
+        const banner = document.getElementById("analytics-consent-banner");
+        const acceptBtn = document.getElementById("analytics-consent-accept");
+        const declineBtn = document.getElementById("analytics-consent-decline");
+        if (!banner || !acceptBtn || !declineBtn) return;
+        let existing;
+        try {
+          existing = localStorage.getItem("analytics_consent");
+        } catch {
+          existing = null;
+        }
+        if (!existing) {
+          banner.hidden = false;
+        }
+        acceptBtn.addEventListener("click", () => {
+          banner.hidden = true;
+          if (typeof window.__grantAnalyticsConsent === "function") {
+            window.__grantAnalyticsConsent();
+          }
+        });
+        declineBtn.addEventListener("click", () => {
+          banner.hidden = true;
+          if (typeof window.__denyAnalyticsConsent === "function") {
+            window.__denyAnalyticsConsent();
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
