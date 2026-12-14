@@ -4,22 +4,22 @@
 
 @theme {
   /* Core Neutral & Brand Scale (aligned with approved Hero) */
-  --color-canvas: #FAFAF7;
+  --color-canvas: #F6F7F4;
   --color-canvas-elevated: #FFFFFF;
   --color-ink: #0F172A;
   --color-body: #475569;
   --color-mute: #64748B;
   --color-faint: #94A3B8;
-  --color-hairline: #E5E7EB;
+  --color-hairline: #E2E8F0;
   --color-hairline-soft: #F1F5F9;
   --color-link: #047857;
   --color-link-deep: #065F46;
   --color-link-soft: #ECFDF5;
 
   /* Editorial Paper & Midnight Slate Surface Tokens */
-  --color-desk: #FAFAF7;
+  --color-desk: #F6F7F4;
   --color-desk-dark: #0B0F17;
-  --color-surface-card: #F3F4F0;
+  --color-surface-card: #EFF1EC;
   --color-surface-card-dark: #1A2331;
   --color-sheet: #FFFFFF;
   --color-sheet-dark: #131A24;
@@ -28,14 +28,22 @@
   --color-ink-warm: #0F172A;
   --color-body-warm: #475569;
   --color-muted-warm: #64748B;
-  --color-hairline-warm: #E5E7EB;
+  --color-hairline-warm: #E2E8F0;
   --color-hairline-warm-strong: #CBD5E1;
 
-  /* Single Emerald Accent */
+  /* Single Emerald Accent & Deep Forest CTA/Footer Band */
   --color-accent: #047857;
   --color-accent-hover: #065F46;
   --color-accent-soft: #ECFDF5;
   --color-accent-ink: #FFFFFF;
+  --color-accent-deep: #064E3B;
+  --color-accent-deep-hover: #065F46;
+  --color-accent-deep-border: #0F5E48;
+  --color-footer-bg: #04382B;
+  --color-footer-border: #064E3B;
+  --color-footer-ink: #FFFFFF;
+  --color-footer-body: #D1FAE5;
+  --color-footer-muted: #A7F3D0;
   --color-accent-text-dark: #34D399;
   --color-accent-soft-dark: rgba(16, 185, 129, 0.14);
 
@@ -91,8 +99,11 @@
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
 
-  /* Neutral Slate Shadows */
-  --shadow-whisper: 0 1px 2px rgba(15, 23, 42, 0.05);
+  /* Layered Neutral Slate Shadows */
+  --shadow-whisper: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 20px -6px rgba(15, 23, 42, 0.07);
+  --shadow-card-hover: 0 4px 10px -2px rgba(15, 23, 42, 0.07), 0 14px 28px -6px rgba(15, 23, 42, 0.11);
+  --shadow-paper: 0 2px 6px rgba(15, 23, 42, 0.06), 0 14px 32px -6px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.04);
   --shadow-lift: 0 12px 30px -10px rgba(15, 23, 42, 0.18), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
 }
 
@@ -111,19 +122,19 @@
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
 
-  /* 6 muted document card tints (light mode) */
+  /* 6 cohesive neutral + emerald document card tints (light mode) */
   --tint-invoice-bg: #FFFFFF;
   --tint-invoice-border: #CBD5E1;
   --tint-quote-bg: #ECFDF5;
   --tint-quote-border: #A7F3D0;
   --tint-estimate-bg: #F8FAFC;
   --tint-estimate-border: #E2E8F0;
-  --tint-receipt-bg: #F0F9FF;
-  --tint-receipt-border: #BAE6FD;
-  --tint-po-bg: #F4F4F0;
-  --tint-po-border: #E5E7EB;
-  --tint-credit-bg: #FEF2F2;
-  --tint-credit-border: #FECACA;
+  --tint-receipt-bg: #F6F7F4;
+  --tint-receipt-border: #E2E8F0;
+  --tint-po-bg: #FFFFFF;
+  --tint-po-border: #E2E8F0;
+  --tint-credit-bg: #F8FAFC;
+  --tint-credit-border: #CBD5E1;
 }
 
 html.dark {
@@ -366,6 +377,39 @@ html.dark body {
 
 .ui-row-enter {
   animation: ui-row-in 180ms var(--ease-ui) both;
+}
+
+/* Very faint architectural patterns behind section headings */
+.bg-pattern-dots {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-ink-warm) 10%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 45%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 80% at 50% 45%, #000 30%, transparent 100%);
+}
+
+.bg-pattern-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-accent) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-accent) 7%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 82% at 50% 45%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 82% at 50% 45%, #000 30%, transparent 100%);
+}
+
+html.dark .bg-pattern-dots {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-ink-dark) 9%, transparent) 1px,
+    transparent 1px
+  );
+}
+
+html.dark .bg-pattern-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-accent-text-dark) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-accent-text-dark) 8%, transparent) 1px, transparent 1px);
 }
 
 @media (prefers-reduced-motion: reduce) {

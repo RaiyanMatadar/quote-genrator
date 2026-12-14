@@ -56,21 +56,24 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
 <section
   id="how-it-works"
   aria-label="How Quote Generator Free works"
-  class="hiw-section py-16 sm:py-24 border-t border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-faint) transition-colors no-print"
+  class="hiw-section py-16 sm:py-24 border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark-faint) transition-colors no-print"
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <header class="text-center max-w-2xl mx-auto space-y-3 mb-14 sm:mb-20">
-      <span class="inline-block text-xs font-mono uppercase tracking-[0.18em] text-(--color-accent) dark:text-(--color-accent-text-dark) font-semibold">
-        SIMPLE FLOW
-      </span>
-      <h2 class="font-serif font-semibold text-[clamp(1.65rem,2.9vw,2.35rem)] tracking-[-0.025em] leading-[1.12] text-(--color-ink-warm) dark:text-(--color-ink-dark) text-balance">
-        How Quote Generator Free works
-      </h2>
-      <p class="text-sm sm:text-base text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed text-pretty">
-        Three clear steps: create, save on your device, then share or manage. No
-        signup, no install.
-      </p>
-    </header>
+    <div class="relative overflow-hidden rounded-2xl py-4 mb-12 sm:mb-16">
+      <div class="bg-pattern-dots pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <header class="relative z-10 text-center max-w-2xl mx-auto space-y-3">
+        <span class="inline-block text-xs font-mono uppercase tracking-[0.18em] text-(--color-accent) dark:text-(--color-accent-text-dark) font-semibold">
+          SIMPLE FLOW
+        </span>
+        <h2 class="font-serif font-bold text-[clamp(1.75rem,3vw,2.45rem)] tracking-[-0.025em] leading-[1.1] text-(--color-ink-warm) dark:text-(--color-ink-dark) text-balance">
+          How Quote Generator Free works
+        </h2>
+        <p class="text-sm sm:text-base text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed text-pretty">
+          Three clear steps: create, save on your device, then share or manage. No
+          signup, no install.
+        </p>
+      </header>
+    </div>
 
     <ol
       id="hiw-steps-list"
@@ -105,7 +108,7 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
               aria-hidden="true"
               class="hidden lg:flex lg:order-2 items-center justify-center relative z-10"
             >
-              <span class="w-9 h-9 rounded-lg bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-accent)/35 dark:border-(--color-accent-text-dark)/40 ring-4 ring-(--color-desk) dark:ring-(--color-desk-dark) flex items-center justify-center font-mono text-xs font-bold tabular-nums text-(--color-accent) dark:text-(--color-accent-text-dark) shadow-whisper">
+              <span class="w-9 h-9 rounded-lg bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-accent)/35 dark:border-(--color-accent-text-dark)/40 ring-4 ring-(--color-sheet) dark:ring-(--color-desk-dark) flex items-center justify-center font-mono text-xs font-bold tabular-nums text-(--color-accent) dark:text-(--color-accent-text-dark) shadow-[var(--shadow-card)]">
                 {step.number}
               </span>
             </div>
@@ -160,12 +163,7 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
 
 <style>
   .hiw-section {
-    background: linear-gradient(
-      to bottom,
-      var(--color-sheet),
-      var(--color-desk) 55%,
-      color-mix(in srgb, var(--color-surface-card) 55%, var(--color-desk))
-    );
+    background-color: var(--color-sheet);
   }
 
   :global(html.dark) .hiw-section {

@@ -76,7 +76,7 @@ function addDaysIso(baseIso: string, days: number): string {
 }
 
 const editorCard =
-  'bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-xl p-3.5 sm:p-4 shadow-whisper transition-colors';
+  'bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-xl p-3.5 sm:p-4 shadow-[var(--shadow-card)] transition-colors';
 
 const editorLabel =
   'text-[11px] font-medium text-(--color-body-warm) dark:text-(--color-body-dark) block mb-0.5';
@@ -263,6 +263,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
       <SectionCard className="space-y-2.5">
         <div className="flex flex-col @2xl:flex-row @2xl:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <span className="w-1 h-4 rounded-full bg-(--color-accent) dark:bg-(--color-accent-text-dark) shrink-0" aria-hidden="true" />
             <span className="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) block">
               {ui.docTypeLabel}
             </span>
@@ -461,8 +462,9 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
       {/* Type-Specific Details Card */}
       {hasTypeSpecificBlock && (
         <div className={`${editorCard} space-y-3`}>
-          <span className="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) flex items-center gap-1.5">
-            <Package className="w-4 h-4" aria-hidden="true" /> {cfg.label} Details
+          <span className="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) flex items-center gap-2">
+            <span className="w-1 h-4 rounded-full bg-(--color-accent) dark:bg-(--color-accent-text-dark) shrink-0" aria-hidden="true" />
+            <Package className="w-4 h-4 text-(--color-accent) dark:text-(--color-accent-text-dark)" aria-hidden="true" /> {cfg.label} Details
           </span>
 
           <div className="grid grid-cols-2 @3xl:grid-cols-3 gap-3 items-end">
@@ -748,9 +750,10 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
       {/* 6. Notes, Terms & Payment Instructions */}
       {showPaymentFieldsCard && (
         <details className={editorCard}>
-          <summary className="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) cursor-pointer py-1">
-            <CreditCard className="inline w-4 h-4 mr-1.5" aria-hidden="true" />
-            {cfg.features.showPaymentInstructions ? ui.notesAndTermsTitle : ui.notesOnlyTitle}
+          <summary className="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) cursor-pointer py-1 flex items-center gap-2">
+            <span className="w-1 h-4 rounded-full bg-(--color-accent) dark:bg-(--color-accent-text-dark) shrink-0" aria-hidden="true" />
+            <CreditCard className="w-4 h-4 text-(--color-accent) dark:text-(--color-accent-text-dark) shrink-0" aria-hidden="true" />
+            <span>{cfg.features.showPaymentInstructions ? ui.notesAndTermsTitle : ui.notesOnlyTitle}</span>
           </summary>
 
           <div className="mt-3 grid grid-cols-1 @lg:grid-cols-2 gap-3">

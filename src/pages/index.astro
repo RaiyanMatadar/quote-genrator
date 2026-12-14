@@ -30,8 +30,8 @@ import { QuoteApp } from "../components/app/QuoteApp";
   >
     <Hero />
 
-    <!-- Calm Workspace Shelf: Saved Drafts + Quick-Start Situations -->
-    <div class="bg-(--color-desk) dark:bg-(--color-desk-dark) border-b border-(--color-hairline-warm)/80 dark:border-(--color-hairline-dark-faint) py-[var(--space-6)] md:py-[var(--space-8)] transition-colors">
+    <!-- Calm Workspace Shelf: White Band Separating Hero Off-White from Editor Off-White -->
+    <div class="bg-(--color-sheet) dark:bg-(--color-desk-dark) border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark-faint) py-8 sm:py-12 transition-colors">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ContinueDrafts />
         <QuickStarts />
@@ -40,8 +40,8 @@ import { QuoteApp } from "../components/app/QuoteApp";
       </div>
     </div>
 
-    <!-- Interactive Quote Application Island -->
-    <section id="editor" class="scroll-mt-14 pb-12 sm:pb-16 w-full">
+    <!-- Interactive Quote Application Island (Off-White Tinted Editor Canvas) -->
+    <section id="editor" class="scroll-mt-14 bg-(--color-desk) dark:bg-(--color-desk-dark) pt-8 sm:pt-10 pb-12 sm:pb-16 w-full transition-colors">
       <QuoteApp client:idle />
     </section>
 
@@ -52,7 +52,7 @@ import { QuoteApp } from "../components/app/QuoteApp";
     <Faq />
   </main>
 
-  <Footer bottomPaddingClass="pb-24 lg:pb-8" />
+  <Footer bottomPaddingClass="pb-24 lg:pb-8" variant="deep" />
 
   <script>
     import { isValidDocumentType } from "../data/documentTypes";

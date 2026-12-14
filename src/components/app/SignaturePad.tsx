@@ -139,8 +139,9 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ signature, onChange,
       className="p-4 sm:p-5 space-y-4"
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-mono uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark) font-medium flex items-center gap-1.5">
-          <PenTool className="w-3.5 h-3.5" aria-hidden="true" /> {labels.signatureTitle || 'Client Acceptance & Signature'}
+        <span className="text-xs font-mono uppercase tracking-wider text-(--color-ink-warm) dark:text-(--color-ink-dark) font-semibold flex items-center gap-2">
+          <span className="w-1 h-3.5 rounded-full bg-(--color-accent) dark:bg-(--color-accent-text-dark) shrink-0" aria-hidden="true" />
+          <PenTool className="w-3.5 h-3.5 text-(--color-accent) dark:text-(--color-accent-text-dark)" aria-hidden="true" /> {labels.signatureTitle || 'Client Acceptance & Signature'}
         </span>
         <label className="inline-flex items-center gap-1.5 min-h-[24px] text-xs text-(--color-body-warm) dark:text-(--color-body-dark) cursor-pointer select-none">
           <input

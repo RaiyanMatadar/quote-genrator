@@ -4,23 +4,25 @@ Derived from the approved StageShow hero section and extended across the website
 
 ## 1. Color Tokens (`src/styles/global.css`)
 
-### Light Mode (Warm Editorial Paper & Emerald)
+### Light Mode (Soft Off-White Desk, Crisp White Surfaces & Emerald Depth)
 
 | Token | Hex | Role |
 |---|---|---|
-| `--color-desk` | `#FAFAF7` | Page background & alternating bands |
-| `--color-sheet` | `#FFFFFF` | Elevated cards, forms, header plates, drawers |
-| `--color-surface-card` | `#F3F4F0` | Subtle wells, secondary panels, input chrome |
+| `--color-desk` | `#F6F7F4` | Soft warm off-white page background & alternating bands |
+| `--color-sheet` | `#FFFFFF` | Elevated cards, forms, header plates, drawers, document preview |
+| `--color-surface-card` | `#EFF1EC` | Subtle wells, preview mat, nested input chrome |
 | `--color-paper` | `#FFFFFF` | Active thumb / paper preview chip |
-| `--color-ink-warm` | `#0F172A` | Primary headings & high-contrast ink (`17.7:1` on `#FAFAF7`) |
+| `--color-ink-warm` | `#0F172A` | Primary headings & high-contrast ink (`17.1:1` on `#F6F7F4`) |
 | `--color-body-warm` | `#475569` | Body copy & secondary labels (`7.3:1` on `#FFFFFF`) |
 | `--color-muted-warm` | `#64748B` | Supporting captions & metadata (`4.7:1` on `#FFFFFF`) |
-| `--color-hairline-warm` | `#E5E7EB` | Default borders & dividers |
+| `--color-hairline-warm` | `#E2E8F0` | Default borders & dividers |
 | `--color-hairline-warm-strong` | `#CBD5E1` | Hover borders & stronger dividers |
 | `--color-accent` | `#047857` | Primary CTA fill & active UI controls (`5.48:1` with `#FFFFFF`) |
 | `--color-accent-hover` | `#065F46` | Primary CTA hover fill |
-| `--color-accent-soft` | `#ECFDF5` | Soft emerald highlight tint |
+| `--color-accent-soft` | `#ECFDF5` | Soft emerald section & highlight tint |
 | `--color-accent-ink` | `#FFFFFF` | Text/icons on `--color-accent` |
+| `--color-accent-deep` | `#064E3B` | Strong deep-green final CTA band (`10.2:1` with `#FFFFFF`) |
+| `--color-footer-bg` | `#04382B` | Deep emerald-slate footer surface (`>= 9:1` with `#D1FAE5`) |
 
 ### Dark Mode (Layered Midnight Slate — Never Raw Inversion)
 
@@ -61,7 +63,7 @@ Derived from the approved StageShow hero section and extended across the website
   - Controls, inputs & primary CTA buttons: `8px` (`rounded-lg`, `--radius-lg` / `--radius-control`)
   - Cards, toolbars, modals & desktop panels: `12px` (`rounded-xl`, `--radius-xl`)
   - Color swatches & tiny status dots only: `9999px` (`rounded-full`)
-- **Elevation:** Flat hairline depth (`1px solid var(--color-hairline-warm)`) with neutral slate shadow `--shadow-whisper` (`0 1px 2px rgba(15, 23, 42, 0.05)`) on resting surfaces and `--shadow-lift` (`0 12px 30px -10px rgba(15, 23, 42, 0.16)`) on popovers, modals, and floating action bars. Zero purple gradients, glow blobs, or decorative blur backdrops.
+- **Elevation:** Crisp hairline depth (`1px solid var(--color-hairline-warm)` / `#E2E8F0`) paired with multi-layer neutral slate shadows: `--shadow-whisper`, `--shadow-card` (static white panels & feature cards), `--shadow-card-hover` (clickable cards only), `--shadow-paper` (floating live document sheet), and `--shadow-lift` (modals/overlays). Zero purple gradients, glow blobs, or decorative blur backdrops.
 
 ## 4. Motion & Accessibility
 

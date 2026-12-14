@@ -57,7 +57,7 @@ const BENEFIT_ITEMS = [
       <div class="min-w-0">
         <h2
           id="demo-video-heading"
-          class="font-serif font-semibold text-[clamp(1.35rem,2.15vw,1.75rem)] tracking-[-0.02em] leading-[1.12] text-(--color-ink-warm) dark:text-(--color-ink-dark)"
+          class="font-serif font-bold text-[clamp(1.5rem,2.4vw,2rem)] tracking-[-0.025em] leading-[1.12] text-(--color-ink-warm) dark:text-(--color-ink-dark)"
         >
           See it in 30 seconds
         </h2>
@@ -69,7 +69,7 @@ const BENEFIT_ITEMS = [
       <!-- Fixed 16:9 Media Frame (zero CLS) -->
       <div
         id="demo-video-frame"
-        class="demo-video-frame relative w-full aspect-video rounded-xl overflow-hidden border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) shadow-whisper"
+        class="demo-video-frame relative w-full aspect-video rounded-xl overflow-hidden border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) shadow-[var(--shadow-card)]"
       >
         {hasVideoFile && (
           <video
@@ -214,7 +214,7 @@ const BENEFIT_ITEMS = [
     <!-- Right Column (~45% desktop): My Documents Card -->
     <div
       id="my-docs-col"
-      class="demo-reveal-col h-full rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) p-[var(--space-4)] sm:p-5 flex flex-col justify-between gap-[var(--space-4)] shadow-whisper min-w-0"
+      class="demo-reveal-col h-full rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-desk)/70 dark:bg-(--color-sheet-dark) p-[var(--space-4)] sm:p-5 flex flex-col justify-between gap-[var(--space-4)] shadow-[var(--shadow-card)] min-w-0"
     >
       <div class="min-w-0">
         <h2

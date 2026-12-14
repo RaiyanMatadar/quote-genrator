@@ -91,7 +91,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
   const effectiveHeight = Math.round(paperHeightPx * zoomLevel);
 
   return (
-    <div className="flex flex-col lg:max-h-[calc(100vh-6rem)] bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) overflow-hidden shadow-whisper transition-colors">
+    <div className="flex flex-col lg:max-h-[calc(100vh-6rem)] bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) overflow-hidden shadow-[var(--shadow-card)] transition-colors">
       {/* Preview Header & Controls */}
       <div className="bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark) px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 no-print">
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
@@ -155,7 +155,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
       {/* Preview Viewport Canvas */}
       <div
         ref={containerRef}
-        className="flex-1 min-h-[320px] lg:min-h-0 overflow-x-auto overflow-y-auto overscroll-contain p-2 sm:p-4 flex items-start justify-center max-w-full relative group"
+        className="flex-1 min-h-[320px] lg:min-h-0 overflow-x-auto overflow-y-auto overscroll-contain p-3.5 sm:p-5 bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) flex items-start justify-center max-w-full relative group"
       >
         {/* Desktop Hover Expand Action */}
         <button
@@ -176,7 +176,7 @@ export const QuotePreview: React.FC<QuotePreviewProps> = React.memo(({
             position: 'relative',
             colorScheme: 'light',
           }}
-          className="bg-white text-[#0F172A] shadow-lift rounded-sm print-sheet shrink-0 transition-[box-shadow] duration-150 ease-[var(--ease-ui)] group-hover:ring-2 lg:group-hover:ring-(--color-accent)/25 mx-auto"
+          className="bg-white text-[#0F172A] shadow-[var(--shadow-paper)] ring-1 ring-[#0F172A]/8 rounded-[3px] print-sheet shrink-0 transition-[box-shadow] duration-150 ease-[var(--ease-ui)] group-hover:ring-2 lg:group-hover:ring-(--color-accent)/30 mx-auto"
         >
           <div
             id="quotation-print-target"

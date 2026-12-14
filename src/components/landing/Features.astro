@@ -6,69 +6,95 @@ const extraCapabilities = [
   {
     title: "11 Business Document Types",
     text: "Create Invoices, Tax, Proforma & Commercial Invoices, Quotes, Quotations, Estimates, Receipts, Purchase Orders, Credit Notes, and Payment Reminders.",
+    icon: '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /><line x1="8" y1="13" x2="16" y2="13" /><line x1="8" y1="17" x2="13" y2="17" />',
   },
   {
     title: "5 Templates, 7 Colors & Logos",
     text: "Switch between Modern Minimalist, Executive Corporate, Creative Studio, Nordic Clean, and Compact Tech, and upload PNG, JPG, SVG, WebP, or GIF logos.",
+    icon: '<rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" />',
   },
   {
     title: "Tax Modes, Discounts & Balance Due",
     text: "Calculate tax-inclusive or tax-exclusive totals, per-line or per-invoice rounding, withholding/TDS, late fees, deposits, and automatic Paid/Unpaid status.",
+    icon: '<rect x="4" y="2" width="16" height="20" rx="2" /><line x1="8" y1="6" x2="16" y2="6" /><line x1="8" y1="11" x2="8.01" y2="11" /><line x1="12" y1="11" x2="12.01" y2="11" /><line x1="16" y1="11" x2="16.01" y2="11" /><line x1="8" y1="15" x2="8.01" y2="15" /><line x1="12" y1="15" x2="12.01" y2="15" /><line x1="16" y1="15" x2="16.01" y2="15" />',
   },
   {
     title: "Built-In Digital Signature Pad",
     text: "Draw a signature with mouse or touch, or type an authorized name with signer title, date, and customizable acceptance wording.",
+    icon: '<path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />',
   },
   {
     title: "Country Checklists & Paper Sizes",
     text: "Automatic A4 or US Letter sizing, regional tax ID hints, and compliance checklists across 250 regions (guidance only—verify with a tax professional).",
+    icon: '<circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />',
   },
   {
     title: "Local Draft History & JSON Backup",
     text: "Auto-saves your active draft and up to 20 recent drafts in your browser, with JSON backup export and import to move work between devices.",
+    icon: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />',
   },
 ];
 ---
 
 <section
   id="features"
-  class="features py-16 transition-colors bg-(--color-desk) dark:bg-(--color-desk-dark) border-t border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-faint) no-print"
+  class="features py-16 sm:py-20 transition-colors bg-(--color-accent-soft) dark:bg-(--color-desk-dark) border-t border-(--color-accent)/15 dark:border-(--color-hairline-dark-faint) no-print"
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-    <header class="text-center max-w-2xl mx-auto space-y-2">
-      <span
-        data-i18n="featuresEyebrow"
-        class="block text-xs font-mono uppercase tracking-widest font-medium text-(--color-body-warm) dark:text-(--color-body-dark)"
-      >
-        Why Quote Generator Free
-      </span>
-      <h2
-        data-i18n="featuresTitle"
-        class="font-serif font-semibold text-[clamp(1.35rem,2.15vw,1.75rem)] tracking-[-0.02em] leading-[1.12] text-(--color-ink-warm) dark:text-(--color-ink-dark)"
-      >
-        Everything you need for quotes &amp; invoices
-      </h2>
-      <p
-        data-i18n="featuresSubtitle"
-        class="text-sm text-(--color-body-warm) dark:text-(--color-body-dark)"
-      >
-        Create 11 types of business paperwork in your browser with live A4 or US Letter previews, regional tax presets, and instant PDF downloads—no sign-up needed.
-      </p>
-    </header>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+    <div class="relative overflow-hidden rounded-2xl py-4">
+      <div class="bg-pattern-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <header class="relative z-10 text-center max-w-2xl mx-auto space-y-2.5">
+        <span
+          data-i18n="featuresEyebrow"
+          class="inline-block text-xs font-mono uppercase tracking-[0.16em] font-semibold text-(--color-accent) dark:text-(--color-accent-text-dark)"
+        >
+          Why Quote Generator Free
+        </span>
+        <h2
+          data-i18n="featuresTitle"
+          class="font-serif font-bold text-[clamp(1.75rem,3vw,2.45rem)] tracking-[-0.025em] leading-[1.1] text-(--color-ink-warm) dark:text-(--color-ink-dark) text-balance"
+        >
+          Everything you need for quotes &amp; invoices
+        </h2>
+        <p
+          data-i18n="featuresSubtitle"
+          class="text-sm sm:text-base text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed text-pretty"
+        >
+          Create 11 types of business paperwork in your browser with live A4 or US Letter previews, regional tax presets, and instant PDF downloads—no sign-up needed.
+        </p>
+      </header>
+    </div>
 
     <!-- StageShow 5-Tile Bento Showcase -->
     <FeatureBentoShowcase client:visible />
 
-    <!-- Supporting Capability Strip -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-px overflow-hidden rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-hairline-warm) dark:bg-(--color-hairline-dark) shadow-whisper">
+    <!-- Supporting Capability Cards (White Cards with Consistent Tinted Line Icon Squares) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       {extraCapabilities.map((item) => (
-        <div class="p-5 space-y-1.5 bg-(--color-sheet) dark:bg-(--color-sheet-dark)">
-          <h3 class="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
-            {item.title}
-          </h3>
-          <p class="text-xs sm:text-[13px] leading-relaxed text-(--color-body-warm) dark:text-(--color-body-dark)">
-            {item.text}
-          </p>
+        <div class="p-5 sm:p-6 rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) shadow-[var(--shadow-card)] space-y-3">
+          <span
+            class="w-9 h-9 rounded-lg bg-(--color-accent-soft) dark:bg-(--color-accent-soft-dark) text-(--color-accent) dark:text-(--color-accent-text-dark) border border-(--color-accent)/15 dark:border-(--color-accent-text-dark)/25 flex items-center justify-center shrink-0"
+            aria-hidden="true"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              set:html={item.icon}
+            />
+          </span>
+          <div class="space-y-1.5">
+            <h3 class="text-[15px] font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+              {item.title}
+            </h3>
+            <p class="text-xs sm:text-[13px] leading-relaxed text-(--color-body-warm) dark:text-(--color-body-dark)">
+              {item.text}
+            </p>
+          </div>
         </div>
       ))}
     </div>

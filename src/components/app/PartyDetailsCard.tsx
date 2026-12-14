@@ -65,7 +65,8 @@ export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
       {/* Card Header */}
       <div className="flex items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-(--color-hairline-warm)/50 dark:bg-(--color-hairline-dark-soft)/40 text-(--color-body-warm) dark:text-(--color-body-dark) shrink-0">
+          <span className="w-1 h-4 rounded-full bg-(--color-accent) dark:bg-(--color-accent-text-dark) shrink-0" aria-hidden="true" />
+          <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-(--color-accent-soft) dark:bg-(--color-hairline-dark-soft)/40 text-(--color-accent) dark:text-(--color-accent-text-dark) border border-(--color-accent)/15 dark:border-transparent shrink-0">
             {icon}
           </span>
 

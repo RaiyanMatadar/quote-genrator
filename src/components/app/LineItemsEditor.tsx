@@ -103,7 +103,8 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
 
       {/* Header */}
       <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
+          <span className="w-1 h-4 rounded-full bg-(--color-accent) dark:bg-(--color-accent-text-dark) shrink-0" aria-hidden="true" />
           <h3 className="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
             {ui.lineItemsTitle}
           </h3>

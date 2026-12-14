@@ -78,8 +78,9 @@ export const FinancialSummaryCard: React.FC<FinancialSummaryCardProps> = ({
   return (
     <SectionCard as="section" ariaLabel={ui.financialsTitle} className="p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-mono uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark) font-medium flex items-center gap-1.5">
-          <DollarSign className="w-3.5 h-3.5" aria-hidden="true" /> {ui.financialsTitle}
+        <span className="text-xs font-mono uppercase tracking-wider text-(--color-ink-warm) dark:text-(--color-ink-dark) font-semibold flex items-center gap-2">
+          <span className="w-1 h-3.5 rounded-full bg-(--color-accent) dark:bg-(--color-accent-text-dark) shrink-0" aria-hidden="true" />
+          <DollarSign className="w-3.5 h-3.5 text-(--color-accent) dark:text-(--color-accent-text-dark)" aria-hidden="true" /> {ui.financialsTitle}
         </span>
 
         {/* Tax-Inclusive vs Exclusive & Rounding Mode */}
@@ -433,14 +434,14 @@ export const FinancialSummaryCard: React.FC<FinancialSummaryCardProps> = ({
             )}
           </div>
 
-          <div className="pt-3 border-t border-(--color-ink-warm)/20 dark:border-(--color-body-dark)/30 space-y-1">
+          <div className="pt-3 border-t border-(--color-hairline-warm) dark:border-(--color-body-dark)/30 space-y-2">
             <div
-              className={`flex justify-between text-base font-bold text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-lg px-1.5 py-0.5 -mx-1.5 ${
+              className={`flex justify-between items-baseline text-base sm:text-[17px] font-bold bg-(--color-accent-soft) dark:bg-(--color-accent-soft-dark) border border-(--color-accent)/25 dark:border-(--color-accent-text-dark)/30 text-(--color-accent-hover) dark:text-(--color-accent-text-dark) rounded-lg px-2.5 py-2 ${
                 flashKey > 0 ? 'animate-amount-flash' : ''
               }`}
             >
               <span className="font-sans">{totalLabel}:</span>
-              <span>{formatMoney(financials.total, currency)}</span>
+              <span className="tabular-nums">{formatMoney(financials.total, currency)}</span>
             </div>
 
             {(financials.withholdingAmount || 0) > 0 && (

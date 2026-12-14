@@ -83,7 +83,7 @@ const defaultDraftHref = resolveDraftHref(false);
       transform var(--dur-fast) var(--ease-out-expo),
       border-color var(--dur-fast) var(--ease-out-expo),
       box-shadow var(--dur-med) var(--ease-out-expo);
-    box-shadow: 0 1px 2px rgba(24, 22, 20, 0.04);
+    box-shadow: var(--shadow-card);
   }
 
   :global(.draft-open-link)::after {
@@ -124,8 +124,8 @@ const defaultDraftHref = resolveDraftHref(false);
   @media (hover: hover) and (pointer: fine) {
     :global(.draft-chip-card:hover) {
       transform: translateY(-2px);
-      border-color: #cfc5b3;
-      box-shadow: 0 8px 18px -8px rgba(24, 22, 20, 0.16);
+      border-color: var(--color-hairline-warm-strong);
+      box-shadow: var(--shadow-card-hover);
     }
 
     :global(html.dark .draft-chip-card:hover) {

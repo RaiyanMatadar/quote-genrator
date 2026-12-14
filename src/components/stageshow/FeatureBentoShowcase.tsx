@@ -168,6 +168,18 @@ function PrivacyStatTile() {
     <section className="qgf-tile qgf-tile--stat">
       <div ref={ref} className="qgf-stat-inner">
         <span className="qgf-stat-lead">100% browser-only privacy</span>
+        <div className="qgf-stat-shield" aria-hidden="true">
+          <div className="qgf-stat-chip">
+            <span className="qgf-stat-dot" />
+            <span className="qgf-stat-mono">localStorage</span>
+            <Bar w={46} h={5} tone={2} />
+          </div>
+          <div className="qgf-stat-chip">
+            <Icon name="lock" size={11} />
+            <span className="qgf-stat-mono">0B uploaded</span>
+            <Bar w={32} h={5} tone={2} />
+          </div>
+        </div>
         <div className="qgf-stat-figure">
           <Count value={seen || reduced ? 0 : 128} duration={800} />
           <span className="qgf-stat-unit">KB sent</span>

@@ -2,94 +2,135 @@
 // src/components/landing/Footer.astro
 interface Props {
   bottomPaddingClass?: string;
+  variant?: "default" | "deep";
 }
 
-const { bottomPaddingClass = "pb-8" } = Astro.props;
+const { bottomPaddingClass = "pb-8", variant = "default" } = Astro.props;
 const year = new Date().getFullYear();
+const isDeep = variant === "deep";
 ---
 
-<footer class="bg-(--color-desk) dark:bg-(--color-desk-dark) border-t border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-faint) text-xs text-(--color-body-warm) dark:text-(--color-body-dark) transition-colors no-print">
+<footer
+  class:list={[
+    "border-t text-xs transition-colors no-print",
+    isDeep
+      ? "bg-(--color-footer-bg) dark:bg-(--color-desk-dark) border-(--color-footer-border) dark:border-(--color-hairline-dark-faint) text-(--color-footer-body) dark:text-(--color-body-dark)"
+      : "bg-(--color-desk) dark:bg-(--color-desk-dark) border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-faint) text-(--color-body-warm) dark:text-(--color-body-dark)",
+  ]}
+>
   <div class={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 ${bottomPaddingClass}`}>
-    <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-8 sm:gap-10 pb-10 border-b border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-faint)">
+    <div
+      class:list={[
+        "grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-8 sm:gap-10 pb-10 border-b",
+        isDeep
+          ? "border-white/12 dark:border-(--color-hairline-dark-faint)"
+          : "border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-faint)",
+      ]}
+    >
 
       <!-- Brand & Mission Column -->
       <div class="md:col-span-2 space-y-4">
         <a href="/" aria-label="Quote Generator Free - Home" class="flex items-center gap-2 group w-fit">
-          <div class="w-7 h-7 rounded-md bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm) flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform" aria-hidden="true">
+          <div
+            class:list={[
+              "w-7 h-7 rounded-md flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform",
+              isDeep
+                ? "bg-(--color-sheet) text-(--color-footer-bg) dark:bg-(--color-ink-dark) dark:text-(--color-ink-warm)"
+                : "bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm)",
+            ]}
+            aria-hidden="true"
+          >
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
               <polyline points="14 2 14 8 20 8" />
               <path d="m16 13-3.5 3.5-2-2L8 17" />
             </svg>
           </div>
-          <span class="font-bold text-(--color-ink-warm) dark:text-(--color-ink-dark) text-sm sm:text-base tracking-tight">Quote Generator Free</span>
+          <span
+            class:list={[
+              "font-bold text-sm sm:text-base tracking-tight",
+              isDeep ? "text-(--color-footer-ink) dark:text-(--color-ink-dark)" : "text-(--color-ink-warm) dark:text-(--color-ink-dark)",
+            ]}
+          >
+            Quote Generator Free
+          </span>
         </a>
-        <p class="text-sm text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed max-w-sm">
+        <p
+          class:list={[
+            "text-sm leading-relaxed max-w-sm",
+            isDeep ? "text-(--color-footer-body) dark:text-(--color-body-dark)" : "text-(--color-body-warm) dark:text-(--color-body-dark)",
+          ]}
+        >
           A free browser-based generator for 11 business document types—including quotes, estimates, invoices, receipts, and purchase orders. No sign-up and no overlay watermarks (downloaded PDFs include only a small bottom page footer); drafts stay in your browser with JSON backup export.
         </p>
-        <div class="flex flex-wrap items-center gap-2 pt-1 font-mono text-[10px] text-(--color-body-warm) dark:text-(--color-body-dark)">
-          <span class="px-2.5 py-1 rounded-md bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">In-Browser Drafts</span>
-          <span class="px-2.5 py-1 rounded-md bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">100% Free to Use</span>
-          <span class="px-2.5 py-1 rounded-md bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark)">Anonymous Usage Stats</span>
+        <div
+          class:list={[
+            "flex flex-wrap items-center gap-2 pt-1 font-mono text-[10px]",
+            isDeep ? "text-(--color-accent-soft) dark:text-(--color-body-dark)" : "text-(--color-body-warm) dark:text-(--color-body-dark)",
+          ]}
+        >
+          <span class:list={["px-2.5 py-1 rounded-md border", isDeep ? "bg-white/10 border-white/15 dark:bg-(--color-sheet-dark) dark:border-(--color-hairline-dark)" : "bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark)"]}>In-Browser Drafts</span>
+          <span class:list={["px-2.5 py-1 rounded-md border", isDeep ? "bg-white/10 border-white/15 dark:bg-(--color-sheet-dark) dark:border-(--color-hairline-dark)" : "bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark)"]}>100% Free to Use</span>
+          <span class:list={["px-2.5 py-1 rounded-md border", isDeep ? "bg-white/10 border-white/15 dark:bg-(--color-sheet-dark) dark:border-(--color-hairline-dark)" : "bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark)"]}>Anonymous Usage Stats</span>
         </div>
       </div>
 
       <!-- Product Links -->
       <div class="space-y-3">
-        <p class="text-[11px] font-mono uppercase tracking-wider font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">Product</p>
+        <p class:list={["text-[11px] font-mono uppercase tracking-wider font-semibold", isDeep ? "text-(--color-footer-ink) dark:text-(--color-ink-dark)" : "text-(--color-ink-warm) dark:text-(--color-ink-dark)"]}>Product</p>
         <ul class="space-y-1.5">
           <li>
-            <a href="/#editor" data-focus-editor="true" class="inline-flex min-h-[32px] items-center hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">Quote &amp; Invoice Builder</a>
+            <a href="/#editor" data-focus-editor="true" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Quote &amp; Invoice Builder</a>
           </li>
           <li>
-            <a href="/#features" class="inline-flex min-h-[32px] items-center hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">Features & Tools</a>
+            <a href="/#features" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Features & Tools</a>
           </li>
           <li>
-            <a href="/#editor" data-focus-editor="true" class="inline-flex min-h-[32px] items-center hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">Quote &amp; Invoice Templates</a>
+            <a href="/#editor" data-focus-editor="true" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Quote &amp; Invoice Templates</a>
           </li>
           <li>
-            <a href="/#seo-overview" class="inline-flex min-h-[32px] items-center hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">Quote &amp; Invoice Guide</a>
+            <a href="/#seo-overview" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Quote &amp; Invoice Guide</a>
           </li>
           <li>
-            <a href="/#faq" class="inline-flex min-h-[32px] items-center hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">FAQs</a>
+            <a href="/#faq" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>FAQs</a>
           </li>
         </ul>
       </div>
 
       <!-- Company Links -->
       <div class="space-y-3">
-        <p class="text-[11px] font-mono uppercase tracking-wider font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">Company</p>
+        <p class:list={["text-[11px] font-mono uppercase tracking-wider font-semibold", isDeep ? "text-(--color-footer-ink) dark:text-(--color-ink-dark)" : "text-(--color-ink-warm) dark:text-(--color-ink-dark)"]}>Company</p>
         <ul class="space-y-1.5">
           <li>
-            <a href="/about/" class="inline-flex min-h-[32px] items-center hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">About Us</a>
+            <a href="/about/" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>About Us</a>
           </li>
           <li>
-            <a href="/contact/" class="inline-flex min-h-[32px] items-center hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">Contact Us</a>
+            <a href="/contact/" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Contact Us</a>
           </li>
           <li>
-            <a href="/about/#mission" class="inline-flex min-h-[32px] items-center hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">Our Mission</a>
+            <a href="/about/#mission" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Our Mission</a>
           </li>
           <li>
-            <a href="/about/#principles" class="inline-flex min-h-[32px] items-center hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">Core Principles</a>
+            <a href="/about/#principles" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Core Principles</a>
           </li>
         </ul>
       </div>
 
       <!-- Legal Links -->
       <div class="space-y-3">
-        <p class="text-[11px] font-mono uppercase tracking-wider font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">Legal & Privacy</p>
+        <p class:list={["text-[11px] font-mono uppercase tracking-wider font-semibold", isDeep ? "text-(--color-footer-ink) dark:text-(--color-ink-dark)" : "text-(--color-ink-warm) dark:text-(--color-ink-dark)"]}>Legal & Privacy</p>
         <ul class="space-y-1.5">
           <li>
-            <a href="/privacy-policy/" class="inline-flex min-h-[32px] items-center hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">Privacy Policy</a>
+            <a href="/privacy-policy/" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Privacy Policy</a>
           </li>
           <li>
-            <a href="/terms/" class="inline-flex min-h-[32px] items-center hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">Terms of Service</a>
+            <a href="/terms/" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Terms of Service</a>
           </li>
           <li>
-            <a href="/privacy-policy/#data-handling" class="inline-flex min-h-[32px] items-center hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">Data Security</a>
+            <a href="/privacy-policy/#data-handling" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Data Security</a>
           </li>
           <li>
-            <a href="/terms/#commercial-use" class="inline-flex min-h-[32px] items-center hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors">Commercial Use</a>
+            <a href="/terms/#commercial-use" class:list={["inline-flex min-h-[32px] items-center transition-colors", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Commercial Use</a>
           </li>
         </ul>
       </div>
@@ -97,11 +138,11 @@ const year = new Date().getFullYear();
     </div>
 
     <!-- Bottom Attribution & Copyright -->
-    <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) font-mono">
+    <div class:list={["pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] font-mono", isDeep ? "text-(--color-footer-muted) dark:text-(--color-body-dark)" : "text-(--color-body-warm) dark:text-(--color-body-dark)"]}>
       <p data-i18n="footerCopyright">© {year} Quote Generator Free. 100% Free & Open In-Browser Tool.</p>
       <div class="flex items-center gap-4">
         <span data-i18n="footerNotice">Quotes &amp; invoices stay in your browser · Google Analytics for anonymous usage stats</span>
-        <a href="#top" class="hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors hidden sm:inline-block">Back to top ↑</a>
+        <a href="#top" class:list={["transition-colors hidden sm:inline-block", isDeep ? "hover:text-white dark:hover:text-(--color-ink-dark)" : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)"]}>Back to top ↑</a>
       </div>
     </div>
   </div>

@@ -82,6 +82,7 @@ export const TaxLocationCard: React.FC<TaxLocationCardProps> = React.memo(
         {/* Card Header */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
+            <span className="w-1 h-4 rounded-full bg-(--color-accent) dark:bg-(--color-accent-text-dark) shrink-0" aria-hidden="true" />
             {config.engine === 'split-subnational' ? (
               <MapPin
                 className="w-4 h-4 text-(--color-accent) dark:text-(--color-accent-text-dark) shrink-0"
