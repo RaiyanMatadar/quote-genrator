@@ -3,36 +3,30 @@
 import { QUICK_STARTS, resolveQuickStartHref } from "../../data/quickStarts";
 import DocThumb from "./DocThumb.astro";
 
-const TINT_VARS: Record<string, { bg: string; border: string; glow: string }> = {
+const TINT_VARS: Record<string, { bg: string; border: string }> = {
   invoice: {
     bg: "var(--tint-invoice-bg)",
     border: "var(--tint-invoice-border)",
-    glow: "rgba(184, 74, 39, 0.24)",
   },
   quote: {
     bg: "var(--tint-quote-bg)",
     border: "var(--tint-quote-border)",
-    glow: "rgba(92, 148, 108, 0.24)",
   },
   estimate: {
     bg: "var(--tint-estimate-bg)",
     border: "var(--tint-estimate-border)",
-    glow: "rgba(196, 107, 72, 0.24)",
   },
   receipt: {
     bg: "var(--tint-receipt-bg)",
     border: "var(--tint-receipt-border)",
-    glow: "rgba(92, 134, 174, 0.24)",
   },
   "purchase-order": {
     bg: "var(--tint-po-bg)",
     border: "var(--tint-po-border)",
-    glow: "rgba(184, 146, 62, 0.24)",
   },
   "credit-note": {
     bg: "var(--tint-credit-bg)",
     border: "var(--tint-credit-border)",
-    glow: "rgba(176, 92, 126, 0.24)",
   },
 };
 
@@ -49,28 +43,22 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
 <section
   id="quick-starts-section"
   aria-labelledby="quick-starts-heading"
-  class="no-print relative isolate"
+  class="no-print relative"
 >
-  {/* Subtle Ambient Background Lighting (Zero-layout decorative aura) */}
-  <div class="qs-ambient-backdrop pointer-events-none" aria-hidden="true">
-    <div class="qs-ambient-orb qs-ambient-orb--primary"></div>
-    <div class="qs-ambient-orb qs-ambient-orb--secondary"></div>
-  </div>
-
   <div
     id="quick-starts-header"
     class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-[var(--space-4)]"
   >
     <h2
       id="quick-starts-heading"
-      class="qs-heading font-serif font-semibold text-[clamp(1.35rem,2.15vw,1.75rem)] tracking-[-0.02em] leading-[1.12] text-(--color-ink-warm) dark:text-[#F4EFE6]"
+      class="qs-heading font-serif font-semibold text-[clamp(1.35rem,2.15vw,1.75rem)] tracking-[-0.02em] leading-[1.12] text-(--color-ink-warm) dark:text-(--color-ink-dark)"
     >
       What are you making today?
     </h2>
 
     <a
       href="#tool-catalog"
-      class="qs-header-link group/link inline-flex items-center gap-1.5 min-h-[44px] py-2 text-sm font-medium text-(--color-body-warm) dark:text-[#B5AEA3] hover:text-(--color-ink-warm) dark:hover:text-[#F4EFE6] underline decoration-(--color-hairline-warm) dark:decoration-[#3A3530] hover:decoration-current underline-offset-4 whitespace-nowrap transition-[color,text-decoration-color] duration-200 ease-(--ease-out-expo) active:scale-[0.98]"
+      class="qs-header-link group/link inline-flex items-center gap-1.5 min-h-[44px] py-2 text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) underline decoration-(--color-hairline-warm) dark:decoration-(--color-hairline-dark-strong) hover:decoration-current underline-offset-4 whitespace-nowrap transition-[color,text-decoration-color] duration-150 ease-(--ease-out-expo) active:scale-[0.98]"
     >
       <span>See all document types</span>
       <svg
@@ -114,19 +102,14 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
             data-quickstart-type={item.documentType}
             data-select-doc-type={item.documentType}
             data-qs-featured="true"
-            style={`background-color: ${tint.bg}; border-color: ${tint.border}; --qs-glow: ${tint.glow}; --thumb-tilt: ${tilt.rest}; --thumb-tilt-hover: ${tilt.hover};`}
-            class={`qs-bento-card qs-bento-card--featured group relative overflow-hidden rounded-2xl border grid grid-cols-[minmax(0,1fr)_136px] sm:grid-cols-[minmax(0,1fr)_225px] lg:grid-cols-[minmax(0,1fr)_290px] xl:grid-cols-[minmax(0,1fr)_310px] items-stretch gap-[var(--space-3)] p-[var(--space-4)] md:p-5 min-h-[196px] md:min-h-[364px] min-w-0 select-none ${spanClass}`}
+            style={`background-color: ${tint.bg}; border-color: ${tint.border}; --thumb-tilt: ${tilt.rest}; --thumb-tilt-hover: ${tilt.hover};`}
+            class={`qs-bento-card qs-bento-card--featured group relative overflow-hidden rounded-xl border grid grid-cols-[minmax(0,1fr)_136px] sm:grid-cols-[minmax(0,1fr)_225px] lg:grid-cols-[minmax(0,1fr)_290px] xl:grid-cols-[minmax(0,1fr)_310px] items-stretch gap-[var(--space-3)] p-[var(--space-4)] md:p-5 min-h-[196px] md:min-h-[364px] min-w-0 select-none ${spanClass}`}
           >
-            {/* StageShow Pointer Glint & Breathing Featured Glow */}
-            <span class="qs-card-ambient-pulse pointer-events-none" aria-hidden="true"></span>
-            <span class="qs-card-spotlight pointer-events-none" aria-hidden="true"></span>
-            <span class="qs-card-rim pointer-events-none" aria-hidden="true"></span>
-
             {/* Left Text + CTA */}
             <div class="relative z-10 min-w-0 flex flex-col justify-between gap-[var(--space-3)]">
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span class="text-xs font-medium text-(--color-body-warm) dark:text-[#B5AEA3] transition-colors duration-200">
+                  <span class="text-xs font-medium text-(--color-body-warm) dark:text-(--color-body-dark) transition-colors duration-150">
                     {item.situationLabel}
                   </span>
                   <span
@@ -142,16 +125,16 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
                   </span>
                 </div>
 
-                <h3 class="qs-card-title mt-1 font-serif font-semibold tracking-[-0.02em] text-[22px] sm:text-[26px] leading-[1.08] text-(--color-ink-warm) dark:text-[#F4EFE6]">
+                <h3 class="qs-card-title mt-1 font-serif font-semibold tracking-[-0.02em] text-[22px] sm:text-[26px] leading-[1.08] text-(--color-ink-warm) dark:text-(--color-ink-dark)">
                   {item.title}
                 </h3>
 
-                <p class="mt-1 text-xs sm:text-sm leading-snug text-(--color-body-warm) dark:text-[#B5AEA3] max-w-[28ch] text-pretty transition-colors duration-200">
+                <p class="mt-1 text-xs sm:text-sm leading-snug text-(--color-body-warm) dark:text-(--color-body-dark) max-w-[28ch] text-pretty transition-colors duration-150">
                   {item.description}
                 </p>
               </div>
 
-              <span class="qs-card-cta inline-flex items-center gap-1.5 text-xs font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] w-fit">
+              <span class="qs-card-cta inline-flex items-center gap-1.5 text-xs font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) w-fit">
                 <span class="qs-card-cta-label">Open invoice</span>
                 <svg
                   class="qs-card-arrow w-3.5 h-3.5 shrink-0"
@@ -185,16 +168,12 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
           href={resolveQuickStartHref(item)}
           data-quickstart-type={item.documentType}
           data-select-doc-type={item.documentType}
-          style={`background-color: ${tint.bg}; border-color: ${tint.border}; --qs-glow: ${tint.glow}; --thumb-tilt: ${tilt.rest}; --thumb-tilt-hover: ${tilt.hover};`}
-          class={`qs-bento-card group relative overflow-hidden rounded-2xl border flex flex-col justify-between p-[var(--space-3)] sm:p-[var(--space-4)] min-h-[164px] md:min-h-[176px] min-w-0 select-none ${spanClass}`}
+          style={`background-color: ${tint.bg}; border-color: ${tint.border}; --thumb-tilt: ${tilt.rest}; --thumb-tilt-hover: ${tilt.hover};`}
+          class={`qs-bento-card group relative overflow-hidden rounded-xl border flex flex-col justify-between p-[var(--space-3)] sm:p-[var(--space-4)] min-h-[164px] md:min-h-[176px] min-w-0 select-none ${spanClass}`}
         >
-          {/* StageShow Pointer Glint */}
-          <span class="qs-card-spotlight pointer-events-none" aria-hidden="true"></span>
-          <span class="qs-card-rim pointer-events-none" aria-hidden="true"></span>
-
           <div class="relative z-10 min-w-0">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-medium text-(--color-body-warm) dark:text-[#B5AEA3] truncate transition-colors duration-200">
+              <span class="text-xs font-medium text-(--color-body-warm) dark:text-(--color-body-dark) truncate transition-colors duration-150">
                 {item.situationLabel}
               </span>
               <span
@@ -210,17 +189,17 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
               </span>
             </div>
 
-            <h3 class="qs-card-title mt-1 font-serif font-semibold tracking-[-0.02em] text-[17px] sm:text-[19px] leading-[1.12] text-(--color-ink-warm) dark:text-[#F4EFE6]">
+            <h3 class="qs-card-title mt-1 font-serif font-semibold tracking-[-0.02em] text-[17px] sm:text-[19px] leading-[1.12] text-(--color-ink-warm) dark:text-(--color-ink-dark)">
               {item.title}
             </h3>
 
-            <p class="mt-1 text-xs leading-snug text-(--color-body-warm) dark:text-[#B5AEA3] text-pretty transition-colors duration-200">
+            <p class="mt-1 text-xs leading-snug text-(--color-body-warm) dark:text-(--color-body-dark) text-pretty transition-colors duration-150">
               {item.description}
             </p>
           </div>
 
           <div class="relative z-10 mt-2 flex items-end justify-between gap-2">
-            <span class="qs-card-cta inline-flex items-center gap-1 text-xs font-semibold text-(--color-ink-warm) dark:text-[#F4EFE6] shrink-0 pb-0.5">
+            <span class="qs-card-cta inline-flex items-center gap-1 text-xs font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) shrink-0 pb-0.5">
               <span class="qs-card-cta-label">Open</span>
               <svg
                 class="qs-card-arrow w-3.5 h-3.5 shrink-0"
@@ -267,152 +246,17 @@ const THUMB_TILTS: Record<string, { rest: string; hover: string }> = {
     animation: qsDotPulse 2.8s ease-in-out infinite;
   }
 
-  /* 1. Ambient Background Lighting behind dashboard bento */
-  .qs-ambient-backdrop {
-    position: absolute;
-    inset: -28px 0;
-    z-index: -1;
-    overflow: hidden;
-    border-radius: 28px;
-  }
-
-  .qs-ambient-orb {
-    position: absolute;
-    border-radius: 9999px;
-    will-change: opacity;
-  }
-
-  .qs-ambient-orb--primary {
-    top: 4%;
-    left: 6%;
-    width: 58%;
-    height: 76%;
-    background: radial-gradient(
-      ellipse at center,
-      rgba(184, 74, 39, 0.08) 0%,
-      rgba(184, 74, 39, 0.025) 45%,
-      transparent 72%
-    );
-    animation: qsAmbientBreathe 8s ease-in-out infinite alternate;
-  }
-
-  .qs-ambient-orb--secondary {
-    bottom: -6%;
-    right: 4%;
-    width: 48%;
-    height: 68%;
-    background: radial-gradient(
-      ellipse at center,
-      rgba(92, 134, 174, 0.065) 0%,
-      rgba(92, 148, 108, 0.025) 48%,
-      transparent 72%
-    );
-    animation: qsAmbientBreathe 10s ease-in-out infinite alternate-reverse;
-  }
-
-  :global(html.dark) .qs-ambient-orb--primary {
-    background: radial-gradient(
-      ellipse at center,
-      rgba(224, 123, 88, 0.13) 0%,
-      rgba(184, 74, 39, 0.045) 45%,
-      transparent 72%
-    );
-  }
-
-  :global(html.dark) .qs-ambient-orb--secondary {
-    background: radial-gradient(
-      ellipse at center,
-      rgba(125, 168, 206, 0.09) 0%,
-      rgba(123, 174, 138, 0.04) 48%,
-      transparent 72%
-    );
-  }
-
-  /* 2. Bento Perspective & Card Mechanics */
-  #quick-starts-grid {
-    perspective: 1100px;
-  }
-
+  /* 2. Bento Card Elevation */
   .qs-bento-card {
-    --tilt-x: 0deg;
-    --tilt-y: 0deg;
-    --tilt-px: 0;
-    --tilt-py: 0;
-    --glint-x: 50%;
-    --glint-y: 50%;
-    box-shadow: 0 1px 2px rgba(24, 22, 20, 0.04);
-    transform: perspective(960px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0);
+    box-shadow: var(--shadow-whisper);
     transition:
-      transform 260ms var(--ease-out-expo),
-      box-shadow 260ms var(--ease-out-expo);
+      transform 200ms var(--ease-out-expo),
+      box-shadow 200ms var(--ease-out-expo),
+      border-color 150ms var(--ease-ui);
   }
 
   :global(html.dark) .qs-bento-card {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.04),
-      0 2px 6px rgba(0, 0, 0, 0.25);
-  }
-
-  /* Subtle internal radial spotlight + rim glow overlays */
-  .qs-card-spotlight {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    opacity: 0;
-    background: radial-gradient(
-      260px circle at var(--glint-x) var(--glint-y),
-      var(--qs-glow, rgba(184, 74, 39, 0.18)),
-      transparent 72%
-    );
-    transition: opacity 220ms var(--ease-out-expo);
-  }
-
-  .qs-card-rim {
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    opacity: 0;
-    background: radial-gradient(
-      220px circle at var(--glint-x) var(--glint-y),
-      rgba(184, 74, 39, 0.45),
-      transparent 70%
-    );
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    transition: opacity 240ms var(--ease-out-expo);
-  }
-
-  :global(html.dark) .qs-card-rim {
-    background: radial-gradient(
-      240px circle at var(--glint-x) var(--glint-y),
-      rgba(255, 246, 232, 0.34),
-      transparent 70%
-    );
-  }
-
-  /* Featured card breathing glow highlight */
-  .qs-card-ambient-pulse {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-      70% 75% at 80% 70%,
-      rgba(184, 74, 39, 0.09),
-      transparent 72%
-    );
-    animation: qsFeaturedGlow 6.5s ease-in-out infinite;
-  }
-
-  :global(html.dark) .qs-card-ambient-pulse {
-    background: radial-gradient(
-      70% 75% at 80% 70%,
-      rgba(224, 123, 88, 0.12),
-      transparent 72%
-    );
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   }
 
   /* Header link & Card heading / CTA transitions */

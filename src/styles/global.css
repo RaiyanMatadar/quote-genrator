@@ -3,83 +3,97 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-canvas: #fafafa;
-  --color-canvas-elevated: #ffffff;
-  --color-ink: #171717;
-  --color-body: #4d4d4d;
-  --color-mute: #8f8f8f;
-  --color-faint: #a1a1a1;
-  --color-hairline: #ebebeb;
-  --color-hairline-soft: #f2f2f2;
-  --color-link: #0070f3;
-  --color-link-deep: #0761d1;
-  --color-link-soft: #d3e5ff;
+  /* Core Neutral & Brand Scale (aligned with approved Hero) */
+  --color-canvas: #FAFAF7;
+  --color-canvas-elevated: #FFFFFF;
+  --color-ink: #0F172A;
+  --color-body: #475569;
+  --color-mute: #64748B;
+  --color-faint: #94A3B8;
+  --color-hairline: #E5E7EB;
+  --color-hairline-soft: #F1F5F9;
+  --color-link: #047857;
+  --color-link-deep: #065F46;
+  --color-link-soft: #ECFDF5;
 
-  /* Editorial Desk Hero, Header & Document Shelf Tokens */
-  --color-desk: #F5F1E8;
-  --color-desk-dark: #121110;
-  --color-surface-card: #EAE3D5;
-  --color-surface-card-dark: #1F1C19;
-  --color-sheet: #FFFDF9;
-  --color-sheet-dark: #1A1917;
+  /* Editorial Paper & Midnight Slate Surface Tokens */
+  --color-desk: #FAFAF7;
+  --color-desk-dark: #0B0F17;
+  --color-surface-card: #F3F4F0;
+  --color-surface-card-dark: #1A2331;
+  --color-sheet: #FFFFFF;
+  --color-sheet-dark: #131A24;
   --color-paper: #FFFFFF;
-  --color-paper-dark: #2B2724;
-  --color-ink-warm: #181614;
-  --color-body-warm: #534D46;
-  --color-hairline-warm: #DDD6C8;
-  --color-hairline-warm-strong: #B9B0A1;
-  --color-accent: #B84A27;
-  --color-accent-hover: #9E3C1D;
-  --color-accent-ink: #FFFDF9;
-  --color-accent-text-dark: #D96B43;
-  --color-ink-dark: #F4EFE6;
-  --color-body-dark: #B5AEA3;
-  --color-hairline-dark: #302C27;
-  --color-hairline-dark-soft: #342F2A;
-  --color-hairline-dark-faint: #24221F;
-  --color-hairline-dark-strong: #4A433B;
-  --color-positive: #384C37;
-  --color-positive-dark: #B4CCB2;
-  --color-positive-soft: #E0E8DF;
-  --color-positive-border: #CAD7C8;
-  --color-positive-soft-dark: #1A241B;
-  --color-positive-border-dark: #2B3B2D;
-  --color-error: #ee0000;
-  --color-error-deep: #c50000;
-  --color-error-text-dark: #F87171;
-  --color-warning: #f5a623;
-  --color-warning-soft: #ffefcf;
-  --color-warning-deep: #ab570a;
-  --color-warning-soft-dark: #2E2517;
-  --color-warning-dark: #E8B970;
-  --color-viewer-shell: #14120F;
-  --color-viewer-panel: #1A1917;
-  --color-viewer-canvas: #24211D;
-  --color-viewer-chip: #2B2723;
-  --color-violet: #7928ca;
-  --color-violet-soft: #d8ccf1;
-  --color-cyan: #50e3c2;
-  --color-cyan-soft: #aaffec;
-  --color-pink: #ff0080;
-  --color-magenta: #eb367f;
+  --color-paper-dark: #1E293B;
+  --color-ink-warm: #0F172A;
+  --color-body-warm: #475569;
+  --color-muted-warm: #64748B;
+  --color-hairline-warm: #E5E7EB;
+  --color-hairline-warm-strong: #CBD5E1;
 
+  /* Single Emerald Accent */
+  --color-accent: #047857;
+  --color-accent-hover: #065F46;
+  --color-accent-soft: #ECFDF5;
+  --color-accent-ink: #FFFFFF;
+  --color-accent-text-dark: #34D399;
+  --color-accent-soft-dark: rgba(16, 185, 129, 0.14);
+
+  /* Dark Typography & Border Hierarchy */
+  --color-ink-dark: #F1F5F9;
+  --color-body-dark: #94A3B8;
+  --color-muted-dark: #94A3B8;
+  --color-hairline-dark: #232D3B;
+  --color-hairline-dark-soft: #283344;
+  --color-hairline-dark-faint: #1B232E;
+  --color-hairline-dark-strong: #3B495E;
+
+  /* Status Semantics */
+  --color-positive: #047857;
+  --color-positive-dark: #34D399;
+  --color-positive-soft: #ECFDF5;
+  --color-positive-border: #A7F3D0;
+  --color-positive-soft-dark: rgba(16, 185, 129, 0.14);
+  --color-positive-border-dark: #1F4E3D;
+  --color-error: #DC2626;
+  --color-error-deep: #B91C1C;
+  --color-error-text-dark: #F87171;
+  --color-warning: #D97706;
+  --color-warning-soft: #FEF3C7;
+  --color-warning-deep: #B45309;
+  --color-warning-soft-dark: rgba(245, 158, 11, 0.14);
+  --color-warning-dark: #FBBF24;
+
+  /* PDF Full-Screen Viewer Studio Chrome */
+  --color-viewer-shell: #0B0F17;
+  --color-viewer-panel: #131A24;
+  --color-viewer-canvas: #1A2331;
+  --color-viewer-chip: #1E293B;
+
+  /* Typography */
   --font-sans: "Geist Variable", "Geist Sans", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: "Fraunces Variable", "Fraunces Fallback", Georgia, "Times New Roman", serif;
   --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  /* Crisp Radii (aligned with approved Hero & Tailwind v4 utilities) */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-control: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
   --radius-pill-category: 64px;
   --radius-pill: 100px;
 
-  --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Motion Curves */
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
 
-  --shadow-whisper: 0 1px 2px rgba(24, 22, 20, 0.04);
-  --shadow-lift: 0 8px 24px -8px rgba(24, 22, 20, 0.18);
+  /* Neutral Slate Shadows */
+  --shadow-whisper: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-lift: 0 12px 30px -10px rgba(15, 23, 42, 0.18), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
 }
 
 :root {
@@ -92,40 +106,40 @@
   --space-12: 48px;
 
   --dur-fast: 150ms;
-  --dur-med: 250ms;
-  --dur-slow: 500ms;
+  --dur-med: 220ms;
+  --dur-slow: 450ms;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
 
-  /* 6 desaturated document card tints (light mode) */
-  --tint-invoice-bg: #EDE3D2;
-  --tint-invoice-border: #DED0B9;
-  --tint-quote-bg: #E0E8DF;
-  --tint-quote-border: #CAD7C8;
-  --tint-estimate-bg: #EFE0D8;
-  --tint-estimate-border: #DECAC0;
-  --tint-receipt-bg: #DFE6EC;
-  --tint-receipt-border: #C9D4DE;
-  --tint-po-bg: #EEE6CE;
-  --tint-po-border: #DED3B2;
-  --tint-credit-bg: #ECE0E3;
-  --tint-credit-border: #DBC9CE;
+  /* 6 muted document card tints (light mode) */
+  --tint-invoice-bg: #FFFFFF;
+  --tint-invoice-border: #CBD5E1;
+  --tint-quote-bg: #ECFDF5;
+  --tint-quote-border: #A7F3D0;
+  --tint-estimate-bg: #F8FAFC;
+  --tint-estimate-border: #E2E8F0;
+  --tint-receipt-bg: #F0F9FF;
+  --tint-receipt-border: #BAE6FD;
+  --tint-po-bg: #F4F4F0;
+  --tint-po-border: #E5E7EB;
+  --tint-credit-bg: #FEF2F2;
+  --tint-credit-border: #FECACA;
 }
 
 html.dark {
-  /* 6 desaturated document card tints (intentional dark mode) */
-  --tint-invoice-bg: #262018;
-  --tint-invoice-border: #3B3226;
-  --tint-quote-bg: #1A241B;
-  --tint-quote-border: #2B3B2D;
-  --tint-estimate-bg: #261C18;
-  --tint-estimate-border: #3A2B25;
-  --tint-receipt-bg: #192027;
-  --tint-receipt-border: #2A3642;
-  --tint-po-bg: #242116;
-  --tint-po-border: #383322;
-  --tint-credit-bg: #251B1E;
-  --tint-credit-border: #39292E;
+  /* 6 layered dark document card tints */
+  --tint-invoice-bg: #131A24;
+  --tint-invoice-border: #283344;
+  --tint-quote-bg: #10241E;
+  --tint-quote-border: #1F4E3D;
+  --tint-estimate-bg: #161E29;
+  --tint-estimate-border: #283344;
+  --tint-receipt-bg: #121E2B;
+  --tint-receipt-border: #1E3A5F;
+  --tint-po-bg: #18202B;
+  --tint-po-border: #2D3849;
+  --tint-credit-bg: #24161A;
+  --tint-credit-border: #4A252C;
 }
 
 /* Custom Base & Reset */
@@ -161,7 +175,7 @@ html {
   color: var(--color-ink-warm);
   font-family: var(--font-sans);
   scroll-behavior: smooth;
-  scroll-padding-block-start: 4rem;
+  scroll-padding-block-start: 4.5rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -186,11 +200,14 @@ html {
   }
 }
 
+/* Smooth theme cross-fade on user toggle (print/PDF stays immune) */
 html.theme-animating,
 html.theme-animating body,
 html.theme-animating header,
+html.theme-animating main,
+html.theme-animating footer,
 html.theme-animating section,
-html.theme-animating .hero-paper-sheet {
+html.theme-animating aside {
   transition:
     background-color var(--dur-med) var(--ease-smooth),
     color var(--dur-med) var(--ease-smooth),
@@ -218,19 +235,19 @@ html.dark body {
     background-color: var(--color-sheet);
     color: var(--color-ink-warm);
     border: 1px solid var(--color-hairline-warm);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-control);
     padding: 0.375rem 2rem 0.375rem 0.75rem;
     font-size: 0.75rem;
     line-height: 1.25rem;
     font-weight: 500;
     font-family: var(--font-sans);
     cursor: pointer;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%237A7368' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23475569' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
     background-position: right 0.5rem center;
     background-repeat: no-repeat;
     background-size: 1.15em 1.15em;
     box-sizing: border-box;
-    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color var(--dur-fast) var(--ease-ui), background-color var(--dur-fast) var(--ease-ui);
   }
 
   select:hover {
@@ -251,15 +268,15 @@ html.dark body {
   }
 
   html.dark select {
-    background-color: var(--color-sheet-dark);
+    background-color: var(--color-surface-card-dark);
     color: var(--color-ink-dark);
     border-color: var(--color-hairline-dark-soft);
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23A69D90' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2394A3B8' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
   }
 
   html.dark select:hover {
     border-color: var(--color-hairline-dark-strong);
-    background-color: var(--color-surface-card-dark);
+    background-color: var(--color-paper-dark);
   }
 
   html.dark select:focus-visible {
@@ -277,7 +294,7 @@ html.dark body {
   }
 
   select option:checked {
-    background-color: var(--color-surface-card);
+    background-color: var(--color-accent-soft);
     font-weight: 600;
   }
 
@@ -292,40 +309,11 @@ html.dark body {
   }
 }
 
-/* Vercel Mesh Gradient for Hero */
-.hero-mesh-gradient {
-  background:
-    radial-gradient(circle at 50% 0%, rgba(0, 223, 216, 0.15), transparent 45%),
-    radial-gradient(circle at 20% 20%, rgba(0, 124, 240, 0.12), transparent 40%),
-    radial-gradient(circle at 80% 20%, rgba(121, 40, 202, 0.14), transparent 45%),
-    radial-gradient(circle at 40% 60%, rgba(255, 0, 128, 0.08), transparent 50%),
-    radial-gradient(circle at 70% 50%, rgba(249, 203, 40, 0.1), transparent 40%);
-}
-
-.dark .hero-mesh-gradient {
-  background:
-    radial-gradient(circle at 50% 0%, rgba(0, 223, 216, 0.08), transparent 45%),
-    radial-gradient(circle at 20% 20%, rgba(0, 124, 240, 0.08), transparent 40%),
-    radial-gradient(circle at 80% 20%, rgba(121, 40, 202, 0.09), transparent 45%),
-    radial-gradient(circle at 40% 60%, rgba(255, 0, 128, 0.05), transparent 50%),
-    radial-gradient(circle at 70% 50%, rgba(249, 203, 40, 0.06), transparent 40%);
-}
-
-/* Whisper Elevation */
-.elevation-whisper {
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
-}
-
-.elevation-floating {
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 8px 16px -4px rgba(0, 0, 0, 0.06);
-}
-
-/* Modal & Toast Entrances (CSS compositor-only, reduced-motion safe) */
+/* Subtle section reveal & UI entrances (compositor-only, reduced-motion safe) */
 @keyframes ui-backdrop-in {
   from {
     opacity: 0;
   }
-
   to {
     opacity: 1;
   }
@@ -336,7 +324,6 @@ html.dark body {
     opacity: 0;
     transform: translateY(6px) scale(0.98);
   }
-
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -348,10 +335,20 @@ html.dark body {
     opacity: 0;
     transform: translateY(10px) scale(0.98);
   }
-
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ui-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -367,6 +364,10 @@ html.dark body {
   animation: ui-toast-in 220ms var(--ease-ui) both;
 }
 
+.ui-row-enter {
+  animation: ui-row-in 180ms var(--ease-ui) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -378,7 +379,8 @@ html.dark body {
   }
 
   .ui-panel-enter,
-  .ui-toast-enter {
+  .ui-toast-enter,
+  .ui-row-enter {
     animation: ui-backdrop-in 140ms ease-out both;
   }
 
@@ -390,7 +392,7 @@ html.dark body {
 /* Printable Document always stays pure white paper with dark ink */
 #quotation-print-target {
   background: #ffffff !important;
-  color: #171717 !important;
+  color: #0f172a !important;
   color-scheme: light !important;
 }
 

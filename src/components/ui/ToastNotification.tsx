@@ -23,7 +23,7 @@ export const ToastNotification: React.FC<ToastNotificationProps> = ({ toasts, on
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className={`pointer-events-auto flex items-center justify-between gap-3 p-3.5 rounded-xl border shadow-lift text-xs font-medium backdrop-blur-md ui-toast-enter ${
+          className={`pointer-events-auto flex items-center justify-between gap-3 p-3.5 rounded-xl border shadow-lift text-xs font-medium ui-toast-enter ${
             toast.type === 'success'
               ? 'bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark)'
               : toast.type === 'error'

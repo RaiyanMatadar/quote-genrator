@@ -26,7 +26,7 @@ export const SectionCard: React.FC<SectionCardProps> = ({
     <Tag
       id={id}
       aria-label={ariaLabel}
-      className={`min-w-0 rounded-2xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) p-3.5 sm:p-4 shadow-whisper transition-colors ${
+      className={`min-w-0 rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) p-3.5 sm:p-4 shadow-whisper transition-colors ${
         noPrint ? 'no-print ' : ''
       }${className}`.trim()}
     >

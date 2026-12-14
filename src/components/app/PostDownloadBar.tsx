@@ -46,9 +46,9 @@ export const PostDownloadBar: React.FC<PostDownloadBarProps> = ({
     <div
       role="region"
       aria-label={ui.pdfDownloaded || 'PDF Downloaded!'}
-      className={`rounded-2xl border px-3.5 py-3 text-xs ui-panel-enter no-print ${
+      className={`rounded-xl border px-3.5 py-3 text-xs ui-panel-enter no-print ${
         isDarkModal
-          ? 'bg-(--color-viewer-panel)/95 border-(--color-hairline-dark) text-(--color-ink-dark) shadow-lift backdrop-blur-md'
+          ? 'bg-(--color-viewer-panel) border-(--color-hairline-dark) text-(--color-ink-dark) shadow-lift'
           : 'bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) shadow-lift'
       }`}
     >
@@ -78,7 +78,7 @@ export const PostDownloadBar: React.FC<PostDownloadBarProps> = ({
           type="button"
           onClick={onDismiss}
           aria-label={ui.close || 'Close'}
-          className={`p-1 rounded-full transition-colors shrink-0 cursor-pointer ${
+          className={`p-1.5 rounded-lg transition-colors shrink-0 cursor-pointer ${
             isDarkModal
               ? 'text-(--color-body-dark) hover:text-(--color-ink-dark) hover:bg-(--color-ink-dark)/10'
               : 'text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark)'

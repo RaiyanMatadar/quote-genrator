@@ -55,7 +55,7 @@ export const DownloadPdfButton: React.FC<DownloadPdfButtonProps> = ({
       disabled={isGenerating}
       aria-busy={isGenerating}
       aria-label={label}
-      className={`inline-flex items-center justify-center rounded-full font-semibold tracking-tight enabled:active:scale-[0.98] disabled:opacity-75 disabled:cursor-wait transition-[background-color,color,transform,box-shadow] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
+      className={`inline-flex items-center justify-center rounded-lg font-semibold tracking-tight enabled:active:scale-[0.98] disabled:opacity-75 disabled:cursor-wait transition-[background-color,color,transform,box-shadow] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
         SIZE_CLASSES[size]
       } ${colorClasses} ${fullWidth ? 'w-full' : ''} ${className}`.trim()}
     >

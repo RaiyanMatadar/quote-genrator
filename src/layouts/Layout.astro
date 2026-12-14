@@ -223,10 +223,23 @@ const jsonLd = noindex
       (function () {
         try {
           const stored = localStorage.getItem("theme");
-          if (stored === "dark") {
-            document.documentElement.classList.add("dark");
-          } else {
-            document.documentElement.classList.remove("dark");
+          const prefersDark =
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const useDark =
+            stored === "dark" || (stored !== "light" && prefersDark);
+          document.documentElement.classList.toggle("dark", useDark);
+          if (typeof window.matchMedia === "function") {
+            const schemeMq = window.matchMedia("(prefers-color-scheme: dark)");
+            schemeMq.addEventListener("change", (ev) => {
+              try {
+                if (!localStorage.getItem("theme")) {
+                  document.documentElement.classList.toggle("dark", ev.matches);
+                }
+              } catch {
+                // Ignore storage errors
+              }
+            });
           }
 
           // Set initial website language and direction (stored preference -> browser language -> "en")
@@ -297,12 +310,12 @@ const jsonLd = noindex
     <meta name="application-name" content="Quote Generator Free" />
     <meta
       name="theme-color"
-      content="#121110"
+      content="#0B0F17"
       media="(prefers-color-scheme: dark)"
     />
     <meta
       name="theme-color"
-      content="#F5F1E8"
+      content="#FAFAF7"
       media="(prefers-color-scheme: light)"
     />
 

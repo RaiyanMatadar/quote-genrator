@@ -107,7 +107,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
           <h3 className="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
             {ui.lineItemsTitle}
           </h3>
-          <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) border border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-soft) px-1.5 text-[11px] font-mono font-medium tabular-nums text-(--color-body-warm) dark:text-(--color-body-dark)">
+          <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) px-1.5 text-[11px] font-mono font-medium tabular-nums text-(--color-body-warm) dark:text-(--color-body-dark)">
             {items.length}
           </span>
         </div>
@@ -115,7 +115,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
         <button
           type="button"
           onClick={addItem}
-          className="inline-flex h-8 items-center gap-1.5 rounded-full bg-(--color-ink-warm) dark:bg-(--color-ink-dark) px-3.5 text-xs font-semibold text-(--color-sheet) dark:text-(--color-sheet-dark) active:scale-[0.97] transition-[opacity,transform] duration-150 ease-[var(--ease-ui)] hover:opacity-90 cursor-pointer select-none"
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-(--color-ink-warm) dark:bg-(--color-paper-dark) border border-transparent dark:border-(--color-hairline-dark-strong) px-3.5 text-xs font-semibold text-(--color-sheet) dark:text-(--color-ink-dark) active:scale-[0.97] transition-[opacity,background-color,transform] duration-150 ease-[var(--ease-ui)] hover:opacity-90 cursor-pointer select-none"
         >
           <Plus className="h-3.5 w-3.5" />
           {ui.btnAddItem}
@@ -127,7 +127,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
         {items.map((item, index) => (
           <div
             key={item.id}
-            className="rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/35 dark:bg-(--color-surface-card-dark)/35 overflow-hidden"
+            className="rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/40 dark:bg-(--color-surface-card-dark)/40 overflow-hidden ui-row-enter"
           >
             {/* ── Header: Index + Description ─────────────── */}
             <div className="flex items-start gap-2.5 px-3 pt-3 pb-2">
@@ -162,7 +162,7 @@ export const LineItemsEditor: React.FC<LineItemsEditorProps> = ({
 
             {/* ── Qty / Unit / Rate + Amount + Actions ─────── */}
             <div className="border-t border-(--color-hairline-warm)/60 dark:border-(--color-hairline-dark)/60 px-3 py-2.5 space-y-2.5">
-              <div className={`grid ${showUnitCol ? 'grid-cols-3' : 'grid-cols-2'} gap-2`}>
+              <div className={`grid items-end ${showUnitCol ? 'grid-cols-3' : 'grid-cols-2'} gap-2`}>
                 <div className="space-y-1">
                   <label className="block text-[10px] font-medium uppercase tracking-wider text-(--color-body-warm) dark:text-(--color-body-dark)">
                     {ui.colQty}

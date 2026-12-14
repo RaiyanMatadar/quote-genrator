@@ -76,13 +76,13 @@ function addDaysIso(baseIso: string, days: number): string {
 }
 
 const editorCard =
-  'bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-2xl p-3.5 sm:p-4 shadow-whisper transition-colors';
+  'bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-xl p-3.5 sm:p-4 shadow-whisper transition-colors';
 
 const editorLabel =
   'text-[11px] font-medium text-(--color-body-warm) dark:text-(--color-body-dark) block mb-0.5';
 
 const editorInputChrome =
-  'w-full min-w-0 min-h-10 md:min-h-8 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-xl placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 transition-colors focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/20 focus:outline-none';
+  'w-full min-w-0 min-h-10 md:min-h-9 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/60 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-lg placeholder:text-(--color-muted-warm) dark:placeholder:text-(--color-body-dark)/75 transition-colors focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) dark:focus:border-(--color-accent-text-dark) focus:ring-2 focus:ring-(--color-accent)/15 focus:outline-none';
 
 const editorInput = `${editorInputChrome} text-base md:text-xs px-2.5 py-1`;
 

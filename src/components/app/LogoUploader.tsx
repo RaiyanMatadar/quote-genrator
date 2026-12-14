@@ -58,7 +58,7 @@ export const LogoUploader: React.FC<LogoUploaderProps> = ({ branding, onChange, 
           <button
             type="button"
             onClick={removeLogo}
-            className="min-h-[32px] text-xs text-(--color-error-deep) dark:text-(--color-error-text-dark) hover:bg-(--color-error)/10 px-2 py-1 rounded-full flex items-center gap-1 transition-colors cursor-pointer"
+            className="min-h-[36px] text-xs font-medium text-(--color-error-deep) dark:text-(--color-error-text-dark) hover:bg-(--color-error)/10 px-2.5 py-1 rounded-lg flex items-center gap-1 transition-colors cursor-pointer"
           >
             <X className="w-3.5 h-3.5" /> Remove
           </button>

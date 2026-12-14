@@ -31,7 +31,7 @@ interface PartyDetailsCardProps {
 }
 
 const inputBase =
-  'w-full min-w-0 h-9 px-2.5 text-base sm:text-[13px] border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-xl placeholder:text-(--color-body-warm)/70 dark:placeholder:text-(--color-body-dark)/65 transition-colors focus:outline-none focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/15';
+  'w-full min-w-0 min-h-10 sm:h-9 px-2.5 text-base sm:text-[13px] border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/60 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-lg placeholder:text-(--color-muted-warm) dark:placeholder:text-(--color-body-dark)/75 transition-colors focus:outline-none focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) dark:focus:border-(--color-accent-text-dark) focus:ring-2 focus:ring-(--color-accent)/15';
 
 export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
   kind,

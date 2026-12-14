@@ -1,0 +1,94 @@
+---
+// src/components/landing/CountryTaxSupport.astro
+import { buildEditorTypeHref } from "../../utils/documentSelection";
+
+const TAX_REGIONS = [
+  {
+    region: "United Kingdom & Europe",
+    summary: "UK VAT (20%) & EU-27 VAT rates with intra-EU reverse charge toggle",
+    details: "Includes automatic VAT ID fields, standard country VAT defaults, and B2B reverse-charge notes.",
+    sampleCountry: "GB / EU-27",
+  },
+  {
+    region: "United States & Canada",
+    summary: "State & province tax rules with US Letter paper defaults",
+    details: "Select US states (base rates + local manual note) or Canadian provinces for GST, HST, PST & QST.",
+    sampleCountry: "US / CA",
+  },
+  {
+    region: "India (GST)",
+    summary: "Automatic CGST + SGST vs. IGST split based on supply scope",
+    details: "Switches cleanly between intra-state and inter-state billing with optional GSTIN & TDS withholding.",
+    sampleCountry: "IN",
+  },
+  {
+    region: "APAC & Middle East",
+    summary: "Verified presets for Australia, New Zealand, Singapore, UAE, Saudi Arabia & South Africa",
+    details: "Sets GST or VAT rates, ABN / Tax ID formats, A4 paper defaults, and compliance checklists.",
+    sampleCountry: "AU / SG / AE / ZA",
+  },
+];
+---
+
+<section
+  id="country-tax-support"
+  aria-labelledby="country-tax-heading"
+  class="py-16 sm:py-20 bg-(--color-desk) dark:bg-(--color-desk-dark) border-t border-(--color-hairline-warm) dark:border-(--color-hairline-dark-faint) transition-colors no-print"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div class="space-y-2 max-w-2xl">
+        <span class="block text-xs font-mono uppercase tracking-widest font-medium text-(--color-accent) dark:text-(--color-accent-text-dark)">
+          Global Tax &amp; Currency Support
+        </span>
+        <h2
+          id="country-tax-heading"
+          class="font-serif font-semibold text-[clamp(1.35rem,2.15vw,1.75rem)] tracking-[-0.02em] leading-[1.12] text-(--color-ink-warm) dark:text-(--color-ink-dark) text-balance"
+        >
+          Local tax formatting across 250 regions and 156+ currencies
+        </h2>
+        <p class="text-sm text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed text-pretty">
+          Pick your country in the editor to load local tax labels, currency symbols, paper sizes (A4 or US Letter), and practical compliance checklists—then customize rates anytime.
+        </p>
+      </div>
+
+      <a
+        href={buildEditorTypeHref("tax-invoice")}
+        data-select-doc-type="tax-invoice"
+        class="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) text-xs sm:text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) whitespace-nowrap transition-colors duration-150 shrink-0"
+      >
+        <span>Try Tax Invoice Builder</span>
+        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </a>
+    </header>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {TAX_REGIONS.map((item) => (
+        <div class="rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) p-5 flex flex-col justify-between gap-3 shadow-whisper">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-(--color-accent-soft) dark:bg-(--color-accent-soft-dark) text-(--color-accent) dark:text-(--color-accent-text-dark)">
+                {item.sampleCountry}
+              </span>
+            </div>
+            <h3 class="text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+              {item.region}
+            </h3>
+            <p class="text-xs font-medium text-(--color-ink-warm)/90 dark:text-(--color-ink-dark)/90 leading-snug">
+              {item.summary}
+            </p>
+            <p class="text-xs text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed">
+              {item.details}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p class="text-xs text-(--color-body-warm) dark:text-(--color-body-dark) leading-relaxed border-l-2 border-(--color-accent) dark:border-(--color-accent-text-dark) pl-3">
+      Tax labels, presets, and checklists are provided as practical formatting aids based on public tax-authority guidance. Always confirm current rates and filing rules with a local accountant or tax professional.
+    </p>
+  </div>
+</section>

@@ -200,7 +200,7 @@ export function SearchableSelect<T extends { code: string }>({
         aria-label={triggerAriaLabel}
         title={triggerTitle}
         suppressHydrationWarning={suppressTriggerHydrationWarning}
-        className={`h-9 text-xs rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-surface-card-dark) hover:border-(--color-ink-warm)/40 dark:hover:border-(--color-hairline-dark-strong) hover:bg-(--color-surface-card) dark:hover:bg-(--color-hairline-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) px-2.5 flex items-center justify-between gap-2 active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${triggerClassName}`}
+        className={`min-h-10 sm:h-9 text-xs rounded-lg border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-surface-card-dark) hover:border-(--color-hairline-warm-strong) dark:hover:border-(--color-hairline-dark-strong) hover:bg-(--color-surface-card) dark:hover:bg-(--color-paper-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) px-2.5 flex items-center justify-between gap-2 active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${triggerClassName}`}
       >
         {renderTriggerContent(selectedItem)}
         <ChevronDown
@@ -214,7 +214,7 @@ export function SearchableSelect<T extends { code: string }>({
       {isOpen && (
         <>
           <div
-            className="fixed inset-0 z-[55] bg-(--color-ink-warm)/40 backdrop-blur-md sm:hidden"
+            className="fixed inset-0 z-[55] bg-[#0F172A]/55 dark:bg-black/70 sm:hidden"
             onClick={closeDropdown}
             aria-hidden="true"
           />
@@ -223,7 +223,7 @@ export function SearchableSelect<T extends { code: string }>({
             role="dialog"
             aria-label={label}
             onKeyDown={handleKeyDown}
-            className={`fixed inset-x-3 bottom-3 z-[60] sm:inset-auto sm:absolute sm:start-0 sm:top-full sm:mt-1.5 ${dropdownWidthClass} bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-2xl shadow-lift overflow-hidden flex flex-col max-h-[70vh] sm:max-h-96`}
+            className={`fixed inset-x-3 bottom-3 z-[60] sm:inset-auto sm:absolute sm:start-0 sm:top-full sm:mt-1.5 ${dropdownWidthClass} bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-xl shadow-lift overflow-hidden flex flex-col max-h-[70dvh] sm:max-h-96 ui-panel-enter`}
           >
             <div className="p-2 border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) flex items-center gap-2 bg-(--color-surface-card)/70 dark:bg-(--color-surface-card-dark)">
               <Search

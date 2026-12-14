@@ -57,11 +57,11 @@ const BENEFIT_ITEMS = [
       <div class="min-w-0">
         <h2
           id="demo-video-heading"
-          class="font-serif font-semibold text-[clamp(1.35rem,2.15vw,1.75rem)] tracking-[-0.02em] leading-[1.12] text-(--color-ink-warm) dark:text-[#F4EFE6]"
+          class="font-serif font-semibold text-[clamp(1.35rem,2.15vw,1.75rem)] tracking-[-0.02em] leading-[1.12] text-(--color-ink-warm) dark:text-(--color-ink-dark)"
         >
           See it in 30 seconds
         </h2>
-        <p class="mt-1.5 text-sm leading-relaxed text-(--color-body-warm) dark:text-[#B5AEA3] max-w-[50ch] text-pretty">
+        <p class="mt-1.5 text-sm leading-relaxed text-(--color-body-warm) dark:text-(--color-body-dark) max-w-[50ch] text-pretty">
           Fill in the form, watch the page update, download the PDF.
         </p>
       </div>
@@ -69,7 +69,7 @@ const BENEFIT_ITEMS = [
       <!-- Fixed 16:9 Media Frame (zero CLS) -->
       <div
         id="demo-video-frame"
-        class="demo-video-frame relative w-full aspect-video rounded-2xl overflow-hidden border border-(--color-hairline-warm) dark:border-[#302C27] bg-(--color-sheet) dark:bg-(--color-sheet-dark) shadow-[0_2px_6px_rgba(24,22,20,0.05),0_16px_32px_-12px_rgba(24,22,20,0.12)] dark:shadow-[0_14px_32px_-10px_rgba(0,0,0,0.55)]"
+        class="demo-video-frame relative w-full aspect-video rounded-xl overflow-hidden border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) shadow-whisper"
       >
         {hasVideoFile && (
           <video
@@ -123,7 +123,7 @@ const BENEFIT_ITEMS = [
             aria-label={`Play ${DEMO_VIDEO.durationLabel} walkthrough video`}
             class="demo-play-trigger group absolute inset-0 z-20 flex items-center justify-center bg-black/10 hover:bg-black/18 dark:bg-black/25 dark:hover:bg-black/32 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-(--color-accent)"
           >
-            <span class="demo-play-circle w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-(--color-sheet) dark:bg-[#F5F1E8] text-(--color-accent) dark:text-[#B84A27] border border-(--color-hairline-warm) dark:border-white/25 shadow-[0_8px_24px_rgba(24,22,20,0.28)] flex items-center justify-center">
+            <span class="demo-play-circle w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-accent) dark:text-(--color-accent-text-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-lift flex items-center justify-center">
               <!-- Play triangle shifted +2px right for optical centering -->
               <svg
                 class="w-6 h-6 translate-x-[2px] fill-current"
@@ -201,7 +201,7 @@ const BENEFIT_ITEMS = [
               <a
                 href={GENERATOR_FALLBACK_HREF}
                 data-focus-editor="true"
-                class="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-(--color-accent) text-(--color-accent-ink) text-xs font-semibold"
+                class="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) text-xs font-semibold transition-colors duration-150"
               >
                 Try the live editor
               </a>
@@ -214,7 +214,7 @@ const BENEFIT_ITEMS = [
     <!-- Right Column (~45% desktop): My Documents Card -->
     <div
       id="my-docs-col"
-      class="demo-reveal-col h-full rounded-2xl border border-(--color-hairline-warm) dark:border-[#302C27] bg-(--color-sheet) dark:bg-(--color-sheet-dark) p-[var(--space-4)] sm:p-5 flex flex-col justify-between gap-[var(--space-4)] shadow-[0_1px_2px_rgba(24,22,20,0.04)] min-w-0"
+      class="demo-reveal-col h-full rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) p-[var(--space-4)] sm:p-5 flex flex-col justify-between gap-[var(--space-4)] shadow-whisper min-w-0"
     >
       <div class="min-w-0">
         <h2

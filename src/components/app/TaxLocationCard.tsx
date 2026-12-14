@@ -23,10 +23,10 @@ interface TaxLocationCardProps {
 }
 
 const cardSelect =
-  'w-full min-w-0 min-h-10 md:min-h-9 px-2.5 py-1.5 text-base md:text-xs rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/20 focus:outline-none transition-colors cursor-pointer';
+  'w-full min-w-0 min-h-10 md:min-h-9 px-2.5 py-1.5 text-base md:text-xs rounded-lg border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/60 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) focus:border-(--color-accent) dark:focus:border-(--color-accent-text-dark) focus:ring-2 focus:ring-(--color-accent)/15 focus:outline-none transition-colors cursor-pointer';
 
 const cardInput =
-  'w-full min-w-0 min-h-10 md:min-h-9 px-2.5 py-1.5 text-base md:text-xs rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/45 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/70 dark:placeholder:text-(--color-body-dark)/65 focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/20 focus:outline-none transition-colors';
+  'w-full min-w-0 min-h-10 md:min-h-9 px-2.5 py-1.5 text-base md:text-xs rounded-lg border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/60 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-muted-warm) dark:placeholder:text-(--color-body-dark)/75 focus:border-(--color-accent) dark:focus:border-(--color-accent-text-dark) focus:ring-2 focus:ring-(--color-accent)/15 focus:outline-none transition-colors';
 
 const fieldLabel =
   'text-[11px] font-medium text-(--color-body-warm) dark:text-(--color-body-dark) block mb-1';

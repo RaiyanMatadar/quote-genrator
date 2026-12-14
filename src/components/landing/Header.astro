@@ -60,7 +60,7 @@ const MOON_PATH =
       </span>
       <span
         data-i18n="brandName"
-        class="max-[359px]:hidden truncate font-semibold text-sm xl:text-[15px] tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark) lg:max-w-[10rem] xl:max-w-none"
+        class="max-[359px]:hidden truncate font-semibold text-[13px] sm:text-sm xl:text-[15px] tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark) lg:max-w-[10rem] xl:max-w-none"
       >
         {NAV_BRAND.label}
       </span>
@@ -98,7 +98,7 @@ const MOON_PATH =
         <div
           id="header-generators-menu"
           hidden
-          class="header-generators-panel absolute inset-x-0 mx-auto top-[60px] z-50 p-3 rounded-2xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-lift"
+          class="header-generators-panel absolute inset-x-0 mx-auto top-[60px] z-50 p-3 rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-lift"
         >
           <ul class="grid grid-cols-2 xl:grid-cols-3 gap-1">
             {NAV_GENERATOR_ITEMS.map((item) => (
@@ -171,7 +171,7 @@ const MOON_PATH =
       <a
         href={NAV_PRIMARY_CTA.href}
         data-select-doc-type={NAV_PRIMARY_CTA.docType}
-        class:list={["header-cta-btn inline-flex items-center justify-center min-h-[38px] px-3 sm:px-4 text-xs font-semibold text-(--color-accent-ink) bg-(--color-accent) rounded-full whitespace-nowrap leading-none select-none", focusRing]}
+        class:list={["header-cta-btn inline-flex items-center justify-center min-h-[38px] px-2.5 sm:px-4 text-xs font-semibold text-(--color-accent-ink) bg-(--color-accent) hover:bg-(--color-accent-hover) active:scale-[0.98] rounded-lg whitespace-nowrap leading-none transition-[background-color,transform] duration-150 select-none", focusRing]}
       >
         {NAV_PRIMARY_CTA.label}
       </a>
@@ -203,7 +203,7 @@ const MOON_PATH =
 >
   <div
     id="mobile-menu-backdrop"
-    class="mobile-menu-backdrop fixed inset-0 bg-neutral-950/45 dark:bg-black/65 backdrop-blur-[2px]"
+    class="mobile-menu-backdrop fixed inset-0 bg-[#0F172A]/55 dark:bg-black/70"
     aria-hidden="true"
   ></div>
 
@@ -213,7 +213,7 @@ const MOON_PATH =
     aria-modal="true"
     aria-labelledby="mobile-menu-title"
     tabindex="-1"
-    class="mobile-menu-panel relative z-10 w-full max-h-[100dvh] flex flex-col overflow-hidden bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark) sm:rounded-b-2xl shadow-[0_20px_50px_-12px_rgba(24,23,21,0.2)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65)] focus:outline-none pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+    class="mobile-menu-panel relative z-10 w-full max-h-[100dvh] flex flex-col overflow-hidden bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark) sm:rounded-b-xl shadow-lift focus:outline-none pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
   >
     <div class="h-14 px-4 sm:px-6 flex items-center justify-between border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shrink-0">
       <h2
@@ -336,7 +336,7 @@ const MOON_PATH =
       <a
         href={NAV_PRIMARY_CTA.href}
         data-select-doc-type={NAV_PRIMARY_CTA.docType}
-        class:list={["mobile-nav-link w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-(--color-accent-ink) bg-(--color-accent) hover:bg-(--color-accent-hover) active:scale-[0.97] rounded-full leading-none select-none", focusRing]}
+        class:list={["mobile-nav-link w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-(--color-accent-ink) bg-(--color-accent) hover:bg-(--color-accent-hover) active:scale-[0.98] rounded-lg leading-none select-none transition-[background-color,transform] duration-150", focusRing]}
       >
         {NAV_PRIMARY_CTA.label}
       </a>
@@ -345,31 +345,28 @@ const MOON_PATH =
 </div>
 
 <style>
-  /* Header background: frosted at the top, more solid with a shadow once scrolled.
-     The #site-header prefix makes these win over older .header-bg-plate rules. */
+  /* Solid crisp header plate aligned with Hero tokens (no glassmorphism) */
   #site-header .header-bg-plate {
     opacity: 1;
     transform: none;
-    background-color: color-mix(in srgb, var(--color-sheet) 88%, transparent);
+    background-color: var(--color-sheet);
     border-bottom: 1px solid var(--color-hairline-warm);
-    -webkit-backdrop-filter: blur(14px) saturate(1.3);
-    backdrop-filter: blur(14px) saturate(1.3);
-    transition: background-color 0.2s, box-shadow 0.2s;
+    transition: background-color 0.2s, box-shadow 0.2s, border-color 0.2s;
   }
 
   #site-header[data-scrolled="true"] .header-bg-plate {
-    background-color: color-mix(in srgb, var(--color-sheet) 95%, transparent);
-    box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.18);
+    background-color: var(--color-sheet);
+    box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.14);
   }
 
   :global(html.dark) #site-header .header-bg-plate {
-    background-color: color-mix(in srgb, var(--color-sheet-dark) 88%, transparent);
+    background-color: var(--color-sheet-dark);
     border-bottom-color: var(--color-hairline-dark);
   }
 
   :global(html.dark) #site-header[data-scrolled="true"] .header-bg-plate {
-    background-color: color-mix(in srgb, var(--color-sheet-dark) 95%, transparent);
-    box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.6);
+    background-color: var(--color-sheet-dark);
+    box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.6);
   }
 
   /* Desktop generators panel. Width is relative to the header, so it always fits. */
@@ -838,9 +835,16 @@ const MOON_PATH =
     });
   }
 
-  // Theme toggle buttons with 250ms smooth cross-fade
+  // Theme toggle buttons with 220ms smooth cross-fade + aria-pressed sync
   let themeTimer = null;
   const themeButtons = document.querySelectorAll(".theme-toggle-btn");
+  function syncThemeButtons() {
+    const dark = document.documentElement.classList.contains("dark");
+    themeButtons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+    });
+  }
+  syncThemeButtons();
   themeButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const root = document.documentElement;
@@ -852,7 +856,7 @@ const MOON_PATH =
         if (themeTimer) clearTimeout(themeTimer);
         themeTimer = setTimeout(() => {
           root.classList.remove("theme-animating");
-        }, 280);
+        }, 250);
       }
       const isDark = root.classList.contains("dark");
       if (isDark) {
@@ -862,6 +866,7 @@ const MOON_PATH =
         root.classList.add("dark");
         localStorage.setItem("theme", "dark");
       }
+      syncThemeButtons();
       window.dispatchEvent(
         new CustomEvent("theme-changed", { detail: { isDark: !isDark } }),
       );

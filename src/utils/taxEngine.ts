@@ -406,7 +406,8 @@ export function computeSingleLineTaxPreview(
 
 export function formatMoney(amount: number, currencyCode: string): string {
   const currency = getCurrency(currencyCode);
-  const raw = Number.isNaN(amount) || !Number.isFinite(amount) ? 0 : amount;
+  const numericAmount = typeof amount === 'number' ? amount : Number(amount);
+  const raw = !Number.isFinite(numericAmount) ? 0 : numericAmount;
   const safeAmount = raw === 0 ? 0 : raw;
   const numberLocale = currency.locale || 'en-US';
 

@@ -19,9 +19,9 @@ interface SegmentedControlProps<T extends string> {
 }
 
 const SIZE_CLASSES: Record<NonNullable<SegmentedControlProps<string>['size']>, string> = {
-  xs: 'min-h-7 px-2.5 py-0.5 text-[11px] rounded-lg',
-  sm: 'min-h-8 px-3 py-1 text-xs rounded-lg',
-  md: 'min-h-11 px-3.5 py-2 text-xs rounded-lg',
+  xs: 'min-h-7 px-2.5 py-0.5 text-[11px] rounded-md',
+  sm: 'min-h-8 px-3 py-1 text-xs rounded-md',
+  md: 'min-h-11 px-3.5 py-2 text-xs rounded-md',
 };
 
 /**
@@ -44,7 +44,7 @@ export function SegmentedControl<T extends string>({
     <div
       role={role}
       aria-label={ariaLabel}
-      className={`inline-grid rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/60 dark:bg-(--color-surface-card-dark)/60 p-0.5 gap-0.5 ${
+      className={`inline-grid rounded-lg border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) p-0.5 gap-0.5 ${
         fullWidth ? 'w-full' : ''
       } ${className}`.trim()}
       style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
@@ -64,7 +64,7 @@ export function SegmentedControl<T extends string>({
               SIZE_CLASSES[size]
             } ${
               active
-                ? 'bg-(--color-ink-warm) dark:bg-(--color-ink-dark) text-(--color-sheet) dark:text-(--color-ink-warm) shadow-whisper'
+                ? 'bg-(--color-accent-soft) dark:bg-(--color-accent-soft-dark) text-(--color-accent) dark:text-(--color-accent-text-dark) ring-1 ring-(--color-accent)/25 dark:ring-(--color-accent-text-dark)/30'
                 : 'text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)'
             }`}
           >

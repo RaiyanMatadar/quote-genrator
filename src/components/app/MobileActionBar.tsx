@@ -42,18 +42,17 @@ export const MobileActionBar: React.FC<MobileActionBarProps> = React.memo(({
         w-full max-w-full overflow-hidden no-print
         border-t border-(--color-hairline-warm)
         dark:border-(--color-hairline-dark)
-        bg-(--color-sheet)/95
-        dark:bg-(--color-sheet-dark)/95
-        backdrop-blur-lg
+        bg-(--color-sheet)
+        dark:bg-(--color-sheet-dark)
+        shadow-lift
         pb-[env(safe-area-inset-bottom)]
       "
     >
       <div
         className="
-          max-w-sm mx-auto w-full min-w-0 box-border
-          px-3
-          py-1 min-[360px]:py-1.5
-          grid grid-cols-2 items-center gap-1.5
+          max-w-md mx-auto w-full min-w-0 box-border
+          px-3 py-2
+          grid grid-cols-2 items-center gap-2
         "
       >
         {/* Edit / Preview */}
@@ -68,29 +67,31 @@ export const MobileActionBar: React.FC<MobileActionBarProps> = React.memo(({
           aria-haspopup={isEditor ? 'dialog' : undefined}
           aria-expanded={isEditor ? isModalOpen : undefined}
           className="
-            h-7 min-[360px]:h-9
+            h-11 min-h-11
             w-full min-w-0
-            px-2 min-[360px]:px-3
-            rounded-full
+            px-3
+            rounded-lg
             border border-(--color-hairline-warm)
             dark:border-(--color-hairline-dark-soft)
             bg-(--color-surface-card)
             dark:bg-(--color-surface-card-dark)
+            hover:bg-(--color-hairline-warm)/60
+            dark:hover:bg-(--color-paper-dark)
             text-(--color-ink-warm)
             dark:text-(--color-ink-dark)
-            text-[clamp(9px,3.1vw,12px)] whitespace-nowrap
+            text-xs whitespace-nowrap
             leading-none font-semibold
             inline-flex items-center justify-center
-            gap-1
-            active:scale-[0.97]
-            transition-transform duration-150
-            overflow-hidden
+            gap-1.5
+            active:scale-[0.98]
+            transition-[background-color,transform] duration-150
+            overflow-hidden cursor-pointer
           "
         >
           {isEditor ? (
-            <Eye className="w-2.5 h-2.5 min-[360px]:w-3.5 min-[360px]:h-3.5 shrink-0" aria-hidden="true" />
+            <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
           ) : (
-            <Edit3 className="w-2.5 h-2.5 min-[360px]:w-3.5 min-[360px]:h-3.5 shrink-0" aria-hidden="true" />
+            <Edit3 className="w-4 h-4 shrink-0" aria-hidden="true" />
           )}
 
           <span className="min-w-0 truncate py-0.5">
@@ -110,17 +111,14 @@ export const MobileActionBar: React.FC<MobileActionBarProps> = React.memo(({
             className="
               w-full! min-w-0! max-w-full!
               m-0! box-border
-              h-7! min-[360px]:h-9!
-              min-h-0!
-              px-2! min-[360px]:px-3!
-              py-0!
-              gap-1!
-              text-[clamp(9px,3.1vw,12px)]! whitespace-nowrap!
+              h-11! min-h-11!
+              px-3! py-0!
+              gap-1.5!
+              text-xs! whitespace-nowrap!
               leading-none!
-              rounded-full!
+              rounded-lg!
               overflow-hidden
-              [&_svg]:w-2.5! [&_svg]:h-2.5!
-              min-[360px]:[&_svg]:w-3.5! min-[360px]:[&_svg]:h-3.5!
+              [&_svg]:w-4! [&_svg]:h-4!
               [&_svg]:shrink-0
               [&_span]:min-w-0 [&_span]:truncate [&_span]:py-0.5
             "
