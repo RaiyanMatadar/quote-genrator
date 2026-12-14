@@ -1,146 +1,180 @@
 ---
 // src/components/landing/Header.astro
-import LanguageSelect from './LanguageSelect.astro';
-import { ALL_DOCUMENT_TYPES } from '../../data/documentTypes';
-import { buildEditorTypeHref } from '../../utils/documentSelection';
+import LanguageSelect from "./LanguageSelect.astro";
+import {
+  NAV_BRAND,
+  NAV_GENERATORS_DROPDOWN,
+  NAV_GENERATOR_ITEMS,
+  NAV_LINKS,
+  NAV_PRIMARY_CTA,
+  isNavLinkActive,
+  normalizePathname,
+} from "../../data/navigation";
 
-const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
-  label: dt.label,
-  description: dt.shortLabel,
-  summary: dt.description,
-  docType: dt.id,
-  href: buildEditorTypeHref(dt.id),
-}));
+const currentPathname = normalizePathname(Astro.url.pathname);
+const isHomePage = currentPathname === "/";
+
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)";
+
+const SUN_PATH =
+  "M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z";
+const MOON_PATH =
+  "M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z";
 ---
 
-<header id="site-header" data-scrolled="false" class="sticky top-0 z-40 w-full h-16 no-print">
-  <!-- Compositor-only backdrop plate: shrinks visually 64px -> 56px and reveals border on scroll -->
+<header
+  id="site-header"
+  data-scrolled="false"
+  class="sticky top-0 z-40 w-full h-16 no-print"
+>
+  <!-- Header background (styled below) -->
   <div class="header-bg-plate pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="header-border-line pointer-events-none absolute inset-x-0 top-[55px] h-px" aria-hidden="true"></div>
 
-  <div class="header-inner relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-    <!-- Left: Logo + Wordmark -->
-    <a href="/" aria-label="Quote Generator Free - Home" class="flex items-center gap-2.5 group shrink-0 min-w-0 min-h-[44px]">
-      <span class="w-7 h-7 rounded-md bg-(--color-ink-warm) dark:bg-(--color-ink-dark) flex items-center justify-center text-(--color-sheet) dark:text-(--color-ink-warm) group-hover:scale-105 transition-transform duration-150 ease-(--ease-out-expo) shrink-0" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- 3 columns on desktop: brand | centred nav | actions -->
+  <div class="header-inner relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 lg:grid lg:grid-cols-[auto_1fr_auto] lg:gap-3 xl:gap-6">
+    <!-- Logo + Wordmark -->
+    <a
+      href={NAV_BRAND.href}
+      aria-label={NAV_BRAND.ariaLabel}
+      aria-current={isHomePage ? "page" : undefined}
+      class:list={["flex items-center gap-2 sm:gap-2.5 group min-w-0 min-h-[44px] rounded-lg", focusRing]}
+    >
+      <span
+        class="w-8 h-8 rounded-lg bg-(--color-ink-warm) dark:bg-(--color-ink-dark) flex items-center justify-center text-(--color-sheet) dark:text-(--color-ink-warm) group-hover:scale-105 transition-transform duration-150 ease-(--ease-out-expo) shrink-0"
+        aria-hidden="true"
+      >
+        <svg
+          class="w-4 h-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
           <polyline points="14 2 14 8 20 8" />
           <path d="m16 13-3.5 3.5-2-2L8 17" />
         </svg>
       </span>
-      <span data-i18n="brandName" class="font-semibold text-sm tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark) truncate max-w-[180px] sm:max-w-none whitespace-nowrap">
-        Quote Generator Free
+      <span
+        data-i18n="brandName"
+        class="max-[359px]:hidden truncate font-semibold text-sm xl:text-[15px] tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark) lg:max-w-[10rem] xl:max-w-none"
+      >
+        {NAV_BRAND.label}
       </span>
     </a>
 
-    <!-- Desktop Nav & Actions (lg+) -->
-    <div class="hidden lg:flex items-center gap-4 shrink-0">
-      <nav aria-label="Main navigation" class="flex items-center gap-1 text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark)">
-        <!-- Tools Dropdown -->
-        <div class="relative" id="header-tools-dropdown">
-          <button
-            id="header-tools-trigger"
-            type="button"
-            aria-expanded="false"
-            aria-controls="header-tools-menu"
-            class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-2 rounded-md hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150 cursor-pointer whitespace-nowrap select-none"
-          >
-            <span>Tools</span>
-            <svg id="header-tools-chevron" class="w-3.5 h-3.5 opacity-75 transition-transform duration-150 ease-(--ease-out-expo)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-
-          <div
-            id="header-tools-menu"
-            hidden
-            class="header-tools-panel absolute right-0 top-[calc(100%+8px)] w-[26rem] max-h-[75vh] overflow-y-auto overscroll-contain p-2 rounded-xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-lift z-50"
-          >
-            <ul class="grid grid-cols-2 gap-1">
-              {TOOL_ITEMS.map((item) => (
-                <li>
-                  <a
-                    href={item.href}
-                    data-select-doc-type={item.docType}
-                    title={item.summary}
-                    class="header-tools-item flex flex-col px-3 py-2 rounded-lg hover:bg-(--color-desk) dark:hover:bg-white/5 transition-colors duration-150"
-                  >
-                    <span class="text-[13px] font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
-                      {item.label}
-                    </span>
-                    <span class="text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) truncate">
-                      {item.summary}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <a
-          href="/#editor"
-          class="inline-flex items-center min-h-[40px] px-3 py-2 rounded-md whitespace-nowrap hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150"
-        >
-          My Documents
-        </a>
-
-        <a
-          href="/about/"
-          class="inline-flex items-center min-h-[40px] px-3 py-2 rounded-md whitespace-nowrap hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150"
-        >
-          About
-        </a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <LanguageSelect
-          id="global-lang-select"
-          iconClass="left-2.5"
-          selectClass="h-9 pl-8! pr-7! py-1 text-xs font-medium text-(--color-ink-warm) dark:text-(--color-ink-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-lg!"
-        />
-
-        <!-- Theme Toggle with Icon Morph -->
+    <!-- Desktop navigation (lg+) -->
+    <nav
+      aria-label="Main navigation"
+      class="hidden lg:flex min-w-0 items-center justify-center gap-0.5 xl:gap-1 text-[13px] xl:text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark)"
+    >
+      <!-- No "relative" here: the panel is positioned against .header-inner, so it can't leave the screen -->
+      <div id="header-generators-dropdown">
         <button
+          id="header-generators-trigger"
           type="button"
-          aria-label="Toggle theme"
-          title="Toggle Light/Dark Theme"
-          class="theme-toggle-btn relative min-w-[40px] min-h-[40px] flex items-center justify-center text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) rounded-md hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150 cursor-pointer select-none"
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-controls="header-generators-menu"
+          class:list={["header-nav-item inline-flex items-center gap-1 min-h-[40px] px-2 xl:px-3 rounded-lg hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150 cursor-pointer whitespace-nowrap select-none", focusRing]}
         >
-          <svg class="theme-sun-icon w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <svg class="theme-moon-icon w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          <span>{NAV_GENERATORS_DROPDOWN.label}</span>
+          <svg
+            id="header-generators-chevron"
+            class="w-3.5 h-3.5 opacity-75 transition-transform duration-150 ease-(--ease-out-expo)"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
 
-        <!-- Single Primary Header Button -->
-        <a
-          href="/?type=invoice#editor"
-          data-select-doc-type="invoice"
-          class="header-cta-btn inline-flex items-center justify-center min-h-[38px] px-4 py-2 text-xs font-semibold text-(--color-accent-ink) bg-(--color-accent) rounded-full whitespace-nowrap leading-none shrink-0 select-none"
+        <div
+          id="header-generators-menu"
+          hidden
+          class="header-generators-panel absolute inset-x-0 mx-auto top-[60px] z-50 p-3 rounded-2xl bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-lift"
         >
-          Start an invoice
-        </a>
+          <ul class="grid grid-cols-2 xl:grid-cols-3 gap-1">
+            {NAV_GENERATOR_ITEMS.map((item) => (
+              <li class="min-w-0">
+                <a
+                  href={item.href}
+                  data-select-doc-type={item.docType}
+                  title={item.description}
+                  class="header-generator-item flex h-full flex-col gap-0.5 px-3 py-2.5 rounded-lg border border-transparent hover:bg-(--color-desk) dark:hover:bg-white/5 hover:border-(--color-hairline-warm) dark:hover:border-(--color-hairline-dark) transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--color-accent)"
+                >
+                  <span class="truncate text-[13px] font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+                    {item.label}
+                  </span>
+                  <span class="line-clamp-2 text-xs leading-snug font-normal text-(--color-body-warm) dark:text-(--color-body-dark)">
+                    {item.description}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-    </div>
 
-    <!-- Mobile & Tablet Controls (< lg) -->
-    <div class="flex items-center gap-1 lg:hidden shrink-0">
+      {NAV_LINKS.map((link) => {
+        const isActive = isNavLinkActive(link, currentPathname);
+        return (
+          <a
+            href={link.href}
+            data-nav-link-id={link.id}
+            data-nav-match-hash={link.matchHash || undefined}
+            aria-current={isActive ? "page" : undefined}
+            class:list={[
+              "header-nav-link inline-flex items-center min-h-[40px] px-2 xl:px-3 rounded-lg whitespace-nowrap transition-colors duration-150",
+              focusRing,
+              isActive
+                ? "is-active-nav text-(--color-ink-warm) dark:text-(--color-ink-dark) bg-black/[0.06] dark:bg-white/[0.09] font-semibold"
+                : "hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:bg-black/5 dark:hover:bg-white/5",
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Actions (one set for every screen size) -->
+    <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+      <div class="hidden lg:block w-28 xl:w-32">
+        <LanguageSelect
+          id="global-lang-select"
+          iconClass="left-2"
+          selectClass="w-full pl-7! pr-6! py-1.5 min-h-[40px] text-xs font-medium text-(--color-body-warm) dark:text-(--color-body-dark) bg-transparent hover:bg-black/5 dark:hover:bg-white/5 border-0! rounded-lg! transition-colors"
+        />
+      </div>
+
       <button
         type="button"
         aria-label="Toggle theme"
         title="Toggle Light/Dark Theme"
-        class="theme-toggle-btn relative min-w-[44px] min-h-[44px] flex items-center justify-center text-(--color-ink-warm) dark:text-[#F5F2EC] rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150 cursor-pointer select-none"
+        class:list={["theme-toggle-btn max-sm:hidden w-10 h-10 flex items-center justify-center rounded-lg text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150 cursor-pointer select-none", focusRing]}
       >
         <svg class="theme-sun-icon w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d={SUN_PATH} />
         </svg>
         <svg class="theme-moon-icon w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d={MOON_PATH} />
         </svg>
       </button>
+
+      <a
+        href={NAV_PRIMARY_CTA.href}
+        data-select-doc-type={NAV_PRIMARY_CTA.docType}
+        class:list={["header-cta-btn inline-flex items-center justify-center min-h-[38px] px-3 sm:px-4 text-xs font-semibold text-(--color-accent-ink) bg-(--color-accent) rounded-full whitespace-nowrap leading-none select-none", focusRing]}
+      >
+        {NAV_PRIMARY_CTA.label}
+      </a>
 
       <button
         id="mobile-menu-toggle-btn"
@@ -148,7 +182,7 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
         aria-label="Toggle navigation menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        class="min-w-[44px] min-h-[44px] flex items-center justify-center text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150 cursor-pointer select-none"
+        class:list={["lg:hidden w-11 h-11 flex items-center justify-center text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-150 cursor-pointer select-none", focusRing]}
       >
         <svg id="hamburger-icon" class="w-5 h-5 block" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -179,22 +213,39 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
     aria-modal="true"
     aria-labelledby="mobile-menu-title"
     tabindex="-1"
-    class="mobile-menu-panel relative z-10 w-full max-h-[100dvh] flex flex-col overflow-hidden bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shadow-[0_20px_50px_-12px_rgba(24,23,21,0.2)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65)] focus:outline-none pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+    class="mobile-menu-panel relative z-10 w-full max-h-[100dvh] flex flex-col overflow-hidden bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark) sm:rounded-b-2xl shadow-[0_20px_50px_-12px_rgba(24,23,21,0.2)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65)] focus:outline-none pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
   >
     <div class="h-14 px-4 sm:px-6 flex items-center justify-between border-b border-(--color-hairline-warm) dark:border-(--color-hairline-dark) shrink-0">
-      <h2 id="mobile-menu-title" class="text-sm font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+      <h2
+        id="mobile-menu-title"
+        class="text-sm font-semibold tracking-tight text-(--color-ink-warm) dark:text-(--color-ink-dark)"
+      >
         Menu
       </h2>
-      <button
-        id="mobile-menu-close-btn"
-        type="button"
-        aria-label="Close navigation menu"
-        class="min-w-[44px] min-h-[44px] -mr-2 rounded-lg text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-black/5 dark:hover:bg-white/5 hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) active:scale-[0.97] flex items-center justify-center transition-[background-color,color,transform] duration-150 ease-(--ease-out-expo) cursor-pointer shrink-0 select-none"
-      >
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+      <div class="flex items-center gap-1 -mr-2">
+        <button
+          type="button"
+          aria-label="Toggle theme"
+          class:list={["theme-toggle-btn w-11 h-11 flex items-center justify-center rounded-lg text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer", focusRing]}
+        >
+          <svg class="theme-sun-icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d={SUN_PATH} />
+          </svg>
+          <svg class="theme-moon-icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d={MOON_PATH} />
+          </svg>
+        </button>
+        <button
+          id="mobile-menu-close-btn"
+          type="button"
+          aria-label="Close navigation menu"
+          class:list={["w-11 h-11 rounded-lg text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.97] flex items-center justify-center cursor-pointer select-none", focusRing]}
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
     </div>
 
     <nav
@@ -204,11 +255,11 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
       <div class="pb-1">
         <button
           type="button"
-          class="mobile-accordion-trigger w-full min-h-[48px] py-2.5 flex items-center justify-between gap-3 text-left text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) transition-colors cursor-pointer select-none"
-          aria-expanded="true"
-          aria-controls="mobile-nav-panel-tools"
+          class:list={["mobile-accordion-trigger w-full min-h-[48px] px-3 flex items-center justify-between gap-3 text-left text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-lg cursor-pointer select-none", focusRing]}
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel-generators"
         >
-          <span>Tools</span>
+          <span>{NAV_GENERATORS_DROPDOWN.label}</span>
           <svg
             class="mobile-accordion-chevron w-4 h-4 text-(--color-body-warm) dark:text-(--color-body-dark) shrink-0"
             fill="none"
@@ -221,22 +272,27 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
           </svg>
         </button>
         <div
-          id="mobile-nav-panel-tools"
-          data-open="true"
-          aria-hidden="false"
+          id="mobile-nav-panel-generators"
+          data-open="false"
+          aria-hidden="true"
+          inert
           class="mobile-accordion-content"
         >
           <div class="mobile-accordion-inner">
-            <ul class="pb-2 space-y-1">
-              {TOOL_ITEMS.map((item) => (
-                <li>
+            <ul class="pb-2 grid grid-cols-1 sm:grid-cols-2 gap-1">
+              {NAV_GENERATOR_ITEMS.map((item) => (
+                <li class="min-w-0">
                   <a
                     href={item.href}
                     data-select-doc-type={item.docType}
-                    class="mobile-nav-link min-h-[48px] px-3 py-2 rounded-lg flex flex-col items-start justify-center gap-0.5 text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-black/5 dark:hover:bg-white/5 hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) transition-colors"
+                    class="mobile-nav-link header-generator-item h-full min-h-[52px] px-3 py-2 rounded-lg border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) flex flex-col justify-center gap-0.5 text-sm hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--color-accent)"
                   >
-                    <span class="font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">{item.label}</span>
-                    <span class="text-xs text-(--color-body-warm) dark:text-(--color-body-dark)">{item.description}</span>
+                    <span class="font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark)">
+                      {item.label}
+                    </span>
+                    <span class="line-clamp-2 text-xs leading-snug text-(--color-body-warm) dark:text-(--color-body-dark)">
+                      {item.description}
+                    </span>
                   </a>
                 </li>
               ))}
@@ -246,36 +302,25 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
       </div>
 
       <div class="py-2 space-y-1">
-        <a
-          href="/#editor"
-          class="mobile-nav-link min-h-[44px] px-3 py-2.5 rounded-lg flex items-center text-sm font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
-        >
-          My Documents
-        </a>
-        <a
-          href="/#features"
-          class="mobile-nav-link min-h-[44px] px-3 py-2.5 rounded-lg flex items-center text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
-        >
-          Document types &amp; features
-        </a>
-        <a
-          href="/#faq"
-          class="mobile-nav-link min-h-[44px] px-3 py-2.5 rounded-lg flex items-center text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
-        >
-          FAQ
-        </a>
-        <a
-          href="/about/"
-          class="mobile-nav-link min-h-[44px] px-3 py-2.5 rounded-lg flex items-center text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
-        >
-          About
-        </a>
-        <a
-          href="/contact/"
-          class="mobile-nav-link min-h-[44px] px-3 py-2.5 rounded-lg flex items-center text-sm font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
-        >
-          Contact
-        </a>
+        {NAV_LINKS.map((link) => {
+          const isActive = isNavLinkActive(link, currentPathname);
+          return (
+            <a
+              href={link.href}
+              data-nav-link-id={link.id}
+              data-nav-match-hash={link.matchHash || undefined}
+              aria-current={isActive ? "page" : undefined}
+              class:list={[
+                "mobile-nav-link header-nav-link min-h-[44px] px-3 py-2.5 rounded-lg flex items-center text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-(--color-accent)",
+                isActive
+                  ? "is-active-nav font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) bg-black/[0.06] dark:bg-white/[0.09]"
+                  : "font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:bg-black/5 dark:hover:bg-white/5 hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)",
+              ]}
+            >
+              {link.label}
+            </a>
+          );
+        })}
       </div>
     </nav>
 
@@ -289,347 +334,348 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
       </div>
 
       <a
-        href="/?type=invoice#editor"
-        data-select-doc-type="invoice"
-        class="mobile-nav-link w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-(--color-accent-ink) bg-(--color-accent) hover:bg-(--color-accent-hover) active:scale-[0.97] rounded-full transition-[background-color,transform] duration-150 ease-(--ease-out-expo) leading-none select-none"
+        href={NAV_PRIMARY_CTA.href}
+        data-select-doc-type={NAV_PRIMARY_CTA.docType}
+        class:list={["mobile-nav-link w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-(--color-accent-ink) bg-(--color-accent) hover:bg-(--color-accent-hover) active:scale-[0.97] rounded-full leading-none select-none", focusRing]}
       >
-        Start an invoice
+        {NAV_PRIMARY_CTA.label}
       </a>
     </div>
   </div>
 </div>
 
 <style>
-  .header-bg-plate {
-    background-color: rgba(247, 244, 238, 0.85);
-    transform-origin: top center;
-    transform: scaleY(1);
-    transition:
-      transform 200ms var(--ease-smooth),
-      background-color 200ms var(--ease-smooth);
-  }
-
-  :global(html.dark) .header-bg-plate {
-    background-color: rgba(17, 17, 16, 0.85);
-  }
-
-  .header-border-line {
-    background-color: var(--color-hairline-warm);
-    opacity: 0;
-    transition: opacity 200ms var(--ease-smooth);
-  }
-
-  :global(html.dark) .header-border-line {
-    background-color: var(--color-hairline-dark);
-  }
-
-  .header-inner {
-    transform: translateY(0);
-    transition: transform 200ms var(--ease-smooth);
+  /* Header background: frosted at the top, more solid with a shadow once scrolled.
+     The #site-header prefix makes these win over older .header-bg-plate rules. */
+  #site-header .header-bg-plate {
+    opacity: 1;
+    transform: none;
+    background-color: color-mix(in srgb, var(--color-sheet) 88%, transparent);
+    border-bottom: 1px solid var(--color-hairline-warm);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
+    transition: background-color 0.2s, box-shadow 0.2s;
   }
 
   #site-header[data-scrolled="true"] .header-bg-plate {
-    background-color: rgba(247, 244, 238, 0.96);
-    backdrop-filter: blur(10px);
-    transform: scaleY(0.875);
+    background-color: color-mix(in srgb, var(--color-sheet) 95%, transparent);
+    box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.18);
+  }
+
+  :global(html.dark) #site-header .header-bg-plate {
+    background-color: color-mix(in srgb, var(--color-sheet-dark) 88%, transparent);
+    border-bottom-color: var(--color-hairline-dark);
   }
 
   :global(html.dark) #site-header[data-scrolled="true"] .header-bg-plate {
-    background-color: rgba(17, 17, 16, 0.96);
+    background-color: color-mix(in srgb, var(--color-sheet-dark) 95%, transparent);
+    box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.6);
   }
 
-  #site-header[data-scrolled="true"] .header-border-line {
-    opacity: 1;
+  /* Desktop generators panel. Width is relative to the header, so it always fits. */
+  .header-generators-panel {
+    width: min(46rem, calc(100% - 2rem));
+    max-height: min(75vh, 34rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
-  #site-header[data-scrolled="true"] .header-inner {
-    transform: translateY(-4px);
+  .header-generator-item.is-active-generator {
+    border-color: var(--color-accent);
   }
 
-  /* Theme toggle icon morph */
+  .header-generators-panel,
+  #mobile-menu nav {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(160, 145, 125, 0.5) transparent;
+  }
+
+  :global(html.dark) .header-generators-panel,
+  :global(html.dark) #mobile-menu nav {
+    scrollbar-color: rgba(190, 180, 165, 0.4) transparent;
+  }
+
+  /* Light mode shows the moon, dark mode shows the sun */
   .theme-sun-icon,
-  .theme-moon-icon {
-    position: absolute;
-    transition:
-      opacity var(--dur-med) var(--ease-smooth),
-      transform var(--dur-med) var(--ease-smooth);
-  }
-
-  .theme-sun-icon {
-    opacity: 0;
-    transform: rotate(-90deg) scale(0.6);
-  }
-
-  .theme-moon-icon {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
-  }
-
-  :global(html.dark) .theme-sun-icon {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
-  }
-
   :global(html.dark) .theme-moon-icon {
-    opacity: 0;
-    transform: rotate(90deg) scale(0.6);
+    display: none;
   }
 
-  .header-cta-btn {
-    transition:
-      background-color var(--dur-fast) var(--ease-out-expo),
-      transform var(--dur-fast) var(--ease-out-expo),
-      box-shadow var(--dur-fast) var(--ease-out-expo);
+  .theme-moon-icon,
+  :global(html.dark) .theme-sun-icon {
+    display: block;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .header-cta-btn:hover {
-      background-color: var(--color-accent-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 3px 10px -2px rgba(184, 74, 39, 0.32);
-    }
-  }
-
-  .header-cta-btn:active {
-    transform: scale(0.97);
-  }
-
-  .header-tools-panel {
-    transform-origin: top right;
-  }
-
-  .header-tools-panel.is-open {
-    animation: header-dropdown-in 180ms var(--ease-out-expo) both;
-  }
-
-  @keyframes header-dropdown-in {
-    from {
-      opacity: 0;
-      transform: translateY(-4px) scale(0.97);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
-  .mobile-menu-backdrop {
-    opacity: 0;
-    transition: opacity 150ms var(--ease-smooth);
-  }
-
-  .mobile-menu-overlay[data-state="open"] .mobile-menu-backdrop {
-    opacity: 1;
-  }
-
-  .mobile-menu-panel {
-    opacity: 0;
-    transform: translateY(-8px);
-    transform-origin: top center;
-    transition:
-      opacity 180ms var(--ease-out-expo),
-      transform 200ms var(--ease-out-expo);
-  }
-
-  .mobile-menu-overlay[data-state="open"] .mobile-menu-panel {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .mobile-menu-overlay[data-state="closed"] .mobile-menu-backdrop,
-  .mobile-menu-overlay[data-state="closed"] .mobile-menu-panel {
-    transition-duration: 110ms;
-  }
-
-  .mobile-accordion-content {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transition:
-      grid-template-rows 200ms var(--ease-out-expo),
-      opacity 160ms var(--ease-smooth);
-  }
-
-  .mobile-accordion-content[data-open="true"] {
-    grid-template-rows: 1fr;
-    opacity: 1;
-  }
-
-  .mobile-accordion-inner {
-    overflow: hidden;
-    min-height: 0;
-  }
-
-  .mobile-accordion-chevron {
-    transition: transform 200ms var(--ease-out-expo);
+  /* Mobile "Document Types" list: collapse when closed, flip the arrow when open */
+  .mobile-accordion-content[data-open="false"] {
+    display: none;
   }
 
   .mobile-accordion-trigger[aria-expanded="true"] .mobile-accordion-chevron {
     transform: rotate(180deg);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .header-bg-plate,
-    .header-border-line,
-    .header-inner,
-    .header-cta-btn,
-    .theme-sun-icon,
-    .theme-moon-icon {
-      transition-duration: 120ms !important;
-      transition-property: opacity, background-color, color, border-color !important;
-      transform: none !important;
-    }
-
-    #site-header[data-scrolled="true"] .header-bg-plate,
-    #site-header[data-scrolled="true"] .header-inner {
-      transform: none;
-    }
-
-    .theme-sun-icon,
-    .theme-moon-icon,
-    :global(html.dark) .theme-sun-icon,
-    :global(html.dark) .theme-moon-icon {
-      transform: none;
-    }
-
-    .header-tools-panel.is-open {
-      animation: none;
-    }
-
-    .mobile-menu-backdrop,
-    .mobile-menu-panel,
-    .mobile-accordion-content,
-    .mobile-accordion-chevron {
-      transition-duration: 120ms !important;
-      transform: none !important;
-    }
   }
 </style>
 
 <script is:inline>
   // Sticky header scroll state (border + subtle visual height shrink)
   (function () {
-    const header = document.getElementById('site-header');
+    const header = document.getElementById("site-header");
     if (!header) return;
     let ticking = false;
 
     function syncHeaderScroll() {
       ticking = false;
       const scrolled = window.scrollY > 16;
-      const nextVal = scrolled ? 'true' : 'false';
-      if (header.getAttribute('data-scrolled') !== nextVal) {
-        header.setAttribute('data-scrolled', nextVal);
+      const nextVal = scrolled ? "true" : "false";
+      if (header.getAttribute("data-scrolled") !== nextVal) {
+        header.setAttribute("data-scrolled", nextVal);
       }
     }
 
     syncHeaderScroll();
     window.addEventListener(
-      'scroll',
+      "scroll",
       () => {
         if (!ticking) {
           ticking = true;
           requestAnimationFrame(syncHeaderScroll);
         }
       },
-      { passive: true }
+      { passive: true },
     );
   })();
 
-  // Desktop Tools dropdown controller
-  const toolsContainer = document.getElementById('header-tools-dropdown');
-  const toolsTrigger = document.getElementById('header-tools-trigger');
-  const toolsMenu = document.getElementById('header-tools-menu');
-  const toolsChevron = document.getElementById('header-tools-chevron');
+  // Active hash + active document type highlighting inside header and mobile drawer
+  (function () {
+    function syncActiveHeaderState(explicitDocType) {
+      const normalizedPath =
+        window.location.pathname.replace(/\/+$/, "") || "/";
+      const currentHash = window.location.hash;
 
-  function setToolsOpen(open) {
-    if (!toolsTrigger || !toolsMenu) return;
-    toolsTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) {
-      toolsMenu.hidden = false;
-      toolsMenu.classList.add('is-open');
-      if (toolsChevron) toolsChevron.style.transform = 'rotate(180deg)';
-    } else {
-      toolsMenu.hidden = true;
-      toolsMenu.classList.remove('is-open');
-      if (toolsChevron) toolsChevron.style.transform = '';
+      document
+        .querySelectorAll(".header-nav-link[data-nav-match-hash]")
+        .forEach((link) => {
+          const expectedHash = link.getAttribute("data-nav-match-hash");
+          const matches =
+            normalizedPath === "/" &&
+            expectedHash &&
+            currentHash === expectedHash;
+          if (matches) {
+            link.setAttribute("aria-current", "location");
+            link.classList.add(
+              "is-active-nav",
+              "text-(--color-ink-warm)",
+              "dark:text-(--color-ink-dark)",
+              "bg-black/[0.06]",
+              "dark:bg-white/[0.09]",
+              "font-semibold",
+            );
+            link.classList.remove("font-medium");
+          } else {
+            link.removeAttribute("aria-current");
+            link.classList.remove(
+              "is-active-nav",
+              "text-(--color-ink-warm)",
+              "dark:text-(--color-ink-dark)",
+              "bg-black/[0.06]",
+              "dark:bg-white/[0.09]",
+              "font-semibold",
+            );
+            if (link.classList.contains("mobile-nav-link")) {
+              link.classList.add("font-medium");
+            }
+          }
+        });
+
+      const params = new URLSearchParams(window.location.search);
+      const activeType =
+        explicitDocType || (normalizedPath === "/" ? params.get("type") : null);
+      const trigger = document.getElementById("header-generators-trigger");
+      let matchedAny = false;
+
+      document
+        .querySelectorAll(".header-generator-item[data-select-doc-type]")
+        .forEach((item) => {
+          const itemType = item.getAttribute("data-select-doc-type");
+          const isCurrent = Boolean(activeType && itemType === activeType);
+          if (isCurrent) {
+            matchedAny = true;
+            item.classList.add("is-active-generator");
+            item.setAttribute("aria-current", "true");
+          } else {
+            item.classList.remove("is-active-generator");
+            item.removeAttribute("aria-current");
+          }
+        });
+
+      if (trigger) {
+        trigger.classList.toggle("text-(--color-ink-warm)", matchedAny);
+        trigger.classList.toggle("dark:text-(--color-ink-dark)", matchedAny);
+      }
+    }
+
+    syncActiveHeaderState();
+    window.addEventListener("hashchange", () => syncActiveHeaderState());
+    window.addEventListener("popstate", () => syncActiveHeaderState());
+    window.addEventListener("quote-select-document-type", (e) => {
+      const docType =
+        e && e.detail && e.detail.documentType ? e.detail.documentType : null;
+      syncActiveHeaderState(docType);
+    });
+  })();
+
+  // Desktop Generators dropdown controller with full keyboard navigation
+  const generatorsContainer = document.getElementById(
+    "header-generators-dropdown",
+  );
+  const generatorsTrigger = document.getElementById(
+    "header-generators-trigger",
+  );
+  const generatorsMenu = document.getElementById("header-generators-menu");
+  const generatorsChevron = document.getElementById(
+    "header-generators-chevron",
+  );
+
+  function getGeneratorLinks() {
+    if (!generatorsMenu) return [];
+    return Array.from(generatorsMenu.querySelectorAll("a[href]"));
+  }
+
+  function setGeneratorsOpen(open) {
+    if (!generatorsTrigger || !generatorsMenu) return;
+    generatorsTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+    generatorsMenu.hidden = !open;
+    generatorsMenu.classList.toggle("is-open", open);
+    if (generatorsChevron) {
+      generatorsChevron.style.transform = open ? "rotate(180deg)" : "";
     }
   }
 
-  if (toolsContainer && toolsTrigger && toolsMenu) {
-    toolsTrigger.addEventListener('click', (e) => {
+  if (generatorsContainer && generatorsTrigger && generatorsMenu) {
+    generatorsTrigger.addEventListener("click", (e) => {
       e.stopPropagation();
-      const isOpen = toolsTrigger.getAttribute('aria-expanded') === 'true';
-      setToolsOpen(!isOpen);
+      const isOpen = generatorsTrigger.getAttribute("aria-expanded") === "true";
+      setGeneratorsOpen(!isOpen);
     });
 
-    toolsMenu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setToolsOpen(false));
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!toolsContainer.contains(e.target)) {
-        setToolsOpen(false);
+    generatorsTrigger.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const links = getGeneratorLinks();
+        if (links.length === 0) return;
+        setGeneratorsOpen(true);
+        const target = e.key === "ArrowUp" ? links[links.length - 1] : links[0];
+        target.focus();
       }
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && toolsTrigger.getAttribute('aria-expanded') === 'true') {
-        setToolsOpen(false);
-        toolsTrigger.focus();
+    generatorsMenu.addEventListener("keydown", (e) => {
+      const links = getGeneratorLinks();
+      if (links.length === 0) return;
+      const currentIdx = links.indexOf(document.activeElement);
+
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+        e.preventDefault();
+        const nextIdx = currentIdx >= 0 ? (currentIdx + 1) % links.length : 0;
+        links[nextIdx].focus();
+      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const prevIdx =
+          currentIdx >= 0
+            ? (currentIdx - 1 + links.length) % links.length
+            : links.length - 1;
+        links[prevIdx].focus();
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        links[0].focus();
+      } else if (e.key === "End") {
+        e.preventDefault();
+        links[links.length - 1].focus();
+      }
+    });
+
+    generatorsContainer.addEventListener("focusout", (e) => {
+      if (e.relatedTarget && !generatorsContainer.contains(e.relatedTarget)) {
+        setGeneratorsOpen(false);
+      }
+    });
+
+    generatorsMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setGeneratorsOpen(false));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!generatorsContainer.contains(e.target)) {
+        setGeneratorsOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (
+        e.key === "Escape" &&
+        generatorsTrigger.getAttribute("aria-expanded") === "true"
+      ) {
+        setGeneratorsOpen(false);
+        generatorsTrigger.focus();
       }
     });
   }
 
   // Mobile full-width accessible menu controller
-  const menuBtn = document.getElementById('mobile-menu-toggle-btn');
-  const menuOverlay = document.getElementById('mobile-menu-overlay');
-  const menuBackdrop = document.getElementById('mobile-menu-backdrop');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const menuCloseBtn = document.getElementById('mobile-menu-close-btn');
-  const hamburgerIcon = document.getElementById('hamburger-icon');
-  const closeIcon = document.getElementById('close-icon');
-  const accordionTriggers = document.querySelectorAll('.mobile-accordion-trigger');
+  const menuBtn = document.getElementById("mobile-menu-toggle-btn");
+  const menuOverlay = document.getElementById("mobile-menu-overlay");
+  const menuBackdrop = document.getElementById("mobile-menu-backdrop");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const menuCloseBtn = document.getElementById("mobile-menu-close-btn");
+  const hamburgerIcon = document.getElementById("hamburger-icon");
+  const closeIcon = document.getElementById("close-icon");
+  const accordionTriggers = document.querySelectorAll(
+    ".mobile-accordion-trigger",
+  );
 
   let isMenuOpen = false;
   let closeTimer = null;
-  let savedHtmlOverflow = '';
-  let savedBodyOverflow = '';
-  let savedBodyPaddingRight = '';
+  let savedHtmlOverflow = "";
+  let savedBodyOverflow = "";
+  let savedBodyPaddingRight = "";
 
   function setAccordionState(trigger, expand) {
-    const panelId = trigger.getAttribute('aria-controls');
+    const panelId = trigger.getAttribute("aria-controls");
     const panel = panelId ? document.getElementById(panelId) : null;
-    trigger.setAttribute('aria-expanded', expand ? 'true' : 'false');
+    trigger.setAttribute("aria-expanded", expand ? "true" : "false");
     if (panel) {
-      panel.setAttribute('data-open', expand ? 'true' : 'false');
-      panel.setAttribute('aria-hidden', expand ? 'false' : 'true');
+      panel.setAttribute("data-open", expand ? "true" : "false");
+      panel.setAttribute("aria-hidden", expand ? "false" : "true");
       if (expand) {
-        panel.removeAttribute('inert');
+        panel.removeAttribute("inert");
       } else {
-        panel.setAttribute('inert', '');
+        panel.setAttribute("inert", "");
       }
     }
   }
 
   function setBackgroundInert(inert) {
-    const targets = document.querySelectorAll('body > header, body > main, body > footer');
+    const targets = document.querySelectorAll(
+      "body > header, body > main, body > footer",
+    );
     targets.forEach((el) => {
       if (inert) {
-        el.setAttribute('inert', '');
+        el.setAttribute("inert", "");
       } else {
-        el.removeAttribute('inert');
+        el.removeAttribute("inert");
       }
     });
   }
 
   function lockBodyScroll() {
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
     savedHtmlOverflow = document.documentElement.style.overflow;
     savedBodyOverflow = document.body.style.overflow;
     savedBodyPaddingRight = document.body.style.paddingRight;
 
-    document.documentElement.style.overflow = 'hidden';
-    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
     if (scrollbarWidth > 0) {
       document.body.style.paddingRight = `${scrollbarWidth}px`;
     }
@@ -645,13 +691,14 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
     if (!mobileMenu) return [];
     return Array.from(
       mobileMenu.querySelectorAll(
-        'a[href], button:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      )
-    ).filter((el) => !el.closest('[inert]') && el.offsetParent !== null);
+        'a[href], button:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((el) => !el.closest("[inert]") && el.offsetParent !== null);
   }
 
   function toggleMobileMenu(open, options = {}) {
-    if (!menuOverlay || !mobileMenu || !hamburgerIcon || !closeIcon || !menuBtn) return;
+    if (!menuOverlay || !mobileMenu || !hamburgerIcon || !closeIcon || !menuBtn)
+      return;
     const { restoreFocusToTrigger = false, immediate = false } = options;
     const shouldOpen = open !== undefined ? open : !isMenuOpen;
 
@@ -663,13 +710,13 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
         closeTimer = null;
       }
 
-      menuOverlay.classList.remove('hidden');
+      menuOverlay.classList.remove("hidden");
       void menuOverlay.offsetWidth;
-      menuOverlay.setAttribute('data-state', 'open');
+      menuOverlay.setAttribute("data-state", "open");
 
-      hamburgerIcon.classList.add('hidden');
-      closeIcon.classList.remove('hidden');
-      menuBtn.setAttribute('aria-expanded', 'true');
+      hamburgerIcon.classList.add("hidden");
+      closeIcon.classList.remove("hidden");
+      menuBtn.setAttribute("aria-expanded", "true");
 
       lockBodyScroll();
       setBackgroundInert(true);
@@ -680,13 +727,13 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
         }
       });
     } else {
-      if (!isMenuOpen && menuOverlay.classList.contains('hidden')) return;
+      if (!isMenuOpen && menuOverlay.classList.contains("hidden")) return;
       isMenuOpen = false;
-      menuOverlay.setAttribute('data-state', 'closed');
+      menuOverlay.setAttribute("data-state", "closed");
 
-      hamburgerIcon.classList.remove('hidden');
-      closeIcon.classList.add('hidden');
-      menuBtn.setAttribute('aria-expanded', 'false');
+      hamburgerIcon.classList.remove("hidden");
+      closeIcon.classList.add("hidden");
+      menuBtn.setAttribute("aria-expanded", "false");
 
       setBackgroundInert(false);
       unlockBodyScroll();
@@ -695,15 +742,17 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
         menuBtn.focus({ preventScroll: true });
       }
 
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       const delay = immediate || prefersReducedMotion ? 0 : 120;
       if (closeTimer) clearTimeout(closeTimer);
       if (delay === 0) {
-        menuOverlay.classList.add('hidden');
+        menuOverlay.classList.add("hidden");
       } else {
         closeTimer = setTimeout(() => {
           if (!isMenuOpen) {
-            menuOverlay.classList.add('hidden');
+            menuOverlay.classList.add("hidden");
           }
         }, delay);
       }
@@ -711,46 +760,50 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
   }
 
   if (menuBtn && menuOverlay && mobileMenu) {
-    menuBtn.addEventListener('click', (e) => {
+    menuBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       toggleMobileMenu();
     });
 
     if (menuCloseBtn) {
-      menuCloseBtn.addEventListener('click', () => {
+      menuCloseBtn.addEventListener("click", () => {
         toggleMobileMenu(false, { restoreFocusToTrigger: true });
       });
     }
 
     if (menuBackdrop) {
-      menuBackdrop.addEventListener('click', () => {
+      menuBackdrop.addEventListener("click", () => {
         toggleMobileMenu(false, { restoreFocusToTrigger: true });
       });
     }
 
     accordionTriggers.forEach((trigger) => {
-      trigger.addEventListener('click', () => {
-        const isCurrentlyExpanded = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.addEventListener("click", () => {
+        const isCurrentlyExpanded =
+          trigger.getAttribute("aria-expanded") === "true";
         setAccordionState(trigger, !isCurrentlyExpanded);
       });
     });
 
-    mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        toggleMobileMenu(false, { restoreFocusToTrigger: false, immediate: true });
+    mobileMenu.querySelectorAll(".mobile-nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        toggleMobileMenu(false, {
+          restoreFocusToTrigger: false,
+          immediate: true,
+        });
       });
     });
 
-    window.addEventListener('keydown', (e) => {
+    window.addEventListener("keydown", (e) => {
       if (!isMenuOpen) return;
 
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         e.preventDefault();
         toggleMobileMenu(false, { restoreFocusToTrigger: true });
         return;
       }
 
-      if (e.key === 'Tab') {
+      if (e.key === "Tab") {
         const focusables = getFocusableElements();
         if (focusables.length === 0) {
           e.preventDefault();
@@ -760,7 +813,10 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
         if (e.shiftKey) {
-          if (document.activeElement === first || document.activeElement === mobileMenu) {
+          if (
+            document.activeElement === first ||
+            document.activeElement === mobileMenu
+          ) {
             e.preventDefault();
             last.focus();
           }
@@ -771,37 +827,44 @@ const TOOL_ITEMS = ALL_DOCUMENT_TYPES.map((dt) => ({
       }
     });
 
-    const desktopMq = window.matchMedia('(min-width: 1024px)');
-    desktopMq.addEventListener('change', (e) => {
+    const desktopMq = window.matchMedia("(min-width: 1024px)");
+    desktopMq.addEventListener("change", (e) => {
       if (e.matches && isMenuOpen) {
-        toggleMobileMenu(false, { restoreFocusToTrigger: false, immediate: true });
+        toggleMobileMenu(false, {
+          restoreFocusToTrigger: false,
+          immediate: true,
+        });
       }
     });
   }
 
   // Theme toggle buttons with 250ms smooth cross-fade
   let themeTimer = null;
-  const themeButtons = document.querySelectorAll('.theme-toggle-btn');
+  const themeButtons = document.querySelectorAll(".theme-toggle-btn");
   themeButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener("click", () => {
       const root = document.documentElement;
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       if (!prefersReducedMotion) {
-        root.classList.add('theme-animating');
+        root.classList.add("theme-animating");
         if (themeTimer) clearTimeout(themeTimer);
         themeTimer = setTimeout(() => {
-          root.classList.remove('theme-animating');
+          root.classList.remove("theme-animating");
         }, 280);
       }
-      const isDark = root.classList.contains('dark');
+      const isDark = root.classList.contains("dark");
       if (isDark) {
-        root.classList.remove('dark');
-        localStorage.setItem('theme', 'light');
+        root.classList.remove("dark");
+        localStorage.setItem("theme", "light");
       } else {
-        root.classList.add('dark');
-        localStorage.setItem('theme', 'dark');
+        root.classList.add("dark");
+        localStorage.setItem("theme", "dark");
       }
-      window.dispatchEvent(new CustomEvent('theme-changed', { detail: { isDark: !isDark } }));
-    });  
+      window.dispatchEvent(
+        new CustomEvent("theme-changed", { detail: { isDark: !isDark } }),
+      );
+    });
   });
 </script>
