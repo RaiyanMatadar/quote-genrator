@@ -200,11 +200,11 @@ export function SearchableSelect<T extends { code: string }>({
         aria-label={triggerAriaLabel}
         title={triggerTitle}
         suppressHydrationWarning={suppressTriggerHydrationWarning}
-        className={`min-h-10 sm:h-9 text-xs rounded-lg border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-surface-card-dark) hover:border-(--color-hairline-warm-strong) dark:hover:border-(--color-hairline-dark-strong) hover:bg-(--color-surface-card) dark:hover:bg-(--color-paper-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) px-2.5 flex items-center justify-between gap-2 active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer ${triggerClassName}`}
+        className={`field flex items-center justify-between gap-2 py-0 text-start cursor-pointer ${triggerClassName}`}
       >
         {renderTriggerContent(selectedItem)}
         <ChevronDown
-          className={`w-3.5 h-3.5 text-(--color-body-warm) dark:text-(--color-body-dark) shrink-0 transition-transform duration-150 ${
+          className={`w-3.5 h-3.5 text-fg-muted shrink-0 transition-transform duration-(--dur-hover) ease-out ${
             isOpen ? 'rotate-180' : ''
           }`}
           aria-hidden="true"
