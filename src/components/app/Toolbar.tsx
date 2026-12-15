@@ -11,6 +11,8 @@ import {
   History,
   Palette,
   Check,
+  Globe2,
+  ChevronDown,
 } from 'lucide-react';
 import { getDocumentType } from '../../utils/documentMode';
 import { getDocumentTypeConfig } from '../../data/documentTypes';
@@ -19,6 +21,8 @@ import type { SavedDraftSummary } from '../../utils/storage';
 import { ModernModal } from '../ui/ModernModal';
 import { SectionCard } from '../ui/SectionCard';
 import { HistoryModal } from './HistoryModal';
+import { Sheet } from '../ui/Sheet';
+import { buttonClass } from '../ui/Button';
 
 interface ToolbarProps {
   quote: QuoteData;
@@ -37,11 +41,8 @@ interface ToolbarProps {
   onImportBackup?: (rawJson: string) => { ok: boolean; error?: string; restoredDrafts?: number };
 }
 
-const controlBase =
-  'min-h-10 sm:h-9 min-w-0 text-base sm:text-xs rounded-lg border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) px-2.5 transition-colors truncate cursor-pointer';
-
-const ghostBtn =
-  'min-h-10 sm:h-9 min-w-0 px-3 text-xs font-medium text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark) hover:bg-(--color-surface-card) dark:hover:bg-(--color-surface-card-dark) rounded-lg border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) flex items-center justify-center gap-1.5 active:scale-[0.97] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer';
+const selectClass = 'field cursor-pointer truncate';
+const actionBtn = buttonClass({ variant: 'secondary', size: 'sm', className: 'min-w-0' });
 
 function isTemplateId(value: string): value is Branding['templateId'] {
   return TEMPLATES.some((t) => t.id === value);
@@ -65,6 +66,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
 }) => {
   const [showHistoryModal, setShowHistoryModal] = useState(false);
   const [showNewQuoteModal, setShowNewQuoteModal] = useState(false);
+  const [openSheet, setOpenSheet] = useState<'design' | 'region' | null>(null);
 
   const docType = getDocumentType(quote);
   const docCfg = getDocumentTypeConfig(docType);
@@ -87,112 +89,161 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
     setShowNewQuoteModal(false);
   };
 
-  return (
-    <SectionCard noPrint className="p-2.5 sm:p-3">
-      <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
-        {/* Left group: Appearance & Region selectors */}
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
-          <select
-            value={quote.branding.templateId}
-            onChange={(e) => {
-              const val = e.target.value;
-              if (isTemplateId(val)) {
+  const templateSelect = (
+    <select
+      value={quote.branding.templateId}
+      onChange={(e) => {
+        const val = e.target.value;
+        if (isTemplateId(val)) {
+          onChange({
+            ...quote,
+            branding: { ...quote.branding, templateId: val },
+          });
+        }
+      }}
+      title={ui.template}
+      aria-label={ui.template}
+      className={`${selectClass} w-full sm:w-auto font-medium`}
+    >
+      {TEMPLATES.map((tmpl) => (
+        <option key={tmpl.id} value={tmpl.id}>
+          {tmpl.name}
+        </option>
+      ))}
+    </select>
+  );
+
+  const accentSwatches = (
+    <div
+      role="group"
+      aria-label={ui.accentColor}
+      className="min-h-11 sm:min-h-10 flex items-center gap-1.5 rounded-field border border-line bg-surface-sunken px-2.5"
+    >
+      <Palette className="w-3.5 h-3.5 text-fg-muted shrink-0" aria-hidden="true" />
+      <div className="flex flex-1 items-center justify-between gap-0.5 sm:flex-none sm:justify-start">
+        {ACCENT_COLORS.map((color) => {
+          const selected = quote.branding.accentColor === color.hex;
+          return (
+            <button
+              key={color.id}
+              type="button"
+              onClick={() =>
                 onChange({
                   ...quote,
-                  branding: { ...quote.branding, templateId: val },
-                });
+                  branding: { ...quote.branding, accentColor: color.hex },
+                })
               }
-            }}
-            title={ui.template}
-            aria-label={ui.template}
-            className={`${controlBase} col-span-2 w-full sm:col-span-1 sm:w-auto font-medium`}
+              title={color.name}
+              aria-label={color.name}
+              aria-pressed={selected}
+              className="w-9 h-9 sm:w-7 sm:h-7 rounded-full active:scale-[0.92] motion-reduce:active:scale-100 transition-transform duration-(--dur-press) ease-out flex items-center justify-center shrink-0 cursor-pointer"
+            >
+              <span
+                className={`w-4 h-4 rounded-full flex items-center justify-center ${
+                  selected ? 'ring-2 ring-offset-2 ring-offset-surface-sunken ring-fg/40' : ''
+                }`}
+                style={{ backgroundColor: color.hex }}
+              >
+                {selected && <Check className="w-2.5 h-2.5 text-white stroke-[3]" aria-hidden="true" />}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  const countrySelector = (
+    <CountrySelector
+      value={activeCountryCode}
+      onChange={onCountryChange}
+      label="Country / Tax Region"
+      className="w-full sm:w-auto"
+    />
+  );
+
+  const currencySelector = (
+    <CurrencySelector value={quote.currency} onChange={onCurrencyChange} label={ui.currency} className="w-full sm:w-auto" />
+  );
+
+  const languageSelect = (
+    <select
+      value={siteLanguage}
+      onChange={(e) => onSiteLanguageChange(e.target.value)}
+      title={ui.websiteLanguage}
+      aria-label={ui.websiteLanguage}
+      className={`${selectClass} w-full sm:w-auto`}
+    >
+      {SUPPORTED_LANGUAGES.map((lang) => (
+        <option key={lang.code} value={lang.code}>
+          {lang.nativeName}
+        </option>
+      ))}
+    </select>
+  );
+
+  const activeTemplateName = TEMPLATES.find((t) => t.id === quote.branding.templateId)?.name ?? ui.template;
+
+  return (
+    <SectionCard noPrint className="p-2 sm:p-3">
+      <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+        {/* Phones: two chips that open sheets */}
+        <div className="grid grid-cols-2 gap-2 sm:hidden">
+          <button
+            type="button"
+            onClick={() => setOpenSheet('design')}
+            aria-haspopup="dialog"
+            aria-label={`${ui.template}: ${activeTemplateName}`}
+            className="chip min-w-0 justify-between"
           >
-            {TEMPLATES.map((tmpl) => (
-              <option key={tmpl.id} value={tmpl.id}>
-                {tmpl.name}
-              </option>
-            ))}
-          </select>
-
-          <div className="col-span-2 min-h-10 sm:h-9 flex items-center gap-1.5 bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-lg px-2.5 sm:col-span-1">
-            <Palette className="w-3.5 h-3.5 text-(--color-body-warm) dark:text-(--color-body-dark) shrink-0" aria-hidden="true" />
-            <div className="flex flex-1 items-center justify-between gap-0.5 sm:flex-none sm:justify-start">
-              {ACCENT_COLORS.map((color) => (
-                <button
-                  key={color.id}
-                  type="button"
-                  onClick={() =>
-                    onChange({
-                      ...quote,
-                      branding: { ...quote.branding, accentColor: color.hex },
-                    })
-                  }
-                  title={color.name}
-                  aria-label={color.name}
-                  aria-pressed={quote.branding.accentColor === color.hex}
-                  className="w-8 h-8 sm:w-7 sm:h-7 rounded-full hover:scale-110 active:scale-[0.95] transition-transform duration-150 ease-[var(--ease-ui)] flex items-center justify-center shrink-0 cursor-pointer"
-                >
-                  <span
-                    className={`w-4 h-4 rounded-full flex items-center justify-center transition-shadow ${
-                      quote.branding.accentColor === color.hex
-                        ? 'ring-2 ring-offset-2 ring-offset-(--color-sheet) dark:ring-offset-(--color-sheet-dark) ring-(--color-ink-warm)/35 dark:ring-(--color-ink-dark)/35'
-                        : ''
-                    }`}
-                    style={{ backgroundColor: color.hex }}
-                  >
-                    {quote.branding.accentColor === color.hex && (
-                      <Check className="w-2.5 h-2.5 text-(--color-accent-ink) stroke-[3]" />
-                    )}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <span
-            aria-hidden="true"
-            className="hidden xl:block h-5 w-px bg-(--color-hairline-warm) dark:bg-(--color-hairline-dark)"
-          />
-
-          <CountrySelector
-            value={activeCountryCode}
-            onChange={onCountryChange}
-            label="Country / Tax Region"
-            className="col-span-2 sm:col-span-1 w-full sm:w-auto"
-          />
-
-          <CurrencySelector
-            value={quote.currency}
-            onChange={onCurrencyChange}
-            label={ui.currency}
-            className="w-full sm:w-auto"
-          />
-
-          <select
-            value={siteLanguage}
-            onChange={(e) => onSiteLanguageChange(e.target.value)}
-            title={ui.websiteLanguage}
-            aria-label={ui.websiteLanguage}
-            className={`${controlBase} w-full sm:w-auto`}
+            <span className="flex items-center gap-1.5 min-w-0">
+              <span
+                className="w-3 h-3 rounded-full shrink-0 ring-1 ring-inset ring-black/10"
+                style={{ backgroundColor: quote.branding.accentColor }}
+                aria-hidden="true"
+              />
+              <span className="truncate">{activeTemplateName}</span>
+            </span>
+            <ChevronDown className="w-3.5 h-3.5 shrink-0 text-fg-muted" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            id="toolbar-region-chip"
+            onClick={() => setOpenSheet('region')}
+            aria-haspopup="dialog"
+            aria-label={`Country / Tax Region: ${activeCountryCode}, ${ui.currency}: ${quote.currency}`}
+            className="chip min-w-0 justify-between"
           >
-            {SUPPORTED_LANGUAGES.map((lang) => (
-              <option key={lang.code} value={lang.code}>
-                {lang.nativeName}
-              </option>
-            ))}
-          </select>
+            <span className="flex items-center gap-1.5 min-w-0">
+              <Globe2 className="w-3.5 h-3.5 shrink-0 text-fg-muted" aria-hidden="true" />
+              <span className="truncate font-mono" suppressHydrationWarning>
+                {activeCountryCode} · {quote.currency}
+              </span>
+            </span>
+            <ChevronDown className="w-3.5 h-3.5 shrink-0 text-fg-muted" aria-hidden="true" />
+          </button>
         </div>
 
-        {/* Right group: History, New, Print */}
-        <div className="grid grid-cols-3 gap-2 border-t border-(--color-hairline-warm)/70 dark:border-(--color-hairline-dark-faint) pt-2.5 sm:flex sm:flex-wrap sm:items-center sm:justify-start lg:justify-end lg:border-t-0 lg:pt-0 shrink-0">
+        {/* Tablet and desktop: inline controls */}
+        <div className="hidden sm:flex sm:flex-wrap sm:items-center gap-2">
+          {templateSelect}
+          {accentSwatches}
+          <span aria-hidden="true" className="hidden xl:block h-5 w-px bg-line" />
+          {countrySelector}
+          {currencySelector}
+          {languageSelect}
+        </div>
+
+        {/* History, New, Print */}
+        <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center shrink-0 sm:border-t sm:border-line sm:pt-2.5 lg:border-t-0 lg:pt-0">
           <button
             type="button"
             onClick={openHistory}
             title={ui.savedDraftsTitle}
             aria-label={ui.btnHistory}
-            className={ghostBtn}
+            className={actionBtn}
           >
-            <History className="w-3.5 h-3.5 shrink-0" />
+            <History className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span className="truncate">{ui.btnHistory}</span>
           </button>
 
@@ -201,22 +252,49 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
             onClick={() => setShowNewQuoteModal(true)}
             title={`Create new ${docCfg.label.toLowerCase()}`}
             aria-label={ui.btnNew}
-            className={ghostBtn}
+            className={actionBtn}
           >
-            <FilePlus className="w-3.5 h-3.5 shrink-0" />
+            <FilePlus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span className="truncate">{ui.btnNew}</span>
           </button>
 
           <button
             type="button"
             onClick={() => window.print()}
-            className="min-h-10 sm:h-9 min-w-0 px-3 text-xs font-semibold text-(--color-ink-warm) dark:text-(--color-ink-dark) bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) hover:bg-(--color-hairline-warm) dark:hover:bg-(--color-paper-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) rounded-lg flex items-center justify-center gap-1.5 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] cursor-pointer"
+            aria-label={ui.btnPrint}
+            className={actionBtn}
           >
-            <Printer className="w-3.5 h-3.5 shrink-0" />
+            <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span className="truncate">{ui.btnPrint}</span>
           </button>
         </div>
       </div>
+
+      <Sheet isOpen={openSheet === 'design'} title={ui.template} closeLabel={ui.close} onClose={() => setOpenSheet(null)}>
+        <div className="space-y-4">
+          {templateSelect}
+          <div>
+            <p className="field-label">{ui.accentColor}</p>
+            {accentSwatches}
+          </div>
+        </div>
+      </Sheet>
+
+      <Sheet
+        isOpen={openSheet === 'region'}
+        title="Country / Tax Region"
+        closeLabel={ui.close}
+        returnFocusFallbackId="toolbar-region-chip"
+        onClose={() => setOpenSheet(null)}
+      >
+        <div className="space-y-4">
+          {countrySelector}
+          <div className="grid grid-cols-2 gap-2">
+            {currencySelector}
+            {languageSelect}
+          </div>
+        </div>
+      </Sheet>
 
       <ModernModal
         isOpen={showNewQuoteModal}

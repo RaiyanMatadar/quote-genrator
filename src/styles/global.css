@@ -695,7 +695,7 @@ html.dark body {
     background-color: var(--color-surface);
     box-shadow: var(--shadow-overlay);
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    animation: ui-sheet-in var(--dur-sheet) var(--ease-out) both;
+    animation: ui-sheet-in var(--dur-sheet) var(--ease-out) backwards;
   }
 
   @media (min-width: 640px) {
@@ -709,7 +709,7 @@ html.dark body {
       border-bottom: 1px solid var(--color-line);
       border-radius: var(--radius-card);
       padding-bottom: 0;
-      animation: ui-panel-in var(--dur-modal) var(--ease-out) both;
+      animation: ui-panel-in var(--dur-modal) var(--ease-out) backwards;
     }
   }
 }
@@ -836,7 +836,7 @@ html.dark .bg-pattern-grid {
   }
 
   .overlay-panel {
-    animation: ui-backdrop-in 150ms ease-out both;
+    animation: ui-backdrop-in 150ms ease-out backwards;
   }
 
   .btn:active:not(:disabled),

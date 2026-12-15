@@ -260,7 +260,6 @@ export const QuoteApp: React.FC<QuoteAppProps> = ({
             ariaLabel="Workspace view"
             size="md"
             fullWidth
-            className="bg-(--color-sheet) dark:bg-(--color-sheet-dark) shadow-whisper"
             options={[
               {
                 value: 'editor',
@@ -285,7 +284,7 @@ export const QuoteApp: React.FC<QuoteAppProps> = ({
             }`}
           >
             <div className="flex items-center justify-between gap-3 no-print px-1">
-              <span className="text-[11px] font-mono text-(--color-body-warm) dark:text-(--color-body-dark) uppercase tracking-widest">
+              <span className="text-caption font-medium text-fg-muted uppercase tracking-wider">
                 {docCfg.editorHeading}
               </span>
               <StatusBadge

@@ -61,10 +61,12 @@ export const TaxLocationCard: React.FC<TaxLocationCardProps> = React.memo(
 
     const focusCountryPicker = () => {
       const el = document.getElementById('country-region-select');
-      if (el) {
+      if (el && el.getClientRects().length > 0) {
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
         el.focus();
+        return;
       }
+      document.getElementById('toolbar-region-chip')?.click();
     };
 
     const badgeTone: TaxBadgeTone = uiState.badge.tone;
