@@ -103,7 +103,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
       }}
       title={ui.template}
       aria-label={ui.template}
-      className={`${selectClass} w-full md:w-auto font-medium`}
+      className={`${selectClass} w-full sm:w-auto font-medium`}
     >
       {TEMPLATES.map((tmpl) => (
         <option key={tmpl.id} value={tmpl.id}>
@@ -117,10 +117,10 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
     <div
       role="group"
       aria-label={ui.accentColor}
-      className="min-h-11 md:min-h-10 flex items-center gap-1.5 rounded-field border border-line bg-surface-sunken px-2.5"
+      className="min-h-11 sm:min-h-10 flex items-center gap-1.5 rounded-field border border-line bg-surface-sunken px-2.5"
     >
       <Palette className="w-3.5 h-3.5 text-fg-muted shrink-0" aria-hidden="true" />
-      <div className="flex flex-1 items-center justify-between gap-0.5 md:flex-none md:justify-start">
+      <div className="flex flex-1 items-center justify-between gap-0.5 sm:flex-none sm:justify-start">
         {ACCENT_COLORS.map((color) => {
           const selected = quote.branding.accentColor === color.hex;
           return (
@@ -136,7 +136,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
               title={color.name}
               aria-label={color.name}
               aria-pressed={selected}
-              className="w-9 h-9 md:w-7 md:h-7 rounded-full active:scale-[0.92] motion-reduce:active:scale-100 transition-transform duration-(--dur-press) ease-out flex items-center justify-center shrink-0 cursor-pointer"
+              className="w-9 h-9 sm:w-7 sm:h-7 rounded-full active:scale-[0.92] motion-reduce:active:scale-100 transition-transform duration-(--dur-press) ease-out flex items-center justify-center shrink-0 cursor-pointer"
             >
               <span
                 className={`w-4 h-4 rounded-full flex items-center justify-center ${
@@ -158,12 +158,12 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
       value={activeCountryCode}
       onChange={onCountryChange}
       label="Country / Tax Region"
-      className="w-full md:w-auto"
+      className="w-full sm:w-auto"
     />
   );
 
   const currencySelector = (
-    <CurrencySelector value={quote.currency} onChange={onCurrencyChange} label={ui.currency} className="w-full md:w-auto" />
+    <CurrencySelector value={quote.currency} onChange={onCurrencyChange} label={ui.currency} className="w-full sm:w-auto" />
   );
 
   const languageSelect = (
@@ -172,7 +172,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
       onChange={(e) => onSiteLanguageChange(e.target.value)}
       title={ui.websiteLanguage}
       aria-label={ui.websiteLanguage}
-      className={`${selectClass} w-full md:w-auto`}
+      className={`${selectClass} w-full sm:w-auto`}
     >
       {SUPPORTED_LANGUAGES.map((lang) => (
         <option key={lang.code} value={lang.code}>
@@ -185,10 +185,10 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
   const activeTemplateName = TEMPLATES.find((t) => t.id === quote.branding.templateId)?.name ?? ui.template;
 
   return (
-    <SectionCard noPrint className="p-2 md:p-3">
+    <SectionCard noPrint className="p-2 sm:p-3">
       <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
         {/* Phones: two chips that open sheets */}
-        <div className="grid grid-cols-2 gap-2 md:hidden">
+        <div className="grid grid-cols-2 gap-2 sm:hidden">
           <button
             type="button"
             onClick={() => setOpenSheet('design')}
@@ -224,7 +224,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
         </div>
 
         {/* Tablet and desktop: inline controls */}
-        <div className="hidden md:flex md:flex-wrap md:items-center gap-2">
+        <div className="hidden sm:flex sm:flex-wrap sm:items-center gap-2">
           {templateSelect}
           {accentSwatches}
           <span aria-hidden="true" className="hidden xl:block h-5 w-px bg-line" />
@@ -234,7 +234,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
         </div>
 
         {/* History, New, Print */}
-        <div className="grid grid-cols-3 gap-2 md:flex md:items-center shrink-0 md:border-t md:border-line md:pt-2.5 lg:border-t-0 lg:pt-0">
+        <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center shrink-0 sm:border-t sm:border-line sm:pt-2.5 lg:border-t-0 lg:pt-0">
           <button
             type="button"
             onClick={openHistory}
