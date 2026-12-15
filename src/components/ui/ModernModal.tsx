@@ -96,7 +96,7 @@ export const ModernModal: React.FC<ModernModalProps> = ({
 
         {children && <div className="overflow-y-auto overscroll-contain flex-1 pr-1">{children}</div>}
 
-        <div className="pt-3 border-t border-line flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2">
+        <div className="pt-3 border-t border-line flex flex-col sm:flex-row sm:items-center sm:justify-end gap-2">
           <Button variant={onConfirm ? 'ghost' : 'secondary'} size="sm" onClick={onCancel}>
             {cancelLabel}
           </Button>
