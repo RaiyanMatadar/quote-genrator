@@ -498,13 +498,6 @@ html.dark .bg-pattern-grid {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: 150ms !important;
-    scroll-behavior: auto !important;
-  }
-
   .animate-pulse,
   .animate-ping {
     animation: none !important;
