@@ -33,8 +33,7 @@ interface FinancialSummaryCardProps {
   onUpdateTaxRow: (index: number, field: 'name' | 'rate', value: string | number) => void;
 }
 
-const summaryInput =
-  'border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-sheet) dark:bg-(--color-sheet-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) placeholder:text-(--color-body-warm)/75 dark:placeholder:text-(--color-body-dark)/70 rounded-xl transition-colors focus:border-(--color-accent) focus:ring-2 focus:ring-(--color-accent)/15 focus:outline-none';
+const summaryInput = 'field';
 
 export const FinancialSummaryCard: React.FC<FinancialSummaryCardProps> = ({
   financials,
@@ -108,7 +107,7 @@ export const FinancialSummaryCard: React.FC<FinancialSummaryCardProps> = ({
               });
               triggerAmountHighlight();
             }}
-            className={`h-8 text-base sm:text-[11px] rounded-xl px-2.5 py-0 cursor-pointer ${summaryInput}`}
+            className={`px-2.5 py-0 cursor-pointer ${summaryInput}`}
           >
             <option value="per-invoice">Round per invoice</option>
             <option value="per-line">Round per line</option>
@@ -145,7 +144,7 @@ export const FinancialSummaryCard: React.FC<FinancialSummaryCardProps> = ({
               onChange={(e) =>
                 onUpdateFinancials({ discountValue: Math.max(0, Number(e.target.value) || 0) })
               }
-              className={`w-full text-base sm:text-xs font-mono tabular-nums px-2.5 py-1.5 text-right ${summaryInput}`}
+              className={`w-full font-mono tabular-nums px-2.5 py-1.5 text-right ${summaryInput}`}
             />
           </div>
 
@@ -216,7 +215,7 @@ export const FinancialSummaryCard: React.FC<FinancialSummaryCardProps> = ({
                   aria-label={`Tax ${idx + 1} name`}
                   value={tax.name}
                   onChange={(e) => onUpdateTaxRow(idx, 'name', e.target.value)}
-                  className={`flex-1 min-w-0 text-base sm:text-xs px-2 py-1 ${summaryInput}`}
+                  className={`flex-1 min-w-0 px-2 py-1 ${summaryInput}`}
                 />
                 <div className="flex items-center gap-1 w-24 shrink-0">
                   <input
@@ -229,7 +228,7 @@ export const FinancialSummaryCard: React.FC<FinancialSummaryCardProps> = ({
                     onChange={(e) =>
                       onUpdateTaxRow(idx, 'rate', Math.max(0, Number(e.target.value) || 0))
                     }
-                    className={`w-full text-base sm:text-xs font-mono tabular-nums px-1.5 py-1 text-right disabled:opacity-50 ${summaryInput}`}
+                    className={`w-full font-mono tabular-nums px-1.5 py-1 text-right disabled:opacity-50 ${summaryInput}`}
                   />
                   <span className="text-[11px] text-(--color-body-warm) dark:text-(--color-body-dark) font-mono">
                     %
@@ -277,7 +276,7 @@ export const FinancialSummaryCard: React.FC<FinancialSummaryCardProps> = ({
                 onChange={(e) =>
                   onUpdateFinancials({ shipping: Math.max(0, Number(e.target.value) || 0) })
                 }
-                className={`w-full text-base sm:text-xs font-mono tabular-nums px-2.5 py-1.5 text-right ${summaryInput}`}
+                className={`w-full font-mono tabular-nums px-2.5 py-1.5 text-right ${summaryInput}`}
               />
             </div>
 
@@ -298,7 +297,7 @@ export const FinancialSummaryCard: React.FC<FinancialSummaryCardProps> = ({
                   onChange={(e) =>
                     onUpdateFinancials({ amountPaid: Math.max(0, Number(e.target.value) || 0) })
                   }
-                  className={`w-full text-base sm:text-xs font-mono tabular-nums px-2.5 py-1.5 text-right ${summaryInput}`}
+                  className={`w-full font-mono tabular-nums px-2.5 py-1.5 text-right ${summaryInput}`}
                 />
               </div>
             )}
@@ -321,7 +320,7 @@ export const FinancialSummaryCard: React.FC<FinancialSummaryCardProps> = ({
                   onChange={(e) =>
                     onUpdateFinancials({ lateFee: Math.max(0, Number(e.target.value) || 0) })
                   }
-                  className={`w-full text-base sm:text-xs font-mono tabular-nums px-2.5 py-1.5 text-right ${summaryInput}`}
+                  className={`w-full font-mono tabular-nums px-2.5 py-1.5 text-right ${summaryInput}`}
                 />
               </div>
             )}
@@ -347,7 +346,7 @@ export const FinancialSummaryCard: React.FC<FinancialSummaryCardProps> = ({
                       withholdingRate: Math.min(100, Math.max(0, Number(e.target.value) || 0)),
                     })
                   }
-                  className={`w-full text-base sm:text-xs font-mono tabular-nums px-2.5 py-1.5 text-right ${summaryInput}`}
+                  className={`w-full font-mono tabular-nums px-2.5 py-1.5 text-right ${summaryInput}`}
                 />
               </div>
             )}

@@ -30,8 +30,7 @@ interface PartyDetailsCardProps {
   onFieldChange: (field: keyof PartyFields, value: string | boolean) => void;
 }
 
-const inputBase =
-  'w-full min-w-0 min-h-10 sm:h-9 px-2.5 text-base sm:text-[13px] border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/60 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-lg placeholder:text-(--color-muted-warm) dark:placeholder:text-(--color-body-dark)/75 transition-colors focus:outline-none focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) dark:focus:border-(--color-accent-text-dark) focus:ring-2 focus:ring-(--color-accent)/15';
+const inputBase = 'field';
 
 export const PartyDetailsCard: React.FC<PartyDetailsCardProps> = ({
   kind,
