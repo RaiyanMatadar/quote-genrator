@@ -3,6 +3,8 @@ import { X } from 'lucide-react';
 import { restoreFocus } from './focusUtils';
 import { Button } from './Button';
 
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 interface SheetProps {
   isOpen: boolean;
   title: string;
@@ -30,21 +32,48 @@ export const Sheet: React.FC<SheetProps> = ({
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
 
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!isOpen) return;
     const previouslyFocused = document.activeElement;
     panelRef.current?.focus({ preventScroll: true });
-    return () => restoreFocus(previouslyFocused);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const panel = panelRef.current;
+      if (!panel || e.defaultPrevented) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const focusable = [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.getClientRects().length > 0);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+      const active = document.activeElement;
+      const outside = !panel.contains(active);
+      if (e.shiftKey && (outside || active === first || active === panel)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (outside || active === last)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      restoreFocus(previouslyFocused);
+    };
   }, [isOpen]);
 
   if (!isOpen) return null;
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Escape' && !e.defaultPrevented) {
-      e.stopPropagation();
-      onClose();
-    }
-  };
 
   return (
     <div role="presentation" onClick={onClose} className="overlay-backdrop z-[60] no-print">
@@ -54,7 +83,6 @@ export const Sheet: React.FC<SheetProps> = ({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        onKeyDown={handleKeyDown}
         onClick={(e) => e.stopPropagation()}
         className={`overlay-panel ${maxWidthClass} p-5 sm:p-6 gap-4 focus:outline-none`}
       >
