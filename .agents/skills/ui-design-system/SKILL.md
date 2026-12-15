@@ -9,17 +9,17 @@ Maintain visual consistency with this project's warm editorial design tokens in 
 
 ## 1. Color System & Contrast
 
-- **Reuse project tokens—never hardcode hex or old `neutral-*`/`zinc-*`/`blue-*` classes in app/landing UI:**
-  - Light surfaces: `--color-desk` (`#F5F1E8`), `--color-surface-card` (`#EAE3D5`), `--color-sheet` (`#FFFDF9`), `--color-ink-warm` (`#181614`), `--color-body-warm` (`#534D46`), `--color-hairline-warm` (`#DDD6C8`).
-  - Dark surfaces (`@custom-variant dark` via `.dark`): `--color-desk-dark` (`#121110`), `--color-surface-card-dark` (`#1F1C19`), `--color-sheet-dark` (`#1A1917`), `--color-ink-dark` (`#F4EFE6`), `--color-body-dark` (`#B5AEA3`), `--color-hairline-dark*`.
-  - Accent & status: `--color-accent` (`#B84A27`), `--color-accent-hover` (`#9E3C1D`), `--color-accent-ink`, `--color-accent-text-dark` (`#D96B43`), `--color-positive*`, `--color-warning*`, `--color-error-deep` (`#c50000` for AA text contrast on `#FFFDF9`), `--color-error-text-dark` (`#F87171`), `--color-viewer-*` (PDF viewer dark chrome).
+- **Reuse project tokens—never hardcode hex or old `neutral-*`/`zinc-*`/`blue-*` classes in app/landing UI.** The full table lives in [DESIGN.md](../../../DESIGN.md).
+  - **Preferred (new and redesigned UI):** semantic tokens that swap under `html.dark`, so no `dark:` pair is needed: `bg-page`, `bg-surface`, `bg-surface-sunken`, `text-fg`, `text-fg-secondary`, `text-fg-muted`, `border-line` (decorative), `border-line-strong` (input/control edges, ≥ 3:1), `bg-primary` / `text-on-primary` / `--color-primary-hover` / `--color-primary-soft`, `--color-danger*`, `--color-caution*`, `--color-focus`.
+  - **Legacy pairs (still valid until migrated):** light `--color-desk` (`#F6F7F4`), `--color-sheet` (`#FFFFFF`), `--color-surface-card` (`#EFF1EC`), `--color-ink-warm` (`#0F172A`), `--color-body-warm` (`#475569`), `--color-muted-warm` (`#56627A`), `--color-hairline-warm*`; dark `--color-*-dark`; accent `--color-accent` (`#047857`), `--color-accent-hover`, `--color-accent-text-dark` (`#34D399`), `--color-positive*`, `--color-warning*`, `--color-error-deep`, `--color-error-text-dark`, `--color-viewer-*`.
+  - `--color-faint` (`#94A3B8`) is for icons and decoration only, never text (2.6:1).
 - **One primary filled CTA per view:** Put `--color-accent` fill on the primary action; keep peer buttons neutral.
 - **Check both themes and hover states:** Never let dark-mode hover darken text onto a dark surface.
 - **PDF paper isolation:** Printable/previewed document sheets (`#quotation-print-target` and `PdfViewerModal` paper wrapper) stay isolated light paper (`bg-white text-[#171717]`, `colorScheme: 'light'`); do not alter user-selectable PDF template designs or `ACCENT_COLORS` presets unless explicitly requested.
 
 ## 2. Typography
 
-- **Loaded families:** `Geist Variable` (`--font-sans`), `Fraunces Variable` (`--font-serif` for display/section headings), `Geist Mono Variable` (`--font-mono` for labels, codes, dates, amounts).
+- **Loaded families:** `Fraunces Variable` (`--font-serif`, display/section headings only: `text-display`, `text-title`) and `Geist Variable` (`--font-sans`, all UI and body). `Geist Mono Variable` is reserved for PDF templates and document mockups; site UI uses Geist + `tabular-nums` for numbers.
 - **Scale & line-height:** Unitless line-height (`1.1` display, `1.2–1.3` headings, `1.5–1.6` body). Never use weights `100–300` below `18px`.
 - **Tabular figures:** Always add `tabular-nums` (`font-variant-numeric: tabular-nums`) on currency amounts, totals, quantities, dates, zoom `%`, and counters.
 - **Wrapping & tracking:** `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs, `break-words` / `min-w-0` + `truncate` for long client names/emails/IDs. Keep `letter-spacing` in `em`.
