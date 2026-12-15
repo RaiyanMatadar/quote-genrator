@@ -208,6 +208,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
           </button>
           <button
             type="button"
+            id="toolbar-region-chip"
             onClick={() => setOpenSheet('region')}
             aria-haspopup="dialog"
             aria-label={`Country / Tax Region: ${activeCountryCode}, ${ui.currency}: ${quote.currency}`}
