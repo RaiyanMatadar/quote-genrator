@@ -2,6 +2,34 @@
 
 Derived from the approved StageShow hero section and extended across the website with layered light and dark themes. PDF templates and print sheets stay strictly light paper (`#FFFFFF` / `#0F172A` / `color-scheme: light`).
 
+## 0. Semantic Tokens (use these for all new and redesigned UI)
+
+These tokens swap automatically under `html.dark`, so components don't need `dark:` pairs. The legacy light/dark pairs below remain until each surface is migrated.
+
+| Token / utility | Light | Dark | Role |
+|---|---|---|---|
+| `--color-page` · `bg-page` | `#F6F7F4` | `#0B0F17` | Page background |
+| `--color-surface` · `bg-surface` | `#FFFFFF` | `#131A24` | Cards, inputs, panels |
+| `--color-surface-sunken` · `bg-surface-sunken` | `#EFF1EC` | `#1A2331` | Wells, toolbars, tracks |
+| `--color-fg` · `text-fg` | `#0F172A` | `#F1F5F9` | Headings, primary text |
+| `--color-fg-secondary` · `text-fg-secondary` | `#475569` | `#CBD5E1` | Body copy |
+| `--color-fg-muted` · `text-fg-muted` | `#56627A` | `#94A3B8` | Captions, metadata (≥ 5.4:1 on every surface) |
+| `--color-line` · `border-line` | `#E2E8F0` | `#263244` | Decorative dividers only |
+| `--color-line-strong` · `border-line-strong` | `#848FA1` | `#5B6B80` | Input/control edges (≥ 3:1) |
+| `--color-primary` · `bg-primary` / `text-primary` | `#047857` | `#34D399` | Primary action, links |
+| `--color-primary-hover` | `#065F46` | `#6EE7B7` | Primary hover |
+| `--color-on-primary` · `text-on-primary` | `#FFFFFF` | `#0B0F17` | Text on primary fill |
+| `--color-primary-soft` | `#ECFDF5` | emerald 14% | Selected/active tints |
+| `--color-danger` / `-soft` | `#B91C1C` / `#FEF2F2` | `#F87171` / red 12% | Errors, destructive |
+| `--color-caution` / `-soft` | `#B45309` / `#FEF3C7` | `#FBBF24` / amber 14% | Warnings |
+| `--color-focus` | `#047857` | `#34D399` | Global `:focus-visible` ring |
+
+- **Type:** `text-display` (Fraunces h1), `text-title` (Fraunces h2), `text-heading` (Geist h3), `text-lead`, `text-base`, `text-sm`, `text-caption` (12px floor for UI). Sizes under 12px only inside scaled document mockups.
+- **Radius:** `rounded-chip` 6px · `rounded-field` 10px (buttons, inputs) · `rounded-card` 16px (cards, modals, sheets) · `rounded-paper` 2px (document sheets) · `rounded-full`.
+- **Elevation:** `shadow-raised` (hovered interactive cards, sticky header), `shadow-overlay` (popovers, modals, toasts), `shadow-paper` (document sheets). Dark mode swaps these for border-based depth.
+- **Layout:** `max-w-page` (1200px), `max-w-prose` (68ch); spacing `--space-1…--space-32` on a 4px base.
+- **Motion:** `--ease-out` `cubic-bezier(0.23, 1, 0.32, 1)` (enter/hover/press), `--ease-in-out` `cubic-bezier(0.77, 0, 0.175, 1)` (on-screen movement), `--ease-drawer` (sheets); `--dur-press` 120ms, `--dur-hover` 150ms, `--dur-pop` 180ms / `--dur-pop-out` 120ms, `--dur-toast` 240ms / 180ms, `--dur-modal` 240ms, `--dur-sheet` 320ms.
+
 ## 1. Color Tokens (`src/styles/global.css`)
 
 ### Light Mode (Soft Off-White Desk, Crisp White Surfaces & Emerald Depth)
@@ -14,7 +42,7 @@ Derived from the approved StageShow hero section and extended across the website
 | `--color-paper` | `#FFFFFF` | Active thumb / paper preview chip |
 | `--color-ink-warm` | `#0F172A` | Primary headings & high-contrast ink (`17.1:1` on `#F6F7F4`) |
 | `--color-body-warm` | `#475569` | Body copy & secondary labels (`7.3:1` on `#FFFFFF`) |
-| `--color-muted-warm` | `#64748B` | Supporting captions & metadata (`4.7:1` on `#FFFFFF`) |
+| `--color-muted-warm` | `#56627A` | Supporting captions & metadata (`6.1:1` on `#FFFFFF`, `5.4:1` on `#EFF1EC`) |
 | `--color-hairline-warm` | `#E2E8F0` | Default borders & dividers |
 | `--color-hairline-warm-strong` | `#CBD5E1` | Hover borders & stronger dividers |
 | `--color-accent` | `#047857` | Primary CTA fill & active UI controls (`5.48:1` with `#FFFFFF`) |
@@ -67,6 +95,6 @@ Derived from the approved StageShow hero section and extended across the website
 
 ## 4. Motion & Accessibility
 
-- **Timing & Curves:** `--dur-fast` (`150ms`), `--dur-med` (`220ms`), `--ease-ui` (`cubic-bezier(0.22, 1, 0.36, 1)`), `--ease-drawer` (`cubic-bezier(0.32, 0.72, 0, 1)`).
+- **Timing & Curves:** `--dur-fast` (`150ms`), `--dur-med` (`220ms`), `--ease-ui` (`cubic-bezier(0.23, 1, 0.32, 1)`), `--ease-drawer` (`cubic-bezier(0.32, 0.72, 0, 1)`).
 - **Rules:** Animate compositor-only properties (`transform`, `opacity`) plus explicit color/border transitions (`transition-colors duration-150`); never `transition: all`; never delay typing or downloading; keep `prefers-reduced-motion: reduce` instant or cross-fade only.
 - **Accessibility:** WCAG 2.2 AA (`>= 4.5:1` text, `>= 3:1` focus outlines & controls), `>= 44px` mobile hit targets (`min-h-[44px]`), keyboard navigation (`Tab`, `Escape`, Arrow keys in searchable dropdowns), explicit labels & inline validation.
