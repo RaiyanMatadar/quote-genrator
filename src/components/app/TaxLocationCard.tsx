@@ -66,9 +66,7 @@ export const TaxLocationCard: React.FC<TaxLocationCardProps> = React.memo(
         el.focus();
         return;
       }
-      const regionChip = document.getElementById('toolbar-region-chip');
-      regionChip?.focus();
-      regionChip?.click();
+      document.getElementById('toolbar-region-chip')?.click();
     };
 
     const badgeTone: TaxBadgeTone = uiState.badge.tone;

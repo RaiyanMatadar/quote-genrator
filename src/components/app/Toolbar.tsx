@@ -284,6 +284,7 @@ export const Toolbar: React.FC<ToolbarProps> = React.memo(({
         isOpen={openSheet === 'region'}
         title="Country / Tax Region"
         closeLabel={ui.close}
+        returnFocusFallbackId="toolbar-region-chip"
         onClose={() => setOpenSheet(null)}
       >
         <div className="space-y-4">

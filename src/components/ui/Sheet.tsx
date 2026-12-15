@@ -15,6 +15,8 @@ interface SheetProps {
   footer?: React.ReactNode;
   closeLabel?: string;
   maxWidthClass?: string;
+  /** Focus target when the element that opened the sheet is gone by the time it closes. */
+  returnFocusFallbackId?: string;
 }
 
 /** Bottom sheet under 640px, centred dialog above. Escape, backdrop click and the close button dismiss it. */
@@ -28,6 +30,7 @@ export const Sheet: React.FC<SheetProps> = ({
   footer,
   closeLabel = 'Close',
   maxWidthClass = 'max-w-sm',
+  returnFocusFallbackId,
 }) => {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -69,9 +72,9 @@ export const Sheet: React.FC<SheetProps> = ({
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      restoreFocus(previouslyFocused);
+      restoreFocus(previouslyFocused, returnFocusFallbackId ? document.getElementById(returnFocusFallbackId) : null);
     };
-  }, [isOpen]);
+  }, [isOpen, returnFocusFallbackId]);
 
   if (!isOpen) return null;
 
