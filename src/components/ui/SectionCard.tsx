@@ -10,8 +10,7 @@ interface SectionCardProps {
 }
 
 /**
- * Shared warm-editorial card container with consistent surface, hairline border,
- * concentric radius, and subtle whisper elevation.
+ * Shared flat card surface (`.card`) used for every editor section.
  */
 export const SectionCard: React.FC<SectionCardProps> = ({
   children,
@@ -26,7 +25,7 @@ export const SectionCard: React.FC<SectionCardProps> = ({
     <Tag
       id={id}
       aria-label={ariaLabel}
-      className={`min-w-0 rounded-xl border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) bg-(--color-sheet) dark:bg-(--color-sheet-dark) p-3.5 sm:p-4 shadow-[var(--shadow-card)] transition-colors ${
+      className={`card min-w-0 p-4 ${
         noPrint ? 'no-print ' : ''
       }${className}`.trim()}
     >

@@ -30,6 +30,21 @@ These tokens swap automatically under `html.dark`, so components don't need `dar
 - **Layout:** `max-w-page` (1200px), `max-w-prose` (68ch); spacing `--space-1…--space-32` on a 4px base.
 - **Motion:** `--ease-out` `cubic-bezier(0.23, 1, 0.32, 1)` (enter/hover/press), `--ease-in-out` `cubic-bezier(0.77, 0, 0.175, 1)` (on-screen movement), `--ease-drawer` (sheets); `--dur-press` 120ms, `--dur-hover` 150ms, `--dur-pop` 180ms / `--dur-pop-out` 120ms, `--dur-toast` 240ms / 180ms, `--dur-modal` 240ms, `--dur-sheet` 320ms.
 
+### Shared primitives
+
+CSS classes in `@layer components` (`src/styles/global.css`) work in both Astro and React; utilities still override them. They have built-in hover states (fine pointers only), press, focus, disabled and busy states, 44px touch targets on coarse pointers, and reduced-motion fallbacks.
+
+| Primitive | Classes | React / Astro | Notes |
+|---|---|---|---|
+| Button | `btn` + `btn-primary` · `btn-secondary` · `btn-ghost` · `btn-danger`; sizes `btn-sm` · `btn-lg`; `btn-icon`, `btn-block` | `ui/Button.tsx` (`loading`, `icon`, `iconOnly`; `buttonClass()` for links) · `ui/Button.astro` (`href` renders `<a>`) | One primary per view. `loading` sets `aria-busy` + spinner. |
+| Field | `field`, `field-label`, `field-hint`, `field-error` | Plain `<input>/<select>/<textarea className="field">` | 16px text on phones (no iOS zoom), 14px from `md`. Invalid via `aria-invalid="true"`. |
+| Card | `card`, `card-interactive` | `ui/SectionCard.tsx` | Flat by default; interactive cards lift 2px on hover. |
+| Chip | `chip` | — | Selected via `aria-pressed` / `aria-checked` / `aria-current`. |
+| Modal / Sheet | `overlay-backdrop` + `overlay-panel` | `ui/ModernModal.tsx` | Bottom sheet under 640px, centred dialog above. |
+| Toast | — | `ui/ToastNotification.tsx` | `role="status"`, polite live region. |
+| Segmented | — | `ui/SegmentedControl.tsx` | Active segment is a raised surface. |
+| Badge | — | `ui/StatusBadge.tsx` | `positive` · `accent` · `info` · `warning` · `neutral`. |
+
 ## 1. Color Tokens (`src/styles/global.css`)
 
 ### Light Mode (Soft Off-White Desk, Crisp White Surfaces & Emerald Depth)

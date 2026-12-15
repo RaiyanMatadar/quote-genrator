@@ -1,5 +1,6 @@
 import React from 'react';
-import { CheckCircle2, Download, Loader2 } from 'lucide-react';
+import { CheckCircle2, Download } from 'lucide-react';
+import { Button } from '../ui/Button';
 import type { SiteUiDictionary } from '../../data/uiTranslations';
 import type { PdfExportStatus } from '../../hooks/usePdfExport';
 
@@ -12,18 +13,6 @@ interface DownloadPdfButtonProps {
   hideLabelOnXs?: boolean;
   className?: string;
 }
-
-const SIZE_CLASSES: Record<NonNullable<DownloadPdfButtonProps['size']>, string> = {
-  sm: 'h-9 px-3.5 text-xs gap-1.5',
-  md: 'h-10 px-4 sm:px-5 text-xs sm:text-sm gap-2',
-  lg: 'h-11 sm:h-12 px-5 sm:px-6 text-sm gap-2',
-};
-
-const ICON_SIZE_CLASSES: Record<NonNullable<DownloadPdfButtonProps['size']>, string> = {
-  sm: 'w-3.5 h-3.5',
-  md: 'w-4 h-4',
-  lg: 'w-4 h-4',
-};
 
 export const DownloadPdfButton: React.FC<DownloadPdfButtonProps> = ({
   exportStatus,
@@ -43,30 +32,19 @@ export const DownloadPdfButton: React.FC<DownloadPdfButtonProps> = ({
       ? ui.pdfDownloaded || 'PDF Downloaded!'
       : ui.btnDownloadPdf || 'Download PDF';
 
-  const colorClasses =
-    'bg-(--color-accent) hover:bg-(--color-accent-hover) text-(--color-accent-ink) shadow-whisper';
-
-  const iconClass = ICON_SIZE_CLASSES[size];
+  const iconClass = size === 'sm' ? 'w-3.5 h-3.5 shrink-0' : 'w-4 h-4 shrink-0';
 
   return (
-    <button
-      type="button"
+    <Button
+      size={size}
+      block={fullWidth}
+      loading={isGenerating}
+      icon={isSuccess ? <CheckCircle2 className={iconClass} aria-hidden="true" /> : <Download className={iconClass} aria-hidden="true" />}
       onClick={onClick}
-      disabled={isGenerating}
-      aria-busy={isGenerating}
       aria-label={label}
-      className={`inline-flex items-center justify-center rounded-lg font-semibold tracking-tight enabled:active:scale-[0.98] disabled:opacity-75 disabled:cursor-wait transition-[background-color,color,transform,box-shadow] duration-150 ease-[var(--ease-ui)] cursor-pointer ${
-        SIZE_CLASSES[size]
-      } ${colorClasses} ${fullWidth ? 'w-full' : ''} ${className}`.trim()}
+      className={className}
     >
-      {isGenerating ? (
-        <Loader2 className={`${iconClass} shrink-0 animate-spin motion-reduce:animate-none`} aria-hidden="true" />
-      ) : isSuccess ? (
-        <CheckCircle2 className={`${iconClass} shrink-0`} aria-hidden="true" />
-      ) : (
-        <Download className={`${iconClass} shrink-0`} aria-hidden="true" />
-      )}
       <span className={hideLabelOnXs ? 'hidden sm:inline truncate' : 'truncate'}>{label}</span>
-    </button>
+    </Button>
   );
 };

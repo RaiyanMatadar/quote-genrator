@@ -23,26 +23,22 @@ export const ToastNotification: React.FC<ToastNotificationProps> = ({ toasts, on
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className={`pointer-events-auto flex items-center justify-between gap-3 p-3.5 rounded-xl border shadow-lift text-xs font-medium ui-toast-enter ${
-            toast.type === 'success'
-              ? 'bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark)'
-              : toast.type === 'error'
-              ? 'bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-(--color-error-deep) dark:border-(--color-error-text-dark)/60 text-(--color-error-deep) dark:text-(--color-error-text-dark)'
-              : 'bg-(--color-sheet) dark:bg-(--color-sheet-dark) border-(--color-hairline-warm) dark:border-(--color-hairline-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark)'
+          className={`pointer-events-auto flex items-center justify-between gap-3 p-3.5 rounded-field border bg-surface shadow-overlay text-sm font-medium ui-toast-enter ${
+            toast.type === 'error' ? 'border-danger/60 text-danger' : 'border-line text-fg'
           }`}
         >
           <div className="flex items-center gap-2">
-            {toast.type === 'success' && <CheckCircle2 className="w-4 h-4 text-(--color-accent) dark:text-(--color-accent-text-dark) shrink-0" aria-hidden="true" />}
-            {toast.type === 'error' && <AlertTriangle className="w-4 h-4 text-(--color-error-deep) dark:text-(--color-error-text-dark) shrink-0" aria-hidden="true" />}
+            {toast.type === 'success' && <CheckCircle2 className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />}
+            {toast.type === 'error' && <AlertTriangle className="w-4 h-4 text-danger shrink-0" aria-hidden="true" />}
             <span className="leading-snug">{toast.text}</span>
           </div>
           <button
             type="button"
             aria-label="Dismiss notification"
             onClick={() => onDismiss(toast.id)}
-            className="p-1.5 -m-1 opacity-75 hover:opacity-100 active:scale-[0.97] transition-[opacity,transform] duration-150 ease-[var(--ease-ui)] rounded-full cursor-pointer"
+            className="btn btn-ghost btn-sm btn-icon -my-1.5 -me-1.5"
           >
-            <X className="w-3.5 h-3.5" aria-hidden="true" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       ))}

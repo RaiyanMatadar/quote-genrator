@@ -19,14 +19,13 @@ interface SegmentedControlProps<T extends string> {
 }
 
 const SIZE_CLASSES: Record<NonNullable<SegmentedControlProps<string>['size']>, string> = {
-  xs: 'min-h-7 px-2.5 py-0.5 text-[11px] rounded-md',
-  sm: 'min-h-8 px-3 py-1 text-xs rounded-md',
-  md: 'min-h-11 px-3.5 py-2 text-xs rounded-md',
+  xs: 'min-h-8 px-2.5 py-0.5 text-caption rounded-chip',
+  sm: 'min-h-9 px-3 py-1 text-xs rounded-chip',
+  md: 'min-h-11 px-3.5 py-2 text-sm rounded-chip',
 };
 
 /**
- * Reusable segmented pill/button control supporting `radiogroup` or `group`
- * semantics with consistent active ink highlight and tactile press feedback.
+ * Segmented control with `radiogroup` or `group` semantics; the active segment is a raised surface.
  */
 export function SegmentedControl<T extends string>({
   options,
@@ -44,7 +43,7 @@ export function SegmentedControl<T extends string>({
     <div
       role={role}
       aria-label={ariaLabel}
-      className={`inline-grid rounded-lg border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card) dark:bg-(--color-surface-card-dark) p-0.5 gap-0.5 ${
+      className={`inline-grid rounded-field border border-line bg-surface-sunken p-0.5 gap-0.5 ${
         fullWidth ? 'w-full' : ''
       } ${className}`.trim()}
       style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
@@ -60,12 +59,12 @@ export function SegmentedControl<T extends string>({
             aria-pressed={isRadio ? undefined : active}
             aria-label={opt.ariaLabel}
             onClick={() => onChange(opt.value)}
-            className={`inline-flex items-center justify-center gap-1.5 font-semibold whitespace-nowrap select-none cursor-pointer active:scale-[0.98] transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] ${
+            className={`inline-flex items-center justify-center gap-1.5 font-semibold whitespace-nowrap select-none cursor-pointer active:scale-[0.97] motion-reduce:active:scale-100 transition-[background-color,color,box-shadow,transform] duration-(--dur-hover) ease-out ${
               SIZE_CLASSES[size]
             } ${
               active
-                ? 'bg-(--color-accent-soft) dark:bg-(--color-accent-soft-dark) text-(--color-accent) dark:text-(--color-accent-text-dark) ring-1 ring-(--color-accent)/25 dark:ring-(--color-accent-text-dark)/30'
-                : 'text-(--color-body-warm) dark:text-(--color-body-dark) hover:text-(--color-ink-warm) dark:hover:text-(--color-ink-dark)'
+                ? 'bg-surface text-primary shadow-raised'
+                : 'text-fg-secondary hover:text-fg'
             }`}
           >
             {opt.icon}

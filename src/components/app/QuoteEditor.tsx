@@ -68,13 +68,11 @@ function addDaysIso(baseIso: string, days: number): string {
 const editorCard =
   'bg-(--color-sheet) dark:bg-(--color-sheet-dark) border border-(--color-hairline-warm) dark:border-(--color-hairline-dark) rounded-xl p-3.5 sm:p-4 shadow-[var(--shadow-card)] transition-colors';
 
-const editorLabel =
-  'text-[11px] font-medium text-(--color-body-warm) dark:text-(--color-body-dark) block mb-0.5';
+const editorLabel = 'field-label';
 
-const editorInputChrome =
-  'w-full min-w-0 min-h-10 md:min-h-9 border border-(--color-hairline-warm) dark:border-(--color-hairline-dark-soft) bg-(--color-surface-card)/60 dark:bg-(--color-surface-card-dark) text-(--color-ink-warm) dark:text-(--color-ink-dark) rounded-lg placeholder:text-(--color-muted-warm) dark:placeholder:text-(--color-body-dark)/75 transition-colors focus:bg-(--color-sheet) dark:focus:bg-(--color-sheet-dark) focus:border-(--color-accent) dark:focus:border-(--color-accent-text-dark) focus:ring-2 focus:ring-(--color-accent)/15 focus:outline-none';
+const editorInputChrome = 'field';
 
-const editorInput = `${editorInputChrome} text-base md:text-xs px-2.5 py-1`;
+const editorInput = editorInputChrome;
 
 interface QuoteEditorProps {
   quote: QuoteData;
@@ -271,7 +269,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                 value={quote.meta.title}
                 onChange={(e) => updateMeta('title', e.target.value)}
                 placeholder={cfg.defaultTitle}
-                className={`${editorInputChrome} text-base font-bold px-3 py-2`}
+                className={`${editorInputChrome} font-semibold`}
               />
             </div>
 
@@ -285,7 +283,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                   onChange={(e) => updateMeta('quoteNumber', e.target.value)}
                   aria-invalid={Boolean(validationErrors?.quoteNumber)}
                   aria-describedby={validationErrors?.quoteNumber ? 'doc-number-error' : undefined}
-                  className={`${editorInput} font-mono aria-invalid:border-(--color-error) aria-invalid:ring-2 aria-invalid:ring-(--color-error)/20`}
+                  className={`${editorInput} font-mono`}
                 />
                 {validationErrors?.quoteNumber && (
                   <p id="doc-number-error" role="alert" className="text-[11px] font-medium text-(--color-error-deep) dark:text-(--color-error-text-dark) mt-1">
@@ -685,7 +683,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                 placeholder={ui.notesPlaceholder}
                 value={quote.payment.notes}
                 onChange={(e) => updatePayment('notes', e.target.value)}
-                className={`${editorInputChrome} text-base md:text-xs p-3`}
+                className={`${editorInputChrome} p-3`}
               />
             </div>
             <div>
@@ -696,7 +694,7 @@ export const QuoteEditor: React.FC<QuoteEditorProps> = React.memo(({
                 placeholder={ui.termsPlaceholder}
                 value={quote.payment.terms}
                 onChange={(e) => updatePayment('terms', e.target.value)}
-                className={`${editorInputChrome} text-base md:text-xs p-3`}
+                className={`${editorInputChrome} p-3`}
               />
             </div>
           </div>
